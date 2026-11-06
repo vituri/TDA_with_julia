@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.35">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>25&nbsp; de Silva, Morozov, and Vejdemo-Johansson (2011): persistent cohomology and circular coordinates – Topological Data Analysis with Julia</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../reproductions/reininghaus2015.html" rel="next">
+<link href="../reproductions/nicolau2011.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-46f66b053e56abd73bb6e954d61a315b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-66196b26bc71d39a5d05b86c9547f414.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../reproducing-papers.html">Reproducing Famous Papers</a></li><li class="breadcrumb-item"><a href="../reproductions/circular-coordinates2011.html"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">de Silva, Morozov, and Vejdemo-Johansson (2011): persistent cohomology and circular coordinates</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Topological Data Analysis with Julia</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/vituri/TDA_with_julia" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Topology</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../topology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Topology</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../simplicial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Simplicial complexes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../homology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Simplicial homology</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Working with Data</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pointclouds.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Point clouds and distances</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../clustering.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Clustering</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Persistent Homology</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../persistence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Persistent homology</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../computing_ph.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Computing persistent homology in Julia</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Uncertainty: which holes should we trust?</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">TDA Methods</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tomato.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">ToMATo</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../mapper.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Classical Mapper</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ballmapper.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Ball Mapper</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../mapper-general.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Mapper: the general case</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Applications</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../clustering_tomato.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Clustering with ToMATo</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../digits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Classifying hand-written digits</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../timeseries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Time series analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../shapes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Shape analysis and comparison</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../reproducing-papers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reproducing Famous Papers</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reproduction-mapper2007.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Reproducing Mapper: the Reaven–Miller experiment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reproductions/lum2013.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Lum et al.&nbsp;(2013): Mapper on breast cancer expression data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reproductions/chazal2013.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">ToMATo: recovering the twin spirals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reproductions/perea-harer2015.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Perea and Harer (2015): sliding windows, periodicity, and coefficients</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reproductions/stability2007.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Cohen-Steiner et al.&nbsp;(2007): persistence stability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reproductions/fasy2014.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Fasy et al.&nbsp;(2014): confidence sets for persistence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reproductions/nicolau2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Nicolau et al.&nbsp;(2011): Mapper relative to a healthy state</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reproductions/circular-coordinates2011.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">de Silva, Morozov, and Vejdemo-Johansson (2011): persistent cohomology and circular coordinates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reproductions/reininghaus2015.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Reininghaus et al.&nbsp;(2015): Persistence Scale-Space Kernels</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Closing</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Term finder</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-cohomology-bridge" id="toc-sec-cohomology-bridge" class="nav-link active" data-scroll-target="#sec-cohomology-bridge"><span class="header-section-number">25.1</span> From chains to cochains: the missing prerequisite</a>
+  <ul class="collapse">
+  <li><a href="#one-loop-one-edge-measurement" id="toc-one-loop-one-edge-measurement" class="nav-link" data-scroll-target="#one-loop-one-edge-measurement"><span class="header-section-number">25.1.1</span> One loop, one edge measurement</a></li>
+  <li><a href="#why-smoothing-needs-vertex-potentials" id="toc-why-smoothing-needs-vertex-potentials" class="nav-link" data-scroll-target="#why-smoothing-needs-vertex-potentials"><span class="header-section-number">25.1.2</span> Why smoothing needs vertex potentials</a></li>
+  </ul></li>
+  <li><a href="#reconstruct-the-published-synthetic-data" id="toc-reconstruct-the-published-synthetic-data" class="nav-link" data-scroll-target="#reconstruct-the-published-synthetic-data"><span class="header-section-number">25.2</span> Reconstruct the published synthetic data</a></li>
+  <li><a href="#from-a-finite-field-cocycle-to-a-harmonic-coordinate" id="toc-from-a-finite-field-cocycle-to-a-harmonic-coordinate" class="nav-link" data-scroll-target="#from-a-finite-field-cocycle-to-a-harmonic-coordinate"><span class="header-section-number">25.3</span> From a finite-field cocycle to a harmonic coordinate</a></li>
+  <li><a href="#the-global-circle-and-a-local-noise-hole" id="toc-the-global-circle-and-a-local-noise-hole" class="nav-link" data-scroll-target="#the-global-circle-and-a-local-noise-hole"><span class="header-section-number">25.4</span> The global circle and a local noise hole</a></li>
+  <li><a href="#recover-two-torus-coordinates" id="toc-recover-two-torus-coordinates" class="nav-link" data-scroll-target="#recover-two-torus-coordinates"><span class="header-section-number">25.5</span> Recover two torus coordinates</a></li>
+  <li><a href="#audit-the-torus-radius-interpretation" id="toc-audit-the-torus-radius-interpretation" class="nav-link" data-scroll-target="#audit-the-torus-radius-interpretation"><span class="header-section-number">25.6</span> Audit the torus radius interpretation</a></li>
+  <li><a href="#compare-the-current-julia-circular-coordinate-api" id="toc-compare-the-current-julia-circular-coordinate-api" class="nav-link" data-scroll-target="#compare-the-current-julia-circular-coordinate-api"><span class="header-section-number">25.7</span> Compare the current Julia circular-coordinate API</a></li>
+  <li><a href="#check-your-interpretation" id="toc-check-your-interpretation" class="nav-link" data-scroll-target="#check-your-interpretation"><span class="header-section-number">25.8</span> Check your interpretation</a></li>
+  <li><a href="#reproduction-files-and-scientific-checks" id="toc-reproduction-files-and-scientific-checks" class="nav-link" data-scroll-target="#reproduction-files-and-scientific-checks"><span class="header-section-number">25.9</span> Reproduction files and scientific checks</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../reproducing-papers.html">Reproducing Famous Papers</a></li><li class="breadcrumb-item"><a href="../reproductions/circular-coordinates2011.html"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">de Silva, Morozov, and Vejdemo-Johansson (2011): persistent cohomology and circular coordinates</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-reproduction-circular-coordinates" class="quarto-section-identifier"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">de Silva, Morozov, and Vejdemo-Johansson (2011): persistent cohomology and circular coordinates</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>A circle has one intrinsic parameter, but that parameter wraps around. An ordinary real coordinate must introduce a discontinuity. <a href="https://doi.org/10.1007/s00454-011-9344-x">de Silva, Morozov, and Vejdemo-Johansson, <em>Persistent Cohomology and Circular Coordinates</em></a>, published in <em>Discrete &amp; Computational Geometry</em> <strong>45</strong>, 737–759 (2011), turns a persistent cohomology class into a smooth coordinate with values in <span class="math inline">\(\mathbb R/\mathbb Z\)</span>: real numbers identified when they differ by an integer. Thus 0, 1, and 2 describe the same phase; 0.25 means a quarter-turn. We display such coordinates in <span class="math inline">\([0,1)\)</span>, with 0 and 1 understood to meet.</p>
+<p>We reproduce the <strong>noisy circle in Section 3.3/Figure 2</strong> and the <strong>torus in Section 3.7/Figure 6</strong> of the <a href="https://mrzv.org/publications/circular/full-dcg/">full 2011 author manuscript</a>. The executed Julia pipeline recovers a degree-one circle coordinate, a localized noise coordinate, and two independent torus coordinates. It also reveals a substantial ambiguity in reconstructing the torus generator from the published radius terminology.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Source version and reproduction scope">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Source version and reproduction scope
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The full 2011 manuscript specifies <strong>200 noisy-circle points</strong>. The older arXiv:0905.4887v1 describes 400 points and has a different author list and implementation. We follow the full version. The consulted publication and author page did not provide its original random realizations or seeds, so our data are newly generated from the stated distributions with a recorded seed. This is a reproduction of the procedure and qualitative findings, with numerical agreement measured explicitly.</p>
+</div>
+</div>
+<section id="sec-cohomology-bridge" class="level2" data-number="25.1">
+<h2 data-number="25.1" class="anchored" data-anchor-id="sec-cohomology-bridge"><span class="header-section-number">25.1</span> From chains to cochains: the missing prerequisite</h2>
+<p>Review <a href="../homology.html#sec-homology-coefficients">chains, boundaries, and coefficient fields</a>. Homology combines simplices into cycles. <em>Cohomology</em> instead assigns measurements to those simplices and asks which measurements consistently detect cycles.</p>
+<p>A <strong>0-cochain</strong> assigns a value <span class="math inline">\(f_i\)</span> to each vertex. A <strong>1-cochain</strong> assigns a value <span class="math inline">\(\alpha(ij)\)</span> to every oriented edge, with <span class="math inline">\(\alpha(ji)=-\alpha(ij)\)</span>. The <em>coboundary</em> of <span class="math inline">\(f\)</span> is the edge difference</p>
+<p><span class="math display">\[ (d_0f)(ij)=f_j-f_i. \]</span></p>
+<p>A <strong>1-cocycle</strong> is an edge assignment whose oriented sum around every filled triangle vanishes:</p>
+<p><span class="math display">\[ (d_1\alpha)(ijk)=\alpha(jk)-\alpha(ik)+\alpha(ij)=0. \]</span></p>
+<p>Here <span class="math inline">\(d_0,d_1\)</span> are coboundary operators, not distance functions. Two cocycles represent the same cohomology class when their difference is <span class="math inline">\(d_0f\)</span> for some vertex values. In the earlier quotient language, <span class="math inline">\(H^1=\ker d_1/\operatorname{im}d_0\)</span>. The superscript distinguishes cohomology from homology’s <span class="math inline">\(H_1\)</span>. With the earlier simplex orderings, <span class="math inline">\(d_0\)</span> and <span class="math inline">\(d_1\)</span> are transposes of the edge and triangle boundary matrices. This is enough cohomology for the construction below.</p>
+<section id="one-loop-one-edge-measurement" class="level3" data-number="25.1.1">
+<h3 data-number="25.1.1" class="anchored" data-anchor-id="one-loop-one-edge-measurement"><span class="header-section-number">25.1.1</span> One loop, one edge measurement</h3>
+<p>Take the unfilled triangle graph with edges oriented <span class="math inline">\(a\to b\to c\to a\)</span>. Assign edge values <span class="math inline">\(\alpha=(1,0,0)\)</span> in that order. There is no filled triangle imposing a cocycle constraint. The sum around the graph loop is 1. No vertex difference <span class="math inline">\(d_0f\)</span> can produce that sum, since</p>
+<p><span class="math display">\[(f_b-f_a)+(f_c-f_b)+(f_a-f_c)=0.\]</span></p>
+<p>Thus <span class="math inline">\(\alpha\)</span> is a nonzero cohomology class. Adding a filled triangle would impose a zero sum and make this particular assignment invalid as a cocycle. Like homology, cohomology depends on which fillings are present.</p>
+<p>The sum of an integer cocycle along a closed edge walk is its <em>period</em>. For a circle coordinate this gives the <em>winding degree</em>: how many turns, with sign, the coordinate makes along that loop. A degree-one coordinate goes around once; degree two goes around twice. A constant phase shift changes neither degree nor class.</p>
+</section>
+<section id="why-smoothing-needs-vertex-potentials" class="level3" data-number="25.1.2">
+<h3 data-number="25.1.2" class="anchored" data-anchor-id="why-smoothing-needs-vertex-potentials"><span class="header-section-number">25.1.2</span> Why smoothing needs vertex potentials</h3>
+<p>We can distribute the edge measurement more evenly without changing its period. Add <span class="math inline">\(d_0f\)</span> with vertex potentials <span class="math inline">\(f=(0,-2/3,-1/3)\)</span>. The three oriented edge values become <span class="math inline">\((1/3,1/3,1/3)\)</span>, still summing to 1. Their squared sum falls from 1 to <span class="math inline">\(1/3\)</span>. The vertex phases <span class="math inline">\(f\bmod1\)</span> are <span class="math inline">\((0,1/3,2/3)\)</span>, evenly spaced around the circle. The larger computation solves this same least-squares problem on many edges. <em>Harmonic smoothing</em> chooses the smallest squared edge values within the class.</p>
+<p>Adding a constant to every potential leaves all edge differences unchanged. Choosing one vertex potential to be zero is an <em>anchor</em> or <em>gauge choice</em>, needed to fix that freedom separately in each connected component.</p>
+<p>Follow <a href="#fig-circular-coordinate" class="quarto-xref">Figure&nbsp;<span>25.1</span></a> in edge order <span class="math inline">\(ab,bc,ca\)</span>. The potential changes along those arrows are <span class="math inline">\((-2/3,1/3,1/3)\)</span>; adding them to <span class="math inline">\((1,0,0)\)</span> gives the three equal edge values. Only after that calculation do we reduce the vertex potentials modulo 1. This reduction explains why a negative potential can give a positive displayed phase.</p>
+<div class="teaching-diagram">
+<div id="fig-circular-coordinate" class="quarto-float quarto-figure quarto-figure-center anchored" alt="On an unfilled oriented triangle, edge values (1,0,0) become (1/3,1/3,1/3) after adding differences of vertex potentials (0,-2/3,-1/3). Their phases modulo one are evenly spaced at 0,1/3,2/3 on a circle.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-circular-coordinate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/teaching/circular-coordinate.svg" class="img-fluid figure-img" alt="On an unfilled oriented triangle, edge values (1,0,0) become (1/3,1/3,1/3) after adding differences of vertex potentials (0,-2/3,-1/3). Their phases modulo one are evenly spaced at 0,1/3,2/3 on a circle.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-circular-coordinate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;25.1: The three-edge circular-coordinate calculation. Arrows fix edge orientation; orange numbers are edge measurements. Smoothing redistributes the period 1 without changing it. Reducing the vertex potentials modulo 1 gives phases 0, 1/3, and 2/3, displayed counterclockwise around the final circle. No triangular face is present in the first two panels.
+</figcaption>
+</figure>
+</div>
+</div>
+</section>
+</section>
+<section id="reconstruct-the-published-synthetic-data" class="level2" data-number="25.2">
+<h2 data-number="25.2" class="anchored" data-anchor-id="reconstruct-the-published-synthetic-data"><span class="header-section-number">25.2</span> Reconstruct the published synthetic data</h2>
+<p>The published settings and our choices are recorded in <a href="experiments/circular-coordinates2011/config.toml">config.toml</a>. No observational dataset is needed for these two targets: the data are sampled noisy geometric objects. We save every Cartesian observation, generating phase, and noise draw.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 19%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 19%">
+<col style="width: 19%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Target</th>
+<th style="text-align: right;">Points</th>
+<th>Clean geometry</th>
+<th>Additive noise per Cartesian coordinate</th>
+<th style="text-align: right;">Filtration cutoff</th>
+<th style="text-align: right;">Coordinate scale <span class="math inline">\(\delta\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Noisy circle</td>
+<td style="text-align: right;">200</td>
+<td>Unit circle</td>
+<td>Independent <span class="math inline">\(U[0,0.4]\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.4\)</span> and <span class="math inline">\(0.14\)</span></td>
+</tr>
+<tr class="even">
+<td>Torus</td>
+<td style="text-align: right;">400</td>
+<td>Inner/outer surface radii interpreted as <span class="math inline">\(1/3\)</span></td>
+<td>Independent <span class="math inline">\(U[0,0.2]\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\sqrt{3}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.6\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The noise is <strong>positive uniform noise</strong>, rather than centered or Gaussian noise. The torus is sampled uniformly in its parameter square, rather than uniformly with respect to surface area. We use <code>MersenneTwister(2011)</code> independently for each dataset. Uniform independent circle phases are our explicit choice: the full manuscript says points are distributed along the circle without giving their exact sampling law.</p>
+<p>For circle phase <span class="math inline">\(u\in[0,1)\)</span>, the observation is</p>
+<p><span class="math display">\[
+x=(\cos 2\pi u,\sin 2\pi u)+\eta,
+\qquad \eta_j\sim U[0,0.4].
+\]</span></p>
+<p>For torus phases <span class="math inline">\((u,v)\in[0,1)^2\)</span>, our literal geometric interpretation gives major radius <span class="math inline">\(R=2\)</span> and tube radius <span class="math inline">\(r=1\)</span>:</p>
+<p><span class="math display">\[
+x=\big((2+\cos2\pi v)\cos2\pi u,
+        (2+\cos2\pi v)\sin2\pi u,
+        \sin2\pi v\big)+\eta,
+\qquad \eta_j\sim U[0,0.2].
+\]</span></p>
+<p>Its innermost and outermost distances to the vertical axis are <span class="math inline">\(R-r=1\)</span> and <span class="math inline">\(R+r=3\)</span>. The paper does not print the parametrization formula. We therefore keep this interpretation explicit and test a second one below.</p>
+<p>The following circle code matches the executed generator. Matrix columns are points, as in <a href="../computing_ph.html">Computing persistent homology</a>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Random</span>, <span class="bu">MetricSpaces</span>, <span class="bu">TDARipserer</span>, <span class="bu">TDAPersistenceDiagrams</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> <span class="fu">MersenneTwister</span>(<span class="fl">2011</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="fl">200</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>u <span class="op">=</span> <span class="fu">rand</span>(rng, n)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>clean <span class="op">=</span> <span class="fu">permutedims</span>(<span class="fu">hcat</span>(<span class="fu">cos</span>.(<span class="fl">2</span>π <span class="op">.*</span> u), <span class="fu">sin</span>.(<span class="fl">2</span>π <span class="op">.*</span> u)))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>jitter <span class="op">=</span> <span class="fu">permutedims</span>(<span class="fl">0.4</span> <span class="op">.*</span> <span class="fu">rand</span>(rng, n, <span class="fl">2</span>))</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> clean <span class="op">+</span> jitter</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>filtration <span class="op">=</span> <span class="fu">Rips</span>(<span class="fu">EuclideanSpace</span>(X); threshold<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>H1 <span class="op">=</span> <span class="fu">ripserer</span>(filtration; dim_max<span class="op">=</span><span class="fl">1</span>, modulus<span class="op">=</span><span class="fl">47</span>, reps<span class="op">=</span><span class="cn">true</span>)[<span class="fl">2</span>]</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>global_bars <span class="op">=</span> <span class="fu">filter</span>(b <span class="op">-&gt;</span> <span class="fu">birth</span>(b) <span class="op">&lt;</span> <span class="fl">0.4</span> <span class="op">&lt;</span> <span class="fu">death</span>(b), H1)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(global_bars)  <span class="co"># 1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>We use <span class="math inline">\(\mathbb F_{47}\)</span>, the paper’s example prime; it does not specify a prime separately for these figures. The Vietoris–Rips parameter is maximum <strong>edge length</strong>, following the definition in its Section 2.2. All vertices are retained. Generating phases are used only for evaluation, never to construct a cocycle or solve for a coordinate.</p>
+</section>
+<section id="from-a-finite-field-cocycle-to-a-harmonic-coordinate" class="level2" data-number="25.3">
+<h2 data-number="25.3" class="anchored" data-anchor-id="from-a-finite-field-cocycle-to-a-harmonic-coordinate"><span class="header-section-number">25.3</span> From a finite-field cocycle to a harmonic coordinate</h2>
+<p><code>TDARipserer</code> computes persistent cohomology and explicit representatives. At a selected scale <span class="math inline">\(\delta\)</span>, we retain edges and triangles already present, restrict the representative to those edges, and replace residues modulo 47 by integers in <span class="math inline">\([-23,23]\)</span>.</p>
+<p>Changing from finite-field values to integers is called <em>lifting</em>. Modulo 47, the sum <span class="math inline">\(1+23+23=47\)</span> is zero; over the integers it is not. Thus a finite-field triangle relation can fail after selecting integer representatives. We must test integer triangle sums rather than assume that changing the stored number type preserves the cocycle.</p>
+<p>A residue conversion alone does not prove that the result is an integer cocycle. We check every triangle:</p>
+<p><span class="math display">\[
+(d_1\alpha)(abc)=\alpha(bc)-\alpha(ac)+\alpha(ab)=0
+\]</span></p>
+<p><strong>exactly over the integers</strong>, as well as congruence to the original finite-field representative. All selected lifts pass; no integer repair is needed for these realizations.</p>
+<p>Let <span class="math inline">\(B=d_0\)</span> be the oriented edge–vertex incidence matrix. Harmonic smoothing solves</p>
+<p><span class="math display">\[
+\min_f\|\alpha+Bf\|_2^2,
+\qquad h=\alpha+Bf,
+\qquad \theta_i=f_i\pmod 1.
+\]</span></p>
+<p>We fix one potential to zero in each connected component. The full 2011 manuscript uses Dionysus and LSQR; our implementation uses Julia sparse QR for the same unweighted least-squares objective. The resulting <span class="math inline">\(h\)</span> should satisfy both <span class="math inline">\(d_1h=0\)</span> and <span class="math inline">\(B^\mathsf T h=0\)</span>, and its periods around closed graph cycles should equal those of <span class="math inline">\(\alpha\)</span>.</p>
+<p>The incidence matrix has one row per oriented edge and one column per vertex, with <span class="math inline">\(-1\)</span> at the starting vertex and <span class="math inline">\(+1\)</span> at the ending vertex. Hence <span class="math inline">\(Bf\)</span> is the vector of potential differences just calculated. The condition <span class="math inline">\(d_1h=0\)</span> checks triangle consistency; <span class="math inline">\(B^\mathsf T h=0\)</span> is the least-squares stationarity condition, saying no further vertex-potential adjustment lowers the energy. Sparse QR and LSQR are numerical methods for solving that least-squares system; understanding their implementations is not needed to interpret the phases.</p>
+<p>The complete, executable implementation is <a href="experiments/circular-coordinates2011/run.jl">run.jl</a>. After running it from the workspace root, its central solve can be inspected directly:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">include</span>(<span class="st">"TDA_with_julia/reproductions/experiments/"</span> <span class="op">*</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>        <span class="st">"circular-coordinates2011/run.jl"</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> globalcoord.skel.B</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>α <span class="op">=</span> globalcoord.alpha</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>free <span class="op">=</span> <span class="fu">setdiff</span>(<span class="fu">collect</span>(<span class="fl">1</span><span class="op">:</span><span class="fu">size</span>(B, <span class="fl">2</span>)), globalcoord.skel.anchors)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> <span class="fu">zeros</span>(<span class="fu">size</span>(B, <span class="fl">2</span>))</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>f[free] <span class="op">=</span> <span class="fu">-</span>(B[<span class="op">:</span>, free] <span class="op">\</span> <span class="fu">Float64</span>.(α))</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>h <span class="op">=</span> <span class="fu">Float64</span>.(α) <span class="op">+</span> B <span class="op">*</span> f</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>θ <span class="op">=</span> <span class="fu">mod</span>.(f, <span class="fl">1.0</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="fu">maximum</span>(abs, B<span class="op">'</span> <span class="op">*</span> h)  <span class="co"># 4.33e-15</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(abs2, α), <span class="fu">sum</span>(abs2, h)  <span class="co"># (24, 2.3100664201105845)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="the-global-circle-and-a-local-noise-hole" class="level2" data-number="25.4">
+<h2 data-number="25.4" class="anchored" data-anchor-id="the-global-circle-and-a-local-noise-hole"><span class="header-section-number">25.4</span> The global circle and a local noise hole</h2>
+<p>At <span class="math inline">\(\delta=0.4\)</span>, one persistent class remains. It gives a global angular coordinate. At <span class="math inline">\(\delta=0.14\)</span>, six classes are alive. Following the paper’s low-persistence comparison, we select the least-persistent active finite class with lifetime greater than <span class="math inline">\(10^{-6}\)</span>. The particular representative selected for the published figure is unavailable, so our rule makes this choice reproducible.</p>
+<div id="fig-circular-noisy-circle" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Reproduction of the noisy-circle experiment.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-circular-noisy-circle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="experiments/circular-coordinates2011/figures/noisy_circle_reproduction.png" class="img-fluid figure-img" style="width:100.0%" alt="Reproduction of the noisy-circle experiment.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-circular-noisy-circle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;25.2: Reproduction of the noisy-circle experiment. Dashed green lines mark the global coordinate scale. Orange triangles mark deaths beyond the filtration cutoff. The middle row is the global coordinate; the bottom row is a low-persistence local coordinate. All points and plots were computed in Julia.
+</figcaption>
+</figure>
+</div>
+<p>We compare a coordinate <span class="math inline">\(\theta\)</span> with a known phase <span class="math inline">\(u\)</span> using circular association</p>
+<p><span class="math display">\[
+\mathcal R=\left|\frac1n\sum_i e^{2\pi\mathrm i(\theta_i-su_i)}\right|,
+\]</span></p>
+<p>where <span class="math inline">\(s\in\{-1,1\}\)</span> allows orientation reversal. The argument of that mean determines the optimal phase offset. Phase <em>root mean squared error</em> (RMSE) is the square root of the mean squared shortest wrapped difference after alignment. For phases 0.99 and 0.01 the wrapped separation is 0.02 cycles, rather than 0.98. One cycle is <span class="math inline">\(360^\circ\)</span>. Association detects agreement with the parameter; a separate graph-cycle calculation checks topological winding.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Circle coordinate</th>
+<th style="text-align: right;">Birth</th>
+<th style="text-align: right;">Death</th>
+<th style="text-align: right;"><span class="math inline">\(\mathcal R\)</span></th>
+<th style="text-align: right;">Aligned phase RMSE</th>
+<th style="text-align: right;">Largest fraction in one of 20 histogram bins</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Global, <span class="math inline">\(\delta=0.4\)</span></td>
+<td style="text-align: right;">0.216790</td>
+<td style="text-align: right;"><span class="math inline">\(&gt;0.5\)</span></td>
+<td style="text-align: right;">0.974132</td>
+<td style="text-align: right;">0.036413 cycles, or <span class="math inline">\(13.11^\circ\)</span></td>
+<td style="text-align: right;">0.165</td>
+</tr>
+<tr class="even">
+<td>Local, <span class="math inline">\(\delta=0.14\)</span></td>
+<td style="text-align: right;">0.139960</td>
+<td style="text-align: right;">0.143158</td>
+<td style="text-align: right;">0.086603</td>
+<td style="text-align: right;">No useful global phase fit</td>
+<td style="text-align: right;">0.845</td>
+</tr>
+</tbody>
+</table>
+<p>The global cocycle has integer period <span class="math inline">\(+1\)</span> on an actual closed cycle of the Rips graph whose known angular winding is <span class="math inline">\(+1\)</span>. Smoothing preserves that period to <span class="math inline">\(2.3\times10^{-16}\)</span>. The local class has period <span class="math inline">\(1\)</span> on a cycle with <strong>zero original angular winding</strong>: it identifies a small noise hole, rather than one traversal of the clean circle.</p>
+<p>The global histogram covers the circle broadly but is visibly nonuniform. For bin fractions <span class="math inline">\(p_j\)</span>, its <em>entropy</em> is <span class="math inline">\(-\sum_jp_j\log p_j\)</span> (with <span class="math inline">\(0\log0=0\)</span>). Natural logarithms give units called nats. The global histogram has entropy 2.715743 nats, compared with 0.484848 for the local coordinate and <span class="math inline">\(\log20=2.995732\)</span> for a perfectly uniform 20-bin histogram. This recovers the published contrast between a global parameter and a spiky local coordinate, without claiming exact uniformity.</p>
+<p>At the local scale the graph has <strong>17 connected components</strong>. Their relative phase offsets are undetermined. Our zero anchor in each component contributes to the concentration near zero; consequently the local histogram is conditional on that gauge choice. The cocycle’s localized integer period is stronger evidence than its histogram alone.</p>
+<div id="fig-circular-circle-barcode" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The noisy-circle barcode computed with TDAplots.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-circular-circle-barcode-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="experiments/circular-coordinates2011/figures/circle_H1_barcode.png" class="img-fluid figure-img" style="width:75.0%" alt="The noisy-circle barcode computed with TDAplots.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-circular-circle-barcode-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;25.3: The noisy-circle barcode computed with TDAplots. The final bar continues beyond the cutoff at 0.5; the infinity label records censoring within this truncated computation.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="recover-two-torus-coordinates" class="level2" data-number="25.5">
+<h2 data-number="25.5" class="anchored" data-anchor-id="recover-two-torus-coordinates"><span class="header-section-number">25.5</span> Recover two torus coordinates</h2>
+<p>The <em>longitude</em> runs around the torus’s main ring; the <em>meridian</em> runs around its tube. Their two phases give intrinsic coordinates, each wrapping modulo one. The degree pair <span class="math inline">\((m,n)\)</span> records winding in those two generating directions. A pair is <em>primitive</em> when its entries have no common factor greater than one; an integer degree matrix with determinant <span class="math inline">\(\pm1\)</span> has an integer inverse, so it gives a full change of angular basis rather than a multiple covering.</p>
+<p>The literal major-<span class="math inline">\(2\)</span>/minor-<span class="math inline">\(1\)</span> torus has exactly two classes alive at <span class="math inline">\(\delta=1.6\)</span>. Their coordinate functions recover longitude and meridian, with signs and ordering that depend on the cohomology basis.</p>
+<div id="fig-circular-torus" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Persistent cohomology and inferred hue coordinates on the noisy torus, using the literal inner/outer surface-radius interpretation.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-circular-torus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="experiments/circular-coordinates2011/figures/torus_coordinates.png" class="img-fluid figure-img" style="width:100.0%" alt="Persistent cohomology and inferred hue coordinates on the noisy torus, using the literal inner/outer surface-radius interpretation.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-circular-torus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;25.4: Persistent cohomology and inferred hue coordinates on the noisy torus, using the literal inner/outer surface-radius interpretation.
+</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Inferred coordinate</th>
+<th style="text-align: right;">Birth</th>
+<th style="text-align: right;">Death</th>
+<th style="text-align: right;">Angular association</th>
+<th style="text-align: right;">Aligned RMSE</th>
+<th>Degree in (longitude, meridian)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td style="text-align: right;">0.471846</td>
+<td style="text-align: right;"><span class="math inline">\(&gt;\sqrt3\)</span></td>
+<td style="text-align: right;">0.976901</td>
+<td style="text-align: right;"><span class="math inline">\(12.36^\circ\)</span></td>
+<td><span class="math inline">\((-1,0)\)</span></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td style="text-align: right;">0.508340</td>
+<td style="text-align: right;">1.648540</td>
+<td style="text-align: right;">0.923251</td>
+<td style="text-align: right;"><span class="math inline">\(22.76^\circ\)</span></td>
+<td><span class="math inline">\((0,+1)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The inferred-versus-inferred scatter plot occupies the parameter square, while each coordinate correlates mainly with one original angle. Our sign/order differs from Figure 6, where the authors report meridian degree <span class="math inline">\(-1\)</span> and longitude degree <span class="math inline">\(+1\)</span>. Those labels are not invariant properties of a persistence basis.</p>
+<div id="fig-circular-torus-correlations" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Six correlation plots for the literal torus reconstruction.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-circular-torus-correlations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="experiments/circular-coordinates2011/figures/torus_correlations.png" class="img-fluid figure-img" style="width:100.0%" alt="Six correlation plots for the literal torus reconstruction.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-circular-torus-correlations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;25.5: Six correlation plots for the literal torus reconstruction. A falling diagonal identifies reversed longitude; a rising diagonal identifies meridian. The cross-coordinate panels span the square.
+</figcaption>
+</figure>
+</div>
+<p>We do not infer degrees from these plots alone. On two recorded closed Rips graph cycles, the original angular winding vectors are <span class="math inline">\((1,0)\)</span> and <span class="math inline">\((0,1)\)</span>. Integrating both integer cocycles gives the matrix</p>
+<p><span class="math display">\[
+A=\begin{pmatrix}-1&amp;0\\0&amp;1\end{pmatrix},\qquad |\det A|=1.
+\]</span></p>
+<p>This certifies primitive integer periods forming a full angular basis on these loops. It also agrees with the best circular fit over integer combinations in <span class="math inline">\([-2,2]^2\)</span>. The actual edge walks and period matrices are saved in <a href="experiments/circular-coordinates2011/README.md">the results directory</a>, so this conclusion can be checked independently of the scatter plots.</p>
+</section>
+<section id="audit-the-torus-radius-interpretation" class="level2" data-number="25.6">
+<h2 data-number="25.6" class="anchored" data-anchor-id="audit-the-torus-radius-interpretation"><span class="header-section-number">25.6</span> Audit the torus radius interpretation</h2>
+<p>There is a meaningful quantitative mismatch. At the published filtration cutoffs, our literal torus contains <strong>181,167</strong> vertices, edges, and triangles; the manuscript reports <strong>61,522</strong> simplices. The circle count is 26,038 versus 23,475. Fresh random samples can change these counts, but a nearly threefold torus discrepancy warrants a geometric audit.</p>
+<p>We therefore execute a second interpretation: major radius <span class="math inline">\(R=3\)</span>, tube radius <span class="math inline">\(r=1\)</span>. It has innermost/outermost surface distances <span class="math inline">\(2/4\)</span>, so it is an <strong>alternative reading of the terminology</strong>, rather than the literal surface radii. Its observation formula replaces <span class="math inline">\(2+\cos2\pi v\)</span> by <span class="math inline">\(3+\cos2\pi v\)</span>. We reuse the exact same 400 phases and every noise draw, changing only <span class="math inline">\(R\)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Torus reconstruction</th>
+<th style="text-align: right;">Edges at <span class="math inline">\(\sqrt3\)</span></th>
+<th style="text-align: right;">Triangles at <span class="math inline">\(\sqrt3\)</span></th>
+<th style="text-align: right;">Total 2-skeleton</th>
+<th style="text-align: right;">Difference from published count</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Literal surface radii: <span class="math inline">\(R=2,r=1\)</span></td>
+<td style="text-align: right;">12,661</td>
+<td style="text-align: right;">168,106</td>
+<td style="text-align: right;">181,167</td>
+<td style="text-align: right;"><span class="math inline">\(+194.5\%\)</span></td>
+</tr>
+<tr class="even">
+<td>Alternative terminology: <span class="math inline">\(R=3,r=1\)</span></td>
+<td style="text-align: right;">7,667</td>
+<td style="text-align: right;">58,944</td>
+<td style="text-align: right;">67,011</td>
+<td style="text-align: right;"><span class="math inline">\(+8.9\%\)</span></td>
+</tr>
+<tr class="odd">
+<td>Published realization</td>
+<td style="text-align: right;">Not listed</td>
+<td style="text-align: right;">Not listed</td>
+<td style="text-align: right;">61,522</td>
+<td style="text-align: right;">Reference</td>
+</tr>
+</tbody>
+</table>
+<p>The alternative geometry is much closer in complex size. At <span class="math inline">\(\delta=1.6\)</span> it also yields two active coordinates: meridian association 0.925481 with <span class="math inline">\(22.49^\circ\)</span> RMSE, and reversed longitude association 0.987175 with <span class="math inline">\(9.20^\circ\)</span> RMSE. Their integer degree matrix is</p>
+<p><span class="math display">\[
+A_{\mathrm{alternative}}=\begin{pmatrix}0&amp;1\\-1&amp;0\end{pmatrix},
+\qquad\det A_{\mathrm{alternative}}=1.
+\]</span></p>
+<div id="fig-circular-radius-audit" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Executed sensitivity audit using identical phases and noise.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-circular-radius-audit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="experiments/circular-coordinates2011/figures/torus_radius_audit.png" class="img-fluid figure-img" style="width:100.0%" alt="Executed sensitivity audit using identical phases and noise.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-circular-radius-audit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;25.6: Executed sensitivity audit using identical phases and noise. The top row uses the literal surface-radius interpretation; the bottom row uses major3/minor1. Both recover independent angles, while their persistence diagrams and complex sizes differ.
+</figcaption>
+</figure>
+</div>
+<p>This result suggests radius terminology as a plausible source of disagreement. It does <strong>not</strong> identify the authors’ original generator or recover their exact sample. Neither interpretation reproduces their claim of essentially perfect angular recovery numerically; both retain appreciable meridian distortion under our measured RMSE.</p>
+</section>
+<section id="compare-the-current-julia-circular-coordinate-api" class="level2" data-number="25.7">
+<h2 data-number="25.7" class="anchored" data-anchor-id="compare-the-current-julia-circular-coordinate-api"><span class="header-section-number">25.7</span> Compare the current Julia circular-coordinate API</h2>
+<p><code>TDARipserer.CircularCoordinates</code> implements a later circular-coordinate construction by Perea, according to its local documentation. It extends local coordinates using a <em>partition of unity</em>: nonnegative weights supported on landmark neighborhoods that sum to one at each covered point. Even when every point is a landmark, this weighted extension differs from the 2011 vertex construction. We therefore test it separately on the same noisy circle.</p>
+<p>We pass the ordered indices of <strong>all 200 points</strong> as landmarks. A full-filtration preliminary computation provides a finite death for the longest class, allowing coverage to be chosen so that the API’s smoothing scale is <span class="math inline">\(0.5\)</span>, with cover radius <span class="math inline">\(0.25\)</span>. The coverage value is 0.0667269102. The original global vertex coordinate used <span class="math inline">\(\delta=0.4\)</span>, so scale and extension method both differ.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>points <span class="op">=</span> <span class="fu">EuclideanSpace</span>(X)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>full_H1 <span class="op">=</span> <span class="fu">ripserer</span>(<span class="fu">Rips</span>(points); dim_max<span class="op">=</span><span class="fl">1</span>, modulus<span class="op">=</span><span class="fl">47</span>)[<span class="fl">2</span>]</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>bar <span class="op">=</span> full_H1[<span class="fu">argmax</span>(<span class="fu">persistence</span>.(full_H1))]</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>coverage <span class="op">=</span> (<span class="fl">0.25</span> <span class="op">-</span> <span class="fu">birth</span>(bar)) <span class="op">/</span> (<span class="fu">death</span>(bar)<span class="op">/</span><span class="fl">2</span> <span class="op">-</span> <span class="fu">birth</span>(bar))</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>cc <span class="op">=</span> <span class="fu">CircularCoordinates</span>(points, <span class="fu">collect</span>(<span class="fu">eachindex</span>(points));</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    modulus<span class="op">=</span><span class="fl">47</span>, coverage<span class="op">=</span>coverage, dim_max<span class="op">=</span><span class="fl">1</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>api_coordinate <span class="op">=</span> <span class="fu">cc</span>(points)[<span class="op">:</span>, <span class="fl">1</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The API returns all 200 coordinates, with angular association <strong>0.967301</strong> and winding degree <span class="math inline">\(-1\)</span> on the recorded circle loop. After sign and offset alignment, its RMSE against our 2011 vertex coordinate is <strong>0.013858 cycles</strong>, or <span class="math inline">\(4.99^\circ\)</span>. This supports consistency between the two constructions on this example; it is not independent verification, because both use the same cohomology backend.</p>
+</section>
+<section id="check-your-interpretation" class="level2" data-number="25.8">
+<h2 data-number="25.8" class="anchored" data-anchor-id="check-your-interpretation"><span class="header-section-number">25.8</span> Check your interpretation</h2>
+<p>Why does adding a vertex difference <span class="math inline">\(d_0f\)</span> smooth an edge cocycle without changing its period around a closed walk?</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Worked answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Worked answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The added differences telescope to zero: every visited vertex contributes once on arrival and once with the opposite sign on departure. Local edge values can change while the total winding remains fixed. The small triangle example spreads the value 1 over three edges without erasing its class.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="reproduction-files-and-scientific-checks" class="level2" data-number="25.9">
+<h2 data-number="25.9" class="anchored" data-anchor-id="reproduction-files-and-scientific-checks"><span class="header-section-number">25.9</span> Reproduction files and scientific checks</h2>
+<p>Run the experiment from the workspace root using its private environment:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="va">JULIA_PKG_PRECOMPILE_AUTO</span><span class="op">=</span>0 <span class="ex">julia</span> <span class="at">--compiled-modules</span><span class="op">=</span>existing <span class="at">--pkgimages</span><span class="op">=</span>existing <span class="at">--startup-file</span><span class="op">=</span>no <span class="dt">\</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  TDA_with_julia/reproductions/experiments/circular-coordinates2011/setup.jl</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="va">JULIA_PKG_PRECOMPILE_AUTO</span><span class="op">=</span>0 <span class="ex">julia</span> <span class="at">--compiled-modules</span><span class="op">=</span>existing <span class="at">--pkgimages</span><span class="op">=</span>existing <span class="at">--startup-file</span><span class="op">=</span>no <span class="dt">\</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">--project</span><span class="op">=</span>TDA_with_julia/reproductions/experiments/circular-coordinates2011/environment <span class="dt">\</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  TDA_with_julia/reproductions/experiments/circular-coordinates2011/run.jl</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Setup may download dependencies. The analysis needs no network or source-PDF cache. The delivered lock uses relative paths to the local JuliaTDA packages. Rendering this chapter uses static Julia listings and precomputed images.</p>
+<p>The final extended experiment passed <strong>65 scientific checks</strong>. The primary 45-check experiment was also run twice with byte-identical numerical summaries. Across all six selected coordinates, integer triangle coboundaries are exactly zero; the largest harmonic triangle residual is <span class="math inline">\(2.23\times10^{-16}\)</span> and harmonic stationarity is at most <span class="math inline">\(5.72\times10^{-14}\)</span>. Every recorded nonzero cycle period is primitive and preserved by smoothing. For the primary torus, energies decrease from <span class="math inline">\(630\)</span> to <span class="math inline">\(79.705545\)</span> and from <span class="math inline">\(810\)</span> to <span class="math inline">\(187.083835\)</span>.</p>
+<p>The <a href="experiments/circular-coordinates2011/README.md">experiment README</a> describes all artifacts. <a href="experiments/circular-coordinates2011/results/summary.csv">summary.csv</a>, <a href="experiments/circular-coordinates2011/results/checks.csv">checks.csv</a>, and <a href="experiments/circular-coordinates2011/results/complex_sizes.csv">complex_sizes.csv</a> contain the actual computed numbers. Raw observations, per-edge cocycles, vertex potentials, graph cycles, and degree certificates are retained. Environment provenance records the Julia version, local package source hashes, Git heads, and whether each worktree was clean; <a href="experiments/circular-coordinates2011/results/sha256.csv">sha256.csv</a> checksums the numerical and computational artifacts.</p>
+<p>The primary manuscript SHA256 is <code>a1860a455dae2436c28792e21f59373e962ceef462a23f4382feee5d3e22d8c7</code>. A separate author-tutorial circle download has 1000 points and is not used as the paper’s 200-point realization. Its URL and hash are recorded as an excluded download. The PDF and extracted text remain an ignored research cache.</p>
+<p>The conclusions are bounded by one recorded sample, unconfirmed original seeds and circle sampling law, a different least-squares solver, an unspecified original low-persistence representative, and the torus-radius ambiguity. Deaths beyond finite cutoffs are right-censored, not genuinely infinite. Within those limits, the executed results recover the paper’s distinction between stable global angles and local noise, and its use of two persistent cohomology classes to parametrize torus topology.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/vituri\.github\.io\/TDA_with_julia\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../reproductions/nicolau2011.html" class="pagination-link" aria-label="Nicolau et al. (2011): Mapper relative to a healthy state">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Nicolau et al.&nbsp;(2011): Mapper relative to a healthy state</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../reproductions/reininghaus2015.html" class="pagination-link" aria-label="Reininghaus et al. (2015): Persistence Scale-Space Kernels">
+        <span class="nav-page-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Reininghaus et al.&nbsp;(2015): Persistence Scale-Space Kernels</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

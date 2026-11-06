@@ -13,13 +13,27 @@ We will first inspect a noisy sinusoid, compare it with white noise, and then se
 
 ## From measurements to point clouds
 
-With embedding dimension $d$ and an integer delay $\tau$ measured in samples, form
+Using $d$ coordinates and an integer delay $\tau$ measured in samples, form
 
 $$
 y_i=(x_i,x_{i+\tau},\ldots,x_{i+(d-1)\tau}).
 $$
 
 The physical delay is $\tau\Delta t$ and the total window duration is $(d-1)\tau\Delta t$. These are different quantities. There are $N-(d-1)\tau$ windows when the original series has $N$ samples.
+
+For a literal window calculation, take six measurements `(10,20,30,40,50,60)`, $d=3$, and $\tau=2$. The two windows are $(10,30,50)$ and $(20,40,60)$, giving the $3\times2$ point-cloud matrix
+
+$$\begin{pmatrix}10&20\\30&40\\50&60\end{pmatrix}.$$
+
+At sampling interval $\Delta t=0.1$ seconds, the physical lag is 0.2 seconds and the window spans 0.4 seconds. In general, neighboring windows can share original measurements and need not be independent. In this two-window example the selected indices are disjoint; other window dimensions and delays can give shared indices.
+
+@fig-delay-windows separates the time axis from the coordinates of the new points. Read across a selected window to form one column of the matrix; the window's starting time is not itself a coordinate in this construction.
+
+::: {.teaching-diagram}
+![From a sequence to two points in three-dimensional space. Blue circles select indices 1,3,5; orange squares select 2,4,6. Each selected triple becomes one point, giving the two columns of the matrix above. The connecting lines only guide the eye between measurements.](images/teaching/delay-windows.svg){#fig-delay-windows fig-alt="Measurements 10 through 60 at indices 1 through 6, with alternating indices selected for two dimension-three, delay-two windows. Arrows map the selections to points (10,30,50) and (20,40,60)."}
+:::
+
+An *embedding* represents a space injectively and preserves its topology, including continuity of the inverse on its image. A smooth $m$-dimensional *manifold* is a space that locally has $m$ smooth coordinates: a circle has $m=1$, although it sits in a two-coordinate plane. A dynamical system evolves a state according to a rule; a scalar observation can reveal only part of that state. The following theorem explains when smooth delay coordinates can recover it.
 
 Takens' theorem concerns a smooth observation of smooth, invertible dynamics on a compact $m$-dimensional manifold. For a generic pair of dynamics and observation function, $2m+1$ delay coordinates give an embedding [@takens1981]. “Generic” is a mathematical assumption; it excludes observations or sampling choices that hide the state. The original theorem does not guarantee reconstruction from an arbitrary finite, noisy series, nor does it identify a general attractor's dimension with a smooth manifold dimension.
 
@@ -63,9 +77,20 @@ Standardizing the entire signal is a choice to ignore global offset and amplitud
 
 ## A sinusoid: circle, ellipse, or line?
 
+A signal is *periodic* if $x(t+P)=x(t)$ for all $t$ and some $P>0$. The quantity $P$ is a period. A sinusoid is a sine or cosine oscillation at one frequency.
+
 For the noiseless signal $\sin t$, a two-coordinate window is $(\sin t,\sin(t+\ell))$. At physical lag $\ell=\pi/2$ it traces a circle. At most other nondegenerate lags it traces an ellipse. At lag 0 or $\pi$ it collapses to a line segment. A periodic signal therefore needs a suitable observation and lag even in this easiest example [@slidingwindows2015].
 
+In @fig-delay-circle, window A becomes $(0,1)$ and window B becomes $(1/\sqrt2,1/\sqrt2)$. Each arrow maps a **pair of measurements** to one point. Sliding the window continuously supplies the rest of the circle. The later computation adds noise, samples finitely many windows, and standardizes the signal.
+
+::: {.teaching-diagram}
+![Why a quarter-period window gives a circle. Dotted segments mark two measurement pairs separated by π/2 on the noiseless sine signal. The matching colors and labels locate those pairs in the point cloud with coordinates (sin t, cos t). The circle is the locus of window pairs, not a drawing of the original signal against time.](images/teaching/delay-circle.svg){#fig-delay-circle fig-alt="Two highlighted pairs on a sine wave map to the points A=(0,1) and B=(1/√2,1/√2) on the unit circle of delay coordinates."}
+:::
+
 ```{julia}
+#| label: fig-signal-sinusoid
+#| fig-cap: "Six periods of a seeded noisy sinusoid. The horizontal axis is measurement time and the vertical axis is the scalar observation. This is the original series; the next figure uses two delayed measurements as spatial coordinates."
+#| fig-alt: "Six periods of a seeded noisy sinusoid. The horizontal axis is measurement time and the vertical axis is the scalar observation. This is the original series; the next figure uses two delayed measurements as spatial coordinates."
 N = 600
 t = range(0, 12π; length = N)
 signal = sin.(t) .+ 0.08 .* randn(MersenneTwister(42), N)
@@ -80,6 +105,9 @@ fig
 ```
 
 ```{julia}
+#| label: fig-signal-delay-cloud
+#| fig-cap: "Windows from the sinusoid at approximately a quarter-period lag. Each dot is a pair of standardized measurements divided by √2. The axes are delay coordinates, not time; neighboring windows can be dependent."
+#| fig-alt: "Windows from the sinusoid at approximately a quarter-period lag. Each dot is a pair of standardized measurements divided by √2. The axes are delay coordinates, not time; neighboring windows can be dependent."
 cloud = window_points(signal, 2, τ)
 fig = Figure()
 ax = Axis(fig[1, 1], title = "Delay windows near a quarter-period lag",
@@ -89,6 +117,9 @@ fig
 ```
 
 ```{julia}
+#| label: fig-signal-barcode
+#| fig-cap: "Rips barcodes for the sinusoid's delay-window cloud, through scale 2.5. The longer H₁ interval summarizes a loop over a range of edge lengths. It describes this sampled representation; statistical evidence for periodicity needs a suitable comparison model."
+#| fig-alt: "Rips barcodes for the sinusoid's delay-window cloud, through scale 2.5. The longer H₁ interval summarizes a loop over a range of edge lengths. It describes this sampled representation; statistical evidence for periodicity needs a suitable comparison model."
 ph_threshold = 2.5
 result = ripserer(Rips(to_tuples(cloud); threshold = ph_threshold), dim_max = 1)
 barcode_plot(result)
@@ -98,9 +129,14 @@ Inspect the longest $H_1$ interval relative to the rest. A well-covered annulus 
 
 ## The same pipeline on white noise
 
+Here *Gaussian white noise* means independent standard normal measurements, each with mean zero and variance one. A normal distribution is the familiar bell-shaped distribution. Independence is a property of the generated measurements; the overlapping windows formed from them can still be dependent.
+
 We keep the window dimension, delay, point count, normalization rule, and filtration horizon fixed. Changing all of them at once would make the comparison hard to interpret.
 
 ```{julia}
+#| label: fig-noise-delay-cloud
+#| fig-cap: "Delay windows from a Gaussian white-noise series using the same length, lag, standardization, and two-coordinate construction. Both plotted axes are standardized delay coordinates divided by √2. Concentration near the origin reflects the Gaussian distribution."
+#| fig-alt: "Delay windows from a Gaussian white-noise series using the same length, lag, standardization, and two-coordinate construction. Both plotted axes are standardized delay coordinates divided by √2. Concentration near the origin reflects the Gaussian distribution."
 noise = randn(MersenneTwister(123), N)
 cloud_noise = window_points(noise, 2, τ)
 result_noise = ripserer(Rips(to_tuples(cloud_noise); threshold = ph_threshold), dim_max = 1)
@@ -112,7 +148,10 @@ fig
 ```
 
 ```{julia}
-barcode_plot(result_noise)
+#| label: fig-noise-delay-barcode
+#| fig-cap: "White-noise window barcodes through the same Rips scale 2.5. Short H₁ intervals can appear in a finite random cloud. Compare the printed longest lifetime with the sinusoid, while remembering that one noise realization is not a null distribution."
+#| fig-alt: "White-noise window barcodes through the same Rips scale 2.5. Short H₁ intervals can appear in a finite random cloud. Compare the printed longest lifetime with the sinusoid, while remembering that one noise realization is not a null distribution."
+display(barcode_plot(result_noise))
 println("Longest finite H₁ persistence, sinusoid: ", round(longest_finite(result[2]); digits = 3))
 println("Longest finite H₁ persistence, white noise: ", round(longest_finite(result_noise[2]); digits = 3))
 ```
@@ -122,6 +161,8 @@ Gaussian white noise gives a cloud concentrated near the origin, not a uniform b
 Conversely, the absence of a clear loop can reflect an unsuitable lag, too few observed cycles, missing data, or excessive noise. It does not prove that the generating process is aperiodic.
 
 ## Two frequencies: the arithmetic matters
+
+Two angular frequencies are *rationally independent* if no nonzero integer pair $(m,n)$ satisfies $m\omega_1+n\omega_2=0$. A sum of oscillations with such frequencies is *quasiperiodic*: its phases recur arbitrarily closely without one exact common period. This concerns the ideal mathematical signal; a finite sampled record cannot establish the definition for all times.
 
 The signal $\sin t+0.7\sin(2.7t)$ is still periodic: $2.7=27/10$, and $20\pi$ is a common period. Its two spectral peaks are not two rationally independent frequencies.
 
@@ -136,6 +177,9 @@ In the mathematical model, the phases $(t\bmod2\pi,\sqrt2\,t\bmod2\pi)$ wind den
 A 2D state suggests trying at least five delay coordinates. For this particular trigonometric model we can also inspect the delay map directly: it is a linear image of $(\sin t,\cos t,\sin(\sqrt2t),\cos(\sqrt2t))$. A rank-four coefficient matrix avoids collapsing those four coordinates.
 
 ```{julia}
+#| label: fig-quasiperiodic-delay-cloud
+#| fig-cap: "A portion of the noisy two-frequency signal beside three displayed coordinates of its five-dimensional delay windows. The projection can overlap even when the full delay map separates states; its appearance alone cannot establish torus topology."
+#| fig-alt: "A portion of the noisy two-frequency signal beside three displayed coordinates of its five-dimensional delay windows. The projection can overlap even when the full delay map separates states; its appearance alone cannot establish torus topology."
 N2 = 2400
 t2 = range(0, 80π; length = N2)  # 40 cycles of the base frequency
 Δt2 = step(t2)
@@ -164,9 +208,12 @@ fig
 The plotted three-coordinate projection can overlap even when the five-dimensional map is injective. Its appearance does not establish torus topology.
 
 ```{julia}
+#| label: fig-quasiperiodic-barcode
+#| fig-cap: "Rips barcodes of 200 five-dimensional windows, truncated at scale 1.5. Inspect the two longer H₁ intervals, the shorter H₂ interval, and the printed counts of deaths not observed by the cutoff. Ideal torus Betti numbers are a comparison target, not a guarantee for this finite sample."
+#| fig-alt: "Rips barcodes of 200 five-dimensional windows, truncated at scale 1.5. Inspect the two longer H₁ intervals, the shorter H₂ interval, and the printed counts of deaths not observed by the cutoff. Ideal torus Betti numbers are a comparison target, not a guarantee for this finite sample."
 # A bounded computation: 200 windows and a limited horizon.
 result2 = ripserer(Rips(to_tuples(cloud2); threshold = 1.5), dim_max = 2)
-barcode_plot(result2)
+display(barcode_plot(result2))
 for k in 1:2
     diagram = result2[k + 1]
     lifetimes = sort([persistence(bar) for bar in diagram if isfinite(bar)]; rev = true)
@@ -188,6 +235,8 @@ Begin with a question and the physical sampling interval, then check:
 - **Delay and total window length:** very small delays concentrate points near the diagonal; special large delays can alias or collapse a periodic signal. A quarter period is useful for this sinusoid, not a universal rule.
 - **Embedding dimension:** projections useful for visualization can still merge distinct states. Increasing dimension may separate them, but also adds noise and computational cost.
 - **Preprocessing and subsampling:** detrending, filtering, global scaling, and selecting windows all change the object being analyzed. Report them and check sensitivity.
+
+In this vocabulary, *aliasing* means that different underlying frequencies or states become indistinguishable at the chosen sampling times. *Autocorrelation* measures association between a signal and a delayed copy. *Mutual information* measures a broader kind of statistical dependence. *False nearest neighbors* are observations that look close in one delay representation but separate when another coordinate is added. These diagnostics suggest candidate parameters; their detailed estimation is outside this introductory example.
 
 Autocorrelation and mutual information can suggest candidate delays; false nearest neighbors can suggest a dimension. They are heuristics, not automatic verification of Takens' assumptions. Compare several nearby choices and look for conclusions that persist across them.
 

@@ -2,6 +2,7 @@ project:
   type: book
   output-dir: docs
   resources:
+    - "assets/teaching-widgets.js"
     - "environment/**"
     - "scripts/setup.jl"
     - "reproductions/experiments/mapper2007/**"
@@ -96,6 +97,7 @@ book:
     - part: "Closing"
       chapters:
       - summary.qmd
+      - glossary.qmd
       - references.qmd
 
 bibliography: references.bib

@@ -11,6 +11,14 @@ Which points in a persistence diagram are large enough to survive sampling uncer
 This is a **qualitative reproduction on a new realization of the published sampling model**. We recover the contrast between the conservative density bound and the density bootstrap, and the subsampling decision at our declared primary parameter. The original random seed, subsample size and density grid are not supplied in Example 13. We do not reproduce its pixels, establish empirical 95% coverage, or reproduce the additional concentration-of-measure curve.
 :::
 
+## What does a confidence radius mean?
+
+Start with the [uncertainty chapter](../uncertainty.qmd#sec-statistical-vocabulary) and [bottleneck distance](../persistence.qmd). For an estimated diagram $\widehat D$, a radius $c$ defines the set of diagrams $D$ with $d_B(\widehat D,D)\leq c$. A statistical argument must show how often this set contains a specified population diagram when the experiment is repeated. The radius is not itself a p-value.
+
+A diagram point with lifetime $\ell$ can be erased by matching it to the diagonal at cost $\ell/2$. Thus, inside a valid radius-$c$ confidence set, a point with $\ell>2c$ cannot disappear into the diagonal. For example, lifetime 0.20 exceeds the exclusion threshold 0.16 when $c=0.08$, but not 0.24 when $c=0.12$. The factor two comes from diagram geometry; coverage comes from statistical calibration.
+
+There are two population targets below. The *support* is the set of locations for which every neighborhood has positive sampling probability; here it is the unit circle. Its distance function assigns each location its distance to that support. The *smoothed density* instead averages Gaussian kernels over the population distribution at a fixed bandwidth. Smoothing a circle creates a ring-shaped density in the plane. Support and density persistence have different units and require different calibrations.
+
 ## Published target and local choices
 
 The paper samples 500 points uniformly from the unit circle. It computes a Rips persistence diagram and a Gaussian kernel density estimate with bandwidth $h=0.3$. Its density bootstrap identifies a component and a loop, whereas the finite-sample density bound is too wide to identify these features. The support subsampling method also identifies a component and a loop.
@@ -61,7 +69,11 @@ T = maximum(minimum(hypot(points[i][1]-points[j][1],
 c_b = 2sort(statistics)[950]
 ```
 
-The asymptotic requirement is $b\to\infty$ and $b=o(n/\log n)$. The sequence $\lfloor n^{0.8}\rfloor$ has that property; it does not guarantee that 500 observations are already in an accurate asymptotic regime. We therefore expose the finite-sample sensitivity instead of choosing an unreported $b$ and treating it as original.
+Keep the three sample counts separate: $n=500$ is the observed sample size, $b$ is the number selected in one subset, and 1,000 is the number of repeated calibration draws. Increasing the number of draws estimates the chosen calibration more precisely; it does not increase the number of observed points.
+
+An *asymptotic* condition describes a sequence of experiments as $n$ tends to infinity. The notation $b=o(n/\log n)$ below means $b\log n/n\to0$; $\lfloor x\rfloor$ means the largest integer at most $x$. These conditions constrain how the subset size grows, rather than certifying one finite choice.
+
+The asymptotic requirement is $b\to\infty$ and $b=o(n/\log n)$. The notation $b=o(n/\log n)$ means $b\log n/n\to0$ as $n\to\infty$. The sequence $\lfloor n^{0.8}\rfloor$ has that property; it does not guarantee that 500 observations are already in an accurate asymptotic regime. We therefore expose the finite-sample sensitivity instead of choosing an unreported $b$ and treating it as original.
 
 | $b$ | Confidence radius $c_b$ | Exclusion threshold $2c_b$ | Significant $H_1$ intervals |
 |--:|--:|--:|--:|
@@ -72,7 +84,7 @@ The asymptotic requirement is $b\to\infty$ and $b=o(n/\log n)$. The sequence $\l
 
 The single Rips-radius $H_1$ interval is $[0.0619166,0.866106)$, with lifetime $0.804189$. Thus the primary setting recovers the paper's qualitative decision, while two smaller subsets do not. Ordinary $H_0$ contains one essential component in every setting. The [subsampling results](experiments/fasy2014/results/subsampling.csv) and [all Hausdorff draws](experiments/fasy2014/results/subsample_draws.csv) retain these decisions.
 
-![The loop has a fixed lifetime, but the subsampling exclusion threshold changes with b.](experiments/fasy2014/results/subsample_sensitivity.png){#fig-fasy-subsample}
+![The loop has a fixed lifetime, but the subsampling exclusion threshold changes with b.](experiments/fasy2014/results/subsample_sensitivity.png){#fig-fasy-subsample fig-alt="The loop has a fixed lifetime, but the subsampling exclusion threshold changes with b."}
 
 ## Density persistence has a different target
 
@@ -139,7 +151,7 @@ The native band uses the $\sqrt n$ scale and an interpolated quantile for its ow
 
 ## Compare with Figure 6
 
-![The reconstructed circle, Rips-radius diagram, Gaussian KDE and density diagram. Dashed lines mark lifetime thresholds 2c. The essential Rips component is omitted from its drawing; the density component is drawn with the paper's zero-density baseline convention.](experiments/fasy2014/results/circle_confidence.png){#fig-fasy-confidence}
+![The reconstructed circle, Rips-radius diagram, Gaussian KDE and density diagram. Dashed lines mark lifetime thresholds 2c. The essential Rips component is omitted from its drawing; the density component is drawn with the paper's zero-density baseline convention.](experiments/fasy2014/results/circle_confidence.png){#fig-fasy-confidence fig-alt="The reconstructed circle, Rips-radius diagram, Gaussian KDE and density diagram."}
 
 The density loop has birth density $0.179410$ and death density $0.00683645$, giving lifetime $0.172574$. The bootstrap exclusion threshold is $0.123407$; the finite-bound threshold is $0.380142$. The loop therefore survives the bootstrap band and fails the conservative band, agreeing with the central contrast in the published figure.
 
@@ -163,6 +175,15 @@ The unit-circle sample also has an analytic support-error check: if $g$ is its l
 All **18 executable assertions pass**. Repeating the final numerical analysis produces identical SHA-256 hashes for all 14 CSV files.
 
 These checks validate the computation and recover the published qualitative decisions under declared settings. They do not reproduce the original realization, prove finite-sample bootstrap coverage, or remove the Rips approximation to the distance-function diagram.
+
+## Check your interpretation
+
+Why can the density bootstrap identify a loop when the conservative finite-grid bound does not?
+
+::: {.callout-note collapse="true" title="Worked answer"}
+Both use the same observed density loop, but the conservative radius gives a wider diagonal exclusion region. Its failure to exclude the diagonal means that this procedure cannot certify that feature at its declared level, not that it has shown the population has no loop. The smaller bootstrap radius gives a different decision under that procedure's assumptions.
+:::
+
 
 ## Re-run the experiment
 

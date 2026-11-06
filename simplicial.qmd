@@ -11,19 +11,19 @@ As @sec-square-topology showed, a finite metric point cloud has a discrete topol
 
 Mathematics often handles the infinite with finite descriptions. Induction uses a starting case and a rule for the next case. A finite-dimensional vector space uses a finite basis to describe infinitely many vectors. Simplicial complexes offer a similar bargain: finitely many building blocks can describe a space with infinitely many points.
 
-![Induction as a domino pushing the next piece. Infinite dominoes would require infinite patience. Source: Wikimedia Commons.](images/Dominoeffect.png)
+![A domino pushes the next piece, illustrating the repeated step in induction. A starting case and a rule can describe an unbounded process; a finite complex will instead describe a space using finitely many types of pieces. Infinite dominoes would require infinite patience. Source: Wikimedia Commons.](images/Dominoeffect.png){fig-alt="A domino pushes the next piece, illustrating the repeated step in induction."}
 
 ## Graphs
 
 Euler studied the bridges of Königsberg in 1736 because he wanted to visit the city but was too lazy^[I invented the laziness. The bridge problem is real.] to walk around like a normal person. Could he cross each bridge exactly once?
 
-![Can you cross each bridge once and only once? Spoiler: no. Source: Wikimedia Commons.](images/sc-bridge.png)
+![The seven bridges of Königsberg connect four land regions. The question concerns crossing each bridge exactly once; bridge lengths and the shapes of the riverbanks do not affect that question. Source: Wikimedia Commons.](images/sc-bridge.png){fig-alt="The seven bridges of Königsberg connect four land regions."}
 
 Forget the geography for a moment. Represent each land region by a vertex and each bridge by an edge:
 
-![The map of Königsberg if the city were a green carpet. Source: Wikimedia Commons.](images/sc-bridges2.png)
+![Keep the four land regions and their bridge connections while simplifying the geography. This step removes irrelevant shape detail before replacing each region by a vertex. Source: Wikimedia Commons.](images/sc-bridges2.png){fig-alt="Keep the four land regions and their bridge connections while simplifying the geography."}
 
-![A graph representing the bridge problem. Parallel bridges are distinct edges. Source: Wikimedia Commons.](images/sc-bridges3.png)
+![The bridge problem as a multigraph: one vertex per land region and one edge per bridge. Parallel bridges remain distinct edges. Count the incident edges at each vertex to apply the odd-degree argument in the text. Source: Wikimedia Commons.](images/sc-bridges3.png){fig-alt="The bridge problem as a multigraph: one vertex per land region and one edge per bridge."}
 
 An edge records a pairwise relation. The bridge example is a *multigraph*, because two land regions can have more than one bridge between them. Most graphs in this book are simpler:
 
@@ -33,15 +33,25 @@ A *simple undirected graph* is a pair $G=(V,E)$, with vertex set $V$ and edges t
 A *directed graph* instead uses ordered pairs $(v,w)$, often written $v\to w$. Unless stated otherwise, our graphs are undirected.
 :::
 
+A vertex's *degree* is the number of incident edges (counting parallel bridges separately in the multigraph). A *path* joins vertices through consecutive edges. A *connected component* is a maximal group of vertices joined by paths. A *clique* is a set of vertices in which every pair has an edge; three mutually linked vertices are a three-vertex clique. These words will describe both complexes and neighborhood graphs later.
+
 At every intermediate stop on a bridge-crossing walk, an arrival must pair with a departure. Thus at most two vertices—the start and the finish—can have odd degree. All four land regions in the Königsberg graph have odd degree, so the proposed walk is impossible. A finite description has answered the question without making Euler wear out his shoes.
 
 ### The essence of a circle
 
 A geometric circle is the set of points a fixed distance from a center. Topologically, it is also what we get by joining the ends of an interval.
 
-![A poorly drawn graph representing a circle.](images/sc-circle.png){#fig-simplicial-circle}
+![Three vertices joined in a closed path, with no triangular face. The edges include all points along their segments, so this graph's realization is a circle even though its drawing is triangular.](images/sc-circle.png){#fig-simplicial-circle fig-alt="Three vertices and three edges forming an unfilled triangular graph."}
 
 The drawing has three vertices and three edges. The **geometric realization** of this graph includes every point along the edges, not just the three vertices; it is homeomorphic to a circle. There is no filled triangular face. That missing face will become very important.
+
+### Counting graph cycles {#sec-graph-cycles}
+
+A *tree* is a connected graph with no cycles; it joins $V$ vertices using $V-1$ edges. Choose a spanning tree within each of a graph's $c$ connected components, keeping all vertices. These trees use $V-c$ edges altogether. Each remaining edge closes one additional independent cycle, giving
+
+$$\text{independent graph cycles}=E-V+c.$$
+
+For the three-edge triangle, this is $3-3+1=1$. For a square with one diagonal, it is $5-4+1=2$: the two smaller triangles generate the outside square cycle as well. In the next chapter this count will be called the graph's first Betti number. The formula applies to a graph viewed as edges with **no filled faces**; adding triangles changes the question.
 
 ## Simplices and their faces
 
@@ -55,13 +65,19 @@ A nonempty member $\sigma\in K$ is a *simplex*. If $\sigma$ has $k+1$ vertices, 
 
 Thus a $0$-simplex is a vertex, a $1$-simplex an edge, a $2$-simplex a filled triangle, and a $3$-simplex a filled tetrahedron. Including $\{a,b,c\}$ requires including its three edges and three vertices. The converse fails: having all three edges does not force an abstract complex to contain the triangle.
 
+Follow the same three vertices through @fig-building-simplices. The last step changes the complex even though its vertices and edges stay fixed. These are four illustrative abstract complexes; an equilateral triangle's Rips filtration would add all three edges and the filling together.
+
+::: {.teaching-diagram}
+![From vertices to a filling. Blue segments are included edges; the shaded region is an included 2-simplex. White interior in panel 3 means that no face is present. Compare panels 3 and 4 before counting loops.](images/teaching/simplices.svg){#fig-building-simplices fig-alt="Four complexes on a,b,c: three isolated vertices, a two-edge path, an unfilled triangular cycle, and a filled triangle. Only the last contains the triangular face."}
+:::
+
 The intersection of two simplices is automatically a face of both. This follows from closure under subsets; we do not need a second axiom for the abstract definition.
 
 ## Abstract objects, geometric spaces {#sec-geometric-realization}
 
 The definition is a list of subsets; it says nothing about coordinates. To turn this list into a space, realize each simplex as a solid geometric simplex and glue matching faces.
 
-For $n$ vertices, there is a convenient construction in $\mathbb R^n$. Assign vertex $i$ the standard basis vector $e_i$. For every $\sigma\in K$, take the convex hull of its assigned vertices. Their union is the *geometric realization*, written $|K|$:
+For $n$ vertices, there is a convenient construction in $\mathbb R^n$. Assign vertex $i$ the standard basis vector $e_i$, with a 1 in coordinate $i$ and zeros elsewhere. For every $\sigma\in K$, take the *convex hull* of its assigned vertices: all weighted averages with nonnegative weights summing to one. Two vertices give every point on their joining segment; three give a filled triangle. Their union is the *geometric realization*, written $|K|$:
 
 $$
 |K|=\left\{\sum_{i=1}^n t_i e_i\ \middle|\ t_i\geq0,\ \sum_i t_i=1,
@@ -92,7 +108,28 @@ We use the **diameter convention**: $\epsilon$ is the largest allowed pairwise d
 
 First build a graph linking points at distance at most $\epsilon$. Then fill every clique: three mutually linked vertices give a triangle, four give a tetrahedron, and so on. This automatically includes all faces. Notice the difference from the graph in @fig-simplicial-circle: in a Rips complex, a complete three-vertex graph comes with its filling.
 
-### Čech complex
+### Covers and nerves {#sec-covers-nerves}
+
+Before defining the next data construction, we need the operation that turns overlapping sets into simplices.
+
+A *cover* of $Y$ is a family of sets $U_i\subseteq Y$ whose union is $Y$. Its *nerve* has one vertex per set and a simplex on indices $i_0,\ldots,i_k$ exactly when $U_{i_0}\cap\cdots\cap U_{i_k}$ is nonempty. This is a simplicial complex because a common point in several sets also lies in every smaller selection of those sets. Its *1-skeleton* keeps only vertices and edges, producing an overlap graph.
+
+For finite memberships, one observation can witness an intersection:
+
+| Cover sets | Pairwise intersections | Triple intersection | Full nerve |
+|---|---|---|---|
+| $\{1,2\},\{2,3\},\{1,3\}$ | All nonempty | Empty | Three edges, no filling |
+| $\{1,2\},\{2,3\},\{2,4\}$ | All nonempty | $\{2\}$ | Three edges and a filled triangle |
+
+The overlap graphs look identical; their nerves have different loops. Keep this example in mind for Mapper. A nerve does not automatically have the topology of the covered space: that conclusion needs hypotheses about the sets and their intersections.
+
+In @fig-nerve-witnesses, read an edge's orange number as an observation shared by its two endpoint sets. Then check whether one observation belongs to **all three** sets. That second question decides whether to include the face.
+
+::: {.teaching-diagram}
+![Two covers with the same three-edge graph. On the left, separate observations witness the three pairwise intersections. On the right, observation 2 witnesses the triple intersection and supplies a filled face in the full nerve. The graph alone discards this distinction.](images/teaching/nerve-witnesses.svg){#fig-nerve-witnesses fig-alt="Left: A={1,2}, B={2,3}, C={1,3}, with edge witnesses 2,3,1 and no triple witness. Right: A={1,2}, B={2,3}, C={2,4}, with observation 2 in every set and a filled triangle."}
+:::
+
+### Čech as a nerve
 
 Fix an ambient metric space containing $X$, and place a **closed** ball of radius $\epsilon/2$ at each data point. The *Čech complex* contains $\sigma$ when those balls have a common intersection:
 
@@ -102,11 +139,13 @@ $$
 
 The ambient space matters: an intersection in $\mathbb R^2$ is different from an intersection restricted to the finite set $X$.
 
-In Euclidean space, these balls and their nonempty intersections are convex, hence contractible. The nerve theorem for a finite family of convex sets implies that the Čech realization has the homotopy type of their union [@edelsbrunner2010]. “Same homotopy type” is weaker than “homeomorphic,” but it is enough to preserve homology.
+In Euclidean space, these balls and their nonempty intersections are *convex*: they contain the straight segment between any two of their points. Sliding along such segments to one chosen point makes a nonempty convex set contractible, in the sense of @sec-homotopy. The nerve theorem for a finite family of convex sets implies that the Čech realization has the homotopy type of their union [@edelsbrunner2010]. This is weaker than being homeomorphic, but it is enough to preserve homology.
 
 The corresponding general theorem uses a *good cover*: nonempty finite intersections must be contractible, together with appropriate cover hypotheses, such as a finite open cover. Balls in an arbitrary metric space do not automatically satisfy this condition. The Čech definition still makes sense there; the Euclidean conclusion does not follow merely because we named the sets balls.
 
 Rips needs only pairwise distances; Čech requires testing common intersections. This helps explain why Rips is convenient for general data, while Čech and its Euclidean relatives offer a closer connection to unions of balls. We revisit the computational choices in [Computing persistent homology](computing_ph.qmd).
+
+For an equilateral triangle of side $1$ in the plane, Rips adds the filled triangle at diameter scale $1$. Čech at that same scale uses balls of radius $1/2$: each pair meets, but all three do not. Their first common point is the triangle's center, at radius $1/\sqrt3$, so the Čech triangle enters at diameter scale $2/\sqrt3\approx1.155$. This gives Čech a short unfilled loop where Rips has none. The constructions use the same observations and comparable units, yet answer different geometric questions.
 
 ## Our square at three scales {#sec-square-complexes}
 

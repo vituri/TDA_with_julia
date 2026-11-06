@@ -1,0 +1,66 @@
+# Term finder {.unnumbered}
+
+Use this page to return to a definition or worked example. The explanations are introduced in the chapters themselves; this index is a reminder rather than an additional prerequisite.
+
+## Spaces, data, and complexes
+
+| Term | Working meaning | Definition or example |
+|---|---|---|
+| Ambient dimension | Number of coordinates in the surrounding space | [Point clouds](pointclouds.qmd) |
+| Ball; metric | A radius neighborhood; a distance satisfying the metric axioms | [Metric spaces](topology.qmd#sec-metric-spaces) |
+| Clique | Graph vertices with an edge between every pair | [Graphs](simplicial.qmd#graphs) |
+| Connected component | One maximal connected piece; in our graphs, vertices joined by paths | [Graphs](simplicial.qmd#graphs) |
+| Contractible | Homotopy equivalent to a point | [Homotopy](topology.qmd#sec-homotopy) |
+| Cover | Sets whose union contains the space being studied | [Covers and nerves](simplicial.qmd#sec-covers-nerves) |
+| Feature | A measured or derived coordinate representing an observation | [Point clouds](pointclouds.qmd) |
+| Geometric realization | A space made by gluing solid simplices along shared faces | [Abstract and geometric objects](simplicial.qmd#sec-geometric-realization) |
+| Homeomorphism | A continuous bijection with continuous inverse | [Topology](topology.qmd#def-homeomorphism) |
+| Homotopy equivalence | Maps that undo each other up to continuous deformation | [Homotopy](topology.qmd#sec-homotopy) |
+| Isometry | A bijection preserving every distance | [Point-cloud distances](pointclouds.qmd#distance-metrics) |
+| Nerve; 1-skeleton | Common intersections encoded as simplices; only its vertices and edges | [Two triangle nerves](simplicial.qmd#sec-covers-nerves) |
+| Point cloud | A finite collection of observations represented geometrically | [Point clouds](pointclouds.qmd#def-point-cloud) |
+| Simplex; face | A vertex subset; a smaller subset of it | [Simplicial complexes](simplicial.qmd#def-abstract-simplicial-complex) |
+
+## Homology and persistence
+
+| Term | Working meaning | Definition or example |
+|---|---|---|
+| Alpha filtration | Nerves of balls restricted to Voronoi cells | [Choosing a filtration](computing_ph.qmd#choosing-a-filtration-and-controlling-cost) |
+| Betti number | Dimension of homology over the chosen field | [Homology quotient](homology.qmd#sec-homology-quotient) |
+| Bottleneck distance | Smallest possible largest cost in a diagram matching | [Bottleneck distance](persistence.qmd#bottleneck-distance) |
+| Chain; coefficients | A formal sum of simplices; its chosen arithmetic system | [Chains and coefficients](homology.qmd#sec-homology-coefficients) |
+| Čech complex | Nerve of ambient balls, here at half the diameter parameter | [Čech as a nerve](simplicial.qmd#čech-as-a-nerve) |
+| Cochain; cocycle | Values on simplices; values satisfying a zero coboundary condition | [Cohomology bridge](reproductions/circular-coordinates2011.qmd#sec-cohomology-bridge) |
+| Cubical filtration | Grid cells entering according to specified values | [The small grid example](computing_ph.qmd#sec-cubical-filtrations) |
+| Cycle; boundary | A chain with zero boundary; the boundary of a higher chain | [Cycles and boundaries](homology.qmd#cycles-and-boundaries) |
+| Essential interval | An interval surviving to the end of the specified filtration | [Essential versus unobserved deaths](persistence.qmd#essential-versus-unobserved-deaths) |
+| Filtration | A nested family of spaces or complexes | [Filtrations](persistence.qmd#def-filtration) |
+| Homology class | Cycles identified when their difference is a boundary | [Two cycles, one class](homology.qmd#sec-homology-quotient) |
+| Kernel; image; rank | Inputs sent to zero; possible outputs; dimension of the outputs | [Linear algebra for boundaries](homology.qmd#cycles-and-boundaries) |
+| Lower star | A simplex enters when its last vertex enters | [Other filtrations](persistence.qmd#other-filtrations) |
+| Persistence module | Homology spaces together with their scale-to-scale maps | [Following the square's class](persistence.qmd#sec-square-persistence) |
+| Right censoring | A death has not been observed within the computed range | [Common scale windows](shapes.qmd#sec-censored-shapes) |
+| Rips complex | All vertex subsets whose pairwise distances are at most the scale | [Rips definition](simplicial.qmd#sec-rips-definition) |
+| Wasserstein distance | A diagram matching distance accumulating costs with an exponent | [Diagram distances](computing_ph.qmd#diagram-distances) |
+
+## Methods, learning, and evidence
+
+| Term | Working meaning | Definition or example |
+|---|---|---|
+| Bandwidth; mode | Kernel smoothing scale; a local density maximum | [Density estimation](pointclouds.qmd#sec-density-estimation) |
+| Bootstrap; subsampling | Resampling with replacement; selecting subsets without replacement | [Statistical vocabulary](uncertainty.qmd#sec-statistical-vocabulary) |
+| Confidence set | A procedure's random set with specified repeated-sampling coverage | [Uncertainty](uncertainty.qmd#sec-statistical-vocabulary) |
+| Cross-validation | Repeated fitting and evaluation on different training folds | [Nested evaluation](reproductions/reininghaus2015.qmd#matching-the-evaluation-protocol) |
+| Delay window | Measurements at successive delays treated as one point | [Time series](timeseries.qmd#from-measurements-to-point-clouds) |
+| Filter; lens; pullback | A function organizing the data; its inverse-image memberships | [Mapper by hand](mapper.qmd#sec-mapper-by-hand) |
+| Graph cycle rank | Independent graph cycles, counted by edges minus vertices plus components | [Spanning-tree calculation](simplicial.qmd#sec-graph-cycles) |
+| Kernel | A local weighting, a linear map's zero set, or a learning similarity, depending on context | [Density](pointclouds.qmd#sec-density-estimation), [algebra](homology.qmd#cycles-and-boundaries), [learning](reproductions/reininghaus2015.qmd#sec-kernel-learning-bridge) |
+| Landscape; persistence image; Betti curve | Different fixed-coordinate summaries of diagram intervals | [Two-bar calculation](computing_ph.qmd#sec-vectorization) |
+| Null model; p-value | A reference generating model; its tail probability for a chosen statistic | [Uncertainty](uncertainty.qmd#sec-statistical-vocabulary) |
+| Reeb graph | Level-set components collapsed to points, with connections retained | [Mapper's motivation](mapper.qmd#reeb-graph) |
+| Saddle | The level where density-superlevel components join | [Peak lifetimes](tomato.qmd#sec-peak-lifetime) |
+| Stability | A bound relating a specified input change to a diagram change | [Two stability statements](persistence.qmd#sec-stability) |
+| Training; validation; test | Fit; select settings; evaluate after freezing choices | [Digit pipeline](digits.qmd#data-seeds-and-a-held-out-test-set) |
+| Winding degree | Signed number of turns along a closed loop | [Circular coordinates](reproductions/circular-coordinates2011.qmd#sec-cohomology-bridge) |
+
+The [notation guide](intro.qmd#sec-notation) covers sets, matrices, norms, and interval endpoints. Keep three coordinate systems distinct: locations of observations, filtration values, and birth–death coordinates of diagram points.

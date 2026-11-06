@@ -410,6 +410,24 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Fasy et al.&nbsp;(2014): confidence sets for persistence</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/nicolau2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Nicolau et al.&nbsp;(2011): Mapper relative to a healthy state</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/circular-coordinates2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">de Silva, Morozov, and Vejdemo-Johansson (2011): persistent cohomology and circular coordinates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/reininghaus2015.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Reininghaus et al.&nbsp;(2015): Persistence Scale-Space Kernels</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -424,7 +442,13 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Term finder</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -449,10 +473,16 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#what-information-do-the-methods-use" id="toc-what-information-do-the-methods-use" class="nav-link" data-scroll-target="#what-information-do-the-methods-use"><span class="header-section-number">1.1.1</span> What information do the methods use?</a></li>
   </ul></li>
-  <li><a href="#how-to-read-this-book" id="toc-how-to-read-this-book" class="nav-link" data-scroll-target="#how-to-read-this-book"><span class="header-section-number">1.2</span> How to read this book</a></li>
+  <li><a href="#sec-reading-guide" id="toc-sec-reading-guide" class="nav-link" data-scroll-target="#sec-reading-guide"><span class="header-section-number">1.2</span> How to read this book</a>
+  <ul class="collapse">
+  <li><a href="#sec-notation" id="toc-sec-notation" class="nav-link" data-scroll-target="#sec-notation"><span class="header-section-number">1.2.1</span> Notation we will use</a></li>
+  </ul></li>
   <li><a href="#setting-up-julia" id="toc-setting-up-julia" class="nav-link" data-scroll-target="#setting-up-julia"><span class="header-section-number">1.3</span> Setting up Julia</a></li>
   <li><a href="#a-first-computation" id="toc-a-first-computation" class="nav-link" data-scroll-target="#a-first-computation"><span class="header-section-number">1.4</span> A first computation</a></li>
-  <li><a href="#conventions" id="toc-conventions" class="nav-link" data-scroll-target="#conventions"><span class="header-section-number">1.5</span> Conventions</a></li>
+  <li><a href="#conventions" id="toc-conventions" class="nav-link" data-scroll-target="#conventions"><span class="header-section-number">1.5</span> Conventions</a>
+  <ul class="collapse">
+  <li><a href="#running-and-reading-the-code" id="toc-running-and-reading-the-code" class="nav-link" data-scroll-target="#running-and-reading-the-code"><span class="header-section-number">1.5.1</span> Running and reading the code</a></li>
+  </ul></li>
   <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">1.6</span> Exercises</a>
   <ul class="collapse">
   <li><a href="#the-point-at-the-center" id="toc-the-point-at-the-center" class="nav-link" data-scroll-target="#the-point-at-the-center"><span class="header-section-number">1.6.1</span> 1. The point at the center</a></li>
@@ -491,19 +521,20 @@ window.Quarto = {
 <section id="why-topological-data-analysis" class="level2" data-number="1.1">
 <h2 data-number="1.1" class="anchored" data-anchor-id="why-topological-data-analysis"><span class="header-section-number">1.1</span> Why Topological Data Analysis?</h2>
 <p>Topological data analysis is an exotic animal.</p>
-<p>How can one mix a field from abstract mathematics with real-world data? A cloud of finitely many distinct points, with its usual subspace topology, is discrete: every point sits alone, and there is no continuous loop to find. Finite topological spaces in general can be surprisingly rich; the problem here is specifically that a discrete cloud does not directly represent the shape we think it samples.</p>
+<p>How can one mix a field from abstract mathematics with real-world data? A <em>point cloud</em> is a finite collection of observations represented as points. A cloud of finitely many distinct points, with the topology inherited from ordinary Euclidean space, is discrete: every point sits alone, and there is no continuous loop to find. We will define topology and discreteness in the next chapter. The immediate problem is that isolated measurements do not directly contain the shape we think they sample.</p>
 <p>To connect the two, we use distances to build a family of geometric objects. Nearby observations become connected; triangles and higher-dimensional pieces fill in as the scale grows. We can then ask which components, loops, and cavities appear, and how long they survive.</p>
 <p>Imagine points sampled around a circle. The mean lies near the empty center, and coordinate-wise variances do not describe the hole. A graph connecting nearby points may reveal the loop. At a much larger scale, the hole fills in. Persistent homology records that changing picture. It complements statistical and geometric methods; whether it helps with a particular scientific question must be checked.</p>
 <section id="what-information-do-the-methods-use" class="level3" data-number="1.1.1">
 <h3 data-number="1.1.1" class="anchored" data-anchor-id="what-information-do-the-methods-use"><span class="header-section-number">1.1.1</span> What information do the methods use?</h3>
-<p>For a distance-based filtration, translating, rotating, or reflecting a Euclidean cloud preserves all distances and its persistence diagrams. Changing units, rescaling one coordinate, or replacing the metric can change them. For an image filtration, the chosen pixel values and spatial adjacency play that role.</p>
+<p>A <em>filtration</em> is a nested family of spaces: as its parameter grows, we add pieces and keep the pieces already present. A <em>persistence diagram</em> records when components or loops appear and disappear in that family. The quick start below gives a first reading of such a diagram; <a href="./persistence.html">Persistent homology</a> develops the formal definitions.</p>
+<p>For a filtration built from pairwise distances, translating, rotating, or reflecting a Euclidean cloud preserves all distances and its persistence diagrams. Changing units, rescaling one coordinate, or replacing the metric (the rule for measuring distance) can change them. For an image filtration, the chosen pixel values and spatial adjacency play that role.</p>
 <p>A filtration studies a range of scales, but we still choose the data representation, metric, filtration, and computational cutoff. A long interval can be useful evidence of structure at those scales. It is not automatically statistically significant, and a short interval can be meaningful at a finer scale. The <a href="./uncertainty.html">uncertainty chapter</a> will make that distinction concrete.</p>
 <p>Stability theorems bound diagram changes under particular input perturbations <span class="citation" data-cites="stability ripsstability">(<a href="references.html#ref-stability" role="doc-biblioref">Cohen-Steiner et al. 2007</a>; <a href="references.html#ref-ripsstability" role="doc-biblioref">Chazal et al. 2014</a>)</span>. Their hypotheses matter. They do not promise immunity to outliers or to changes in how the observations were collected.</p>
 <p>The definitions work in many dimensions. The computational cost may not: the number of simplices can grow very quickly. We will use small examples whose results we can inspect before attempting larger ones.</p>
 </section>
 </section>
-<section id="how-to-read-this-book" class="level2" data-number="1.2">
-<h2 data-number="1.2" class="anchored" data-anchor-id="how-to-read-this-book"><span class="header-section-number">1.2</span> How to read this book</h2>
+<section id="sec-reading-guide" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="sec-reading-guide"><span class="header-section-number">1.2</span> How to read this book</h2>
 <p>You need basic familiarity with vectors, matrices, functions, and Julia arrays. Some linear algebra helps in the homology chapter; we work through the necessary finite-field matrix calculation rather than assuming that algebraic topology is already an old friend.</p>
 <p>The book follows five main instructional parts, followed by paper reproductions and closing material:</p>
 <ol type="1">
@@ -514,7 +545,101 @@ window.Quarto = {
 <li><strong>Applications:</strong> benchmark clustering, handwritten digits, delay embeddings, and shape comparison, including sensitivity checks and examples that do not recover everything we hoped for.</li>
 </ol>
 <p>Each mathematical chapter starts with intuition, then specifies what we are calculating. Try the prediction exercises before opening their worked answers. They ask you to explain a result, not merely copy a command.</p>
-<p>For a first computational pass, run the quick start below, then read <a href="./pointclouds.html">point clouds</a> and <a href="./computing_ph.html">computing persistence</a>. When the notation starts looking like a collection of insects, return to the square in <a href="./simplicial.html">simplicial complexes</a>, <a href="./homology.html">homology</a>, and <a href="./persistence.html">persistence</a>. The applications link back to the definitions they use.</p>
+<p>The chapter order supplies the prerequisites for a complete first reading. For a shorter computational route, use the following bridges rather than assuming that every application stands alone:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Goal</th>
+<th>Read first</th>
+<th>Then try</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Understand what a bar measures</td>
+<td>The square in <a href="./simplicial.html#sec-square-complexes">complexes</a>, <a href="./homology.html#sec-square-homology">homology</a>, and <a href="./persistence.html#sec-square-persistence">persistence</a></td>
+<td><a href="./computing_ph.html">Computing persistence</a></td>
+</tr>
+<tr class="even">
+<td>Explore overlapping local groups</td>
+<td><a href="./pointclouds.html">Point clouds</a>, <a href="./clustering.html">clustering</a>, and <a href="./simplicial.html#sec-covers-nerves">covers and nerves</a></td>
+<td><a href="./mapper.html">Mapper</a>, then <a href="./ballmapper.html">Ball Mapper</a></td>
+</tr>
+<tr class="odd">
+<td>Cluster density peaks</td>
+<td><a href="./pointclouds.html#sec-density-estimation">Density estimation</a> and the <a href="./tomato.html#sec-peak-lifetime">ToMATo path example</a></td>
+<td><a href="./clustering_tomato.html">Clustering with ToMATo</a></td>
+</tr>
+<tr class="even">
+<td>Build predictive features</td>
+<td><a href="./computing_ph.html#sec-vectorization">Diagram vectorization</a> and <a href="./uncertainty.html#sec-statistical-vocabulary">evaluation vocabulary</a></td>
+<td><a href="./digits.html">Digits</a> or <a href="./shapes.html">shapes</a></td>
+</tr>
+</tbody>
+</table>
+<p>The paper reproductions are a second pass through the methods. Each gives its prerequisites and explains any additional mathematics before using it. You can read their questions, figures, and interpretations without first running their full experiments.</p>
+<section id="sec-notation" class="level3" data-number="1.2.1">
+<h3 data-number="1.2.1" class="anchored" data-anchor-id="sec-notation"><span class="header-section-number">1.2.1</span> Notation we will use</h3>
+<p>We assume basic sets, functions, vectors, matrix multiplication, means, and Julia arrays. Here is a reminder of the notation used to connect them:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Notation</th>
+<th>Meaning</th>
+<th>Small example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(x\in X\)</span>, <span class="math inline">\(A\subseteq X\)</span></td>
+<td>An element, and a subset</td>
+<td><span class="math inline">\(2\in\{1,2\}\)</span>; <span class="math inline">\(\{2\}\subseteq\{1,2\}\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(A\cup B\)</span>, <span class="math inline">\(A\cap B\)</span>, <span class="math inline">\(\emptyset\)</span></td>
+<td>Union, intersection, empty set</td>
+<td><span class="math inline">\(\{1,2\}\cap\{2,3\}=\{2\}\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\lvert A\rvert\)</span></td>
+<td>Number of elements of a finite set</td>
+<td><span class="math inline">\(\lvert\{2,3\}\rvert=2\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(f:X\to Y\)</span></td>
+<td>A function with input in <span class="math inline">\(X\)</span> and output in <span class="math inline">\(Y\)</span></td>
+<td><span class="math inline">\(f(x)=x^2\)</span> on <span class="math inline">\(\mathbb R\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(M\in\mathbb R^{p\times n}\)</span></td>
+<td><span class="math inline">\(p\)</span> coordinates for each of <span class="math inline">\(n\)</span> observations</td>
+<td><code>M[:, j]</code> is observation <span class="math inline">\(j\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\|v\|_2=\sqrt{\sum_i v_i^2}\)</span></td>
+<td>Euclidean vector length</td>
+<td><span class="math inline">\(\|(3,4)\|_2=5\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\|v\|_\infty=\max_i\lvert v_i\rvert\)</span></td>
+<td>Largest absolute coordinate</td>
+<td><span class="math inline">\(\|(3,-4)\|_\infty=4\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\([b,d)\)</span></td>
+<td>Parameters at least <span class="math inline">\(b\)</span> and strictly less than <span class="math inline">\(d\)</span></td>
+<td><span class="math inline">\(1\in[1,2)\)</span> but <span class="math inline">\(2\notin[1,2)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>In <span class="math inline">\(\|f-g\|_\infty\)</span>, the maximum is taken over inputs: the largest absolute difference between corresponding function values (a supremum if a maximum is not attained). For functions on three points with values <span class="math inline">\((1,4,2)\)</span> and <span class="math inline">\((1.2,3.7,2)\)</span>, it is <span class="math inline">\(0.3\)</span>.</p>
+<p>Some symbols have different jobs in different chapters. <span class="math inline">\(d(x,y)\)</span> is a distance, while <span class="math inline">\(d\)</span> in a pair <span class="math inline">\((b,d)\)</span> is a death value. <span class="math inline">\(|K|\)</span> will mean the <em>geometric realization</em> of a complex, rather than its number of simplices; that notation is defined in the complexes chapter. New algebraic operations are explained in the homology chapter.</p>
+</section>
 </section>
 <section id="setting-up-julia" class="level2" data-number="1.3">
 <h2 data-number="1.3" class="anchored" data-anchor-id="setting-up-julia"><span class="header-section-number">1.3</span> Setting up Julia</h2>
@@ -530,6 +655,7 @@ window.Quarto = {
 <section id="a-first-computation" class="level2" data-number="1.4">
 <h2 data-number="1.4" class="anchored" data-anchor-id="a-first-computation"><span class="header-section-number">1.4</span> A first computation</h2>
 <p>Let us make a circle before we define all the machinery. We use 40 equally spaced points, connect points according to their distance, and ask for components (<span class="math inline">\(H_0\)</span>) and loops (<span class="math inline">\(H_1\)</span>).</p>
+<p>Read the code in three stages: make a <span class="math inline">\(2\times40\)</span> coordinate matrix, wrap it as a point cloud, and pass a distance-based construction (<code>Rips</code>) to the persistence algorithm (<code>ripserer</code>). A <em>component</em> is a piece joined by paths; a loop is a closed route that may or may not have a filling. The formal meaning of the symbols <span class="math inline">\(H_0\)</span> and <span class="math inline">\(H_1\)</span> comes in <a href="./homology.html">homology</a>. This first run is a preview, so you do not need those definitions to inspect its two plots.</p>
 <div id="intro-quick-start" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CairoMakie</span>, <span class="bu">MetricSpaces</span>, <span class="bu">TDARipserer</span>, <span class="bu">TDAPersistenceDiagrams</span>, <span class="bu">TDAplots</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -541,6 +667,22 @@ window.Quarto = {
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>finite_loops <span class="op">=</span> [interval for interval <span class="kw">in</span> diagrams[<span class="fl">2</span>] if <span class="fu">isfinite</span>(interval)]</span>
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Finite loop intervals: "</span>, <span class="fu">length</span>(finite_loops))</span>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Longest loop lifetime: "</span>, <span class="fu">round</span>(<span class="fu">maximum</span>(persistence, finite_loops), digits <span class="op">=</span> <span class="fl">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<div class="ansi-escaped-output">
+<pre><span class="ansi-cyan-fg ansi-bold">[ </span><span class="ansi-cyan-fg ansi-bold">Info: </span>Precompiling TDARipserer [d8d97730-eb17-4b7a-9fb6-200f7d8ece7d] (cache misses: wrong dep version loaded (8), wrong source (2), mismatched flags (6))
+
+
+
+SYSTEM: caught exception of type :MethodError while trying to print a failed Task notice; giving up
+
+<span class="ansi-cyan-fg ansi-bold">[ </span><span class="ansi-cyan-fg ansi-bold">Info: </span>Precompiling TDARipsererChainRulesCoreExt [b0637837-41ce-52af-b490-66ee0e07d634] (cache misses: wrong dep version loaded (10), mismatched flags (6))
+
+
+
+SYSTEM: caught exception of type :MethodError while trying to print a failed Task notice; giving up
+</pre>
+</div>
+</div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Finite loop intervals: 1
 Longest loop lifetime: 1.625</code></pre>
@@ -572,10 +714,10 @@ Longest loop lifetime: 1.625</code></pre>
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="3">
-<div id="fig-intro-circle" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-intro-circle" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Forty points on a unit circle and their persistence diagrams. In H₁, the point far from the diagonal records a loop that survives over a range of connection distances; it is not a point in the original cloud.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-intro-circle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="intro_files/figure-html/fig-intro-circle-output-2.svg" class="img-fluid figure-img">
+<img src="intro_files/figure-html/fig-intro-circle-output-2.svg" class="img-fluid figure-img" alt="Forty points on a unit circle and their persistence diagrams. In H₁, the point far from the diagonal records a loop that survives over a range of connection distances; it is not a point in the original cloud.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-intro-circle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1.1: Forty points on a unit circle and their persistence diagrams. In H₁, the point far from the diagonal records a loop that survives over a range of connection distances; it is not a point in the original cloud.
@@ -589,7 +731,12 @@ Figure&nbsp;1.1: Forty points on a unit circle and their persistence diagrams. I
 <section id="conventions" class="level2" data-number="1.5">
 <h2 data-number="1.5" class="anchored" data-anchor-id="conventions"><span class="header-section-number">1.5</span> Conventions</h2>
 <p>A point cloud is usually a <code>EuclideanSpace</code> from <code>MetricSpaces.jl</code>. In a <span class="math inline">\(p \times n\)</span> input matrix, each <strong>column is one observation</strong>, and each row is one coordinate. Use <code>as_matrix(X)</code> to recover a matrix for plotting.</p>
-<p>Unless a chapter says otherwise, persistent homology uses coefficients in the field <span class="math inline">\(\mathbb F_2\)</span>. We distinguish geometric coordinates, filtration parameters, and diagram coordinates throughout. Rips uses a maximum <strong>edge length</strong> parameter; Čech balls and the alpha filtration have their own scale conventions, which we explain when comparing them.</p>
+<p>Unless a chapter says otherwise, persistence computations use arithmetic modulo two: coefficients are 0 or 1, and <span class="math inline">\(1+1=0\)</span>. This coefficient system is called the field <span class="math inline">\(\mathbb F_2\)</span>; <a href="./homology.html#sec-homology-coefficients">chains and coefficients</a> explain its role. We distinguish geometric coordinates, filtration parameters, and diagram coordinates throughout. Rips uses a maximum <strong>edge length</strong> parameter. Other constructions are defined before we compare their scales.</p>
+<section id="running-and-reading-the-code" class="level3" data-number="1.5.1">
+<h3 data-number="1.5.1" class="anchored" data-anchor-id="running-and-reading-the-code"><span class="header-section-number">1.5.1</span> Running and reading the code</h3>
+<p>Run a chapter’s Julia blocks from top to bottom in one session, starting in the book directory. Later blocks reuse earlier variables; a new chapter should start with a fresh session. Julia’s <code>f.(values)</code> applies <code>f</code> element by element, <code>M[:, j]</code> selects column <code>j</code>, and <code>; threshold = ...</code> passes a named option. In a notebook or the Julia prompt, a block’s last expression displays its result; <code>println</code> displays text explicitly. An <code>@assert</code> checks a prediction and stops the calculation if it fails.</p>
+<p>Before studying plotting commands, identify the input, the quantity calculated, and the expected result in the prose. Folded code supplies drawing details or an optional implementation check. Reproduction chapters display saved results and use separate run commands; copying one of their middle blocks without its setup will not recreate the experiment.</p>
+</section>
 </section>
 <section id="exercises" class="level2" data-number="1.6">
 <h2 data-number="1.6" class="anchored" data-anchor-id="exercises"><span class="header-section-number">1.6</span> Exercises</h2>

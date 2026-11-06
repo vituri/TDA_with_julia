@@ -25,6 +25,14 @@ on what is needed to make a published application reproducible: the right
 clinical table, explicit preprocessing, parameter translation, graph membership,
 and a numerical comparison that does not depend on the drawing.
 
+## What is measured? A short reading bridge
+
+This chapter builds on [general Mapper](../mapper-general.qmd), especially filters with two coordinates. A *cohort* is the group of subjects being studied. A microarray *probe set* is an assay feature measuring signal associated with a target; several probe sets can map to the same gene. *Gene expression* concerns RNA abundance measured by the assay, rather than a DNA mutation. The matrix has assay features in rows and patients in columns.
+
+ESR1 names a gene encoding an estrogen receptor. Clinical ER status is a separately recorded receptor annotation; it is not identical to an ESR1 expression threshold. A *marker score* summarizes selected measurements, while a *pathway* is a broader set of biological processes or associated genes. We will distinguish a small marker average from the paper's pathway analysis.
+
+The base-two logarithm makes multiplicative changes additive: signals 8 and 16 become 3 and 4. A difference of one log2 unit corresponds to a factor of two in the original positive intensities. These are transformations of measurements, not probabilities or outcome predictions.
+
 ## Get the correct cohort and outcome
 
 [GSE2034 at NCBI GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE2034)
@@ -77,6 +85,8 @@ discrepancy. A non-relapse label means no recorded event during the available
 follow-up; it does not mean permanent survival.
 
 ## Published settings and explicit local substitutions
+
+Two further terms describe the filter. *Maximal-distance centrality* assigns patient $i$ the value $\max_jD_{ij}$, its distance from the farthest patient. *Rank equalization* replaces numerical values by evenly spaced ranks. Four distinct values $0.1,0.2,0.3,0.9$, for example, become $0,1/3,2/3,1$ in this implementation. Their order is preserved but equal-width interval memberships can change. Equalization is therefore another modeling choice, not a new measurement.
 
 The paper specifies correlation distance and two filters. Its Figure 2 caption
 reports centrality resolution 70, gain 3.0x, and equalization, with outcome
@@ -208,7 +218,7 @@ one patient, not necessarily disconnected vertices. At 20 intervals, all 179
 non-relapse patients lie in one connected component. Such merging makes the
 coarser graph easier to inspect but does not certify the published Y shape.
 
-![Computed GSE2034 graphs with fixed spring-layout seeds. The first two columns use overall relapse as a filter; the third removes that filter. Both rows use the same graph positions within each configuration. Colors summarize different expression quantities, so equal colors across rows do not have the same meaning.](experiments/lum2013/results/mapper_comparison.png){#fig-lum-mapper}
+![Computed GSE2034 graphs with fixed spring-layout seeds. The first two columns use overall relapse as a filter; the third removes that filter. Both rows use the same graph positions within each configuration. Colors summarize different expression quantities, so equal colors across rows do not have the same meaning.](experiments/lum2013/results/mapper_comparison.png){#fig-lum-mapper fig-alt="Computed GSE2034 graphs with fixed spring-layout seeds."}
 
 The local graphs show low-ESR1 regions, but the reference run does not recover
 the published graph closely enough to identify its exact lowERHS arm. Node
@@ -216,7 +226,7 @@ placement is a visualization choice, and the dense overlaps generate triangles;
 we do not interpret the cycle rank of the displayed graph as the first Betti
 number of a fully filled nerve.
 
-![Sensitivity of connectivity to probe selection, cover resolution and local clustering. Entries are the number of unique patients in the largest non-relapse component; every configuration retains all 286 patients.](experiments/lum2013/results/sensitivity.png){#fig-lum-sensitivity}
+![Sensitivity of connectivity to probe selection, cover resolution and local clustering. Entries are the number of unique patients in the largest non-relapse component; every configuration retains all 286 patients.](experiments/lum2013/results/sensitivity.png){#fig-lum-sensitivity fig-alt="Sensitivity of connectivity to probe selection, cover resolution and local clustering."}
 
 The complete [sensitivity table](experiments/lum2013/results/sensitivity.csv)
 is part of the result. Across the 54 configurations, the number of components
@@ -247,7 +257,7 @@ ER- relapse group. This is directionally compatible with the reported example,
 but the groups and score differ from the authors' definitions. It therefore
 does not reproduce their pathway enrichment test or its significance.
 
-![Patient-level diagnostics computed before graph coloring. Clinical ER labels define the displayed groups. The right panel uses only clinical ER- patients; diamonds show group means.](experiments/lum2013/results/patient_diagnostics.png){#fig-lum-diagnostics}
+![Patient-level diagnostics computed before graph coloring. Clinical ER labels define the displayed groups. The right panel uses only clinical ER- patients; diamonds show group means.](experiments/lum2013/results/patient_diagnostics.png){#fig-lum-diagnostics fig-alt="Patient-level diagnostics computed before graph coloring."}
 
 ## Outcome is a filter, not a prediction
 
@@ -262,6 +272,8 @@ outcome-pure. This control is not a statistical significance test: it exposes
 the guaranteed separation. Removing the outcome lens produces mixed nodes and
 a 271-patient largest component. The numerical control results are retained in
 [outcome_control.csv](experiments/lum2013/results/outcome_control.csv).
+
+For a minimal illustration, give four patients a binary outcome `(0,0,1,1)` and use outcome-cover intervals that never contain both 0 and 1. Every pullback, and hence every refined node, is outcome-pure before expression distances are considered. Permuting the outcomes changes *which* patients are separated, but the cover still guarantees purity. This is the mechanism tested by the control, rather than evidence of predictive success.
 
 This distinction leaves Mapper useful for exploring structure *within* clinical
 groups. It prevents us from presenting a supervised construction as an
@@ -307,3 +319,11 @@ historical GSE2034 analysis matrix and selected feature list, the original
 equalization and clustering settings, graph-selected lowERHS membership, and
 the full pathway scoring definition. The current result makes those gaps
 visible while providing an executable analysis of the right cohort.
+
+## Check your interpretation
+
+If the Mapper graph separates relapse labels perfectly, what would be needed before calling it a relapse predictor?
+
+::: {.callout-note collapse="true" title="Worked answer"}
+The labels used as a filter must be removed from the inputs available to the predictor. A prediction rule must then be fitted and evaluated on independent held-out patients with suitable outcome and follow-up handling. Purity imposed by an outcome cover is a property of that construction, not held-out predictive accuracy.
+:::

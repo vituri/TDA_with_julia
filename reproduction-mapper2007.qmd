@@ -12,6 +12,8 @@ a branched graph, but the automatic bandwidth produces a chain. Our graphs
 are coarser than the published figure, and we have not matched its individual
 nodes or their memberships.
 
+For the method, first work through [Mapper by hand](mapper.qmd#sec-mapper-by-hand) and [single linkage](clustering.qmd). A *flare* here means a branch extending from a central graph region toward an endpoint, not a separately defined biological class. Node *degree* counts incident edges; degree at least three marks a possible branch point. These graph descriptions guide comparison, but the patient memberships are needed to decide what the branch contains.
+
 ## What the paper specifies
 
 The target experiment uses a Gaussian density filter, single-linkage clustering,
@@ -187,6 +189,8 @@ function endpoint_cover(f; intervals, overlap = 0.5)
 end
 ```
 
+For example, on a normalized filter range $[0,1]$, four intervals with 50% overlap have width $1/(4-3/2)=0.4$ and step 0.2. They are $[0,0.4]$, $[0.2,0.6]$, $[0.4,0.8]$, and $[0.6,1]$. An observation at filter value 0.3 belongs to the first two pullbacks, which can create a Mapper edge. The 50% refers to overlap divided by interval width, not a fraction of observations.
+
 This is not the same as `Uniform(expansion=0.5)`: `expansion` has a different
 meaning, and `Uniform` centers intervals at division points that include the
 endpoints. The alignment of the cover can affect the result as well as its overlap.
@@ -357,6 +361,15 @@ for each of the six illustrated models. The run metadata fingerprints the
 package source files actually used, including the frozen book snapshots.
 These fingerprints also capture uncommitted changes when running with sibling
 checkouts; commit IDs alone would not describe those changes.
+
+## Check your interpretation
+
+Why does recovering a branched tree not establish recovery of the published flares?
+
+::: {.callout-note collapse="true" title="Worked answer"}
+Many different memberships can produce a tree with a degree-three node. The match requires the relevant low-density endpoints and their subjects, not only a branch count. Here some endpoint compositions agree qualitatively, but the graph sizes and exact memberships have not been matched.
+:::
+
 
 ## What has been reproduced?
 

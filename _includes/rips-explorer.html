@@ -1,0 +1,22 @@
+```{=html}
+<noscript><p class="interactive-only">The interactive control needs JavaScript. Follow the <a href="#fig-square-filtration">static complex stages</a> and <a href="#fig-square-barcode-diagram">barcode</a> to make the same comparison.</p></noscript>
+<section class="teaching-widget" data-widget="rips" aria-labelledby="rips-heading" hidden>
+  <div class="widget-heading"><span class="widget-kicker">Explore the worked example</span>
+  <h4 id="rips-heading">One square, changing scale</h4></div>
+  <p id="rips-help">Move the edge-length threshold. Watch the complex and the live barcode together. The square's side length is 1 and its diagonal is √2 ≈ 1.414.</p>
+  <label class="widget-slider-label" for="rips-scale">Scale ε <output id="rips-value" for="rips-scale">1.00</output></label>
+  <input id="rips-scale" type="range" min="0" max="2" step="0.01" value="1" aria-describedby="rips-help">
+  <div class="widget-presets" aria-label="Example scales">
+    <button type="button" data-scale="0.5">Four points · 0.50</button>
+    <button type="button" data-scale="1">Loop · 1.00</button>
+    <button type="button" data-scale="1.5">Filled · 1.50</button>
+  </div>
+  <div class="widget-views">
+    <svg data-view="complex" viewBox="0 0 360 320" role="img" aria-labelledby="rips-complex-title rips-complex-desc"></svg>
+    <svg data-view="barcode" viewBox="0 0 360 320" role="img" aria-labelledby="rips-barcode-title rips-barcode-desc"></svg>
+  </div>
+  <p class="widget-status" data-status role="status" aria-live="polite" aria-atomic="true"></p>
+  <p class="widget-note">Edges enter at ε = 1. At ε = √2, both diagonals, all four faces, and the solid tetrahedron enter together. The final drawing changes coordinates to show the abstract tetrahedron. Blue bars record H₀; the orange bar records H₁. A dot on the moving line marks an interval alive at ε.</p>
+</section>
+<script src="assets/teaching-widgets.js" defer></script>
+```

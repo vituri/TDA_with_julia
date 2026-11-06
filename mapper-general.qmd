@@ -17,9 +17,15 @@ The local `TDAmapper.jl` API makes the general pattern explicit: a mapper algori
 
 Each step answers a different question. The cover selects the neighborhoods we inspect, the refiner decides which members stay together locally, and the nerve decides how their overlaps are recorded. Separating the questions makes changes easier to explain.
 
+The [four-observation Mapper calculation](mapper.qmd#sec-mapper-by-hand) is the concrete model for this chapter. A *refinement* replaces a raw set by smaller local groups. Its final memberships cover only the observations retained by that rule, so coverage should be checked after refinement too.
+
+For example, a raw set $\{1,2,3,4\}$ might split into $\{1,2\}$ and $\{3,4\}$. Another raw set $\{3,4,5\}$ might remain intact. The refined nerve has three vertices, and the edge between the last two is witnessed by observations 3 and 4. Changing the nerve's edge threshold keeps those groups fixed; changing the refiner can change the groups themselves.
+
 ## The three building blocks
 
 ### Covering step
+
+A *pullback cover* takes a cover $\{I_j\}$ of the filter values and uses $\{f^{-1}(I_j)\}$ on the observations. With a two-coordinate filter $f=(f_1,f_2)$, rectangles $I_j\times J_k$ replace intervals, and membership requires **both** coordinate conditions. Later cancer reproductions use this product-cover idea.
 
 Examples of covers include:
 
@@ -44,7 +50,7 @@ Finally, we build a graph from the refined cover:
 
 - `SimpleNerve()` adds an edge whenever two cover elements overlap;
 - `MinCountNerve(n)` requires at least `n` shared observations for an edge;
-- `JaccardNerve(t)` requires $|A\cap B|/|A\cup B|\geq t$;
+- `JaccardNerve(t)` thresholds *Jaccard similarity*, the fraction of distinct members shared: $|A\cap B|/|A\cup B|\geq t$;
 - `SimplicialNerve(2)` also records triangles from common three-way intersections.
 
 `SimpleNerve()` produces the **1-skeleton** of the usual nerve. Intersection thresholds change that graph; they are additional modeling choices. A triangle from a three-way intersection belongs to the full nerve and can fill a graph cycle. Three pairwise intersections alone do not imply a common three-way intersection.
@@ -120,6 +126,8 @@ common_point = [[1, 2], [2, 3], [2]]
 
 Both graphs have three edges. The first full nerve has no triangle, since no observation belongs to all three sets; the second has one, supplied by observation 2. Their identical graph drawings conceal different first homology. `SimplicialNerve` returns a simplicial-complex object rather than a graph, so the graph plotting and graph cycle-count formulas used here do not apply to that object directly. Enumerating higher intersections also becomes expensive as the number of sets grows.
 
+Return to @fig-nerve-witnesses for a visual version of the same intersection test. The membership lists here differ slightly, but the decisive question is unchanged: do the three sets share one observation? The [Mapper overlap explorer](mapper.qmd#sec-mapper-by-hand) lets you make such a triple intersection appear while tracking the memberships explicitly.
+
 ## Example: a noisy figure-eight
 
 ```{julia}
@@ -128,6 +136,9 @@ using TDAplots
 ```
 
 ```{julia}
+#| label: fig-general-mapper-input
+#| fig-cap: "Four hundred noisy observations near a figure-eight curve. These are spatial coordinates before selecting the 60 landmark neighborhoods used in the next two graphs."
+#| fig-alt: "Four hundred noisy observations near a figure-eight curve. These are spatial coordinates before selecting the 60 landmark neighborhoods used in the next two graphs."
 Random.seed!(2026)
 X = EuclideanSpace(add_noise(figure_eight(400; r = 1.0), 0.08))
 metricspace_plot(X, markersize = 4)
@@ -136,6 +147,9 @@ metricspace_plot(X, markersize = 4)
 We now build two mapper graphs using the same landmarks but different radii:
 
 ```{julia}
+#| label: fig-general-mapper-small
+#| fig-cap: "The refined-cover graph at ball radius 0.25, retaining each landmark neighborhood as one node. Colors summarize the first coordinate. The 60 nodes and 107 edges yield 48 graph cycles; the graph contains no filled faces."
+#| fig-alt: "The refined-cover graph at ball radius 0.25, retaining each landmark neighborhood as one node. Colors summarize the first coordinate. The 60 nodes and 107 edges yield 48 graph cycles; the graph contains no filled faces."
 L = farthest_points_sample_ids(X, 60)
 
 M_small = mapper(
@@ -149,6 +163,9 @@ mapper_plot(M_small, node_values = node_colors(M_small, first.(X)))
 ```
 
 ```{julia}
+#| label: fig-general-mapper-large
+#| fig-cap: "The same 60 landmarks at radius 0.4. Enlarged memberships add overlap edges, giving 228 edges and 169 graph cycles. The change in layout is not itself a measured geometric deformation, and these graph cycles are not the two holes of an ideal figure-eight."
+#| fig-alt: "The same 60 landmarks at radius 0.4. Enlarged memberships add overlap edges, giving 228 edges and 169 graph cycles. The change in layout is not itself a measured geometric deformation, and these graph cycles are not the two holes of an ideal figure-eight."
 M_large = mapper(
     X,
     EpsilonBall(X = X, L = L, epsilon = 0.4),

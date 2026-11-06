@@ -12,9 +12,11 @@ The ToMATo algorithm combines three ingredients:
 - a density function on that space;
 - a proximity graph telling us which points count as neighbors.
 
-Once those ingredients are in place, ToMATo climbs the density landscape, tracks how peaks merge, and uses persistence to decide how much of that landscape to retain [@tomato]. A persistent peak has a large height above its connecting saddle in the chosen density and graph; whether it represents a useful cluster is a separate question.
+Once those ingredients are in place, ToMATo climbs the density landscape, tracks how peaks merge, and uses persistence to decide how much of that landscape to retain [@tomato]. A persistent peak has a large height above its connecting *saddle*: the highest level at which a path first joins it to a higher peak as we lower the density threshold. Whether it represents a useful cluster is a separate question.
 
 One good way to understand ToMATo is to pretend we are inventing it from scratch. We will start with a toy point cloud, turn it into a landscape, and then ask how to follow that landscape toward stable peaks.
+
+You need [density scores and bandwidth](pointclouds.qmd#sec-density-estimation), graph components, and the [birth–death interpretation](persistence.qmd#sec-barcodes-diagrams). Here $H_0$ follows components of **density superlevels on a fixed graph**. It is not the Rips filtration obtained by increasing an edge-length threshold. Our examples explain this change of parameter before using its persistence threshold.
 
 ## Setup
 
@@ -32,6 +34,9 @@ using Graphs
 We start with a synthetic dataset containing two large clusters and one smaller one:
 
 ```{julia}
+#| label: fig-tomato-input
+#| fig-cap: "The seeded two-dimensional mixture: two large populations and one smaller compact population. All dots initially have the same meaning; the three groups are properties of the generator, not labels already supplied to ToMATo."
+#| fig-alt: "The seeded two-dimensional mixture: two large populations and one smaller compact population. All dots initially have the same meaning; the three groups are properties of the generator, not labels already supplied to ToMATo."
 rng = MersenneTwister(0)
 X = EuclideanSpace(
     hcat(
@@ -55,6 +60,9 @@ We can already guess that there are three dense regions, but ToMATo will make th
 The local JuliaTDA stack provides a kernel density estimator in `MetricSpaces.jl`:
 
 ```{julia}
+#| label: fig-tomato-density
+#| fig-cap: "The same mixture in spatial coordinates, with density score added as color on the right. Bandwidth 0.5 controls smoothing. Color now measures local density, so similarly colored observations need not belong to the same cluster."
+#| fig-alt: "The same mixture in spatial coordinates, with density score added as color on the right. Bandwidth 0.5 controls smoothing. Color now measures local density, so similarly colored observations need not belong to the same cluster."
 ds = kde(X, bandwidth = 0.5)
 
 fig = Figure(size = (800, 400))
@@ -69,6 +77,9 @@ fig
 The corresponding density landscape looks like a collection of mountains:
 
 ```{julia}
+#| label: fig-tomato-landscape
+#| fig-cap: "The density score lifted into a third coordinate above the original two-dimensional mixture. Height and color encode the same score. Local summits suggest candidate peaks; the graph, introduced next, determines which paths can join them."
+#| fig-alt: "The density score lifted into a third coordinate above the original two-dimensional mixture. Height and color encode the same score. Local summits suggest candidate peaks; the graph, introduced next, determines which paths can join them."
 fig = Figure()
 ax = Axis3(fig[1, 1], title = "Density landscape")
 scatter!(ax, Xmat[1, :], Xmat[2, :], ds, color = ds, markersize = 4)
@@ -92,6 +103,9 @@ Bandwidth has the same units as distance. Here $h=0.5$ is half the standard devi
 ToMATo does not work directly with all pairwise distances. Instead, it builds a graph whose vertices are the points of $X$ and whose edges connect nearby points:
 
 ```{julia}
+#| label: fig-tomato-proximity
+#| fig-cap: "The proximity graph on the same observations, colored by density score. Edges are the allowed routes for climbing and merging peaks. The nearest-neighbor fallback and candidate cap mean this is not simply the graph of all pairs within radius 0.5."
+#| fig-alt: "The proximity graph on the same observations, colored by density score. Edges are the allowed routes for climbing and merging peaks. The nearest-neighbor fallback and candidate cap mean this is not simply the graph of all pairs within radius 0.5."
 g = proximity_graph(X, 0.5; min_k_ball = 4, max_k_ball = 6, k_nn = 3)
 
 tomato_graph_plot(X, g, ds)
@@ -123,23 +137,13 @@ At this point we can imagine a mountain-climbing algorithm:
 
 That is the core idea behind ToMATo.
 
-## Too many peaks
-
-If we run ToMATo with $\tau = 0$, then every little bump in the density can survive as its own cluster:
-
-```{julia}
-clusters_raw, _ = tomato(X, g, ds, 0.0)
-
-tomato_graph_plot(X, g, float.(clusters_raw))
-```
-
-This usually over-segments the data. Every tiny bump in the density can survive as its own cluster, even when it is obviously just a wrinkle on the side of a larger mountain.
-
-## What is a peak's lifetime?
+## What is a peak's lifetime? {#sec-peak-lifetime}
 
 Unlike the distance filtrations we used earlier, density is read **from high to low**. At level $a$, retain vertices with $f(x)\geq a$ and the graph edges joining retained vertices. This is a *superlevel filtration*.
 
 Imagine a path of five vertices with heights `10, 6, 4, 5, 8`. The first peak appears at height 10, and the second at height 8. At height 4, the middle vertex joins their two components. The lower peak dies at that saddle, so its lifetime is $8-4=4$. The higher peak survives. No mountaineering equipment required.
+
+
 
 ```{julia}
 peak_X = EuclideanSpace(reshape(collect(0.0:4.0), 1, :))
@@ -152,7 +156,13 @@ _, peak_pairs = tomato(peak_X, peak_graph, peak_density, Inf)
 peak_pairs
 ```
 
-The pair for vertex 5 is `[8.0, 4.0]`. The survivor is stored as `[10.0, Inf]`; `Inf` here is a **sentinel for no observed merge**, not a density level above the peak. For finite pairs, birth exceeds death and lifetime is birth minus death. With $\tau=3$ both peaks remain; with $\tau=5$ they merge. This implementation uses a strict comparison, so a peak whose lifetime is exactly $\tau$ remains.
+The pair for vertex 5 is `[8.0, 4.0]`. The survivor is stored as `[10.0, Inf]`; `Inf` here is a **sentinel for no observed merge**, not a density level above the peak. For finite pairs, birth exceeds death and lifetime is birth minus death. The merging threshold $\tau\geq0$ sets the minimum retained finite lifetime. With $\tau=3$ both peaks remain; with $\tau=5$ they merge. This implementation uses a strict comparison, so a peak whose lifetime is exactly $\tau$ remains.
+
+Read @fig-tomato-peaks from the highest level downward. An edge enters only when both its endpoint vertices have entered. At level 5 the two sides are still separate; admitting the height-4 vertex completes the connecting path. This is why the saddle height, rather than the distance between the peaks, determines the finite lifetime.
+
+::: {.teaching-diagram}
+![The five-vertex superlevel calculation. Left: the vertical orange interval measures the lower peak's height 8 above the saddle 4. Right: filled dots and thick edges show the graph retained at four decreasing density levels; hollow dots mark excluded vertices. The two components join at level 4.](images/teaching/tomato-peaks.svg){#fig-tomato-peaks fig-alt="Path heights 10,6,4,5,8. Superlevels at 9,7,5,4 have respectively one, two, two, and one connected components. The peak born at 8 merges at 4 and has lifetime 4."}
+:::
 
 ### Equal heights need a separate check
 
@@ -172,11 +182,29 @@ println("Peaks with no recorded merge: ", count(p -> !isfinite(p[2]), values(fla
 
 The mathematical superlevel graph has only one component here. This is a limitation of the implementation's tie handling, not evidence for three populations. Check equal scores, particularly with duplicates or quantized densities, before interpreting the output. An implementation that handles plateaus must process their connected same-height vertices together, or use a justified tie policy that preserves the filtration. Our five-vertex peak calculation has distinct heights and does not encounter this issue.
 
+## Too many peaks
+
+If we run ToMATo with $\tau = 0$, then every little bump in the density can survive as its own cluster:
+
+```{julia}
+#| label: fig-tomato-unmerged
+#| fig-cap: "ToMATo labels at zero persistence threshold on the fixed proximity graph. Colors distinguish returned labels, not density. Small density fluctuations can seed separate regions, motivating the peak-lifetime calculation."
+#| fig-alt: "ToMATo labels at zero persistence threshold on the fixed proximity graph. Colors distinguish returned labels, not density. Small density fluctuations can seed separate regions, motivating the peak-lifetime calculation."
+clusters_raw, _ = tomato(X, g, ds, 0.0)
+
+tomato_graph_plot(X, g, float.(clusters_raw))
+```
+
+This usually over-segments the data. Every tiny bump in the density can survive as its own cluster, even when it is obviously just a wrinkle on the side of a larger mountain.
+
 ## Merging short-lived peaks
 
 ToMATo fixes that by merging peaks whose lifetimes are too short. The parameter $\tau$ sets the persistence threshold:
 
 ```{julia}
+#| label: fig-tomato-three-clusters
+#| fig-cap: "Returned labels at τ = 0.01 with the separate absolute peak-height threshold also set to 0.01. This seeded run has three positive cluster labels. Label 0, if present, groups low-peak-density observations and need not be a connected cluster."
+#| fig-alt: "Returned labels at τ = 0.01 with the separate absolute peak-height threshold also set to 0.01. This seeded run has three positive cluster labels. Label 0, if present, groups low-peak-density observations and need not be a connected cluster."
 τ = 0.01
 clusters, _ = tomato(X, g, ds, τ, max_cluster_height = τ)
 
@@ -196,6 +224,9 @@ There are **two decisions** in this call. $\tau$ merges a peak when its height a
 The usual workflow is to run ToMATo once with $\tau = \infty$ and inspect the birth-death pairs of the peaks:
 
 ```{julia}
+#| label: fig-tomato-lifetimes
+#| fig-cap: "Finite peaks plotted by birth density and lifetime above their saddle. The dashed red line is τ = 0.01; points below it merge, while points at or above it pass the persistence comparison. The lower strip shows peaks with no recorded merge, without assigning them an invented finite lifetime."
+#| fig-alt: "Finite peaks plotted by birth density and lifetime above their saddle. The dashed red line is τ = 0.01; points below it merge, while points at or above it pass the persistence comparison. The lower strip shows peaks with no recorded merge, without assigning them an invented finite lifetime."
 _, births_and_deaths = tomato(X, g, ds, Inf)
 
 # Show finite lifetimes honestly, with survivors drawn in a separate strip.
@@ -231,6 +262,9 @@ The horizontal coordinate is **birth density**, and the vertical coordinate is *
 If we increase $\tau$ further, the small cluster eventually merges into one of the large ones:
 
 ```{julia}
+#| label: fig-tomato-two-clusters
+#| fig-cap: "The same observations at τ = 0.04 and absolute peak-height threshold 0.04, leaving two positive labels. Both thresholds changed, so this comparison alone does not isolate the effect of persistence merging. Cluster colors are categorical IDs."
+#| fig-alt: "The same observations at τ = 0.04 and absolute peak-height threshold 0.04, leaving two positive labels. Both thresholds changed, so this comparison alone does not isolate the effect of persistence merging. Cluster colors are categorical IDs."
 τ = 0.04
 clusters_merged, _ = tomato(X, g, ds, τ, max_cluster_height = τ)
 
@@ -247,7 +281,7 @@ The count is now two. Here both thresholds were raised, so compare with `max_clu
 
 Here is the original schematic description from [@tomato]:
 
-![The original ToMATo algorithm. Here, $G$ is the proximity graph, $\tilde{f}$ is the density vector, $\tau$ is the persistence threshold, $\mathcal{N}$ is the neighborhood of $x$ with points higher than $x$, and $r$ stores the cluster of each point.](images/tomato-algorithm.png)
+![The original ToMATo algorithm. Here, $G$ is the proximity graph, $\tilde{f}$ is the density vector, $\tau$ is the persistence threshold, $\mathcal{N}$ is the neighborhood of $x$ with points higher than $x$, and $r$ stores the cluster of each point.](images/tomato-algorithm.png){fig-alt="The original ToMATo algorithm."}
 
 ## Summing up
 

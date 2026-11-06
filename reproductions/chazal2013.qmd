@@ -9,6 +9,10 @@ The JuliaTDA implementation recovers **two spiral-shaped clusters** from all 114
 
 This is a reproduction of the **released benchmark and its README commands**, with a qualitative comparison to the paper. The released file is a different realization from the 10,000-point example in the publication. An independent audit also reveals differences in some peak deaths and eight final assignments at the smaller radius. Those differences are retained in the outputs and discussed below.
 
+Read the [ToMATo peak-lifetime calculation](../tomato.qmd#sec-peak-lifetime) first. The large point count changes the computational budget, not the meaning of a peak, saddle, or height filter. Here the density comes with the data, so we can separately ask whether the graph-and-merging stages reproduce the intended behavior.
+
+The paper also uses *distance to measure*: for a fixed neighbor count $k$, take the root mean square of the $k$ nearest distances, $\sqrt{\sum_{j=1}^k d_j^2/k}$. Its reciprocal is large in locally concentrated regions. For distances 1 and 2 it is $\sqrt{5/2}$ and the reciprocal is about 0.632. This differs from the reciprocal maximum distance, which would be 0.5. Naming the estimator is not enough to identify the arithmetic.
+
 ## The paper and the target
 
 Frédéric Chazal, Leonidas J. Guibas, Steve Y. Oudot and Primoz Skraba introduced ToMATo in *Persistence-Based Clustering in Riemannian Manifolds*, [Journal of the ACM 60(6), article 41 (2013)](https://doi.org/10.1145/2535927). We use the [authors' journal manuscript](https://geometrica.saclay.inria.fr/data/Steve.Oudot/clustering/jacm_oudot.pdf), especially Figure 2, Section 5.1 and Figures 6--8.
@@ -109,7 +113,7 @@ Run with `Inf` to obtain the merge diagram. Run with `0` to see unmerged modes. 
 
 ## Results on every released point
 
-![All 114,562 released points. Left: the supplied density. Middle: ToMATo at radius 10, with filtered points in gray. Right: radius 25 assigns the whole dataset to two spirals. Blue and orange identify retained clusters, not ground-truth labels.](experiments/chazal2013/results/spirals.png){#fig-tomato-reproduction-spirals}
+![All 114,562 released points. Left: the supplied density. Middle: ToMATo at radius 10, with filtered points in gray. Right: radius 25 assigns the whole dataset to two spirals. Blue and orange identify retained clusters, not ground-truth labels.](experiments/chazal2013/results/spirals.png){#fig-tomato-reproduction-spirals fig-alt="All 114,562 released points."}
 
 | Radius | Graph edges | Connected components | Unmerged peaks | Cluster 1 | Cluster 2 | Filtered points |
 |--:|--:|--:|--:|--:|--:|--:|
@@ -118,7 +122,7 @@ Run with `Inf` to obtain the merge diagram. Run with `0` to see unmerged modes. 
 
 At radius 10, **15.44%** of points receive label `0`. The retained populations trace the two spirals, while many sparse background components are removed. At radius 25, the graph is connected, all points are assigned, and the two spiral populations remain visible. These outcomes match the qualitative behavior described by the archive README.
 
-![Peak lifetime versus birth density from the unmodified Julia library. The dashed horizontal line is the merging threshold. Essential records are shown below each panel; the dashed vertical line there is the height filter. Radius 10 has three additional essential records caused by the library's strict handling of equal densities, as discussed in the audit.](experiments/chazal2013/results/persistence.png){#fig-tomato-reproduction-persistence}
+![Peak lifetime versus birth density from the unmodified Julia library. The dashed horizontal line is the merging threshold. Essential records are shown below each panel; the dashed vertical line there is the height filter. Radius 10 has three additional essential records caused by the library's strict handling of equal densities, as discussed in the audit.](experiments/chazal2013/results/persistence.png){#fig-tomato-reproduction-persistence fig-alt="Peak lifetime versus birth density from the unmodified Julia library."}
 
 The largest finite lifetime is separated from the next largest:
 
@@ -142,6 +146,8 @@ We also varied the two thresholds together, following the archive's convention:
 The two-cluster result occupies an interval, rather than occurring at a single tested threshold. This is a sensitivity check on this file and density; it does not prove statistical significance or replace evaluating other graph scales. The full sweep, including 0.00025 and filtered counts, is saved as [threshold_sweep.csv](experiments/chazal2013/results/threshold_sweep.csv).
 
 ## Audit the implementation
+
+An implementation *audit* compares more than a plot or cluster count. The independent sweep below uses *union–find*, a data structure that tracks which vertices belong to each growing component. A component's *root* is its current representative identifier. If roots change during a merge, later comparisons must use the updated representatives.
 
 A reproduction should also test whether a plausible picture hides a computational difference. [audit.jl](experiments/chazal2013/audit.jl) implements an independent union-find sweep of the density graph. Final plots and cluster counts above still come from the unmodified `ToMATo.jl` implementation.
 
@@ -184,6 +190,15 @@ julia --startup-file=no \
 The scripts use the local `ToMATo.jl` and `MetricSpaces.jl` packages directly. The private environment avoids changing the book environment or the earlier Mapper reproduction. Julia 1.12.5 was used for the recorded run. The command reuses existing native package images and disables new ones because the host cache filesystem ran out of space during Makie linking; this affects startup and compilation, not the algorithm. `tar` is required to read the compressed archive. A missing archive is downloaded from the recorded source and checked before use. The chapter itself uses static code and precomputed images, so book rendering requires neither Julia execution nor network access.
 
 Checks cover dataset integrity, row count, graph radius bounds, graph size, documented cluster sizes and filtering, the persistence gap, threshold sensitivity, audit agreement at radius 25, and a hand-verifiable three-peak merge. [summary.csv](experiments/chazal2013/results/summary.csv) contains the numerical comparison. [provenance.toml](experiments/chazal2013/results/provenance.toml) records package-source fingerprints and the environment checksum; [runtime.csv](experiments/chazal2013/results/runtime.csv) records observed timings, including first-call compilation where applicable.
+
+## Check your interpretation
+
+At radius 10, does agreement on “two clusters” prove agreement on every point and persistence pair?
+
+::: {.callout-note collapse="true" title="Worked answer"}
+No. Two algorithms can return the same count while assigning some observations differently or pairing peaks with different saddles. Here the independent audit identifies those differences explicitly. The broad spiral pattern is recovered, while exact numerical agreement has a narrower scope.
+:::
+
 
 ## What has been reproduced?
 

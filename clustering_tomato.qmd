@@ -12,6 +12,8 @@ This chapter applies ToMATo to two **synthetic** datasets from the FCPS benchmar
 4. inspect peak persistence;
 5. choose $\tau$ and cluster.
 
+Read the [five-vertex peak example](tomato.qmd#sec-peak-lifetime) before interpreting these diagrams. Recall that bandwidth smooths density, the graph controls paths, $\tau$ thresholds **peak minus saddle**, and the separate height filter can assign label 0. We will compare both success and failure against supplied benchmark labels; those labels are used for evaluation, not as inputs to ToMATo.
+
 ## Setup
 
 ```{julia}
@@ -61,6 +63,9 @@ end
 `Target` has a 395-point ring, a 363-point central population, and four tiny three-point groups. Its six benchmark labels ask us to preserve the tiny groups too. Finding only a ring and a core would answer a different, coarser question.
 
 ```{julia}
+#| label: fig-target-tomato-density
+#| fig-cap: "Target with benchmark labels on the left and density scores at bandwidth 0.35 on the right. The ring, center, and four tiny groups define six benchmark classes. Density colors measure the estimated landscape and need not align with those classes."
+#| fig-alt: "Target with benchmark labels on the left and density scores at bandwidth 0.35 on the right. The ring, center, and four tiny groups define six benchmark classes. Density colors measure the estimated landscape and need not align with those classes."
 target_X, target_labels = load_fcps("Target")
 target_mat = as_matrix(target_X)
 
@@ -77,6 +82,9 @@ fig
 The density has several peaks. Before calling them populations, remember that a density estimate can split a single labeled group into multiple modes. We retain the benchmark coordinates; bandwidth and graph radius are measured in those coordinate units.
 
 ```{julia}
+#| label: fig-target-tomato-graph
+#| fig-cap: "The Target proximity graph colored by density score. Edges specify the allowed merge paths; the five-neighbor fallback can span farther than radius 0.35. Connectivity here affects peak lifetimes before τ is selected."
+#| fig-alt: "The Target proximity graph colored by density score. Edges specify the allowed merge paths; the five-neighbor fallback can span farther than radius 0.35. Connectivity here affects peak lifetimes before τ is selected."
 target_g = proximity_graph(target_X, 0.35; min_k_ball = 5, max_k_ball = 12, k_nn = 5)
 
 tomato_graph_plot(target_X, target_g, target_ds)
@@ -90,6 +98,9 @@ This graph specifies the paths along which ToMATo can climb or join peaks. The f
 ```
 
 ```{julia}
+#| label: fig-target-tomato-lifetimes
+#| fig-cap: "Target peak birth density versus lifetime, with τ = 0.01 shown by the red line. The lower strip holds peaks without a recorded merge. These values describe the supplied graph and density, not agreement with the benchmark labels."
+#| fig-alt: "Target peak birth density versus lifetime, with τ = 0.01 shown by the red line. The lower strip holds peaks without a recorded merge. These values describe the supplied graph and density, not agreement with the benchmark labels."
 _, target_births_and_deaths = tomato(target_X, target_g, target_ds, Inf)
 
 peak_lifetime_plot(target_births_and_deaths, tau = 0.01)
@@ -98,6 +109,9 @@ peak_lifetime_plot(target_births_and_deaths, tau = 0.01)
 The horizontal axis shows birth density and the vertical axis shows lifetime above a saddle. Read the graph-component survivors separately: they have no observed finite death. Long lifetime is evidence about this landscape, not a promise of agreement with the supplied labels.
 
 ```{julia}
+#| label: fig-target-tomato-labels
+#| fig-cap: "The three fitted Target groups at τ = 0.01 and the same absolute peak-height threshold. Colors identify fitted labels. The ring is recovered, but the center splits and the tiny groups are absorbed; the contingency table below identifies these errors precisely."
+#| fig-alt: "The three fitted Target groups at τ = 0.01 and the same absolute peak-height threshold. Colors identify fitted labels. The ring is recovered, but the center splits and the tiny groups are absorbed; the contingency table below identifies these errors precisely."
 τ_target = 0.01
 target_clusters, _ = tomato(
     target_X,
@@ -125,6 +139,8 @@ contingency = DataFrame(target_counts, Symbol.("cluster_" .* string.(cluster_ids
 insertcols!(contingency, 1, :benchmark_label => truth_ids)
 contingency
 ```
+
+A *contingency table* cross-tabulates memberships: rows are benchmark classes, columns are fitted clusters, and each entry counts observations in both. A row spread across columns indicates a split; a column containing several rows indicates a merge. Cluster numbers themselves have no order or meaning. For true labels `(A,A,B,B)` and predictions `(7,7,3,3)`, the partition is perfect despite having no matching label names. This is why we compare memberships rather than subtracting label integers.
 
 The *adjusted Rand index* (ARI) compares whether pairs of points are together in both partitions, correcting for chance agreement. It equals 1 for identical partitions up to relabeling; values near zero indicate chance-level agreement, and negative values are possible. This comparison uses all points, including any label `0` as one predicted category.
 
@@ -170,6 +186,9 @@ These labels are available because this is a benchmark. Selecting settings by th
 `Hepta` is a three-dimensional dataset with well-separated dense regions. It is a useful contrast with `Target`: the geometry is simpler, but the data now lives in three dimensions.
 
 ```{julia}
+#| label: fig-hepta-tomato-density
+#| fig-cap: "Hepta benchmark labels and density scores at bandwidth 0.8 on the same three-dimensional observations. Density is a continuous score, whereas the benchmark colors identify categories."
+#| fig-alt: "Hepta benchmark labels and density scores at bandwidth 0.8 on the same three-dimensional observations. Density is a continuous score, whereas the benchmark colors identify categories."
 hepta_X, hepta_labels = load_fcps("Hepta")
 hepta_mat = as_matrix(hepta_X)
 
@@ -186,18 +205,27 @@ fig
 Here the density picture is more straightforward: several compact high-density regions stand apart clearly.
 
 ```{julia}
+#| label: fig-hepta-tomato-graph
+#| fig-cap: "The Hepta proximity graph colored by density. Check the links between visible groups: the graph determines whether their peaks can ever merge, independently of how far apart they appear in this projection."
+#| fig-alt: "The Hepta proximity graph colored by density. Check the links between visible groups: the graph determines whether their peaks can ever merge, independently of how far apart they appear in this projection."
 hepta_g = proximity_graph(hepta_X, 1.0; min_k_ball = 4, max_k_ball = 12, k_nn = 4)
 
 tomato_graph_plot(hepta_X, hepta_g, hepta_ds)
 ```
 
 ```{julia}
+#| label: fig-hepta-tomato-lifetimes
+#| fig-cap: "Hepta finite peak lifetimes above the saddle, plotted against birth density. The red line is τ = 0.02. Peaks in the bottom strip have no observed merge and are not assigned finite lifetimes."
+#| fig-alt: "Hepta finite peak lifetimes above the saddle, plotted against birth density. The red line is τ = 0.02. Peaks in the bottom strip have no observed merge and are not assigned finite lifetimes."
 _, hepta_births_and_deaths = tomato(hepta_X, hepta_g, hepta_ds, Inf)
 
 peak_lifetime_plot(hepta_births_and_deaths, tau = 0.02)
 ```
 
 ```{julia}
+#| label: fig-hepta-tomato-labels
+#| fig-cap: "Hepta labels returned at τ = 0.02 and absolute peak-height threshold 0.02. Colors indicate cluster IDs without numerical order. Compare memberships with the benchmark through the adjusted Rand index below; matching colors across separate plots is not a validity check."
+#| fig-alt: "Hepta labels returned at τ = 0.02 and absolute peak-height threshold 0.02. Colors indicate cluster IDs without numerical order. Compare memberships with the benchmark through the adjusted Rand index below; matching colors across separate plots is not a validity check."
 τ_hepta = 0.02
 hepta_clusters, _ = tomato(
     hepta_X,

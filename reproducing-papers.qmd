@@ -25,6 +25,27 @@ pattern. An unsuccessful match is also useful: it can reveal a missing variable,
 an undocumented parameter, or an implementation convention that changes the
 analysis.
 
+## How to read this part {#sec-reading-reproductions}
+
+These chapters retain the full experiment records, but the first reading does not require following every acquisition command. Begin with the scientific question, the small mathematical example, and the result figures. Then inspect the parameter choices and sensitivity checks. Read provenance and execution details when you want to rerun or audit the experiment.
+
+A *checksum* is a fingerprint of a file's bytes; *provenance* records where the inputs came from and which transformations produced the outputs. These establish what was computed, not whether the biological or geometric interpretation is correct. An independent implementation check asks a different question from repeating the same program twice.
+
+| Experiment | Background from this book | Additional idea explained in the chapter |
+|---|---|---|
+| Reaven–Miller Mapper | Mapper, density, single linkage | Translating overlap conventions and reading branches |
+| Lum and Nicolau cancer analyses | General Mapper and preprocessing | Expression measurements, annotation, and reference-model residuals |
+| ToMATo spirals | Graph superlevels and peak lifetimes | Supplied density versus a newly estimated density |
+| Perea–Harer signals | Delay windows and finite-field homology | Why arithmetic modulo different primes changes a class |
+| Stability | Bottleneck distance and cubical sublevels | Comparing a diagram change with a function change |
+| Fasy confidence sets | The uncertainty chapter | A population target, a confidence radius, and diagonal exclusion |
+| Circular coordinates | Chains, boundaries, and persistence | Cochains, cocycles, and winding around a loop |
+| Scale-space kernels | Diagram vectorization and held-out evaluation | Similarity kernels, SVMs, and nested cross-validation |
+
+The ordinary chapters execute during a book build. These reproductions instead display recorded figures and static code listings. Their private environments isolate dependencies; their run commands regenerate the numerical artifacts. “Book directory” means `TDA_with_julia/`; “workspace root” means its parent, which also contains the JuliaTDA package repositories. Follow each chapter's specified starting directory.
+
+For each conclusion, ask three separate questions: did we use the intended observations, implement the stated mathematical operation, and recover the reported result? Agreement on the first two can coexist with a numerical mismatch on the third.
+
 ## The first experiment
 
 We begin with [Mapper on the Reaven–Miller diabetes data](reproduction-mapper2007.qmd),

@@ -13,6 +13,8 @@ This is a **computational verification of a theorem on a new synthetic example**
 
 The [author-hosted PDF](https://pub.ista.ac.at/~edels/Papers/2007-01-StabilityPersistenceDiagrams.pdf) is the earlier SoCG 2005 conference version, despite its filename. The citation above identifies the 2007 journal article. Both identify the same bottleneck stability inequality.
 
+To follow this example, read [bottleneck stability](../persistence.qmd#sec-stability) and the [cubical example](../computing_ph.qmd#sec-cubical-filtrations). We change a function on the **same grid**, rather than drawing another sample or moving grid locations. The input error is $\max_i|f_i-g_i|$; the output error is a matching distance between two diagrams. Comparing those two different quantities is the purpose of the theorem.
+
 ## The target
 
 For continuous tame functions on a fixed triangulable domain, the stability theorem bounds diagram distance by function distance:
@@ -26,6 +28,8 @@ The bottleneck metric matches diagram points to each other or to the diagonal an
 We use coefficients in $\mathbb F_2$, as in the conference paper. Our domain is a fixed finite square grid, and our input is a vertex-valued cubical filtration. Every cell enters at the maximum value of its incident vertices. If corresponding vertex values differ by at most $\epsilon$, corresponding cell values also differ by at most $\epsilon$. Consequently $K_f(t)\subseteq K_g(t+\epsilon)$ and $K_g(t)\subseteq K_f(t+\epsilon)$ for every level $t$. These inclusions give the filtration bound on the domain actually computed.
 
 The norm below is measured on those **961 vertices**, not estimated for an unsampled continuous surface. Changing the grid, the boundary conditions or the domain would require a different comparison.
+
+For a small numerical reading, suppose the largest changed vertex value is 0.10 and the computed bottleneck distance is 0.07. The *slack*, input bound minus observed distance, is 0.03. This satisfies the inequality; it does not require equality. A distance of 0.11 would call for checking the computation and assumptions. No increasing trend with perturbation amplitude is required: every comparison has its own upper bound.
 
 ## Generate the data
 
@@ -58,7 +62,7 @@ g = f .+ 0.10 .* noise
 epsilon = maximum(abs, g.-f)
 ```
 
-![Original vertex values and one perturbed realization, using a common color scale.](experiments/stability2007/results/fields.png){#fig-stability-fields}
+![Original vertex values and one perturbed realization, using a common color scale.](experiments/stability2007/results/fields.png){#fig-stability-fields fig-alt="Original vertex values and one perturbed realization, using a common color scale."}
 
 ## Compute and compare the diagrams
 
@@ -74,7 +78,7 @@ all(distances .<= epsilon + 1e-10)
 
 Ordinary $H_0$ has one essential interval because the final square is connected. Its death is infinite. We retain it in the metric calculation; its birth is the minimum vertex value and must also satisfy the perturbation bound. Dropping all infinite intervals would remove a useful check.
 
-![Finite intervals for the original and perturbed fields. The essential H₀ interval is omitted from this drawing but retained in the calculations.](experiments/stability2007/results/diagrams.png){#fig-stability-diagrams}
+![Finite intervals for the original and perturbed fields. The essential H₀ interval is omitted from this drawing but retained in the calculations.](experiments/stability2007/results/diagrams.png){#fig-stability-diagrams fig-alt="Finite intervals for the original and perturbed fields."}
 
 ## Numerical results and an independent sanity case
 
@@ -89,7 +93,7 @@ The experiment makes 80 comparisons: eight noise realizations, five amplitudes a
 
 Both maxima occur at amplitude $0.2$. These maxima are observations for the chosen fields; they are not universal constants.
 
-![Computed diagram distances against the measured perturbation norm. The dashed line is the theoretical upper bound, rather than a fitted trend.](experiments/stability2007/results/stability_bound.png){#fig-stability-bound}
+![Computed diagram distances against the measured perturbation norm. The dashed line is the theoretical upper bound, rather than a fitted trend.](experiments/stability2007/results/stability_bound.png){#fig-stability-bound fig-alt="Computed diagram distances against the measured perturbation norm."}
 
 We also add the constant $c=0.1$ to every vertex. This translates every birth and finite death by $c$, while essential deaths remain infinite. The script checks those endpoints independently of the inequality. In $H_0$, the essential interval forces the bottleneck distance to equal $c$: it cannot match the diagonal, and there is only one essential interval in each diagram. This checks a case where the bound is attained, rather than only observing distances below it.
 
@@ -114,3 +118,11 @@ The book embeds precomputed figures and displays static Julia examples. Renderin
 ## What this establishes
 
 This checks the local cubical-persistence and bottleneck implementations against a mathematical constraint, including essential intervals and a case with a known exact distance. It does not test every filtration or every diagram, prove the theorem, or measure convergence to the continuous surface as the grid is refined. The theorem bounds the largest matching cost; it does not promise that the number of short intervals remains fixed under perturbation.
+
+## Check your interpretation
+
+Can two diagrams have different numbers of points and still satisfy a very small bottleneck bound?
+
+::: {.callout-note collapse="true" title="Worked answer"}
+Yes. A new interval of lifetime 0.02 can match the diagonal for cost 0.01. The theorem controls matching displacement, allowing short intervals to appear or disappear. It does not assert a fixed feature count.
+:::

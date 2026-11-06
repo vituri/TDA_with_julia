@@ -350,6 +350,30 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Cohen-Steiner et al.&nbsp;(2007): persistence stability</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/fasy2014.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Fasy et al.&nbsp;(2014): confidence sets for persistence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/nicolau2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Nicolau et al.&nbsp;(2011): Mapper relative to a healthy state</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/circular-coordinates2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">de Silva, Morozov, and Vejdemo-Johansson (2011): persistent cohomology and circular coordinates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/reininghaus2015.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Reininghaus et al.&nbsp;(2015): Persistence Scale-Space Kernels</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -364,7 +388,13 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Term finder</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -388,9 +418,11 @@ window.Quarto = {
   <li><a href="#what-is-topology" id="toc-what-is-topology" class="nav-link active" data-scroll-target="#what-is-topology"><span class="header-section-number">2.1</span> What is topology?</a></li>
   <li><a href="#continuity" id="toc-continuity" class="nav-link" data-scroll-target="#continuity"><span class="header-section-number">2.2</span> Continuity</a></li>
   <li><a href="#the-notion-of-sameness-in-topology" id="toc-the-notion-of-sameness-in-topology" class="nav-link" data-scroll-target="#the-notion-of-sameness-in-topology"><span class="header-section-number">2.3</span> The notion of “sameness” in topology</a></li>
-  <li><a href="#sec-square-topology" id="toc-sec-square-topology" class="nav-link" data-scroll-target="#sec-square-topology"><span class="header-section-number">2.4</span> Four points are not yet a square</a></li>
-  <li><a href="#the-opposite-of-sameness" id="toc-the-opposite-of-sameness" class="nav-link" data-scroll-target="#the-opposite-of-sameness"><span class="header-section-number">2.5</span> The opposite of sameness</a></li>
-  <li><a href="#stop-and-predict" id="toc-stop-and-predict" class="nav-link" data-scroll-target="#stop-and-predict"><span class="header-section-number">2.6</span> Stop and predict</a></li>
+  <li><a href="#sec-homotopy" id="toc-sec-homotopy" class="nav-link" data-scroll-target="#sec-homotopy"><span class="header-section-number">2.4</span> Deformation and homotopy</a></li>
+  <li><a href="#sec-metric-spaces" id="toc-sec-metric-spaces" class="nav-link" data-scroll-target="#sec-metric-spaces"><span class="header-section-number">2.5</span> Distances and the topology they define</a></li>
+  <li><a href="#sec-square-topology" id="toc-sec-square-topology" class="nav-link" data-scroll-target="#sec-square-topology"><span class="header-section-number">2.6</span> Four points are not yet a square</a></li>
+  <li><a href="#the-opposite-of-sameness" id="toc-the-opposite-of-sameness" class="nav-link" data-scroll-target="#the-opposite-of-sameness"><span class="header-section-number">2.7</span> The opposite of sameness</a></li>
+  <li><a href="#stop-and-predict" id="toc-stop-and-predict" class="nav-link" data-scroll-target="#stop-and-predict"><span class="header-section-number">2.8</span> Stop and predict</a></li>
   </ul>
 </nav>
     </div>
@@ -426,13 +458,13 @@ window.Quarto = {
 <p><a href="https://en.wikipedia.org/wiki/Topology">Topology</a> is the study of topological spaces and their properties. Unfortunately, this is not enough to close this chapter.</p>
 <p>A topology tells us which subsets of a space are <em>open</em>. Open sets describe neighborhoods: regions in which a point has some room around it. In the real line, open intervals play this role. The definition below lets us talk about neighborhoods even when we have no ruler with which to measure distance.</p>
 <p>The familiar rubber-sheet picture is a useful intuition: stretch a shape, twist it, but do not tear it or glue distinct points together. This is the origin of the old joke that a topologist cannot distinguish a cup from a donut.</p>
-<div id="fig-topology-joke" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-topology-joke" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A sequence deforming a handled cup into a torus-shaped donut while retaining its opening.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-topology-joke-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/Topology_joke.jpg" class="img-fluid figure-img" style="width:100.0%">
+<img src="images/Topology_joke.jpg" class="img-fluid figure-img" style="width:100.0%" alt="A sequence deforming a handled cup into a torus-shaped donut while retaining its opening.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-topology-joke-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2.1: A transformation of a cup into a donut. A true topologist will try to bite all these cups. Source: Wikimedia Commons.
+Figure&nbsp;2.1: The familiar cup-to-donut illustration: the handle’s opening persists while the shape deforms. The picture motivates keeping connectivity while changing lengths and angles; the formal definitions below make such comparisons precise. A true topologist will try to bite all these cups. Source: Wikimedia Commons.
 </figcaption>
 </figure>
 </div>
@@ -453,15 +485,20 @@ Figure&nbsp;2.1: A transformation of a cup into a donut. A true topologist will 
 <p><span class="theorem-title"><strong>Example 2.1</strong></span> The usual topology on <span class="math inline">\(\mathbb R\)</span> is generated by the open intervals <span class="math inline">\((a,b)\)</span>. A subset <span class="math inline">\(U\subseteq\mathbb R\)</span> is open when, for every <span class="math inline">\(x\in U\)</span>, there is some <span class="math inline">\(\epsilon&gt;0\)</span> such that <span class="math inline">\((x-\epsilon,x+\epsilon)\subseteq U\)</span>.</p>
 </div>
 <p>This makes precise the idea of being able to “walk a little more without leaving the set.” It does <strong>not</strong> mean that every open set is one connected piece: <span class="math inline">\((0,1)\cup(2,3)\)</span> is open, too.</p>
+<p>The finiteness condition on intersections matters. Every <span class="math inline">\((-1/n,1/n)\)</span> is open, but their intersection over all positive integers <span class="math inline">\(n\)</span> is <span class="math inline">\(\{0\}\)</span>, which is not open in <span class="math inline">\(\mathbb R\)</span>. On a small set, the axioms are easy to check directly: on <span class="math inline">\(X=\{a,b\}\)</span>, both <span class="math inline">\(\{\emptyset,X\}\)</span> and <span class="math inline">\(\{\emptyset,\{a\},\{b\},X\}\)</span> are topologies. The first declares very few sets open; the second declares every subset open.</p>
 <p>A space is <em>connected</em> if it cannot be partitioned into two nonempty disjoint open subsets. For a subset <span class="math inline">\(A\subseteq X\)</span>, use its <em>subspace topology</em>: its open subsets are the intersections <span class="math inline">\(A\cap U\)</span> with <span class="math inline">\(U\)</span> open in <span class="math inline">\(X\)</span>. Thus <span class="math inline">\((0,1)\)</span> is connected, while <span class="math inline">\((0,1)\cup(2,3)\)</span> is not.</p>
 </section>
 <section id="continuity" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="continuity"><span class="header-section-number">2.2</span> Continuity</h2>
 <p>In Calculus, we learn that a function <span class="math inline">\(f:\mathbb R\to\mathbb R\)</span> is continuous when we can draw its graph “without lifting the pencil from the paper.” Formalizing this notion took centuries and made many mathematicians go crazy.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="images/discontinuous.png" class="img-fluid figure-img"></p>
-<figcaption>A discontinuous function: values near the marked point do not all stay near its value. Source: byjus.com.</figcaption>
+<div id="fig-continuity-jump" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A piecewise linear graph with a filled point at (3,1) and an open point at (3,4), showing a jump discontinuity.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-continuity-jump-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/discontinuous.png" class="img-fluid figure-img" alt="A piecewise linear graph with a filled point at (3,1) and an open point at (3,4), showing a jump discontinuity.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-continuity-jump-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.2: A jump at x=3. The filled dot gives f(3)=1, while values just to the right approach the hollow dot at height 4. Thus inputs arbitrarily close to 3 can have outputs far from f(3), violating continuity there. Source: byjus.com.
+</figcaption>
 </figure>
 </div>
 <p>The pencil story is intuition for real functions, rather than a definition we can use for every topological space. The general definition uses neighborhoods:</p>
@@ -478,6 +515,7 @@ V\in\sigma\quad\Longrightarrow\quad f^{-1}(V)\in\tau.
 |x-a|&lt;\delta\ \Longrightarrow\ |f(x)-f(a)|&lt;\epsilon.
 \]</span></p>
 <p>Every requested neighborhood of <span class="math inline">\(f(a)\)</span> has a sufficiently small neighborhood of <span class="math inline">\(a\)</span> that stays inside it after applying <span class="math inline">\(f\)</span>. A jump fails this test: some neighborhood of the output excludes values reached arbitrarily close to the input.</p>
+<p>For a calculation with inverse images, take <span class="math inline">\(f(x)=2x\)</span>. The inverse image of <span class="math inline">\((2,6)\)</span> is <span class="math inline">\((1,3)\)</span>, an open interval. Every open interval behaves this way; arbitrary unions then show that every open set has an open inverse image. In contrast, let <span class="math inline">\(g(x)=0\)</span> for <span class="math inline">\(x&lt;0\)</span> and <span class="math inline">\(g(x)=1\)</span> for <span class="math inline">\(x\geq0\)</span>. The open interval <span class="math inline">\((1/2,3/2)\)</span> has inverse image <span class="math inline">\([0,\infty)\)</span>, which is not open. One failed inverse image disproves continuity.</p>
 </section>
 <section id="the-notion-of-sameness-in-topology" class="level2" data-number="2.3">
 <h2 data-number="2.3" class="anchored" data-anchor-id="the-notion-of-sameness-in-topology"><span class="header-section-number">2.3</span> The notion of “sameness” in topology</h2>
@@ -492,8 +530,25 @@ V\in\sigma\quad\Longrightarrow\quad f^{-1}(V)\in\tau.
 <p><span class="theorem-title"><strong>Example 2.2</strong></span> Every bounded open interval <span class="math inline">\((a,b)\)</span> is homeomorphic to <span class="math inline">\(\mathbb R\)</span>. First rescale it linearly to <span class="math inline">\((-\pi/2,\pi/2)\)</span>, then use the tangent function. Its inverse, arctangent followed by the inverse rescaling, is continuous as well.</p>
 </div>
 </section>
-<section id="sec-square-topology" class="level2" data-number="2.4">
-<h2 data-number="2.4" class="anchored" data-anchor-id="sec-square-topology"><span class="header-section-number">2.4</span> Four points are not yet a square</h2>
+<section id="sec-homotopy" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="sec-homotopy"><span class="header-section-number">2.4</span> Deformation and homotopy</h2>
+<p>We will also use a weaker kind of sameness. A <em>homotopy</em> between continuous maps <span class="math inline">\(f,g:X\to Y\)</span> is a continuous family of maps from one to the other: a continuous function <span class="math inline">\(H:X\times[0,1]\to Y\)</span> with <span class="math inline">\(H(x,0)=f(x)\)</span> and <span class="math inline">\(H(x,1)=g(x)\)</span>. The second coordinate acts as deformation time.</p>
+<p>Spaces <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are <em>homotopy equivalent</em> if there are continuous maps <span class="math inline">\(f:X\to Y\)</span> and <span class="math inline">\(g:Y\to X\)</span> such that <span class="math inline">\(g\circ f\)</span> and <span class="math inline">\(f\circ g\)</span> are homotopic to the respective identity maps. They need only undo each other up to deformation. A solid disk can shrink continuously to its center, so it is homotopy equivalent to a point, though it is certainly not in bijection with one. A space homotopy equivalent to a point is <em>contractible</em>.</p>
+<p>An annulus can shrink onto its middle circle without cutting it: they have the same homotopy type. A circle cannot shrink to a point <strong>within the circle</strong>. Allowing the shrinking to leave the space would answer a different question. Homology, defined two chapters from now, preserves homotopy equivalence; this is why a construction that retains homotopy type is useful for counting holes.</p>
+</section>
+<section id="sec-metric-spaces" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="sec-metric-spaces"><span class="header-section-number">2.5</span> Distances and the topology they define</h2>
+<p>A <em>metric</em> on <span class="math inline">\(X\)</span> is a distance function <span class="math inline">\(d:X\times X\to\mathbb R\)</span> with three properties:</p>
+<ol type="1">
+<li><span class="math inline">\(d(x,y)\geq0\)</span>, with equality exactly when <span class="math inline">\(x=y\)</span>;</li>
+<li><span class="math inline">\(d(x,y)=d(y,x)\)</span>;</li>
+<li><span class="math inline">\(d(x,z)\leq d(x,y)+d(y,z)\)</span> (the triangle inequality).</li>
+</ol>
+<p>The pair <span class="math inline">\((X,d)\)</span> is a <em>metric space</em>. An <em>isometry</em> is a bijection between metric spaces preserving every pairwise distance. Euclidean distance is <span class="math inline">\(d(x,y)=\|x-y\|_2\)</span>; the square corners below give distances <span class="math inline">\(1\)</span> along a side and <span class="math inline">\(\sqrt2\)</span> across a diagonal.</p>
+<p>An open ball is <span class="math inline">\(B(x,r)=\{y:d(x,y)&lt;r\}\)</span>, for <span class="math inline">\(r&gt;0\)</span>. A set is open in the <em>metric topology</em> when each of its points has a sufficiently small ball contained in that set. A closed ball, written <span class="math inline">\(\overline B(x,r)=\{y:d(x,y)\leq r\}\)</span>, includes its boundary. On the real line this recovers the open-set definition above. The same definitions work on a finite set of measurements, using only its distance matrix.</p>
+</section>
+<section id="sec-square-topology" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="sec-square-topology"><span class="header-section-number">2.6</span> Four points are not yet a square</h2>
 <p>Our running example will be the four corners of a unit square:</p>
 <p><span class="math display">\[
 a=(0,0),\quad b=(1,0),\quad c=(1,1),\quad d=(0,1).
@@ -503,23 +558,15 @@ a=(0,0),\quad b=(1,0),\quad c=(1,1),\quad d=(0,1).
 <p>Consequently, the four square corners and four points in a straight line are homeomorphic as finite metric spaces with their induced topologies. Any bijection works! Their topology alone has forgotten their different distances.</p>
 <p>TDA uses those distances to <strong>build new spaces</strong>. In the next chapter we will join nearby points with edges, triangles, and higher-dimensional simplices. The resulting space can have a loop even though the original four-point set does not. Keep this distinction in mind: we analyze a construction from the data, and then ask what that construction tells us about the data.</p>
 </section>
-<section id="the-opposite-of-sameness" class="level2" data-number="2.5">
-<h2 data-number="2.5" class="anchored" data-anchor-id="the-opposite-of-sameness"><span class="header-section-number">2.5</span> The opposite of sameness</h2>
+<section id="the-opposite-of-sameness" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="the-opposite-of-sameness"><span class="header-section-number">2.7</span> The opposite of sameness</h2>
 <p>Exhibiting a homeomorphism proves two spaces have the same topology. How can we prove that no such map exists? There can be infinitely many candidates; testing them one by one would be a terrible hobby.</p>
 <p>Instead, find an <em>invariant</em>: something homeomorphisms must preserve. For example, a connected interval cannot be homeomorphic to two separated intervals because a homeomorphism preserves connectedness.</p>
-<p>Homology, introduced in <a href="homology.html" class="quarto-xref"><span>Chapter 4</span></a>, supplies algebraic invariants. It assigns a group or vector space <span class="math inline">\(H_k(X)\)</span> to each space and a map</p>
-<p><span class="math display">\[
-H_k(f):H_k(X)\longrightarrow H_k(Y)
-\]</span></p>
-<p>to each continuous map <span class="math inline">\(f:X\to Y\)</span>. It preserves identity maps and compositions. This kind of assignment is called a <em>functor</em>—our first small dip into category theory.</p>
-<p>A homeomorphism is sent to an algebraic isomorphism. Therefore,</p>
-<p><span class="math display">\[
-H_k(X)\not\cong H_k(Y)\quad\Longrightarrow\quad X\not\approx Y.
-\]</span></p>
+<p>Homology, introduced in <a href="homology.html" class="quarto-xref"><span>Chapter 4</span></a>, supplies invariants that can distinguish components, loops, and higher-dimensional holes. For example, an interval has no unfilled loop, whereas a circle has one. We will give “unfilled” an algebraic definition rather than relying on the drawing. If the resulting homology invariants differ, the spaces cannot be homeomorphic.</p>
 <p>The converse need not hold: an invariant can simplify so much that distinct shapes receive the same answer. A summary helps us distinguish some spaces; it does not remember everything.</p>
 </section>
-<section id="stop-and-predict" class="level2" data-number="2.6">
-<h2 data-number="2.6" class="anchored" data-anchor-id="stop-and-predict"><span class="header-section-number">2.6</span> Stop and predict</h2>
+<section id="stop-and-predict" class="level2" data-number="2.8">
+<h2 data-number="2.8" class="anchored" data-anchor-id="stop-and-predict"><span class="header-section-number">2.8</span> Stop and predict</h2>
 <ol type="1">
 <li>Is <span class="math inline">\([0,1)\)</span> open in the usual topology of <span class="math inline">\(\mathbb R\)</span>? Is it open as a subset of the space <span class="math inline">\([0,1]\)</span>?</li>
 </ol>

@@ -24,9 +24,15 @@ Point clouds appear everywhere:
 - 3D scans in $\mathbb{R}^3$;
 - images viewed as points in $\mathbb{R}^{784}$;
 - sensor measurements in $\mathbb{R}^d$;
-- word embeddings in $\mathbb{R}^{300}$ or higher.
+- numerical vector representations of words in $\mathbb{R}^{300}$ or higher.
 
 Throughout this book, the conceptual convention is still the same as before: one point per column, one coordinate per row. In the local JuliaTDA stack, point clouds are represented by `EuclideanSpace` objects from `MetricSpaces.jl`. If your data already comes as a `d \times n` matrix, `EuclideanSpace(M)` converts it. When you want a matrix back for plotting or inspection, use `as_matrix(X)`.
+
+For example,
+
+$$M=\begin{pmatrix}0&1&1\\0&0&1\end{pmatrix}$$
+
+contains three observations $(0,0),(1,0),(1,1)$ with two coordinates each. Transposing it would instead describe two observations with three coordinates each. Matrix shape is part of the data's meaning, not merely an API preference. A *feature* is one measured or derived coordinate used to represent an observation.
 
 ## Generating point clouds
 
@@ -42,7 +48,12 @@ Random.seed!(2026)
 
 ### Circles and spheres
 
+The argument `dim` is the **ambient coordinate dimension**: `sphere(..., dim = 2)` samples a circle in the plane, while `dim = 3` samples a sphere surface in space. Their *intrinsic dimensions*, the numbers of coordinates needed locally along the shapes, are one and two, respectively. Neither generator samples a filled disk or a solid ball.
+
 ```{julia}
+#| label: fig-sampled-circle-sphere
+#| fig-cap: "Samples from a circle in two coordinates and a sphere surface in three. The axes are ambient coordinates: their number does not equal intrinsic dimension. The finite observations acquire loops or surfaces only after a construction such as a simplicial complex."
+#| fig-alt: "Samples from a circle in two coordinates and a sphere surface in three. The axes are ambient coordinates: their number does not equal intrinsic dimension. The finite observations acquire loops or surfaces only after a construction such as a simplicial complex."
 circle = sphere(200, dim = 2)
 sphere3d = sphere(500, dim = 3)
 
@@ -61,6 +72,9 @@ fig
 ### Torus
 
 ```{julia}
+#| label: fig-sampled-torus
+#| fig-cap: "A thousand sampled observations on a torus surface, shown in three ambient coordinates. The view suggests two directions around the surface, but its apparent openings are not a calculation of homology."
+#| fig-alt: "A thousand sampled observations on a torus surface, shown in three ambient coordinates. The view suggests two directions around the surface, but its apparent openings are not a calculation of homology."
 torus_cloud = torus(1000)
 torus_mat = as_matrix(torus_cloud)
 
@@ -75,6 +89,9 @@ fig
 The `clustering datasets/` folder contains synthetic FCPS benchmark datasets designed to challenge clustering algorithms [@data5010013]. They have known labels, which let us examine errors instead of merely admiring a scatter plot. The [Mapper chapter](mapper.qmd) uses real iris measurements.
 
 ```{julia}
+#| label: fig-hepta-cloud
+#| fig-cap: "The three-dimensional Hepta benchmark, colored by its supplied group labels. Colors are annotations for later comparisons, not distances or results of a clustering algorithm."
+#| fig-alt: "The three-dimensional Hepta benchmark, colored by its supplied group labels. Colors are annotations for later comparisons, not distances or results of a clustering algorithm."
 using DelimitedFiles
 
 hepta_raw = readdlm("clustering datasets/Hepta.csv", ',', Any)
@@ -89,6 +106,9 @@ fig
 ```
 
 ```{julia}
+#| label: fig-target-cloud
+#| fig-cap: "The two-dimensional Target benchmark with its supplied labels. Inspect the small outlying groups as well as the large ring and center; a method that finds only two groups does not recover all benchmark classes."
+#| fig-alt: "The two-dimensional Target benchmark with its supplied labels. Inspect the small outlying groups as well as the large ring and center; a method that finds only two groups does not recover all benchmark classes."
 target_raw = readdlm("clustering datasets/Target.csv", ',', Any)
 target = EuclideanSpace(permutedims(Float64.(target_raw[2:end, 2:end])))
 target_labels = Int.(target_raw[2:end, 1])
@@ -105,7 +125,7 @@ fig
 The choice of distance function profoundly affects any analysis. The same finite set of points can look very different depending on which notion of distance we put on it.
 
 ::: {#def-metric}
-A *metric* on a set $X$ is a function $d : X \times X \to \mathbb{R}$ satisfying:
+A reminder of [metric spaces](topology.qmd#sec-metric-spaces): a *metric* on a set $X$ is a function $d : X \times X \to \mathbb{R}$ satisfying:
 
 1. $d(x, y) \geq 0$ and $d(x, y) = 0 \iff x = y$;
 2. $d(x, y) = d(y, x)$;
@@ -142,6 +162,8 @@ D
 
 The matrix $D$ stores all pairwise distances $D_{ij} = d(x_i, x_j)$. Up to isometry, this matrix contains all the geometric information about the point cloud.
 
+An *isometry* is a bijection preserving every pairwise distance. For our three-column matrix above, the distance matrix is $\left(\begin{smallmatrix}0&1&\sqrt2\\1&0&1\\\sqrt2&1&0\end{smallmatrix}\right)$. Row and column $j$ now refer to the same observation, unlike the coordinate matrix where rows and columns have different jobs. A metric distance matrix is square, symmetric, zero on the diagonal, and must also satisfy the triangle inequality.
+
 ## Preprocessing is part of the geometry {#sec-preprocessing}
 
 A height in metres and a weight in kilograms have different units. Adding their squared differences without a scale convention makes kilograms dominate; expressing height in centimetres changes the answer. The computer is not being capricious. We asked it a different geometric question.
@@ -153,6 +175,8 @@ z_{ij}=\frac{x_{ij}-\mu_i}{s_i}.
 $$
 
 Here we fit the means and standard deviations on a reference sample. For prediction, this must be the **training sample**, and the same parameters must transform validation and test observations. Independently standardizing each group would make their distances incomparable.
+
+Here $x_{ij}$ is coordinate $i$ of observation $j$, $\mu_i$ is its reference mean, and $s_i$ its reference standard deviation. *Training* data fit a transformation or model; *validation* data help choose settings; a *test* set is held aside for the final evaluation. Information from the test set must not determine a fitted mean, feature grid, or chosen parameter. The [digits chapter](digits.qmd) follows one example through all three stages.
 
 ```{julia}
 function fit_standardization(M)
@@ -181,11 +205,12 @@ Before building a distance matrix, inspect missing values and nonfinite numbers.
 
 ## Sampling, outliers, and computational cost
 
-A dense cloud may contain more observations than we can afford to process. Random subsampling approximates the sampling distribution; farthest-point sampling emphasizes geometric coverage. Neither preserves every small feature automatically.
+A dense cloud may contain more observations than we can afford to process. Random subsampling represents the observed frequencies in expectation; farthest-point sampling emphasizes geometric coverage. A farthest-point scheme starts with a landmark and repeatedly selects the observation farthest from its nearest existing landmark. Neither preserves every small feature automatically.
 
 ```{julia}
 #| label: fig-sampling-comparison
-#| fig-cap: "Forty observations selected from the same 400-point circle. Random sampling preserves sampling weights in expectation; farthest-point sampling spreads representatives over the geometric support."
+#| fig-cap: "Forty red observations selected from the same 400-point gray circle. Random sampling preserves sampling weights in expectation; farthest-point sampling spreads representatives over the geometric support. Compare the gaps between selected points, not their displayed count, which is the same in both panels."
+#| fig-alt: "Forty red observations selected from the same 400-point gray circle. Random sampling preserves sampling weights in expectation; farthest-point sampling spreads representatives over the geometric support. Compare the gaps between selected points, not their displayed count, which is the same in both panels."
 X_dense = sphere(400, dim = 2)
 ids_random = randperm(MersenneTwister(4), length(X_dense))[1:40]
 ids_cover = farthest_points_sample_ids(X_dense, 40)
@@ -205,11 +230,16 @@ A rare population can disappear from a small random sample. Farthest-point sampl
 
 The full distance matrix requires $n^2$ entries: 10,000 observations give 100 million Float64 values, about 800 MB before overhead. Rips computations may require many simplices in addition to that matrix. Use a smaller demonstration first, select the filtration appropriate for the input, and measure elapsed time rather than assuming that compiled code makes the combinatorics disappear.
 
-## Density estimation
+## Density estimation {#sec-density-estimation}
 
 Given a point cloud, a natural question is: where are the points concentrated? Density estimation assigns a "height" to each point and turns the cloud into a discrete landscape. `MetricSpaces.jl` provides a kernel density estimator for exactly that.
 
+A *kernel* here is a function assigning a large contribution to nearby observations and a smaller contribution to distant ones. Its *bandwidth* $h>0$ sets what counts as near: we evaluate the kernel at distance divided by $h$. A density *mode* is a local maximum of the resulting landscape. We are estimating local concentration, not yet choosing clusters.
+
 ```{julia}
+#| label: fig-density-cloud
+#| fig-cap: "The same observations before and after coloring by Gaussian kernel density score at bandwidth 0.5. The sequential colors represent the score, not cluster membership. The compact group can be locally denser despite containing fewer points; density and population size are different quantities."
+#| fig-alt: "The same observations before and after coloring by Gaussian kernel density score at bandwidth 0.5. The sequential colors represent the score, not cluster membership. The compact group can be locally denser despite containing fewer points; density and population size are different quantities."
 using Random
 
 rng = MersenneTwister(42)
@@ -238,6 +268,8 @@ $$
 $$
 
 For the default Gaussian kernel, $K(t)=\exp(-t^2/2)$. This metric-space score omits the Euclidean $h^{-p}$ normalization constant; it measures relative local concentration, rather than a normalized probability density across different bandwidths. Changing $h$ therefore changes both smoothness and the numerical scale relevant to a ToMATo threshold. Larger $h$ produces smoother densities; smaller $h$ reveals finer local structure. Density estimation is one of the basic ingredients behind the ToMATo clustering algorithm that we will study later.
+
+For a hand calculation, take three observations at locations $0,0,2$ and $h=1$. The score at zero is $(1+1+e^{-2})/3\approx0.712$; at two it is $(e^{-2}+e^{-2}+1)/3\approx0.424$. The repeated zero counts twice because it is two observations. Replacing the sample by its two distinct locations would change both scores. This is why removing duplicates is consequential for density even when it leaves the geometric support unchanged.
 
 ## Nearest neighbors and local neighborhoods
 

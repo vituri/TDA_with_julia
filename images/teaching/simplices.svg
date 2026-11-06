@@ -1,0 +1,167 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:ns2="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:xlink="http://www.w3.org/1999/xlink" width="571.46855pt" height="476.525813pt" viewBox="0 0 571.46855 476.525813" version="1.1" role="img" aria-labelledby="simplices-title simplices-desc">
+ <title id="simplices-title">Vertices, edges, and a filled triangle</title><desc id="simplices-desc">Four abstract complexes on a,b,c: points; a path; an unfilled triangular loop; a filled triangle. These are illustrative choices, not successive Rips levels of an equilateral triangle.</desc><title>Vertices, edges, and a filled triangle</title>
+ <metadata>
+  <rdf:RDF>
+   <ns2:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+    <dc:title>Vertices, edges, and a filled triangle</dc:title>
+    <dc:description>Four abstract complexes on a,b,c: points; a path; an unfilled triangular loop; a filled triangle. These are illustrative choices, not successive Rips levels of an equilateral triangle.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <ns2:Agent>
+      <dc:title>Matplotlib v3.6.3, https://matplotlib.org/</dc:title>
+     </ns2:Agent>
+    </dc:creator>
+   </ns2:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 476.525813  L 571.46855 476.525813  L 571.46855 0  L 0 0  z " style="fill: #ffffff" />
+  </g>
+  <g id="axes_1">
+   <g id="PathCollection_1">
+    <defs>
+     <path id="mee5969da03" d="M 0 4.031129  C 1.069068 4.031129 2.094493 3.606384 2.850439 2.850439  C 3.606384 2.094493 4.031129 1.069068 4.031129 0  C 4.031129 -1.069068 3.606384 -2.094493 2.850439 -2.850439  C 2.094493 -3.606384 1.069068 -4.031129 0 -4.031129  C -1.069068 -4.031129 -2.094493 -3.606384 -2.850439 -2.850439  C -3.606384 -2.094493 -4.031129 -1.069068 -4.031129 0  C -4.031129 1.069068 -3.606384 2.094493 -2.850439 2.850439  C -2.094493 3.606384 -1.069068 4.031129 0 4.031129  z " style="stroke: #193247" />
+    </defs>
+    <g clip-path="url(#p4d22f25687)">
+     <use xlink:href="#mee5969da03" x="51.35871" y="165.064316" style="fill: #193247; stroke: #193247" />
+     <use xlink:href="#mee5969da03" x="151.379415" y="165.064316" style="fill: #193247; stroke: #193247" />
+     <use xlink:href="#mee5969da03" x="101.369062" y="79.046509" style="fill: #193247; stroke: #193247" />
+    </g>
+   </g>
+   <g id="text_1">
+    <text style="fill: #193247; font: 14px 'DejaVu Sans'; text-anchor: middle" x="51.35871" y="184.703992" transform="rotate(-0 51.35871 184.703992)">a</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #193247; font: 14px 'DejaVu Sans'; text-anchor: middle" x="151.379415" y="184.703992" transform="rotate(-0 151.379415 184.703992)">b</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #193247; font: 14px 'DejaVu Sans'; text-anchor: middle" x="101.369062" y="68.13329" transform="rotate(-0 101.369062 68.13329)">c</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #193247; font: 12px 'DejaVu Sans'; text-anchor: middle" x="101.369062" y="200.382192" transform="rotate(-0 101.369062 200.382192)">No edges: three components</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #193247; font: 700 14px 'DejaVu Sans'; text-anchor: start" x="26.353533" y="25.037813" transform="rotate(-0 26.353533 25.037813)">1  Three vertices</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="line2d_1">
+    <path d="M 419.190289 165.064316  L 519.210994 165.064316  " clip-path="url(#pdbf4afa258)" style="fill: none; stroke: #2563a6; stroke-width: 3; stroke-linecap: square" />
+   </g>
+   <g id="line2d_2">
+    <path d="M 519.210994 165.064316  L 469.200641 79.046509  " clip-path="url(#pdbf4afa258)" style="fill: none; stroke: #2563a6; stroke-width: 3; stroke-linecap: square" />
+   </g>
+   <g id="PathCollection_2">
+    <g clip-path="url(#pdbf4afa258)">
+     <use xlink:href="#mee5969da03" x="419.190289" y="165.064316" style="fill: #193247; stroke: #193247" />
+     <use xlink:href="#mee5969da03" x="519.210994" y="165.064316" style="fill: #193247; stroke: #193247" />
+     <use xlink:href="#mee5969da03" x="469.200641" y="79.046509" style="fill: #193247; stroke: #193247" />
+    </g>
+   </g>
+   <g id="text_6">
+    <text style="fill: #193247; font: 14px 'DejaVu Sans'; text-anchor: middle" x="419.190289" y="184.703992" transform="rotate(-0 419.190289 184.703992)">a</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #193247; font: 14px 'DejaVu Sans'; text-anchor: middle" x="519.210994" y="184.703992" transform="rotate(-0 519.210994 184.703992)">b</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #193247; font: 14px 'DejaVu Sans'; text-anchor: middle" x="469.200641" y="68.13329" transform="rotate(-0 469.200641 68.13329)">c</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #193247; font: 12px 'DejaVu Sans'; text-anchor: middle" x="469.200641" y="200.382192" transform="rotate(-0 469.200641 200.382192)">One connected path</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #193247; font: 700 14px 'DejaVu Sans'; text-anchor: start" x="394.185112" y="25.037813" transform="rotate(-0 394.185112 25.037813)">2  Two edges</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="line2d_3">
+    <path d="M 51.35871 420.117116  L 151.379415 420.117116  " clip-path="url(#pdb9e8976f3)" style="fill: none; stroke: #2563a6; stroke-width: 3; stroke-linecap: square" />
+   </g>
+   <g id="line2d_4">
+    <path d="M 151.379415 420.117116  L 101.369062 334.099309  " clip-path="url(#pdb9e8976f3)" style="fill: none; stroke: #2563a6; stroke-width: 3; stroke-linecap: square" />
+   </g>
+   <g id="line2d_5">
+    <path d="M 101.369062 334.099309  L 51.35871 420.117116  " clip-path="url(#pdb9e8976f3)" style="fill: none; stroke: #2563a6; stroke-width: 3; stroke-linecap: square" />
+   </g>
+   <g id="PathCollection_3">
+    <g clip-path="url(#pdb9e8976f3)">
+     <use xlink:href="#mee5969da03" x="51.35871" y="420.117116" style="fill: #193247; stroke: #193247" />
+     <use xlink:href="#mee5969da03" x="151.379415" y="420.117116" style="fill: #193247; stroke: #193247" />
+     <use xlink:href="#mee5969da03" x="101.369062" y="334.099309" style="fill: #193247; stroke: #193247" />
+    </g>
+   </g>
+   <g id="text_11">
+    <text style="fill: #193247; font: 14px 'DejaVu Sans'; text-anchor: middle" x="51.35871" y="439.756792" transform="rotate(-0 51.35871 439.756792)">a</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #193247; font: 14px 'DejaVu Sans'; text-anchor: middle" x="151.379415" y="439.756792" transform="rotate(-0 151.379415 439.756792)">b</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #193247; font: 14px 'DejaVu Sans'; text-anchor: middle" x="101.369062" y="323.18609" transform="rotate(-0 101.369062 323.18609)">c</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #193247; font: 12px 'DejaVu Sans'; text-anchor: middle" x="101.369062" y="455.434992" transform="rotate(-0 101.369062 455.434992)">A loop; the interior is absent</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #193247; font: 700 14px 'DejaVu Sans'; text-anchor: start" x="26.353533" y="280.090613" transform="rotate(-0 26.353533 280.090613)">3  Three edges</text>
+   </g>
+  </g>
+  <g id="axes_4">
+   <g id="patch_2">
+    <path d="M 419.190289 420.117116  L 519.210994 420.117116  L 469.200641 334.099309  z " clip-path="url(#p45fd408e2a)" style="fill: #167d8d; opacity: 0.18" />
+   </g>
+   <g id="line2d_6">
+    <path d="M 419.190289 420.117116  L 519.210994 420.117116  " clip-path="url(#p45fd408e2a)" style="fill: none; stroke: #2563a6; stroke-width: 3; stroke-linecap: square" />
+   </g>
+   <g id="line2d_7">
+    <path d="M 519.210994 420.117116  L 469.200641 334.099309  " clip-path="url(#p45fd408e2a)" style="fill: none; stroke: #2563a6; stroke-width: 3; stroke-linecap: square" />
+   </g>
+   <g id="line2d_8">
+    <path d="M 469.200641 334.099309  L 419.190289 420.117116  " clip-path="url(#p45fd408e2a)" style="fill: none; stroke: #2563a6; stroke-width: 3; stroke-linecap: square" />
+   </g>
+   <g id="PathCollection_4">
+    <g clip-path="url(#p45fd408e2a)">
+     <use xlink:href="#mee5969da03" x="419.190289" y="420.117116" style="fill: #193247; stroke: #193247" />
+     <use xlink:href="#mee5969da03" x="519.210994" y="420.117116" style="fill: #193247; stroke: #193247" />
+     <use xlink:href="#mee5969da03" x="469.200641" y="334.099309" style="fill: #193247; stroke: #193247" />
+    </g>
+   </g>
+   <g id="text_16">
+    <text style="fill: #193247; font: 14px 'DejaVu Sans'; text-anchor: middle" x="419.190289" y="439.756792" transform="rotate(-0 419.190289 439.756792)">a</text>
+   </g>
+   <g id="text_17">
+    <text style="fill: #193247; font: 14px 'DejaVu Sans'; text-anchor: middle" x="519.210994" y="439.756792" transform="rotate(-0 519.210994 439.756792)">b</text>
+   </g>
+   <g id="text_18">
+    <text style="fill: #193247; font: 14px 'DejaVu Sans'; text-anchor: middle" x="469.200641" y="323.18609" transform="rotate(-0 469.200641 323.18609)">c</text>
+   </g>
+   <g id="text_19">
+    <text style="fill: #193247; font: 12px 'DejaVu Sans'; text-anchor: middle" x="469.200641" y="455.434992" transform="rotate(-0 469.200641 455.434992)">The loop now has a filling</text>
+   </g>
+   <g id="text_20">
+    <text style="fill: #193247; font: 700 14px 'DejaVu Sans'; text-anchor: start" x="394.185112" y="280.090613" transform="rotate(-0 394.185112 280.090613)">4  Add the 2-simplex</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p4d22f25687">
+   <rect x="26.353533" y="37.037813" width="150.031059" height="170.0352" />
+  </clipPath>
+  <clipPath id="pdbf4afa258">
+   <rect x="394.185112" y="37.037813" width="150.031059" height="170.0352" />
+  </clipPath>
+  <clipPath id="pdb9e8976f3">
+   <rect x="26.353533" y="292.090613" width="150.031059" height="170.0352" />
+  </clipPath>
+  <clipPath id="p45fd408e2a">
+   <rect x="394.185112" y="292.090613" width="150.031059" height="170.0352" />
+  </clipPath>
+ </defs>
+</svg>

@@ -404,6 +404,30 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Cohen-Steiner et al.&nbsp;(2007): persistence stability</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/fasy2014.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Fasy et al.&nbsp;(2014): confidence sets for persistence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/nicolau2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Nicolau et al.&nbsp;(2011): Mapper relative to a healthy state</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/circular-coordinates2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">de Silva, Morozov, and Vejdemo-Johansson (2011): persistent cohomology and circular coordinates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/reininghaus2015.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Reininghaus et al.&nbsp;(2015): Persistence Scale-Space Kernels</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -418,7 +442,13 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Term finder</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -478,14 +508,31 @@ window.Quarto = {
 <p>We will first inspect a noisy sinusoid, compare it with white noise, and then see why two frequencies require more care than two peaks in a spectrum.</p>
 <section id="from-measurements-to-point-clouds" class="level2" data-number="16.1">
 <h2 data-number="16.1" class="anchored" data-anchor-id="from-measurements-to-point-clouds"><span class="header-section-number">16.1</span> From measurements to point clouds</h2>
-<p>With embedding dimension <span class="math inline">\(d\)</span> and an integer delay <span class="math inline">\(\tau\)</span> measured in samples, form</p>
+<p>Using <span class="math inline">\(d\)</span> coordinates and an integer delay <span class="math inline">\(\tau\)</span> measured in samples, form</p>
 <p><span class="math display">\[
 y_i=(x_i,x_{i+\tau},\ldots,x_{i+(d-1)\tau}).
 \]</span></p>
 <p>The physical delay is <span class="math inline">\(\tau\Delta t\)</span> and the total window duration is <span class="math inline">\((d-1)\tau\Delta t\)</span>. These are different quantities. There are <span class="math inline">\(N-(d-1)\tau\)</span> windows when the original series has <span class="math inline">\(N\)</span> samples.</p>
+<p>For a literal window calculation, take six measurements <code>(10,20,30,40,50,60)</code>, <span class="math inline">\(d=3\)</span>, and <span class="math inline">\(\tau=2\)</span>. The two windows are <span class="math inline">\((10,30,50)\)</span> and <span class="math inline">\((20,40,60)\)</span>, giving the <span class="math inline">\(3\times2\)</span> point-cloud matrix</p>
+<p><span class="math display">\[\begin{pmatrix}10&amp;20\\30&amp;40\\50&amp;60\end{pmatrix}.\]</span></p>
+<p>At sampling interval <span class="math inline">\(\Delta t=0.1\)</span> seconds, the physical lag is 0.2 seconds and the window spans 0.4 seconds. In general, neighboring windows can share original measurements and need not be independent. In this two-window example the selected indices are disjoint; other window dimensions and delays can give shared indices.</p>
+<p><a href="#fig-delay-windows" class="quarto-xref">Figure&nbsp;<span>16.1</span></a> separates the time axis from the coordinates of the new points. Read across a selected window to form one column of the matrix; the window’s starting time is not itself a coordinate in this construction.</p>
+<div class="teaching-diagram">
+<div id="fig-delay-windows" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Measurements 10 through 60 at indices 1 through 6, with alternating indices selected for two dimension-three, delay-two windows. Arrows map the selections to points (10,30,50) and (20,40,60).">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-delay-windows-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/teaching/delay-windows.svg" class="img-fluid figure-img" alt="Measurements 10 through 60 at indices 1 through 6, with alternating indices selected for two dimension-three, delay-two windows. Arrows map the selections to points (10,30,50) and (20,40,60).">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-delay-windows-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.1: From a sequence to two points in three-dimensional space. Blue circles select indices 1,3,5; orange squares select 2,4,6. Each selected triple becomes one point, giving the two columns of the matrix above. The connecting lines only guide the eye between measurements.
+</figcaption>
+</figure>
+</div>
+</div>
+<p>An <em>embedding</em> represents a space injectively and preserves its topology, including continuity of the inverse on its image. A smooth <span class="math inline">\(m\)</span>-dimensional <em>manifold</em> is a space that locally has <span class="math inline">\(m\)</span> smooth coordinates: a circle has <span class="math inline">\(m=1\)</span>, although it sits in a two-coordinate plane. A dynamical system evolves a state according to a rule; a scalar observation can reveal only part of that state. The following theorem explains when smooth delay coordinates can recover it.</p>
 <p>Takens’ theorem concerns a smooth observation of smooth, invertible dynamics on a compact <span class="math inline">\(m\)</span>-dimensional manifold. For a generic pair of dynamics and observation function, <span class="math inline">\(2m+1\)</span> delay coordinates give an embedding <span class="citation" data-cites="takens1981">(<a href="references.html#ref-takens1981" role="doc-biblioref">Takens 1981</a>)</span>. “Generic” is a mathematical assumption; it excludes observations or sampling choices that hide the state. The original theorem does not guarantee reconstruction from an arbitrary finite, noisy series, nor does it identify a general attractor’s dimension with a smooth manifold dimension.</p>
 <p>For intuition, a constant observation cannot recover any dynamics, however many delay coordinates we add. A sinusoid sampled only once per period is another failure: all observations have the same phase.</p>
-<div id="ff1edd8f" class="cell" data-execution_count="2">
+<div id="bda6861a" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">TDARipserer</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">TDAPersistenceDiagrams</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CairoMakie</span></span>
@@ -525,8 +572,22 @@ y_i=(x_i,x_{i+\tau},\ldots,x_{i+(d-1)\tau}).
 </section>
 <section id="a-sinusoid-circle-ellipse-or-line" class="level2" data-number="16.2">
 <h2 data-number="16.2" class="anchored" data-anchor-id="a-sinusoid-circle-ellipse-or-line"><span class="header-section-number">16.2</span> A sinusoid: circle, ellipse, or line?</h2>
+<p>A signal is <em>periodic</em> if <span class="math inline">\(x(t+P)=x(t)\)</span> for all <span class="math inline">\(t\)</span> and some <span class="math inline">\(P&gt;0\)</span>. The quantity <span class="math inline">\(P\)</span> is a period. A sinusoid is a sine or cosine oscillation at one frequency.</p>
 <p>For the noiseless signal <span class="math inline">\(\sin t\)</span>, a two-coordinate window is <span class="math inline">\((\sin t,\sin(t+\ell))\)</span>. At physical lag <span class="math inline">\(\ell=\pi/2\)</span> it traces a circle. At most other nondegenerate lags it traces an ellipse. At lag 0 or <span class="math inline">\(\pi\)</span> it collapses to a line segment. A periodic signal therefore needs a suitable observation and lag even in this easiest example <span class="citation" data-cites="slidingwindows2015">(<a href="references.html#ref-slidingwindows2015" role="doc-biblioref">Perea and Harer 2015</a>)</span>.</p>
-<div id="9b898082" class="cell" data-execution_count="3">
+<p>In <a href="#fig-delay-circle" class="quarto-xref">Figure&nbsp;<span>16.2</span></a>, window A becomes <span class="math inline">\((0,1)\)</span> and window B becomes <span class="math inline">\((1/\sqrt2,1/\sqrt2)\)</span>. Each arrow maps a <strong>pair of measurements</strong> to one point. Sliding the window continuously supplies the rest of the circle. The later computation adds noise, samples finitely many windows, and standardizes the signal.</p>
+<div class="teaching-diagram">
+<div id="fig-delay-circle" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two highlighted pairs on a sine wave map to the points A=(0,1) and B=(1/√2,1/√2) on the unit circle of delay coordinates.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-delay-circle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/teaching/delay-circle.svg" class="img-fluid figure-img" alt="Two highlighted pairs on a sine wave map to the points A=(0,1) and B=(1/√2,1/√2) on the unit circle of delay coordinates.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-delay-circle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.2: Why a quarter-period window gives a circle. Dotted segments mark two measurement pairs separated by π/2 on the noiseless sine signal. The matching colors and labels locate those pairs in the point cloud with coordinates (sin t, cos t). The circle is the locus of window pairs, not a drawing of the original signal against time.
+</figcaption>
+</figure>
+</div>
+</div>
+<div id="cell-fig-signal-sinusoid" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="fl">600</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> <span class="fu">range</span>(<span class="fl">0</span>, <span class="fl">12</span>π; length <span class="op">=</span> N)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>signal <span class="op">=</span> <span class="fu">sin</span>.(t) <span class="op">.+</span> <span class="fl">0.08</span> <span class="op">.*</span> <span class="fu">randn</span>(<span class="fu">MersenneTwister</span>(<span class="fl">42</span>), N)</span>
@@ -550,14 +611,19 @@ y_i=(x_i,x_{i+\tau},\ldots,x_{i+(d-1)\tau}).
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="3">
-<div>
-<figure class="figure">
-<p><img src="timeseries_files/figure-html/cell-3-output-3.svg" class="img-fluid figure-img"></p>
+<div id="fig-signal-sinusoid" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Six periods of a seeded noisy sinusoid. The horizontal axis is measurement time and the vertical axis is the scalar observation. This is the original series; the next figure uses two delayed measurements as spatial coordinates.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-signal-sinusoid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="timeseries_files/figure-html/fig-signal-sinusoid-output-3.svg" class="img-fluid figure-img" alt="Six periods of a seeded noisy sinusoid. The horizontal axis is measurement time and the vertical axis is the scalar observation. This is the original series; the next figure uses two delayed measurements as spatial coordinates.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-signal-sinusoid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.3: Six periods of a seeded noisy sinusoid. The horizontal axis is measurement time and the vertical axis is the scalar observation. This is the original series; the next figure uses two delayed measurements as spatial coordinates.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<div id="11128260" class="cell" data-execution_count="4">
+<div id="cell-fig-signal-delay-cloud" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>cloud <span class="op">=</span> <span class="fu">window_points</span>(signal, <span class="fl">2</span>, τ)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> <span class="fu">Figure</span>()</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> <span class="fu">Axis</span>(fig[<span class="fl">1</span>, <span class="fl">1</span>], title <span class="op">=</span> <span class="st">"Delay windows near a quarter-period lag"</span>,</span>
@@ -573,14 +639,19 @@ y_i=(x_i,x_{i+\tau},\ldots,x_{i+(d-1)\tau}).
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="4">
-<div>
-<figure class="figure">
-<p><img src="timeseries_files/figure-html/cell-4-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-signal-delay-cloud" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Windows from the sinusoid at approximately a quarter-period lag. Each dot is a pair of standardized measurements divided by √2. The axes are delay coordinates, not time; neighboring windows can be dependent.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-signal-delay-cloud-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="timeseries_files/figure-html/fig-signal-delay-cloud-output-2.svg" class="img-fluid figure-img" alt="Windows from the sinusoid at approximately a quarter-period lag. Each dot is a pair of standardized measurements divided by √2. The axes are delay coordinates, not time; neighboring windows can be dependent.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-signal-delay-cloud-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.4: Windows from the sinusoid at approximately a quarter-period lag. Each dot is a pair of standardized measurements divided by √2. The axes are delay coordinates, not time; neighboring windows can be dependent.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<div id="eda08781" class="cell" data-execution_count="5">
+<div id="cell-fig-signal-barcode" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>ph_threshold <span class="op">=</span> <span class="fl">2.5</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> <span class="fu">ripserer</span>(<span class="fu">Rips</span>(<span class="fu">to_tuples</span>(cloud); threshold <span class="op">=</span> ph_threshold), dim_max <span class="op">=</span> <span class="fl">1</span>)</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">barcode_plot</span>(result)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -593,9 +664,14 @@ y_i=(x_i,x_{i+\tau},\ldots,x_{i+(d-1)\tau}).
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="5">
-<div>
-<figure class="figure">
-<p><img src="timeseries_files/figure-html/cell-5-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-signal-barcode" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Rips barcodes for the sinusoid's delay-window cloud, through scale 2.5. The longer H₁ interval summarizes a loop over a range of edge lengths. It describes this sampled representation; statistical evidence for periodicity needs a suitable comparison model.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-signal-barcode-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="timeseries_files/figure-html/fig-signal-barcode-output-2.svg" class="img-fluid figure-img" alt="Rips barcodes for the sinusoid's delay-window cloud, through scale 2.5. The longer H₁ interval summarizes a loop over a range of edge lengths. It describes this sampled representation; statistical evidence for periodicity needs a suitable comparison model.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-signal-barcode-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.5: Rips barcodes for the sinusoid’s delay-window cloud, through scale 2.5. The longer H₁ interval summarizes a loop over a range of edge lengths. It describes this sampled representation; statistical evidence for periodicity needs a suitable comparison model.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -604,8 +680,9 @@ y_i=(x_i,x_{i+\tau},\ldots,x_{i+(d-1)\tau}).
 </section>
 <section id="the-same-pipeline-on-white-noise" class="level2" data-number="16.3">
 <h2 data-number="16.3" class="anchored" data-anchor-id="the-same-pipeline-on-white-noise"><span class="header-section-number">16.3</span> The same pipeline on white noise</h2>
+<p>Here <em>Gaussian white noise</em> means independent standard normal measurements, each with mean zero and variance one. A normal distribution is the familiar bell-shaped distribution. Independence is a property of the generated measurements; the overlapping windows formed from them can still be dependent.</p>
 <p>We keep the window dimension, delay, point count, normalization rule, and filtration horizon fixed. Changing all of them at once would make the comparison hard to interpret.</p>
-<div id="49581d4a" class="cell" data-execution_count="6">
+<div id="cell-fig-noise-delay-cloud" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>noise <span class="op">=</span> <span class="fu">randn</span>(<span class="fu">MersenneTwister</span>(<span class="fl">123</span>), N)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>cloud_noise <span class="op">=</span> <span class="fu">window_points</span>(noise, <span class="fl">2</span>, τ)</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>result_noise <span class="op">=</span> <span class="fu">ripserer</span>(<span class="fu">Rips</span>(<span class="fu">to_tuples</span>(cloud_noise); threshold <span class="op">=</span> ph_threshold), dim_max <span class="op">=</span> <span class="fl">1</span>)</span>
@@ -623,20 +700,22 @@ y_i=(x_i,x_{i+\tau},\ldots,x_{i+(d-1)\tau}).
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="6">
-<div>
-<figure class="figure">
-<p><img src="timeseries_files/figure-html/cell-6-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-noise-delay-cloud" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Delay windows from a Gaussian white-noise series using the same length, lag, standardization, and two-coordinate construction. Both plotted axes are standardized delay coordinates divided by √2. Concentration near the origin reflects the Gaussian distribution.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-noise-delay-cloud-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="timeseries_files/figure-html/fig-noise-delay-cloud-output-2.svg" class="img-fluid figure-img" alt="Delay windows from a Gaussian white-noise series using the same length, lag, standardization, and two-coordinate construction. Both plotted axes are standardized delay coordinates divided by √2. Concentration near the origin reflects the Gaussian distribution.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-noise-delay-cloud-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.6: Delay windows from a Gaussian white-noise series using the same length, lag, standardization, and two-coordinate construction. Both plotted axes are standardized delay coordinates divided by √2. Concentration near the origin reflects the Gaussian distribution.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<div id="fc41d885" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">barcode_plot</span>(result_noise)</span>
+<div id="cell-fig-noise-delay-barcode" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">display</span>(<span class="fu">barcode_plot</span>(result_noise))</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Longest finite H₁ persistence, sinusoid: "</span>, <span class="fu">round</span>(<span class="fu">longest_finite</span>(result[<span class="fl">2</span>]); digits <span class="op">=</span> <span class="fl">3</span>))</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Longest finite H₁ persistence, white noise: "</span>, <span class="fu">round</span>(<span class="fu">longest_finite</span>(result_noise[<span class="fl">2</span>]); digits <span class="op">=</span> <span class="fl">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Longest finite H₁ persistence, sinusoid: 1.316</code></pre>
-</div>
 <div class="cell-output cell-output-stderr">
 <div class="ansi-escaped-output">
 <pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Found `resolution` in the theme when creating a `Scene`. The `resolution` keyword for `Scene`s and `Figure`s has been deprecated. Use `Figure(; size = ...` or `Scene(; size = ...)` instead, which better reflects that this is a unitless size and not a pixel resolution. The key could also come from `set_theme!` calls or related theming functions.
@@ -645,8 +724,20 @@ y_i=(x_i,x_{i+\tau},\ldots,x_{i+(d-1)\tau}).
 </pre>
 </div>
 </div>
+<div class="cell-output cell-output-display">
+<div id="fig-noise-delay-barcode" class="quarto-float quarto-figure quarto-figure-center anchored" alt="White-noise window barcodes through the same Rips scale 2.5. Short H₁ intervals can appear in a finite random cloud. Compare the printed longest lifetime with the sinusoid, while remembering that one noise realization is not a null distribution.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-noise-delay-barcode-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="timeseries_files/figure-html/fig-noise-delay-barcode-output-2.svg" class="img-fluid figure-img" alt="White-noise window barcodes through the same Rips scale 2.5. Short H₁ intervals can appear in a finite random cloud. Compare the printed longest lifetime with the sinusoid, while remembering that one noise realization is not a null distribution.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-noise-delay-barcode-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.7: White-noise window barcodes through the same Rips scale 2.5. Short H₁ intervals can appear in a finite random cloud. Compare the printed longest lifetime with the sinusoid, while remembering that one noise realization is not a null distribution.
+</figcaption>
+</figure>
+</div>
+</div>
 <div class="cell-output cell-output-stdout">
-<pre><code>
+<pre><code>Longest finite H₁ persistence, sinusoid: 1.316
 Longest finite H₁ persistence, white noise: 0.204</code></pre>
 </div>
 </div>
@@ -655,6 +746,7 @@ Longest finite H₁ persistence, white noise: 0.204</code></pre>
 </section>
 <section id="two-frequencies-the-arithmetic-matters" class="level2" data-number="16.4">
 <h2 data-number="16.4" class="anchored" data-anchor-id="two-frequencies-the-arithmetic-matters"><span class="header-section-number">16.4</span> Two frequencies: the arithmetic matters</h2>
+<p>Two angular frequencies are <em>rationally independent</em> if no nonzero integer pair <span class="math inline">\((m,n)\)</span> satisfies <span class="math inline">\(m\omega_1+n\omega_2=0\)</span>. A sum of oscillations with such frequencies is <em>quasiperiodic</em>: its phases recur arbitrarily closely without one exact common period. This concerns the ideal mathematical signal; a finite sampled record cannot establish the definition for all times.</p>
 <p>The signal <span class="math inline">\(\sin t+0.7\sin(2.7t)\)</span> is still periodic: <span class="math inline">\(2.7=27/10\)</span>, and <span class="math inline">\(20\pi\)</span> is a common period. Its two spectral peaks are not two rationally independent frequencies.</p>
 <p>Instead, consider</p>
 <p><span class="math display">\[
@@ -662,30 +754,30 @@ x(t)=\sin t+0.7\sin(\sqrt2\,t).
 \]</span></p>
 <p>In the mathematical model, the phases <span class="math inline">\((t\bmod2\pi,\sqrt2\,t\bmod2\pi)\)</span> wind densely around a two-dimensional torus. With suitable delay coordinates, the closure of the window trajectory is an embedded torus <span class="citation" data-cites="quasiperiodic2024">(<a href="references.html#ref-quasiperiodic2024" role="doc-biblioref">Gakhar and Perea 2024</a>)</span>. A finite observation is still only a sampled segment of that trajectory. Floating-point arithmetic approximates the irrational frequency, and a finite series cannot prove irrationality.</p>
 <p>A 2D state suggests trying at least five delay coordinates. For this particular trigonometric model we can also inspect the delay map directly: it is a linear image of <span class="math inline">\((\sin t,\cos t,\sin(\sqrt2t),\cos(\sqrt2t))\)</span>. A rank-four coefficient matrix avoids collapsing those four coordinates.</p>
-<div id="a5ff8e08" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>N2 <span class="op">=</span> <span class="fl">2400</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>t2 <span class="op">=</span> <span class="fu">range</span>(<span class="fl">0</span>, <span class="fl">80</span>π; length <span class="op">=</span> N2)  <span class="co"># 40 cycles of the base frequency</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>Δt2 <span class="op">=</span> <span class="fu">step</span>(t2)</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>d2 <span class="op">=</span> <span class="fl">5</span></span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>τ<span class="fl">2</span> <span class="op">=</span> <span class="fu">round</span>(<span class="dt">Int</span>, (<span class="cn">π</span> <span class="op">/</span> <span class="fl">2</span>) <span class="op">/</span> Δt2)</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>lag2 <span class="op">=</span> τ<span class="fl">2</span> <span class="op">*</span> Δt2</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>coefficient_matrix <span class="op">=</span> [j <span class="op">==</span> <span class="fl">1</span> ? <span class="fu">cos</span>(k <span class="op">*</span> lag2) <span class="op">:</span></span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    j <span class="op">==</span> <span class="fl">2</span> ? <span class="fu">sin</span>(k <span class="op">*</span> lag2) <span class="op">:</span></span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    j <span class="op">==</span> <span class="fl">3</span> ? <span class="fl">0.7</span> <span class="op">*</span> <span class="fu">cos</span>(<span class="fu">sqrt</span>(<span class="fl">2</span>) <span class="op">*</span> k <span class="op">*</span> lag2) <span class="op">:</span></span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>             <span class="fl">0.7</span> <span class="op">*</span> <span class="fu">sin</span>(<span class="fu">sqrt</span>(<span class="fl">2</span>) <span class="op">*</span> k <span class="op">*</span> lag2) for k <span class="kw">in</span> <span class="fl">0</span><span class="op">:</span>(d2 <span class="op">-</span> <span class="fl">1</span>), j <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">4</span>]</span>
-<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Delay-map singular values: "</span>, <span class="fu">round</span>.(<span class="fu">svdvals</span>(coefficient_matrix); digits <span class="op">=</span> <span class="fl">3</span>))</span>
-<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="pp">@assert</span> <span class="fu">rank</span>(coefficient_matrix) <span class="op">==</span> <span class="fl">4</span></span>
-<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>signal2 <span class="op">=</span> <span class="fu">sin</span>.(t2) <span class="op">.+</span> <span class="fl">0.7</span> <span class="op">.*</span> <span class="fu">sin</span>.(<span class="fu">sqrt</span>(<span class="fl">2</span>) <span class="op">.*</span> t2) <span class="op">.+</span></span>
-<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.04</span> <span class="op">.*</span> <span class="fu">randn</span>(<span class="fu">MersenneTwister</span>(<span class="fl">7</span>), N2)</span>
-<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>cloud2 <span class="op">=</span> <span class="fu">window_points</span>(signal2, d2, τ<span class="fl">2</span>; n_points <span class="op">=</span> <span class="fl">200</span>)</span>
-<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> <span class="fu">Figure</span>(size <span class="op">=</span> (<span class="fl">850</span>, <span class="fl">350</span>))</span>
-<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>ax1 <span class="op">=</span> <span class="fu">Axis</span>(fig[<span class="fl">1</span>, <span class="fl">1</span>], title <span class="op">=</span> <span class="st">"First part of the two-frequency signal"</span>, xlabel <span class="op">=</span> <span class="st">"Time"</span>)</span>
-<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a><span class="fu">lines!</span>(ax1, t2[<span class="fl">1</span><span class="op">:</span><span class="fl">400</span>], signal2[<span class="fl">1</span><span class="op">:</span><span class="fl">400</span>])</span>
-<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>ax2 <span class="op">=</span> <span class="fu">Axis3</span>(fig[<span class="fl">1</span>, <span class="fl">2</span>], title <span class="op">=</span> <span class="st">"Three coordinates of a five-dimensional window"</span>)</span>
-<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a><span class="fu">scatter!</span>(ax2, cloud2[<span class="fl">1</span>, <span class="op">:</span>], cloud2[<span class="fl">2</span>, <span class="op">:</span>], cloud2[<span class="fl">3</span>, <span class="op">:</span>], markersize <span class="op">=</span> <span class="fl">3</span>)</span>
-<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-fig-quasiperiodic-delay-cloud" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>N2 <span class="op">=</span> <span class="fl">2400</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>t2 <span class="op">=</span> <span class="fu">range</span>(<span class="fl">0</span>, <span class="fl">80</span>π; length <span class="op">=</span> N2)  <span class="co"># 40 cycles of the base frequency</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>Δt2 <span class="op">=</span> <span class="fu">step</span>(t2)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>d2 <span class="op">=</span> <span class="fl">5</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>τ<span class="fl">2</span> <span class="op">=</span> <span class="fu">round</span>(<span class="dt">Int</span>, (<span class="cn">π</span> <span class="op">/</span> <span class="fl">2</span>) <span class="op">/</span> Δt2)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>lag2 <span class="op">=</span> τ<span class="fl">2</span> <span class="op">*</span> Δt2</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>coefficient_matrix <span class="op">=</span> [j <span class="op">==</span> <span class="fl">1</span> ? <span class="fu">cos</span>(k <span class="op">*</span> lag2) <span class="op">:</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    j <span class="op">==</span> <span class="fl">2</span> ? <span class="fu">sin</span>(k <span class="op">*</span> lag2) <span class="op">:</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    j <span class="op">==</span> <span class="fl">3</span> ? <span class="fl">0.7</span> <span class="op">*</span> <span class="fu">cos</span>(<span class="fu">sqrt</span>(<span class="fl">2</span>) <span class="op">*</span> k <span class="op">*</span> lag2) <span class="op">:</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>             <span class="fl">0.7</span> <span class="op">*</span> <span class="fu">sin</span>(<span class="fu">sqrt</span>(<span class="fl">2</span>) <span class="op">*</span> k <span class="op">*</span> lag2) for k <span class="kw">in</span> <span class="fl">0</span><span class="op">:</span>(d2 <span class="op">-</span> <span class="fl">1</span>), j <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">4</span>]</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Delay-map singular values: "</span>, <span class="fu">round</span>.(<span class="fu">svdvals</span>(coefficient_matrix); digits <span class="op">=</span> <span class="fl">3</span>))</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="pp">@assert</span> <span class="fu">rank</span>(coefficient_matrix) <span class="op">==</span> <span class="fl">4</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>signal2 <span class="op">=</span> <span class="fu">sin</span>.(t2) <span class="op">.+</span> <span class="fl">0.7</span> <span class="op">.*</span> <span class="fu">sin</span>.(<span class="fu">sqrt</span>(<span class="fl">2</span>) <span class="op">.*</span> t2) <span class="op">.+</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.04</span> <span class="op">.*</span> <span class="fu">randn</span>(<span class="fu">MersenneTwister</span>(<span class="fl">7</span>), N2)</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>cloud2 <span class="op">=</span> <span class="fu">window_points</span>(signal2, d2, τ<span class="fl">2</span>; n_points <span class="op">=</span> <span class="fl">200</span>)</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> <span class="fu">Figure</span>(size <span class="op">=</span> (<span class="fl">850</span>, <span class="fl">350</span>))</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>ax1 <span class="op">=</span> <span class="fu">Axis</span>(fig[<span class="fl">1</span>, <span class="fl">1</span>], title <span class="op">=</span> <span class="st">"First part of the two-frequency signal"</span>, xlabel <span class="op">=</span> <span class="st">"Time"</span>)</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a><span class="fu">lines!</span>(ax1, t2[<span class="fl">1</span><span class="op">:</span><span class="fl">400</span>], signal2[<span class="fl">1</span><span class="op">:</span><span class="fl">400</span>])</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>ax2 <span class="op">=</span> <span class="fu">Axis3</span>(fig[<span class="fl">1</span>, <span class="fl">2</span>], title <span class="op">=</span> <span class="st">"Three coordinates of a five-dimensional window"</span>)</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a><span class="fu">scatter!</span>(ax2, cloud2[<span class="fl">1</span>, <span class="op">:</span>], cloud2[<span class="fl">2</span>, <span class="op">:</span>], cloud2[<span class="fl">3</span>, <span class="op">:</span>], markersize <span class="op">=</span> <span class="fl">3</span>)</span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Delay-map singular values: [1.858, 1.704, 0.791, 0.683]</code></pre>
 </div>
@@ -698,31 +790,48 @@ x(t)=\sin t+0.7\sin(\sqrt2\,t).
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="8">
-<div>
-<figure class="figure">
-<p><img src="timeseries_files/figure-html/cell-8-output-3.svg" class="img-fluid figure-img"></p>
+<div id="fig-quasiperiodic-delay-cloud" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A portion of the noisy two-frequency signal beside three displayed coordinates of its five-dimensional delay windows. The projection can overlap even when the full delay map separates states; its appearance alone cannot establish torus topology.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-quasiperiodic-delay-cloud-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="timeseries_files/figure-html/fig-quasiperiodic-delay-cloud-output-3.svg" class="img-fluid figure-img" alt="A portion of the noisy two-frequency signal beside three displayed coordinates of its five-dimensional delay windows. The projection can overlap even when the full delay map separates states; its appearance alone cannot establish torus topology.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-quasiperiodic-delay-cloud-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.8: A portion of the noisy two-frequency signal beside three displayed coordinates of its five-dimensional delay windows. The projection can overlap even when the full delay map separates states; its appearance alone cannot establish torus topology.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
 <p>The plotted three-coordinate projection can overlap even when the five-dimensional map is injective. Its appearance does not establish torus topology.</p>
-<div id="731050ef" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A bounded computation: 200 windows and a limited horizon.</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>result2 <span class="op">=</span> <span class="fu">ripserer</span>(<span class="fu">Rips</span>(<span class="fu">to_tuples</span>(cloud2); threshold <span class="op">=</span> <span class="fl">1.5</span>), dim_max <span class="op">=</span> <span class="fl">2</span>)</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">barcode_plot</span>(result2)</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">2</span></span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    diagram <span class="op">=</span> result2[k <span class="op">+</span> <span class="fl">1</span>]</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    lifetimes <span class="op">=</span> <span class="fu">sort</span>([<span class="fu">persistence</span>(bar) for bar <span class="kw">in</span> diagram if <span class="fu">isfinite</span>(bar)]; rev <span class="op">=</span> <span class="cn">true</span>)</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">println</span>(<span class="st">"H"</span>, k, <span class="st">" largest finite lifetimes = "</span>,</span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>.(lifetimes[<span class="fl">1</span><span class="op">:</span><span class="fu">min</span>(<span class="fl">5</span>, <span class="fu">length</span>(lifetimes))]; digits <span class="op">=</span> <span class="fl">3</span>),</span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">"; censored bars = "</span>, <span class="fu">count</span>(bar <span class="op">-&gt;</span> !<span class="fu">isfinite</span>(bar), diagram))</span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-fig-quasiperiodic-barcode" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A bounded computation: 200 windows and a limited horizon.</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>result2 <span class="op">=</span> <span class="fu">ripserer</span>(<span class="fu">Rips</span>(<span class="fu">to_tuples</span>(cloud2); threshold <span class="op">=</span> <span class="fl">1.5</span>), dim_max <span class="op">=</span> <span class="fl">2</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">display</span>(<span class="fu">barcode_plot</span>(result2))</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">2</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    diagram <span class="op">=</span> result2[k <span class="op">+</span> <span class="fl">1</span>]</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    lifetimes <span class="op">=</span> <span class="fu">sort</span>([<span class="fu">persistence</span>(bar) for bar <span class="kw">in</span> diagram if <span class="fu">isfinite</span>(bar)]; rev <span class="op">=</span> <span class="cn">true</span>)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">println</span>(<span class="st">"H"</span>, k, <span class="st">" largest finite lifetimes = "</span>,</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>.(lifetimes[<span class="fl">1</span><span class="op">:</span><span class="fu">min</span>(<span class="fl">5</span>, <span class="fu">length</span>(lifetimes))]; digits <span class="op">=</span> <span class="fl">3</span>),</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">"; censored bars = "</span>, <span class="fu">count</span>(bar <span class="op">-&gt;</span> !<span class="fu">isfinite</span>(bar), diagram))</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <div class="ansi-escaped-output">
 <pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Found `resolution` in the theme when creating a `Scene`. The `resolution` keyword for `Scene`s and `Figure`s has been deprecated. Use `Figure(; size = ...` or `Scene(; size = ...)` instead, which better reflects that this is a unitless size and not a pixel resolution. The key could also come from `set_theme!` calls or related theming functions.
 
 <span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ Makie ~/.julia/packages/Makie/UjJJY/src/scenes.jl:238</span>
 </pre>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div id="fig-quasiperiodic-barcode" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Rips barcodes of 200 five-dimensional windows, truncated at scale 1.5. Inspect the two longer H₁ intervals, the shorter H₂ interval, and the printed counts of deaths not observed by the cutoff. Ideal torus Betti numbers are a comparison target, not a guarantee for this finite sample.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-quasiperiodic-barcode-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="timeseries_files/figure-html/fig-quasiperiodic-barcode-output-2.svg" class="img-fluid figure-img" alt="Rips barcodes of 200 five-dimensional windows, truncated at scale 1.5. Inspect the two longer H₁ intervals, the shorter H₂ interval, and the printed counts of deaths not observed by the cutoff. Ideal torus Betti numbers are a comparison target, not a guarantee for this finite sample.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-quasiperiodic-barcode-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.9: Rips barcodes of 200 five-dimensional windows, truncated at scale 1.5. Inspect the two longer H₁ intervals, the shorter H₂ interval, and the printed counts of deaths not observed by the cutoff. Ideal torus Betti numbers are a comparison target, not a guarantee for this finite sample.
+</figcaption>
+</figure>
 </div>
 </div>
 <div class="cell-output cell-output-stdout">
@@ -742,6 +851,7 @@ H2 largest finite lifetimes = [0.318, 0.11, 0.062, 0.045, 0.034]; censored bars 
 <li><strong>Embedding dimension:</strong> projections useful for visualization can still merge distinct states. Increasing dimension may separate them, but also adds noise and computational cost.</li>
 <li><strong>Preprocessing and subsampling:</strong> detrending, filtering, global scaling, and selecting windows all change the object being analyzed. Report them and check sensitivity.</li>
 </ul>
+<p>In this vocabulary, <em>aliasing</em> means that different underlying frequencies or states become indistinguishable at the chosen sampling times. <em>Autocorrelation</em> measures association between a signal and a delayed copy. <em>Mutual information</em> measures a broader kind of statistical dependence. <em>False nearest neighbors</em> are observations that look close in one delay representation but separate when another coordinate is added. These diagnostics suggest candidate parameters; their detailed estimation is outside this introductory example.</p>
 <p>Autocorrelation and mutual information can suggest candidate delays; false nearest neighbors can suggest a dimension. They are heuristics, not automatic verification of Takens’ assumptions. Compare several nearby choices and look for conclusions that persist across them.</p>
 <p>A Fourier spectrum remains an excellent starting point for oscillatory data. Computing a Fourier transform does not assume the system generating the data is linear: it decomposes the measured signal into frequency components. Delay-window topology asks a complementary question about the geometry of repeated states. Both methods depend on the observation duration and sampling, and neither turns two resolved peaks into proof of rational independence. Use spectral information to propose periods and window lengths, then inspect the topology those choices produce.</p>
 </section>

@@ -11,6 +11,10 @@ Can topology help tell a 6 from a 9? Both often have one hole. A useful answer n
 
 Our experiment starts with eccentricity, a function derived from pairwise distances, then adds directional sweeps. We compare these topological features with a simple classifier on raw pixels. The point is to learn what the representation contributes, not to claim a competitive MNIST benchmark.
 
+Read [cubical filtrations](computing_ph.qmd#sec-cubical-filtrations), [diagram vectorization](computing_ph.qmd#sec-vectorization), and the [training/validation/test distinction](uncertainty.qmd#sec-statistical-vocabulary). This chapter has two kinds of image: the **input grayscale digit** is a spatial array of intensities; a **persistence image** is an array summarizing birth and persistence values. Their pixels have different meanings.
+
+The pipeline is: digit intensities → foreground vertices → five scalar functions → cubical diagrams → fixed feature vectors → predicted label. A *classifier* learns a rule from labeled training examples to predict a label for another example. A *baseline* is a simple reference rule tested on the same observations. We will explain the additional learning vocabulary when we build that rule.
+
 ## Data, seeds, and a held-out test set
 
 ```{julia}
@@ -29,6 +33,9 @@ MNIST provides 60,000 training and 10,000 test images, each $28\times28$ pixels.
 The **training set** fits the persistence-image grids, feature scaling, and classifier weights. The **validation set** checks those choices. The **test set** is used at the end, once the choices are fixed. Looking at test mistakes and then changing the model turns that set into development data; a new held-out evaluation would be needed.
 
 ```{julia}
+#| label: fig-digits-training-mosaic
+#| fig-cap: "The first hundred selected training images, read across rows. Gray levels represent pixel intensity. This preview shows handwriting variation before thresholding or computing topological features; validation and test images are separate."
+#| fig-alt: "The first hundred selected training images, read across rows. Gray levels represent pixel intensity. This preview shows handwriting variation before thresholding or computing topological features; validation and test images are separate."
 n_train, n_validation, n_test = 1_000, 200, 300
 train_pixels, train_labels = withenv("DATADEPS_ALWAYS_ACCEPT" => "true") do
     MLDatasets.MNIST(split = :train)[:]
@@ -50,13 +57,16 @@ mosaicview([Gray.(fig) for fig in training_figs[1:100]]; nrow = 10, rowmajor = t
 
 Larger subsets improve the experiment but increase the cost of five filtrations per image and the associated feature transformations. Start here, record the runtime on your machine, and increase the sizes gradually. Training on all 60,000 images is an optional experiment, not a promise of a few seconds.
 
-## Preparing for war
+## From ink to a filtered grid
 
 A 0, 6, or 9 often has one hole; an 8 often has two. Handwriting can break these rules. Foreground connectivity also varies with broken strokes, isolated specks, and thresholding. A Rips filtration on ink pixels would contain useful geometry, but an isotropic metric alone cannot tell an exactly rotated 6 from its 9-shaped counterpart.
 
 Instead we use a cubical grid with functions on the ink. First choose a single foreground threshold and keep it fixed across every filtration and split:
 
 ```{julia}
+#| label: fig-digit-example
+#| fig-cap: "One training digit in its displayed row-column orientation. Gray levels show the original intensity. The later foreground mask keeps pixels at or above 0.3; the image itself does not yet show a filtration."
+#| fig-alt: "One training digit in its displayed row-column orientation. Gray levels show the original intensity. The later foreground mask keeps pixels at or above 0.3; the image itself does not yet show a filtration."
 foreground_threshold = 0.3
 foreground(fig) = fig .>= foreground_threshold
 
@@ -83,6 +93,9 @@ $$
 on foreground coordinates normalized to the unit square. This differs from the maximum-distance definition also called eccentricity in graph theory. A point far from much of the ink tends to have a high value. It often highlights stroke extremities, but it does not literally count edges.
 
 ```{julia}
+#| label: fig-digit-eccentricity
+#| fig-cap: "Mean-distance eccentricity computed only on the foreground ink. The colorbar gives average distance in normalized image coordinates; blank background is excluded. High values mark ink far from other foreground pixels, not necessarily bright pixels in the original image."
+#| fig-alt: "Mean-distance eccentricity computed only on the foreground ink. The colorbar gives average distance in normalized image coordinates; blank background is excluded. High values mark ink far from other foreground pixels, not necessarily bright pixels in the original image."
 function eccentricity(fig)
     mask = foreground(fig)
     ids = findall(mask)
@@ -113,7 +126,12 @@ To grow from high eccentricity toward low eccentricity, turn superlevels into su
 
 Give background vertices value $C+1$ and stop at threshold $C$. They never enter. In this package, grid values belong to vertices and cells enter at the maximum of their vertex values. This is a cubical interpretation of the foreground mask, not a collection of solid squares for every bright pixel. In particular, diagonal pixel contacts and thin strokes deserve inspection.
 
+For a small model, consider a $3\times3$ grid with all eight outer vertices foreground and the center background. Once all foreground values enter, the boundary edges form one loop. Each square would need the center vertex, so none fills the loop. With foreground ceiling $C=1$, background value 2, and threshold 1, that loop has no observed death. Raising the threshold to 2 would insert the center and fill the grid. This is exactly why the background value **and** the stopping threshold belong in the definition.
+
 ```{julia}
+#| label: fig-digit-eccentricity-barcode
+#| fig-cap: "The example digit's cubical barcode under reversed eccentricity, with background excluded by the computational ceiling. Horizontal values are ceiling minus eccentricity. Bars still alive at the ceiling describe the completed foreground within this filtration, rather than known later deaths."
+#| fig-alt: "The example digit's cubical barcode under reversed eccentricity, with background excluded by the computational ceiling. Horizontal values are ceiling minus eccentricity. Bars still alive at the ceiling describe the completed foreground within this filtration, rather than known later deaths."
 empty_pd(k) = PersistenceDiagram(Tuple{Float64, Float64}[]; dim = k)
 
 function digit_diagrams(fig, value_function, ceiling)
@@ -133,6 +151,9 @@ barcode_plot(example_pd)
 Finite $H_0$ intervals describe components that merge during the sweep. An $H_1$ class describes a loop, not an individual stroke or edge. Bars that reach the threshold remain alive on the completed foreground mask; the background was never added to fill them. We retain the numbers of these surviving components and loops as two extra features, because persistence images alone ignore infinite intervals.
 
 ```{julia}
+#| label: fig-digit-filtration-frames
+#| fig-cap: "Ten increasing levels of the reversed-eccentricity filtration, read across the first row and then the second. White sites are foreground admitted by the current level; background never enters. Follow which pieces join and whether an enclosed gap remains."
+#| fig-alt: "Ten increasing levels of the reversed-eccentricity filtration, read across the first row and then the second. White sites are foreground admitted by the current level; background never enters. Follow which pieces join and whether an enclosed gap remains."
 levels = range(0, sqrt(2.0); length = 10)
 frames = [Gray.(foreground(example_fig) .&
     (sqrt(2.0) .- example_eccentricity .<= level)) for level in levels]
@@ -212,6 +233,9 @@ Each of the five fitted pairs is stored in `vectorizers`. Validation and test im
 The resolution is 8 bins per direction, unless the fitted birth range collapses to one column. Gaussian width 0.08 smooths in our normalized filtration units. The default weight suppresses short-persistence points near the diagonal [@persistenceimages2017]. These are modest starting choices. Their effect should be evaluated on validation data, including possible test diagrams outside the fitted range.
 
 ```{julia}
+#| label: fig-digit-persistence-images
+#| fig-cap: "H₀ and H₁ persistence images of the same digit using grids fitted only on training diagrams. Axes are birth and persistence bins; colors are feature values. These arrays summarize finite topological intervals, and their pixel positions are not locations in the handwriting."
+#| fig-alt: "H₀ and H₁ persistence images of the same digit using grids fitted only on training diagrams. Axes are birth and persistence bins; colors are feature values. These arrays summarize finite topological intervals, and their pixel positions are not locations in the handwriting."
 fitted = vectorizers[1]
 f = Figure(size = (650, 300))
 ax0 = Axis(f[1, 1], title = "Eccentricity H₀ image", xlabel = "Birth bin", ylabel = "Persistence bin")
@@ -228,6 +252,12 @@ An image can be zero even when the digit has a surviving hole: its separate fina
 We compare three predefined models: eccentricity features alone, all five filtrations, and a linear classifier on raw grayscale pixels. Also report the majority-label baseline. All models use the same training and validation images.
 
 Fit feature scaling on training columns only. Features that never vary receive scale 1, avoiding division by zero. The same mean and scale transform validation and test columns.
+
+### What the learning code does
+
+A *linear classifier* assigns a score $w_c^\mathsf T x+b_c$ to each label $c$ and predicts the largest score. A dense layer computes all these affine scores at once. For the topological models, a hidden dense layer is followed by `relu`, the coordinatewise function $\max(0,z)$, and another dense layer. That intermediate nonlinearity lets the model express more than a single affine rule.
+
+The code converts labels to *one-hot vectors* (one entry 1 at the correct label and the others 0). Its loss, `logitcrossentropy`, encourages a high score for that label relative to the others. Optimization updates weights using small *batches* of training examples; one *epoch* is one pass through the training collection. These are fitting choices, not extra topological operations. Accuracy is the fraction of predicted labels that equal the recorded labels.
 
 ```{julia}
 function fit_scaling(X)
@@ -323,6 +353,9 @@ These fractions estimate performance on this held-out subset, with sampling unce
 A confusion matrix keeps all ten labels even when a subset contains no example or prediction of a class. Rows below are true labels; columns are predicted labels. Each nonempty row is normalized to 100%.
 
 ```{julia}
+#| label: fig-digits-confusion
+#| fig-cap: "Held-out predictions from the five-filtration model. Rows are true digits and columns predicted digits; each row is normalized to a percentage. Diagonal entries are correct predictions and off-diagonal entries identify confusions, with the same 0–100 color range throughout."
+#| fig-alt: "Held-out predictions from the five-filtration model. Rows are true digits and columns predicted digits; each row is normalized to a percentage. Diagonal entries are correct predictions and off-diagonal entries identify confusions, with the same 0–100 color range throughout."
 y_pred = predict_labels(model_all, T_all)
 confusion = zeros(Int, 10, 10)
 for (actual, predicted) in zip(y_test, y_pred)
@@ -341,6 +374,9 @@ f
 Inspect the largest off-diagonal entries and their example counts. A high error percentage on a class represented by only a few samples is especially uncertain.
 
 ```{julia}
+#| label: fig-digits-errors
+#| fig-cap: "The first displayed mistakes from the held-out sample, in the same order as the printed true/predicted label pairs. Read across rows. These examples help interpret failure modes; they are not additional training observations."
+#| fig-alt: "The first displayed mistakes from the held-out sample, in the same order as the printed true/predicted label pairs. Read across rows. These examples help interpret failure modes; they are not additional training observations."
 errors = findall(y_pred .!= y_test)
 println("Test errors: ", length(errors), " of ", length(y_test))
 if !isempty(errors)

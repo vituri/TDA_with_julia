@@ -49,6 +49,8 @@ $$F(\sigma)=\max_{v\in\sigma}f(v).$$
 
 The resulting lower-star filtration includes a simplex when all its vertices have entered. On a triangulated space with a piecewise-linear function, it gives a computable model for sublevel-set topology. Images have related cubical constructions, which we will use in [Computing persistent homology](computing_ph.qmd).
 
+“Piecewise linear” means that vertex values are extended linearly across each simplex. For one edge with endpoint values 2 and 5, the vertex lower star has one vertex at level 2 and the whole edge at level 5. The continuous function already has part of the edge below 5; the discrete model need not contain exactly the same points to model its topology. For density, we will instead use *superlevels*, $\{x:f(x)\geq a\}$, growing the retained region as $a$ decreases. Negating $f$ converts this to an increasing-parameter sublevel filtration.
+
 A filtration is a modeling choice: a Rips scale measures distance, an image threshold measures intensity, and a density filtration measures something else again. Their birth and death coordinates have different units and interpretations.
 
 ## Following a class through the maps {#sec-square-persistence}
@@ -120,6 +122,7 @@ square_diagrams = ripserer(Rips(square_points; threshold = 2.0);
 ```{julia}
 #| label: fig-square-filtration
 #| fig-cap: "The square filtration: four points, a loop, and then a full simplex. The final panel draws a tetrahedral realization with new display coordinates; its filtration scale still comes from the original square distances. The tetrahedron includes its solid interior."
+#| fig-alt: "The square filtration: four points, a loop, and then a full simplex. The final panel draws a tetrahedral realization with new display coordinates; its filtration scale still comes from the original square distances. The tetrahedron includes its solid interior."
 #| code-fold: true
 #| code-summary: "Draw the three square stages"
 let
@@ -167,9 +170,12 @@ end
 
 The numerical result should agree with our hand calculation. If it does not, inspect the metric, threshold, coefficient field, and package environment before inventing a geometric explanation.
 
+
 ## Barcodes and persistence diagrams {#sec-barcodes-diagrams}
 
 A *barcode* summarizes an interval decomposition of a persistence module. An interval module $I[b,d)$ is one copy of the field at each parameter $b\leq t<d$, zero outside, with identity maps between its nonzero levels. It is the algebraic version of a feature's lifetime.
+
+The symbol $\bigoplus$ says that these interval modules are independent algebraic contributions. At any scale, keep one basis direction for each interval alive there. Between scales, carry a direction along its interval until that interval ends. The symbol $\cong$ means an *isomorphism*: an invertible change of coordinates preserving this vector-space structure and all its maps. You can read a barcode without proving this decomposition theorem; it explains why the interval bookkeeping is justified.
 
 For finite filtrations over a field, the module decomposes as
 
@@ -191,6 +197,7 @@ The *persistence diagram* instead places one point $(b,d)$ for each interval. It
 ```{julia}
 #| label: fig-square-barcode-diagram
 #| fig-cap: "One filtration, two summaries. Blue marks H₀ and orange marks H₁. The three finite H₀ bars overlap at the same diagram point, labeled ×3. Infinity is drawn at an arbitrary display position, not a measured death time. Closed birth markers and open death markers illustrate the half-open interval convention."
+#| fig-alt: "One filtration, two summaries. Blue marks H₀ and orange marks H₁. The three finite H₀ bars overlap at the same diagram point, labeled ×3. Infinity is drawn at an arbitrary display position, not a measured death time. Closed birth markers and open death markers illustrate the half-open interval convention."
 #| code-fold: true
 #| code-summary: "Draw and annotate the computed barcode and diagram"
 let
@@ -253,6 +260,12 @@ A computational threshold can also produce an infinite death in the returned dia
 
 Check the filtration's threshold and diagram metadata when interpreting infinite intervals. Different numbers of infinite intervals can also make diagram distances infinite; replacing that distance by a convenient finite constant changes the mathematics. We revisit this issue in [Comparing shapes](shapes.qmd).
 
+::: {.interactive-only}
+Use this control to follow one scale through both views. Predict the Betti numbers just below 1, at 1, at 1.41, and at 1.42. A vertical slice of the barcode should count the components and loop classes of the displayed complex. The static stages in @fig-square-filtration and the barcode in @fig-square-barcode-diagram give the same comparison in print.
+:::
+
+{{< include _includes/rips-explorer.html >}}
+
 ### Lifetime is not significance
 
 For a finite interval, persistence is $d-b$. Long bars represent classes surviving across a wide range of the selected filtration parameter. That is useful, but “long” depends on units, scaling, and the chosen filtration.
@@ -268,6 +281,12 @@ d_B(D,E)=\inf_\gamma\ \sup_p\|p-\gamma(p)\|_\infty,
 $$
 
 where $\gamma$ ranges over these matchings. This is the smallest possible largest displacement.
+
+Here the matching cost uses the largest coordinate change:
+
+$$\|(b,d)-(b',d')\|_\infty=\max(|b-b'|,|d-d'|).$$
+
+Moving a point from $(1,5)$ to $(1.2,4.8)$ costs $0.2$: both endpoint changes fit inside a square of that radius. “Infimum” means the greatest lower bound over all permitted matchings; in our finite comparisons, an optimal matching achieves the minimum.
 
 The cheapest diagonal match for $(b,d)$ uses $((b+d)/2,(b+d)/2)$ and costs $(d-b)/2$. Our square's finite $H_1$ point therefore has distance
 
@@ -295,6 +314,8 @@ Stability bounds changes in the **summary** under specified changes in the **inp
 
 ### Perturbing a function on the same space
 
+Here *triangulable* means representable as the realization of a simplicial complex. *Tameness* imposes finiteness on homology and its critical changes; the finite piecewise-linear setting described below is the sufficient case we use, rather than a prerequisite in more general topology. The quantity $\|f-g\|_\infty$ is the largest absolute change in corresponding function values, as in the [notation guide](intro.qmd#sec-notation).
+
 For tame continuous real-valued functions $f,g$ on the same triangulable space, with the same coefficient field, sublevel-set persistence satisfies [@stability]
 
 $$d_B(\operatorname{Dgm}_k(f),\operatorname{Dgm}_k(g))\leq\|f-g\|_\infty.$$
@@ -311,6 +332,12 @@ d_B(\operatorname{Dgm}_k\mathrm{VR}(X),
 $$
 
 where $d_H$ is the Hausdorff distance: the largest distance required to find a nearby point in the other set. A more general statement uses $2d_{GH}(X,Y)$ for finite metric spaces without a shared ambient space.
+
+Explicitly,
+
+$$d_H(X,Y)=\max\left(\max_{x\in X}\min_{y\in Y}d(x,y),\ \max_{y\in Y}\min_{x\in X}d(x,y)\right).$$
+
+Both directions are needed: $X=\{0\}$ and $Y=\{0,10\}$ have directed distances 0 and 10, hence Hausdorff distance 10. The optional generalization $d_{GH}$ is the *Gromov–Hausdorff distance*, obtained by infimizing Hausdorff distance over isometric placements of the two metric spaces in a common space. Our numerical examples use the simpler shared-ambient version.
 
 The factor two has a geometric reason. If each endpoint of a pair can move by at most $\delta$, its pairwise distance can change by as much as $2\delta$. A Rips simplex at scale $t$ can therefore be compared with one at scale $t+2\delta$. For example, moving every square corner by at most $0.01$ bounds the diagram change by $0.02$ under the stated metric assumptions.
 

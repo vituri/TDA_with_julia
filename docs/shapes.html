@@ -404,6 +404,30 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Cohen-Steiner et al.&nbsp;(2007): persistence stability</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/fasy2014.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Fasy et al.&nbsp;(2014): confidence sets for persistence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/nicolau2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Nicolau et al.&nbsp;(2011): Mapper relative to a healthy state</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/circular-coordinates2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">de Silva, Morozov, and Vejdemo-Johansson (2011): persistent cohomology and circular coordinates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/reininghaus2015.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Reininghaus et al.&nbsp;(2015): Persistence Scale-Space Kernels</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -418,7 +442,13 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Term finder</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -440,7 +470,7 @@ window.Quarto = {
    
   <ul>
   <li><a href="#a-reproducible-shape-library" id="toc-a-reproducible-shape-library" class="nav-link active" data-scroll-target="#a-reproducible-shape-library"><span class="header-section-number">17.1</span> A reproducible shape library</a></li>
-  <li><a href="#what-to-do-with-bars-that-survive-the-computation" id="toc-what-to-do-with-bars-that-survive-the-computation" class="nav-link" data-scroll-target="#what-to-do-with-bars-that-survive-the-computation"><span class="header-section-number">17.2</span> What to do with bars that survive the computation</a></li>
+  <li><a href="#sec-censored-shapes" id="toc-sec-censored-shapes" class="nav-link" data-scroll-target="#sec-censored-shapes"><span class="header-section-number">17.2</span> What to do with bars that survive the computation</a></li>
   <li><a href="#building-a-distance-matrix" id="toc-building-a-distance-matrix" class="nav-link" data-scroll-target="#building-a-distance-matrix"><span class="header-section-number">17.3</span> Building a distance matrix</a></li>
   <li><a href="#what-the-distances-capture" id="toc-what-the-distances-capture" class="nav-link" data-scroll-target="#what-the-distances-capture"><span class="header-section-number">17.4</span> What the distances capture</a></li>
   <li><a href="#shared-persistence-images" id="toc-shared-persistence-images" class="nav-link" data-scroll-target="#shared-persistence-images"><span class="header-section-number">17.5</span> Shared persistence images</a></li>
@@ -477,9 +507,10 @@ window.Quarto = {
 </blockquote>
 <p>How can we tell whether two shapes are similar? A persistence diagram gives us one answer: compare the way components, loops, or cavities appear across scales. It ignores translations and rotations when we use Euclidean distances, but it still sees geometry. Doubling a circle’s radius doubles its Rips birth and death scales. Choose whether that change matters <em>before</em> comparing the diagrams.</p>
 <p>In this chapter we build a small library of noisy shapes, compare their <span class="math inline">\(H_1\)</span> diagrams, and create shared persistence-image features. The aim is to understand what this representation keeps and what it loses, rather than to declare every shape recognizable from its barcode.</p>
+<p>You need <a href="./computing_ph.html#sec-vectorization">diagram distances and vectorization</a> and <a href="./pointclouds.html#sec-preprocessing">metric preprocessing</a>. A shape here means a sampled geometric object, not just its homeomorphism class: two differently sized circles are topologically equivalent but can have different diagrams. If size should be ignored, one possible choice is to divide each cloud by its diameter before constructing its filtration. That also makes results sensitive to how the diameter is estimated, especially in the presence of outliers.</p>
 <section id="a-reproducible-shape-library" class="level2" data-number="17.1">
 <h2 data-number="17.1" class="anchored" data-anchor-id="a-reproducible-shape-library"><span class="header-section-number">17.1</span> A reproducible shape library</h2>
-<div id="1fc2bf92" class="cell" data-execution_count="2">
+<div id="04083615" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CairoMakie</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">MetricSpaces</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">TDAPersistenceDiagrams</span></span>
@@ -488,7 +519,7 @@ window.Quarto = {
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Statistics</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Every sample below has 100 points and independent, seeded noise. Circles have radius 1; tori have major radius 2 and minor radius 0.6. Torus angles are uniform, which is convenient for this example but is not uniform sampling with respect to surface area.</p>
-<div id="16222220" class="cell" data-execution_count="3">
+<div id="6aef22f3" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">sample_shape</span>(shape, n, seed; noise_level <span class="op">=</span> <span class="fl">0.05</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    rng <span class="op">=</span> <span class="fu">MersenneTwister</span>(seed)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">circle_points</span>(k) <span class="op">=</span> <span class="cf">begin</span></span>
@@ -541,11 +572,11 @@ window.Quarto = {
 </div>
 <p>The samples have matched point counts, but the geometry and sampling densities differ. These differences can affect the diagrams as much as the number of holes does. For an application, record the units, metric, preprocessing, sample sizes, and filtration horizon along with the distances.</p>
 </section>
-<section id="what-to-do-with-bars-that-survive-the-computation" class="level2" data-number="17.2">
-<h2 data-number="17.2" class="anchored" data-anchor-id="what-to-do-with-bars-that-survive-the-computation"><span class="header-section-number">17.2</span> What to do with bars that survive the computation</h2>
+<section id="sec-censored-shapes" class="level2" data-number="17.2">
+<h2 data-number="17.2" class="anchored" data-anchor-id="sec-censored-shapes"><span class="header-section-number">17.2</span> What to do with bars that survive the computation</h2>
 <p>A bar printed with death <code>Inf</code> in this calculation may simply survive the threshold 3.0. We have not observed its death; it is <strong>right-censored</strong>. Comparing the raw diagrams can give infinite distances if the counts of such bars differ. Replacing that infinity by an arbitrary number would change the meaning of the distance.</p>
 <p>Here we make an explicit choice: compare only the scale window <span class="math inline">\([0,T)\)</span>, with <span class="math inline">\(T=3\)</span>. We cap every death at the same <span class="math inline">\(T\)</span>, keep the time lived inside the window, and discard intervals born at or after <span class="math inline">\(T\)</span>. A capped endpoint records the observation horizon, <em>not</em> a measured death. This creates finite signatures on a common window; it deliberately loses all information beyond that window.</p>
-<div id="863855ac" class="cell" data-execution_count="4">
+<div id="afbe8350" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">window_diagram</span>(diagram, T)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    T <span class="op">&gt;</span> <span class="fl">0</span> <span class="op">||</span> <span class="fu">throw</span>(<span class="fu">ArgumentError</span>(<span class="st">"T must be positive"</span>))</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    pairs <span class="op">=</span> [(<span class="fu">birth</span>(bar), <span class="fu">min</span>(<span class="fu">death</span>(bar), T)) for bar <span class="kw">in</span> diagram if <span class="fu">birth</span>(bar) <span class="op">&lt;</span> T]</span>
@@ -571,7 +602,7 @@ window.Quarto = {
 W_1(D,\varnothing)=\sum_{(b,d)\in D}\frac{d-b}{2}.
 \]</span></p>
 <p>The helper below uses this exact formula when one side is empty and the package’s matching algorithm otherwise. Making the empty case explicit also lets us check the answer by hand. Its inputs must be finite; a raw infinite interval requires an explicit policy first.</p>
-<div id="da11e0b1" class="cell" data-execution_count="5">
+<div id="cell-fig-shape-distance-matrix" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">finite_wasserstein1</span>(left, right)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">all</span>(isfinite, left) <span class="op">&amp;&amp;</span> <span class="fu">all</span>(isfinite, right) <span class="op">||</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>        <span class="fu">throw</span>(<span class="fu">ArgumentError</span>(<span class="st">"Apply an explicit finite-window policy first"</span>))</span>
@@ -608,13 +639,19 @@ W_1(D,\varnothing)=\sum_{(b,d)\in D}\frac{d-b}{2}.
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="5">
-<div>
-<figure class="figure">
-<p><img src="shapes_files/figure-html/cell-5-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-shape-distance-matrix" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Pairwise W₁ distances between the windowed H₁ diagrams of fifteen complete point clouds, three per shape type. Each row or column is a cloud, not an individual observation. Colors use the common distance scale at right; similar within-type blocks suggest repeatability under the stated sampling and truncation policy.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-shape-distance-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="shapes_files/figure-html/fig-shape-distance-matrix-output-2.svg" class="img-fluid figure-img" alt="Pairwise W₁ distances between the windowed H₁ diagrams of fifteen complete point clouds, three per shape type. Each row or column is a cloud, not an individual observation. Colors use the common distance scale at right; similar within-type blocks suggest repeatability under the stated sampling and truncation policy.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-shape-distance-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.1: Pairwise W₁ distances between the windowed H₁ diagrams of fifteen complete point clouds, three per shape type. Each row or column is a cloud, not an individual observation. Colors use the common distance scale at right; similar within-type blocks suggest repeatability under the stated sampling and truncation policy.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
+<p>Read the heatmap as a matrix of <em>between-cloud</em> distances. Row <span class="math inline">\(i\)</span> and column <span class="math inline">\(j\)</span> refer to two whole clouds, not two observations within a cloud. Its diagonal is zero and its entries are symmetric. For diagrams <span class="math inline">\(D=\{[1,5)\}\)</span> and <span class="math inline">\(E=\{[1.2,4.8)\}\)</span>, matching their single points costs 0.2, less than deleting both to the diagonal. If instead <span class="math inline">\(E\)</span> is empty, the distance is 2. Thus neither an empty signature nor a low distance requires the original point clouds to coincide.</p>
 <p>Look for small distances among repeated samples, then check the exceptions. Three samples per class are far too few to establish a reliable classifier, and matching point counts does not guarantee matching coverage of the underlying surfaces.</p>
 </section>
 <section id="what-the-distances-capture" class="level2" data-number="17.4">
@@ -674,7 +711,7 @@ W_1(D,\varnothing)=\sum_{(b,d)\in D}\frac{d-b}{2}.
 <li><strong>Grid size and range:</strong> fix the feature coordinates. More pixels increase dimension; they do not create more information.</li>
 </ul>
 <p>Fit the transformation once on a training collection. Reuse that exact object for every validation or test diagram. A separate grid for each sample would make the same array entry mean different things.</p>
-<div id="87c4c1ce" class="cell" data-execution_count="6">
+<div id="fa73355b" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>train_ids <span class="op">=</span> [i for i <span class="kw">in</span> <span class="fu">eachindex</span>(h1) if i <span class="op">%</span> <span class="fl">3</span> <span class="op">!=</span> <span class="fl">0</span>]</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>test_ids <span class="op">=</span> [i for i <span class="kw">in</span> <span class="fu">eachindex</span>(h1) if i <span class="op">%</span> <span class="fl">3</span> <span class="op">==</span> <span class="fl">0</span>]</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -710,7 +747,7 @@ Held-out features: (64, 5)</code></pre>
 <section id="a-noise-experiment-with-a-measurable-bound" class="level2" data-number="17.6">
 <h2 data-number="17.6" class="anchored" data-anchor-id="a-noise-experiment-with-a-measurable-bound"><span class="header-section-number">17.6</span> A noise experiment, with a measurable bound</h2>
 <p>Keep the sampling fixed and change only the perturbation. This separates sensitivity to coordinate noise from sensitivity to drawing another sample.</p>
-<div id="dd6d6c88" class="cell" data-execution_count="7">
+<div id="44808f89" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>θ <span class="op">=</span> <span class="fl">2</span>π <span class="op">.*</span> <span class="fu">collect</span>(<span class="fl">0</span><span class="op">:</span><span class="fl">99</span>) <span class="op">./</span> <span class="fl">100</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>base_circle <span class="op">=</span> <span class="fu">permutedims</span>(<span class="fu">hcat</span>(<span class="fu">cos</span>.(θ), <span class="fu">sin</span>.(θ)))</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>base_h1 <span class="op">=</span> <span class="fu">window_diagram</span>(<span class="fu">ripserer</span>(<span class="fu">Rips</span>(<span class="fu">EuclideanSpace</span>(base_circle);</span>

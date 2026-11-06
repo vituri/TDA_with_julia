@@ -404,6 +404,30 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Cohen-Steiner et al.&nbsp;(2007): persistence stability</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/fasy2014.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Fasy et al.&nbsp;(2014): confidence sets for persistence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/nicolau2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Nicolau et al.&nbsp;(2011): Mapper relative to a healthy state</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/circular-coordinates2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">de Silva, Morozov, and Vejdemo-Johansson (2011): persistent cohomology and circular coordinates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/reininghaus2015.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Reininghaus et al.&nbsp;(2015): Persistence Scale-Space Kernels</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -418,7 +442,13 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Term finder</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -439,16 +469,18 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#the-vietoris-rips-complex" id="toc-the-vietoris-rips-complex" class="nav-link active" data-scroll-target="#the-vietoris-rips-complex"><span class="header-section-number">12.1</span> The Vietoris-Rips complex</a></li>
-  <li><a href="#cover-the-observations-with-landmark-balls" id="toc-cover-the-observations-with-landmark-balls" class="nav-link" data-scroll-target="#cover-the-observations-with-landmark-balls"><span class="header-section-number">12.2</span> Cover the observations with landmark balls</a></li>
-  <li><a href="#example-in-julia" id="toc-example-in-julia" class="nav-link" data-scroll-target="#example-in-julia"><span class="header-section-number">12.3</span> Example in Julia</a>
+  <li><a href="#cover-the-observations-with-landmark-balls" id="toc-cover-the-observations-with-landmark-balls" class="nav-link active" data-scroll-target="#cover-the-observations-with-landmark-balls"><span class="header-section-number">12.1</span> Cover the observations with landmark balls</a>
   <ul class="collapse">
-  <li><a href="#count-before-interpreting" id="toc-count-before-interpreting" class="nav-link" data-scroll-target="#count-before-interpreting"><span class="header-section-number">12.3.1</span> Count before interpreting</a></li>
-  <li><a href="#did-we-cover-the-sample" id="toc-did-we-cover-the-sample" class="nav-link" data-scroll-target="#did-we-cover-the-sample"><span class="header-section-number">12.3.2</span> Did we cover the sample?</a></li>
-  <li><a href="#a-coarser-comparison" id="toc-a-coarser-comparison" class="nav-link" data-scroll-target="#a-coarser-comparison"><span class="header-section-number">12.3.3</span> A coarser comparison</a></li>
+  <li><a href="#a-ball-overlap-calculation-by-hand" id="toc-a-ball-overlap-calculation-by-hand" class="nav-link" data-scroll-target="#a-ball-overlap-calculation-by-hand"><span class="header-section-number">12.1.1</span> A ball-overlap calculation by hand</a></li>
   </ul></li>
-  <li><a href="#remarks" id="toc-remarks" class="nav-link" data-scroll-target="#remarks"><span class="header-section-number">12.4</span> Remarks</a></li>
-  <li><a href="#try-it-yourself" id="toc-try-it-yourself" class="nav-link" data-scroll-target="#try-it-yourself"><span class="header-section-number">12.5</span> Try it yourself</a></li>
+  <li><a href="#example-in-julia" id="toc-example-in-julia" class="nav-link" data-scroll-target="#example-in-julia"><span class="header-section-number">12.2</span> Example in Julia</a>
+  <ul class="collapse">
+  <li><a href="#count-before-interpreting" id="toc-count-before-interpreting" class="nav-link" data-scroll-target="#count-before-interpreting"><span class="header-section-number">12.2.1</span> Count before interpreting</a></li>
+  <li><a href="#did-we-cover-the-sample" id="toc-did-we-cover-the-sample" class="nav-link" data-scroll-target="#did-we-cover-the-sample"><span class="header-section-number">12.2.2</span> Did we cover the sample?</a></li>
+  <li><a href="#a-coarser-comparison" id="toc-a-coarser-comparison" class="nav-link" data-scroll-target="#a-coarser-comparison"><span class="header-section-number">12.2.3</span> A coarser comparison</a></li>
+  </ul></li>
+  <li><a href="#remarks" id="toc-remarks" class="nav-link" data-scroll-target="#remarks"><span class="header-section-number">12.3</span> Remarks</a></li>
+  <li><a href="#try-it-yourself" id="toc-try-it-yourself" class="nav-link" data-scroll-target="#try-it-yourself"><span class="header-section-number">12.4</span> Try it yourself</a></li>
   </ul>
 </nav>
     </div>
@@ -474,28 +506,38 @@ window.Quarto = {
 </header>
 
 
-<section id="the-vietoris-rips-complex" class="level2" data-number="12.1">
-<h2 data-number="12.1" class="anchored" data-anchor-id="the-vietoris-rips-complex"><span class="header-section-number">12.1</span> The Vietoris-Rips complex</h2>
-<p>Another way to reduce the complexity of a metric space is to approximate it by a <a href="https://en.wikipedia.org/wiki/Simplicial_complex">simplicial complex</a>. Simplicial complexes are like small building blocks glued together: points, line segments, triangles, tetrahedra, and their higher-dimensional analogues.</p>
-<p>The Vietoris-Rips complex is defined from a metric space <span class="math inline">\((X, d)\)</span> and a scale <span class="math inline">\(r \geq 0\)</span> by</p>
-<p><span class="math display">\[
-VR(X, r) = \{ [x_0, \ldots, x_k] \; ; \; d(x_i, x_j) \leq r \text{ for all } i,j \}.
-\]</span></p>
-<p>So the vertices are the points of <span class="math inline">\(X\)</span>, and we add a simplex whenever all of its vertices are pairwise close enough. This is one of the most common ways to turn a metric space into a combinatorial object.</p>
-<p>This is the diameter convention used earlier in the book: an edge appears at its length. It is different from the radius of a cover ball. Equal-radius balls can overlap at center distances up to twice their radius, and pairwise overlap does not imply a common intersection of all balls.</p>
-</section>
-<section id="cover-the-observations-with-landmark-balls" class="level2" data-number="12.2">
-<h2 data-number="12.2" class="anchored" data-anchor-id="cover-the-observations-with-landmark-balls"><span class="header-section-number">12.2</span> Cover the observations with landmark balls</h2>
+<p>How can we summarize a large cloud with a smaller collection of overlapping neighborhoods? Ball Mapper chooses representative observations, called <em>landmarks</em>, and assigns nearby observations to balls around them. Unlike classical Mapper, it needs no real-valued filter.</p>
+<p>You need <a href="./topology.html#sec-metric-spaces">metric balls</a>, <a href="./simplicial.html#sec-covers-nerves">cover nerves</a>, and the distinction between <a href="./simplicial.html#sec-graph-cycles">graph cycles and filled faces</a>. A Rips edge uses a maximum <strong>distance between its endpoints</strong>; the parameter here is a <strong>ball radius</strong>. They have different roles even when their numerical values coincide.</p>
+<section id="cover-the-observations-with-landmark-balls" class="level2" data-number="12.1">
+<h2 data-number="12.1" class="anchored" data-anchor-id="cover-the-observations-with-landmark-balls"><span class="header-section-number">12.1</span> Cover the observations with landmark balls</h2>
 <p>Ball Mapper <span class="citation" data-cites="ballmapper2019">(<a href="references.html#ref-ballmapper2019" role="doc-biblioref">Dłotko 2019</a>)</span> uses a chosen subset of landmark observations. Given <span class="math inline">\(X=\{x_1,\ldots,x_n\}\)</span>, landmark indices <span class="math inline">\(L\)</span>, and radius <span class="math inline">\(\epsilon\)</span>, define the cover elements</p>
 <p><span class="math display">\[
 C_l=\{i : d(x_i,x_l)\leq\epsilon\},\qquad l\in L.
 \]</span></p>
 <p>Each node represents one <span class="math inline">\(C_l\)</span>, and two nodes are joined when <span class="math inline">\(C_l\cap C_m\ne\varnothing\)</span>: an <strong>observed sample point</strong> must belong to both balls. Two ambient Euclidean balls can overlap without containing a shared observation, in which case there is no Ball Mapper edge.</p>
 <p>The output is a graph summarizing overlap of these finite sets. It is not the Rips graph on the landmarks and does not automatically preserve the homology of the original sample. Landmark count and radius govern both compression and what the graph can distinguish.</p>
+<section id="a-ball-overlap-calculation-by-hand" class="level3" data-number="12.1.1">
+<h3 data-number="12.1.1" class="anchored" data-anchor-id="a-ball-overlap-calculation-by-hand"><span class="header-section-number">12.1.1</span> A ball-overlap calculation by hand</h3>
+<p>Take observations <span class="math inline">\(X=\{0,1,2\}\)</span> on the line, landmarks at 0 and 2, and radius 1. Their observed memberships are <span class="math inline">\(C_0=\{0,1\}\)</span> and <span class="math inline">\(C_2=\{1,2\}\)</span>. They cover the sample and share observation 1, so the two nodes have an edge. Their centers are distance 2 apart: a Rips graph on the landmarks at edge threshold 1 would have no edge.</p>
+<p>Now remove observation 1, keeping the landmarks and radius. The two ambient closed balls still meet at 1, but no <em>observed</em> point witnesses the intersection. Ball Mapper now has two isolated nodes. Sampling affects the overlap graph even when the landmark locations and radius stay fixed.</p>
+<p>The offset bands in <a href="#fig-ball-witness" class="quarto-xref">Figure&nbsp;<span>12.1</span></a> show the two balls separately so their common endpoint is easy to inspect. Their vertical positions have no geometric meaning. Compare the observation row with the graph before deciding whether an overlap creates an edge.</p>
+<div class="teaching-diagram">
+<div id="fig-ball-witness" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two radius-one intervals [-1,1] and [1,3] meet at 1. With sample {0,1,2} the two nodes are joined; with sample {0,2} the memberships are disjoint and the nodes are isolated.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ball-witness-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/teaching/ball-witness.svg" class="img-fluid figure-img" alt="Two radius-one intervals [-1,1] and [1,3] meet at 1. With sample {0,1,2} the two nodes are joined; with sample {0,2} the memberships are disjoint and the nodes are isolated.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ball-witness-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.1: An observed witness creates a Ball Mapper edge. Both rows use radius-one closed balls centered at 0 and 2. In the first row, sample point 1 belongs to both memberships. In the second row that point is absent: the ambient balls still meet, but the two graph nodes have no edge. Squares mark the landmark observations.
+</figcaption>
+</figure>
+</div>
+</div>
 </section>
-<section id="example-in-julia" class="level2" data-number="12.3">
-<h2 data-number="12.3" class="anchored" data-anchor-id="example-in-julia"><span class="header-section-number">12.3</span> Example in Julia</h2>
-<div id="aac01235" class="cell" data-execution_count="2">
+</section>
+<section id="example-in-julia" class="level2" data-number="12.2">
+<h2 data-number="12.2" class="anchored" data-anchor-id="example-in-julia"><span class="header-section-number">12.2</span> Example in Julia</h2>
+<div id="bd184769" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CairoMakie</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">MetricSpaces</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">MetricSpaces.Datasets</span></span>
@@ -510,7 +552,7 @@ C_l=\{i : d(x_i,x_l)\leq\epsilon\},\qquad l\in L.
 </div>
 </div>
 <p>To exemplify, consider a circle:</p>
-<div id="07efdd5e" class="cell" data-execution_count="3">
+<div id="cell-fig-ballmapper-circle" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> <span class="fu">sphere</span>(<span class="fl">1000</span>, dim <span class="op">=</span> <span class="fl">2</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">metricspace_plot</span>(X, markersize <span class="op">=</span> <span class="fl">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
@@ -522,22 +564,27 @@ C_l=\{i : d(x_i,x_l)\leq\epsilon\},\qquad l\in L.
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="3">
-<div>
-<figure class="figure">
-<p><img src="ballmapper_files/figure-html/cell-3-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-ballmapper-circle" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A thousand observations sampled from a circle in two coordinates. Ball Mapper will summarize memberships around selected landmark observations; it will not directly copy the visible circle into a graph.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ballmapper-circle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ballmapper_files/figure-html/fig-ballmapper-circle-output-2.svg" class="img-fluid figure-img" alt="A thousand observations sampled from a circle in two coordinates. Ball Mapper will summarize memberships around selected landmark observations; it will not directly copy the visible circle into a graph.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ballmapper-circle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.2: A thousand observations sampled from a circle in two coordinates. Ball Mapper will summarize memberships around selected landmark observations; it will not directly copy the visible circle into a graph.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
 <p>Now choose 100 landmarks with farthest-point sampling and build the Ball Mapper graph:</p>
-<div id="f00fd129" class="cell" data-execution_count="4">
+<div id="82b6b207" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> <span class="fu">farthest_points_sample_ids</span>(X, <span class="fl">100</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>bm <span class="op">=</span> <span class="fu">ball_mapper</span>(X, L, <span class="fl">0.35</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
 <pre><code>Mapper graph with 100 vertices and 1076 edges</code></pre>
 </div>
 </div>
-<div id="85e1153a" class="cell" data-execution_count="5">
+<div id="cell-fig-ballmapper-dense" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mapper_plot</span>(bm, node_values <span class="op">=</span> <span class="fu">node_colors</span>(bm, <span class="fu">first</span>.(X)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <div class="ansi-escaped-output">
@@ -548,17 +595,22 @@ C_l=\{i : d(x_i,x_l)\leq\epsilon\},\qquad l\in L.
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="5">
-<div>
-<figure class="figure">
-<p><img src="ballmapper_files/figure-html/cell-5-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-ballmapper-dense" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Ball Mapper with 100 landmarks and radius 0.35. Colors summarize the mean first coordinate of each node's observations; edges require a shared observation. Dense overlap produces 977 independent graph cycles, even though the layout looks like one ring.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ballmapper-dense-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ballmapper_files/figure-html/fig-ballmapper-dense-output-2.svg" class="img-fluid figure-img" alt="Ball Mapper with 100 landmarks and radius 0.35. Colors summarize the mean first coordinate of each node's observations; edges require a shared observation. Dense overlap produces 977 independent graph cycles, even though the layout looks like one ring.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ballmapper-dense-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.3: Ball Mapper with 100 landmarks and radius 0.35. Colors summarize the mean first coordinate of each node’s observations; edges require a shared observation. Dense overlap produces 977 independent graph cycles, even though the layout looks like one ring.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<section id="count-before-interpreting" class="level3" data-number="12.3.1">
-<h3 data-number="12.3.1" class="anchored" data-anchor-id="count-before-interpreting"><span class="header-section-number">12.3.1</span> Count before interpreting</h3>
+<section id="count-before-interpreting" class="level3" data-number="12.2.1">
+<h3 data-number="12.2.1" class="anchored" data-anchor-id="count-before-interpreting"><span class="header-section-number">12.2.1</span> Count before interpreting</h3>
 <p>The picture may look ring-shaped, but 100 balls of radius 0.35 overlap many neighbors. A dense ring-shaped <strong>graph</strong> can have many independent cycles. For a graph with <span class="math inline">\(V\)</span> vertices, <span class="math inline">\(E\)</span> edges, and <span class="math inline">\(c\)</span> connected components, <span class="math inline">\(\beta_1=E-V+c\)</span>:</p>
-<div id="ec6e0e7c" class="cell" data-execution_count="6">
+<div id="67532768" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">ball_diagnostics</span>(M)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    counts <span class="op">=</span> [<span class="fu">count</span>(C <span class="op">-&gt;</span> i <span class="kw">in</span> C, M.C) for i <span class="kw">in</span> <span class="fu">eachindex</span>(M.X)]</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    components <span class="op">=</span> <span class="fu">length</span>(<span class="fu">connected_components</span>(M.g))</span>
@@ -575,14 +627,14 @@ C_l=\{i : d(x_i,x_l)\leq\epsilon\},\qquad l\in L.
 </div>
 <p>For this seed, there are 100 nodes, 1,076 edges, one component, and <strong>977 independent graph cycles</strong>. That is far from the circle’s <span class="math inline">\(\beta_1=1\)</span>. Many small graph cycles are triangles. If three balls share an observed point, their triangle would be filled by a 2-simplex in the <strong>full nerve</strong>, but this graph omits that simplex. Other triangles can have three pairwise intersections without a triple intersection, so blindly filling every graph clique would also construct a different object.</p>
 </section>
-<section id="did-we-cover-the-sample" class="level3" data-number="12.3.2">
-<h3 data-number="12.3.2" class="anchored" data-anchor-id="did-we-cover-the-sample"><span class="header-section-number">12.3.2</span> Did we cover the sample?</h3>
+<section id="did-we-cover-the-sample" class="level3" data-number="12.2.2">
+<h3 data-number="12.2.2" class="anchored" data-anchor-id="did-we-cover-the-sample"><span class="header-section-number">12.2.2</span> Did we cover the sample?</h3>
 <p>Choosing 100 landmarks does not itself guarantee coverage at any specified radius. The covering radius is</p>
 <p><span class="math display">\[
 \rho(L)=\max_{x\in X}\min_{l\in L}d(x,x_l).
 \]</span></p>
 <p>The sample is covered exactly when <span class="math inline">\(\epsilon\geq\rho(L)\)</span>, up to floating-point comparisons. We can measure it directly:</p>
-<div id="3a1c746f" class="cell" data-execution_count="7">
+<div id="c2587375" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>rho_dense <span class="op">=</span> <span class="fu">maximum</span>(<span class="fu">minimum</span>(<span class="fu">dist_euclidean</span>(x, X[l]) <span class="cf">for</span> l <span class="kw">in</span> L) <span class="cf">for</span> x <span class="kw">in</span> X)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>(covering_radius <span class="op">=</span> rho_dense, chosen_radius <span class="op">=</span> <span class="fl">0.35</span>,</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a> all_points_covered <span class="op">=</span> <span class="fu">ball_diagnostics</span>(bm).covered_points <span class="op">==</span> <span class="fu">length</span>(X))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -592,10 +644,10 @@ C_l=\{i : d(x_i,x_l)\leq\epsilon\},\qquad l\in L.
 </div>
 <p>This checks the <strong>observed sample</strong>, not every point of an unknown underlying circle. A sparse sample can miss whole regions even when every observation is covered.</p>
 </section>
-<section id="a-coarser-comparison" class="level3" data-number="12.3.3">
-<h3 data-number="12.3.3" class="anchored" data-anchor-id="a-coarser-comparison"><span class="header-section-number">12.3.3</span> A coarser comparison</h3>
+<section id="a-coarser-comparison" class="level3" data-number="12.2.3">
+<h3 data-number="12.2.3" class="anchored" data-anchor-id="a-coarser-comparison"><span class="header-section-number">12.2.3</span> A coarser comparison</h3>
 <p>Use eight well-spread landmarks and radius 0.45 on the same sample:</p>
-<div id="3e0e43e7" class="cell" data-execution_count="8">
+<div id="11e6b982" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="bu">Random</span>.<span class="fu">seed!</span>(<span class="fl">2026</span>)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>L_sparse <span class="op">=</span> <span class="fu">farthest_points_sample_ids</span>(X, <span class="fl">8</span>)</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>bm_sparse <span class="op">=</span> <span class="fu">ball_mapper</span>(X, L_sparse, <span class="fl">0.45</span>)</span>
@@ -605,7 +657,7 @@ C_l=\{i : d(x_i,x_l)\leq\epsilon\},\qquad l\in L.
 <pre><code>(covering_radius = 0.39004068833489347, diagnostics = (nodes = 8, edges = 8, components = 1, graph_beta1 = 1, covered_points = 1000, maximum_memberships = 2))</code></pre>
 </div>
 </div>
-<div id="f2779d0b" class="cell" data-execution_count="9">
+<div id="cell-fig-ballmapper-coarse" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mapper_plot</span>(bm_sparse, node_values <span class="op">=</span> <span class="fu">node_colors</span>(bm_sparse, <span class="fu">first</span>.(X)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <div class="ansi-escaped-output">
@@ -616,9 +668,14 @@ C_l=\{i : d(x_i,x_l)\leq\epsilon\},\qquad l\in L.
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="9">
-<div>
-<figure class="figure">
-<p><img src="ballmapper_files/figure-html/cell-9-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-ballmapper-coarse" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The same sample summarized using eight landmarks and radius 0.45. Colors again encode the mean first coordinate. Read the measured covering radius and graph counts alongside this coarser drawing: fewer landmarks alone do not guarantee coverage or recovery of a single loop.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ballmapper-coarse-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ballmapper_files/figure-html/fig-ballmapper-coarse-output-2.svg" class="img-fluid figure-img" alt="The same sample summarized using eight landmarks and radius 0.45. Colors again encode the mean first coordinate. Read the measured covering radius and graph counts alongside this coarser drawing: fewer landmarks alone do not guarantee coverage or recovery of a single loop.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ballmapper-coarse-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.4: The same sample summarized using eight landmarks and radius 0.45. Colors again encode the mean first coordinate. Read the measured covering radius and graph counts alongside this coarser drawing: fewer landmarks alone do not guarantee coverage or recovery of a single loop.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -627,8 +684,8 @@ C_l=\{i : d(x_i,x_l)\leq\epsilon\},\qquad l\in L.
 <p>Node marker size is scaled by the number of member observations, and color here is their mean first coordinate. The default graph layout is a drawing aid: node positions and drawn edge lengths are not original metric coordinates. Nodes can share observations, so their sizes are not disjoint population counts.</p>
 </section>
 </section>
-<section id="remarks" class="level2" data-number="12.4">
-<h2 data-number="12.4" class="anchored" data-anchor-id="remarks"><span class="header-section-number">12.4</span> Remarks</h2>
+<section id="remarks" class="level2" data-number="12.3">
+<h2 data-number="12.3" class="anchored" data-anchor-id="remarks"><span class="header-section-number">12.3</span> Remarks</h2>
 <ul>
 <li>The landmark set <span class="math inline">\(L\)</span> controls the resolution.</li>
 <li>The radius <span class="math inline">\(\epsilon\)</span> controls how much overlap we allow between neighboring balls.</li>
@@ -637,8 +694,8 @@ C_l=\{i : d(x_i,x_l)\leq\epsilon\},\qquad l\in L.
 </ul>
 <p>Ball Mapper can reduce the number of graph nodes on a large dataset, but storing the memberships and checking their overlaps still costs work. Claims of topological approximation need assumptions about sampling and the cover, beyond a recognizable plot.</p>
 </section>
-<section id="try-it-yourself" class="level2" data-number="12.5">
-<h2 data-number="12.5" class="anchored" data-anchor-id="try-it-yourself"><span class="header-section-number">12.5</span> Try it yourself</h2>
+<section id="try-it-yourself" class="level2" data-number="12.4">
+<h2 data-number="12.4" class="anchored" data-anchor-id="try-it-yourself"><span class="header-section-number">12.4</span> Try it yourself</h2>
 <ol type="1">
 <li>A connected Ball Mapper graph has 20 nodes and 42 edges. What is its first Betti number as a graph?</li>
 </ol>

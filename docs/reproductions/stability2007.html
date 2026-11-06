@@ -68,7 +68,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../summary.html" rel="next">
+<link href="../reproductions/fasy2014.html" rel="next">
 <link href="../reproductions/perea-harer2015.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -385,6 +385,30 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Cohen-Steiner et al.&nbsp;(2007): persistence stability</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reproductions/fasy2014.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Fasy et al.&nbsp;(2014): confidence sets for persistence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reproductions/nicolau2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Nicolau et al.&nbsp;(2011): Mapper relative to a healthy state</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reproductions/circular-coordinates2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">de Silva, Morozov, and Vejdemo-Johansson (2011): persistent cohomology and circular coordinates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reproductions/reininghaus2015.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Reininghaus et al.&nbsp;(2015): Persistence Scale-Space Kernels</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -399,7 +423,13 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Term finder</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -426,6 +456,7 @@ window.Quarto = {
   <li><a href="#numerical-results-and-an-independent-sanity-case" id="toc-numerical-results-and-an-independent-sanity-case" class="nav-link" data-scroll-target="#numerical-results-and-an-independent-sanity-case"><span class="header-section-number">22.4</span> Numerical results and an independent sanity case</a></li>
   <li><a href="#re-run-the-experiment" id="toc-re-run-the-experiment" class="nav-link" data-scroll-target="#re-run-the-experiment"><span class="header-section-number">22.5</span> Re-run the experiment</a></li>
   <li><a href="#what-this-establishes" id="toc-what-this-establishes" class="nav-link" data-scroll-target="#what-this-establishes"><span class="header-section-number">22.6</span> What this establishes</a></li>
+  <li><a href="#check-your-interpretation" id="toc-check-your-interpretation" class="nav-link" data-scroll-target="#check-your-interpretation"><span class="header-section-number">22.7</span> Check your interpretation</a></li>
   </ul>
 </nav>
     </div>
@@ -466,6 +497,7 @@ Note
 </div>
 </div>
 <p>The <a href="https://pub.ista.ac.at/~edels/Papers/2007-01-StabilityPersistenceDiagrams.pdf">author-hosted PDF</a> is the earlier SoCG 2005 conference version, despite its filename. The citation above identifies the 2007 journal article. Both identify the same bottleneck stability inequality.</p>
+<p>To follow this example, read <a href="../persistence.html#sec-stability">bottleneck stability</a> and the <a href="../computing_ph.html#sec-cubical-filtrations">cubical example</a>. We change a function on the <strong>same grid</strong>, rather than drawing another sample or moving grid locations. The input error is <span class="math inline">\(\max_i|f_i-g_i|\)</span>; the output error is a matching distance between two diagrams. Comparing those two different quantities is the purpose of the theorem.</p>
 <section id="the-target" class="level2" data-number="22.1">
 <h2 data-number="22.1" class="anchored" data-anchor-id="the-target"><span class="header-section-number">22.1</span> The target</h2>
 <p>For continuous tame functions on a fixed triangulable domain, the stability theorem bounds diagram distance by function distance:</p>
@@ -475,6 +507,7 @@ d_B(D_k(f),D_k(g))\leq\lVert f-g\rVert_\infty.
 <p>The bottleneck metric matches diagram points to each other or to the diagonal and minimizes the largest matching cost. A finite interval of lifetime <span class="math inline">\(\ell\)</span> can disappear into the diagonal at cost <span class="math inline">\(\ell/2\)</span>. Matching points by their order in an exported CSV would not compute this metric.</p>
 <p>We use coefficients in <span class="math inline">\(\mathbb F_2\)</span>, as in the conference paper. Our domain is a fixed finite square grid, and our input is a vertex-valued cubical filtration. Every cell enters at the maximum value of its incident vertices. If corresponding vertex values differ by at most <span class="math inline">\(\epsilon\)</span>, corresponding cell values also differ by at most <span class="math inline">\(\epsilon\)</span>. Consequently <span class="math inline">\(K_f(t)\subseteq K_g(t+\epsilon)\)</span> and <span class="math inline">\(K_g(t)\subseteq K_f(t+\epsilon)\)</span> for every level <span class="math inline">\(t\)</span>. These inclusions give the filtration bound on the domain actually computed.</p>
 <p>The norm below is measured on those <strong>961 vertices</strong>, not estimated for an unsampled continuous surface. Changing the grid, the boundary conditions or the domain would require a different comparison.</p>
+<p>For a small numerical reading, suppose the largest changed vertex value is 0.10 and the computed bottleneck distance is 0.07. The <em>slack</em>, input bound minus observed distance, is 0.03. This satisfies the inequality; it does not require equality. A distance of 0.11 would call for checking the computation and assumptions. No increasing trend with perturbation amplitude is required: every comparison has its own upper bound.</p>
 </section>
 <section id="generate-the-data" class="level2" data-number="22.2">
 <h2 data-number="22.2" class="anchored" data-anchor-id="generate-the-data"><span class="header-section-number">22.2</span> Generate the data</h2>
@@ -537,10 +570,10 @@ d_B(D_k(f),D_k(g))\leq\lVert f-g\rVert_\infty.
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>noise <span class="op">./=</span> <span class="fu">maximum</span>(abs, noise)</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> f <span class="op">.+</span> <span class="fl">0.10</span> <span class="op">.*</span> noise</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>epsilon <span class="op">=</span> <span class="fu">maximum</span>(abs, g<span class="op">.-</span>f)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="fig-stability-fields" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-stability-fields" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Original vertex values and one perturbed realization, using a common color scale.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-stability-fields-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="experiments/stability2007/results/fields.png" class="img-fluid figure-img">
+<img src="experiments/stability2007/results/fields.png" class="img-fluid figure-img" alt="Original vertex values and one perturbed realization, using a common color scale.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-stability-fields-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;22.1: Original vertex values and one perturbed realization, using a common color scale.
@@ -557,10 +590,10 @@ Figure&nbsp;22.1: Original vertex values and one perturbed realization, using a 
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>distances <span class="op">=</span> [<span class="fu">Bottleneck</span>()(Df[k], Dg[k]) for k <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">2</span>]</span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">all</span>(distances <span class="op">.&lt;=</span> epsilon <span class="op">+</span> <span class="fl">1e-10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Ordinary <span class="math inline">\(H_0\)</span> has one essential interval because the final square is connected. Its death is infinite. We retain it in the metric calculation; its birth is the minimum vertex value and must also satisfy the perturbation bound. Dropping all infinite intervals would remove a useful check.</p>
-<div id="fig-stability-diagrams" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-stability-diagrams" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Finite intervals for the original and perturbed fields.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-stability-diagrams-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="experiments/stability2007/results/diagrams.png" class="img-fluid figure-img">
+<img src="experiments/stability2007/results/diagrams.png" class="img-fluid figure-img" alt="Finite intervals for the original and perturbed fields.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-stability-diagrams-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;22.2: Finite intervals for the original and perturbed fields. The essential H₀ interval is omitted from this drawing but retained in the calculations.
@@ -603,10 +636,10 @@ Figure&nbsp;22.2: Finite intervals for the original and perturbed fields. The es
 </tbody>
 </table>
 <p>Both maxima occur at amplitude <span class="math inline">\(0.2\)</span>. These maxima are observations for the chosen fields; they are not universal constants.</p>
-<div id="fig-stability-bound" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-stability-bound" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Computed diagram distances against the measured perturbation norm.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-stability-bound-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="experiments/stability2007/results/stability_bound.png" class="img-fluid figure-img">
+<img src="experiments/stability2007/results/stability_bound.png" class="img-fluid figure-img" alt="Computed diagram distances against the measured perturbation norm.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-stability-bound-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;22.3: Computed diagram distances against the measured perturbation norm. The dashed line is the theoretical upper bound, rather than a fitted trend.
@@ -629,6 +662,26 @@ Figure&nbsp;22.3: Computed diagram distances against the measured perturbation n
 <section id="what-this-establishes" class="level2" data-number="22.6">
 <h2 data-number="22.6" class="anchored" data-anchor-id="what-this-establishes"><span class="header-section-number">22.6</span> What this establishes</h2>
 <p>This checks the local cubical-persistence and bottleneck implementations against a mathematical constraint, including essential intervals and a case with a known exact distance. It does not test every filtration or every diagram, prove the theorem, or measure convergence to the continuous surface as the grid is refined. The theorem bounds the largest matching cost; it does not promise that the number of short intervals remains fixed under perturbation.</p>
+</section>
+<section id="check-your-interpretation" class="level2" data-number="22.7">
+<h2 data-number="22.7" class="anchored" data-anchor-id="check-your-interpretation"><span class="header-section-number">22.7</span> Check your interpretation</h2>
+<p>Can two diagrams have different numbers of points and still satisfy a very small bottleneck bound?</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Worked answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Worked answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Yes. A new interval of lifetime 0.02 can match the diagonal for cost 0.01. The theorem controls matching displacement, allowing short intervals to appear or disappear. It does not assert a fixed feature count.</p>
+</div>
+</div>
+</div>
 
 
 </section>
@@ -1041,8 +1094,8 @@ Figure&nbsp;22.3: Computed diagram distances against the measured perturbation n
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../summary.html" class="pagination-link" aria-label="Summary and further reading">
-        <span class="nav-page-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../reproductions/fasy2014.html" class="pagination-link" aria-label="Fasy et al. (2014): confidence sets for persistence">
+        <span class="nav-page-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Fasy et al.&nbsp;(2014): confidence sets for persistence</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

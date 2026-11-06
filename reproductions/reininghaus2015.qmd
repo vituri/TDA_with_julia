@@ -4,6 +4,14 @@ execute:
   enabled: false
 ---
 
+## Reading bridge: from diagrams to a classifier {#sec-kernel-learning-bridge}
+
+Read [diagram summaries](../computing_ph.qmd#sec-vectorization) and the [digits evaluation protocol](../digits.qmd) first. A *mesh* describes a surface by vertices and faces. The *heat kernel signature* (HKS) assigns each mesh vertex a scalar describing the return of an idealized heat diffusion after a selected time. Thresholding those vertex values gives a filtration. The source preserves diagrams at ten HKS times, labeled $t_i$; those mesh times are distinct from the diagram-kernel parameter $\sigma$ introduced below.
+
+A machine-learning **kernel** compares two whole inputs by a scalar similarity $k(F,G)$. It acts like a dot product $\langle\Phi(F),\Phi(G)\rangle$ in a feature space, without requiring us to store $\Phi(F)$ explicitly. This differs from the density-estimation kernel, which weighted individual neighbor distances. For diagrams $D_1,\ldots,D_n$, the **Gram matrix** is $K_{ij}=k(D_i,D_j)$. A valid real kernel gives a symmetric positive semidefinite matrix: $v^\mathsf T Kv\geq0$ for every real vector $v$.
+
+A *support vector machine* (SVM) fits separating decision functions in that feature space, balancing a wide separation margin against classification errors. Its cost parameter $C$ controls the penalty for training errors. Kernel scale and $C$ are settings to select on training data; neither is a homology dimension. *Nearest-neighbor retrieval* instead returns the most similar other object, and is correct here when that object has the query's identity label. These are different evaluation tasks.
+
 ## Reconstructing the SHREC14 benchmark {#sec-reproduction-reininghaus2015}
 
 Using preserved SHREC14 diagrams, our local kernel and SVM pipeline reaches
@@ -67,7 +75,7 @@ are not reconstructed from this CSV. The indices $t_i$ identify preserved
 settings, not known numerical heat times. Coordinate units remain exactly
 those of the stored HKS values; there is no per-diagram rescaling.
 
-![Three preserved $H_1$ diagrams at $t_2$ and $t_{10}$. The source shape IDs are 0, 100 and 200; colors distinguish three identities. Axis ranges differ because these are different stored HKS filtrations.](experiments/reininghaus2015/figures/preserved-diagrams.png){#fig-reininghaus-diagrams}
+![Three preserved $H_1$ diagrams at $t_2$ and $t_{10}$. The source shape IDs are 0, 100 and 200; colors distinguish three identities. Axis ranges differ because these are different stored HKS filtrations.](experiments/reininghaus2015/figures/preserved-diagrams.png){#fig-reininghaus-diagrams fig-alt="Three preserved $H_1$ diagrams at $t_2$ and $t_{10}$."}
 
 ## Evaluating the local kernel
 
@@ -89,6 +97,16 @@ the factor $1/(8\pi\sigma)$. Its stable `expm1` evaluation preserves the
 difference between the two exponentials for points close to the diagonal.
 Threading changes how matrix entries are scheduled, without approximating
 the kernel.
+
+### Read the reflected-point formula on one bar
+
+Here $\|\cdot\|$ is Euclidean length in the birth–death plane, and $\bar q$ reflects $q$ across the diagonal by swapping birth and death. The first exponential rewards nearby diagram points. Subtracting the reflected contribution makes a point exactly on the diagonal contribute zero, consistently with treating zero-lifetime features as absent.
+
+For a single bar $[0,2)$ and $\sigma=1$, the self-kernel is
+
+$$k_1(\{(0,2)\},\{(0,2)\})=\frac{1-e^{-1}}{8\pi}.$$
+
+Indeed, the direct squared distance is 0 and the reflected squared distance from $(0,2)$ to $(2,0)$ is 8. An empty diagram has kernel value zero against every diagram, since its sum has no terms. This small calculation checks the sign, exponent, and prefactor before using the large Gram matrices.
 
 An audit of the author's `diagram_distance.cpp` found another convention:
 its command-line `--time T` evaluates exactly $k_{T/4}$. Thus a comparison
@@ -126,6 +144,8 @@ predicted, _ = svmpredict(model, K[train,test]; nt=1)
 
 ## Matching the evaluation protocol
 
+A split is *stratified* when it preserves the chosen representation of each class. In *cross-validation* (CV), divide training observations into folds, fit on all but one fold, predict the held-out fold, and repeat. In *nested* evaluation, this parameter selection happens wholly inside an outer training set; an outer test set is used only after choosing the settings. Ten inner folds are not ten new independent datasets.
+
 Our classification run uses ten new stratified 70/30 splits: 14 training and 6
 test examples per identity, hence 210 train and 90 test shapes. Seed 20150315
 and the complete split manifest are saved. Every HKS setting uses the same
@@ -148,7 +168,7 @@ evaluations. The original search grids and random seeds were not released,
 so these are explicit reconstruction choices. Some inner-CV winners reach
 the upper cost boundary; the finite search range remains a limitation.
 
-Retrieval uses the squared RKHS distance
+Retrieval uses the squared distance in the kernel feature space (the *reproducing kernel Hilbert space*, or RKHS),
 $k (F, F)+k (G, G)-2 k (F, G)$, excludes the query itself, and ranks the other 299
 shapes. Table 3 reports the best nearest-neighbor accuracy over a scale
 range. We therefore report an **oracle maximum on all 300 labeled queries**,
@@ -156,6 +176,10 @@ not a held-out accuracy estimate. After the coarse search, a separate
 retrieval-only step adds half-power scales within ± 1.5 units on the log₂ scale around each
 coarse winner. These refined scales never enter the SVM search. Exact ties
 are resolved by source shape ID.
+
+For a small distance example, suppose two diagrams have self-kernels 4 and 9 and mutual kernel 5. Their squared feature-space distance is $4+9-2(5)=3$, so their distance is $\sqrt3$. This identity is the usual expansion of a squared vector difference; a larger similarity alone is not a distance unless the self-similarities are also considered. Tiny negative squared values caused by floating-point cancellation may be rounded to zero; a substantial negative value would contradict the kernel geometry.
+
+The term *oracle maximum* below means the best result selected after examining the labeled query results over the scale search. It describes that search on those queries; a prospective accuracy claim would need an evaluation set whose labels were not used to choose the scale.
 
 ## Actual results
 
@@ -177,7 +201,7 @@ Tables 1 and 3 of the CVPR paper.
 | $t_9$ |88.0 ± 5.8 |90.33 ± 3.01 |83.0 |92.33 |
 | $t_{10}$ |91.0 ± 4.0 |89.11 ± 3.43 |69.3 |89.00 |
 
-![Published and local results across all ten HKS indices. Classification bars show sample standard deviations, not confidence intervals. The green retrieval curve is a separately labeled normalization sensitivity analysis.](experiments/reininghaus2015/figures/benchmark.png){#fig-reininghaus-benchmark}
+![Published and local results across all ten HKS indices. Classification bars show sample standard deviations, not confidence intervals. The green retrieval curve is a separately labeled normalization sensitivity analysis.](experiments/reininghaus2015/figures/benchmark.png){#fig-reininghaus-benchmark fig-alt="Published and local results across all ten HKS indices."}
 
 The largest classification differences are −6.63 percentage points at $t_4$
 and +6.33 at $t_7$. The late-setting result $t_{10}$ is close to the published
@@ -194,7 +218,7 @@ $t_{10}$ it is 92.00 ± 2.50%. Refined normalized retrieval is 81.00% and 89.33%
 respectively. Normalization affects the outcomes and does not resolve the
 retrieval mismatch. It is not silently substituted into the primary results.
 
-![Nearest-neighbor accuracy over the actual scale grid at $t_2$ and $t_{10}$. Horizontal orange lines are the published oracle scores; both local curves are evaluated on all labeled queries.](experiments/reininghaus2015/figures/scale-sensitivity.png){#fig-reininghaus-scale}
+![Nearest-neighbor accuracy over the actual scale grid at $t_2$ and $t_{10}$. Horizontal orange lines are the published oracle scores; both local curves are evaluated on all labeled queries.](experiments/reininghaus2015/figures/scale-sensitivity.png){#fig-reininghaus-scale fig-alt="Nearest-neighbor accuracy over the actual scale grid at $t_2$ and $t_{10}$."}
 
 The available evidence identifies the source diagrams with the original
 benchmark, but it does not identify which missing detail explains each gap.
@@ -203,6 +227,15 @@ choices are possible contributors; this experiment does not establish their
 individual effects. The numerical kernel audit and label/split checks rule
 out several local implementation errors, while leaving full end-to-end
 reproduction unresolved.
+
+## Check your interpretation
+
+Why is the best retrieval percentage over all labeled queries different from an outer-test SVM accuracy?
+
+::: {.callout-note collapse="true" title="Worked answer"}
+The retrieval scale was chosen using those same query labels, so its reported maximum benefits from that selection. The SVM's scale and cost were chosen by inner CV without outer-test labels. The two numbers describe different procedures and cannot be interpreted as interchangeable held-out estimates.
+:::
+
 
 ## Re-running and auditing
 

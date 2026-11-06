@@ -328,6 +328,24 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Fasy et al.&nbsp;(2014): confidence sets for persistence</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/nicolau2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Nicolau et al.&nbsp;(2011): Mapper relative to a healthy state</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/circular-coordinates2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">de Silva, Morozov, and Vejdemo-Johansson (2011): persistent cohomology and circular coordinates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/reininghaus2015.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Reininghaus et al.&nbsp;(2015): Persistence Scale-Space Kernels</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -342,7 +360,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Term finder</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -412,7 +436,7 @@ ul.task-list li input[type="checkbox"] {
 <p>This is the first draft of <strong>“Topological data analysis with Julia”</strong>.</p>
 <p>The knowledge of Topological Data Analysis (TDA, for short) is spread across papers, books, and software documentation. My aim here is to bring the mathematical ideas and runnable Julia examples into one conversation. Code lets us test what we think we have understood.</p>
 <p>In this book, we will outline the main methods used to analyse data with topology and work through some non-trivial examples. Besides, it is a healthy way I found to practice Julia and study TDA again.</p>
-<p>The readers who are afraid of Mathematics are urged to at least understand the intuitive notions of the definitions and results presented here. This is why I will give many informal descriptions of the ideas and objects before formalising them. Keep in mind, however, that Mathematics is the language that best describes abstractions and the use of logic, and <strong>you can only learn a language by using it</strong>. For those who love math, I hope the “intuitive notions” won’t seem too boring.</p>
+<p>You do not need to have studied topology. We start with pictures and small examples, give the definitions that make them precise, and return to those examples to check the calculation. If a formula feels unfamiliar, follow what it does to the square or triangle before trying to remember its notation. The worked answers are part of the exposition: predicting an answer and then correcting it is useful mathematical practice.</p>
 <p>This book will teach the basics of topology and data analysis needed to understand TDA; unfortunately, <strong>we will not teach you Julia</strong> directly. For that, there are many excellent resources. See, for example:</p>
 <ul>
 <li><a href="https://benlauwens.github.io/ThinkJulia.jl/latest/book.html">Think Julia</a></li>
@@ -420,6 +444,8 @@ ul.task-list li input[type="checkbox"] {
 <li><a href="https://datasciencejuliahackers.com/">Data Science in Julia for Hackers</a></li>
 </ul>
 <p>You can, however, learn something from the code examples and modify them to your needs.</p>
+<p>Start with the <a href="./intro.html#sec-reading-guide">reading guide and notation</a>. Read each chapter’s code blocks in order, using a fresh Julia session for a new chapter. The paper reproductions have separate environments and saved outputs; their commands explain when a calculation must be run separately. The <a href="./glossary.html">term finder</a> points back to definitions when you return to the book later.</p>
+<p>The teaching diagrams reuse the small examples from the text: follow the same vertex labels, observations, or intervals from one panel to the next. Captions explain the colors and what to inspect. On a narrow screen, wide diagrams can be scrolled sideways to keep their labels readable. The HTML chapters on <a href="./persistence.html#sec-barcodes-diagrams">persistence</a> and <a href="./mapper.html#sec-mapper-by-hand">Mapper</a> also include sliders; predict the next change before moving a control. Their static figures and worked calculations remain available when printing or reading without JavaScript.</p>
 
 
 </section>

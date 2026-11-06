@@ -4,19 +4,9 @@ jupyter: tda-book
 
 # Ball Mapper
 
-## The Vietoris-Rips complex
+How can we summarize a large cloud with a smaller collection of overlapping neighborhoods? Ball Mapper chooses representative observations, called *landmarks*, and assigns nearby observations to balls around them. Unlike classical Mapper, it needs no real-valued filter.
 
-Another way to reduce the complexity of a metric space is to approximate it by a [simplicial complex](https://en.wikipedia.org/wiki/Simplicial_complex). Simplicial complexes are like small building blocks glued together: points, line segments, triangles, tetrahedra, and their higher-dimensional analogues.
-
-The Vietoris-Rips complex is defined from a metric space $(X, d)$ and a scale $r \geq 0$ by
-
-$$
-VR(X, r) = \{ [x_0, \ldots, x_k] \; ; \; d(x_i, x_j) \leq r \text{ for all } i,j \}.
-$$
-
-So the vertices are the points of $X$, and we add a simplex whenever all of its vertices are pairwise close enough. This is one of the most common ways to turn a metric space into a combinatorial object.
-
-This is the diameter convention used earlier in the book: an edge appears at its length. It is different from the radius of a cover ball. Equal-radius balls can overlap at center distances up to twice their radius, and pairwise overlap does not imply a common intersection of all balls.
+You need [metric balls](topology.qmd#sec-metric-spaces), [cover nerves](simplicial.qmd#sec-covers-nerves), and the distinction between [graph cycles and filled faces](simplicial.qmd#sec-graph-cycles). A Rips edge uses a maximum **distance between its endpoints**; the parameter here is a **ball radius**. They have different roles even when their numerical values coincide.
 
 ## Cover the observations with landmark balls
 
@@ -29,6 +19,18 @@ $$
 Each node represents one $C_l$, and two nodes are joined when $C_l\cap C_m\ne\varnothing$: an **observed sample point** must belong to both balls. Two ambient Euclidean balls can overlap without containing a shared observation, in which case there is no Ball Mapper edge.
 
 The output is a graph summarizing overlap of these finite sets. It is not the Rips graph on the landmarks and does not automatically preserve the homology of the original sample. Landmark count and radius govern both compression and what the graph can distinguish.
+
+### A ball-overlap calculation by hand
+
+Take observations $X=\{0,1,2\}$ on the line, landmarks at 0 and 2, and radius 1. Their observed memberships are $C_0=\{0,1\}$ and $C_2=\{1,2\}$. They cover the sample and share observation 1, so the two nodes have an edge. Their centers are distance 2 apart: a Rips graph on the landmarks at edge threshold 1 would have no edge.
+
+Now remove observation 1, keeping the landmarks and radius. The two ambient closed balls still meet at 1, but no *observed* point witnesses the intersection. Ball Mapper now has two isolated nodes. Sampling affects the overlap graph even when the landmark locations and radius stay fixed.
+
+The offset bands in @fig-ball-witness show the two balls separately so their common endpoint is easy to inspect. Their vertical positions have no geometric meaning. Compare the observation row with the graph before deciding whether an overlap creates an edge.
+
+::: {.teaching-diagram}
+![An observed witness creates a Ball Mapper edge. Both rows use radius-one closed balls centered at 0 and 2. In the first row, sample point 1 belongs to both memberships. In the second row that point is absent: the ambient balls still meet, but the two graph nodes have no edge. Squares mark the landmark observations.](images/teaching/ball-witness.svg){#fig-ball-witness fig-alt="Two radius-one intervals [-1,1] and [1,3] meet at 1. With sample {0,1,2} the two nodes are joined; with sample {0,2} the memberships are disjoint and the nodes are isolated."}
+:::
 
 ## Example in Julia
 
@@ -47,6 +49,9 @@ Random.seed!(2026)
 To exemplify, consider a circle:
 
 ```{julia}
+#| label: fig-ballmapper-circle
+#| fig-cap: "A thousand observations sampled from a circle in two coordinates. Ball Mapper will summarize memberships around selected landmark observations; it will not directly copy the visible circle into a graph."
+#| fig-alt: "A thousand observations sampled from a circle in two coordinates. Ball Mapper will summarize memberships around selected landmark observations; it will not directly copy the visible circle into a graph."
 X = sphere(1000, dim = 2)
 metricspace_plot(X, markersize = 4)
 ```
@@ -59,6 +64,9 @@ bm = ball_mapper(X, L, 0.35)
 ```
 
 ```{julia}
+#| label: fig-ballmapper-dense
+#| fig-cap: "Ball Mapper with 100 landmarks and radius 0.35. Colors summarize the mean first coordinate of each node's observations; edges require a shared observation. Dense overlap produces 977 independent graph cycles, even though the layout looks like one ring."
+#| fig-alt: "Ball Mapper with 100 landmarks and radius 0.35. Colors summarize the mean first coordinate of each node's observations; edges require a shared observation. Dense overlap produces 977 independent graph cycles, even though the layout looks like one ring."
 mapper_plot(bm, node_values = node_colors(bm, first.(X)))
 ```
 
@@ -112,6 +120,9 @@ rho_sparse = maximum(minimum(dist_euclidean(x, X[l]) for l in L_sparse) for x in
 ```
 
 ```{julia}
+#| label: fig-ballmapper-coarse
+#| fig-cap: "The same sample summarized using eight landmarks and radius 0.45. Colors again encode the mean first coordinate. Read the measured covering radius and graph counts alongside this coarser drawing: fewer landmarks alone do not guarantee coverage or recovery of a single loop."
+#| fig-alt: "The same sample summarized using eight landmarks and radius 0.45. Colors again encode the mean first coordinate. Read the measured covering radius and graph counts alongside this coarser drawing: fewer landmarks alone do not guarantee coverage or recovery of a single loop."
 mapper_plot(bm_sparse, node_values = node_colors(bm_sparse, first.(X)))
 ```
 

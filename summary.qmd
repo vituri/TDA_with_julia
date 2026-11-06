@@ -15,6 +15,20 @@ The applications tested those distinctions. The Target benchmark exposed a clust
 
 Finally, the uncertainty chapter separated a stability theorem, empirical sampling variation, and a test under a stated null model. A long interval is a lifetime; its scientific interpretation remains a question about the data.
 
+The paper reproductions asked a further question: does an executed analysis recover a published target? They distinguished input provenance, mathematical consistency, and agreement with the reported result. The circular-coordinate and scale-space-kernel chapters also extended the basic pipeline: a cocycle can supply an angle, and a kernel can compare whole diagrams for learning. Neither extension removes the need to inspect assumptions and evaluate the result.
+
+## Can you explain the whole pipeline?
+
+Before starting a new dataset, try answering these without looking at code:
+
+1. Why do four isolated square corners have no loop, while their Rips complex can have one? Return to [the square construction](simplicial.qmd#sec-square-complexes).
+2. Why can a loop chain remain present after its homology class dies? Return to [cycles modulo boundaries](homology.qmd#sec-homology-quotient).
+3. Why can two identical overlap graphs represent different full nerves? Return to [the two triangle covers](simplicial.qmd#sec-covers-nerves).
+4. Why is a long bar neither a p-value nor a guaranteed population feature? Return to [uncertainty](uncertainty.qmd#sec-statistical-vocabulary).
+5. Which fitted quantities must be reused on held-out observations? Follow [the digit pipeline](digits.qmd).
+
+An explanation in your own words is a better readiness check than recognizing a function name. Use the [term finder](glossary.qmd) to locate a definition, then return to its worked example.
+
 ## A workflow worth carrying to your next dataset
 
 1. **State the question and sampling units.** What phenomenon would a component, loop, or cavity represent? Which observations are independent?
@@ -52,7 +66,7 @@ Carlsson's **Topology and Data** [@carlsson2009] and Ghrist's **Barcodes: The Pe
 
 ### Topics beyond this book
 
-One-parameter persistence is not the end of the story. **Multiparameter persistence** can track, for example, distance and density together; its invariants are more complicated than a single barcode. **Zigzag persistence** permits objects to be added and removed, useful for changing observations over time. **Cohomology and circular coordinates** can turn a persistent loop into a useful coordinate rather than only a lifetime.
+One-parameter persistence is not the end of the story. **Multiparameter persistence** can track, for example, distance and density together; its invariants are more complicated than a single barcode. **Zigzag persistence** permits objects to be added and removed, useful for changing observations over time. The [circular-coordinate reproduction](reproductions/circular-coordinates2011.qmd) introduced the degree-one cohomology needed to turn a persistent loop into an angle. Higher-degree cohomology and its products lead to further distinctions between spaces.
 
 For geometric shape analysis, the **persistent homology transform** compares many directional filtrations; this is a broader construction than our small family of image directions. For other computational budgets, **witness and sparse complexes** and approximation guarantees deserve study. **Distance-to-measure filtrations** address robustness using a different geometric construction, rather than expecting ordinary Rips persistence to ignore outliers.
 

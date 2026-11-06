@@ -1,0 +1,26 @@
+```{=html}
+<noscript><p class="interactive-only">The interactive control needs JavaScript. The <a href="#fig-mapper-steps">static construction</a> and the membership calculations below show the worked example and its alternatives.</p></noscript>
+<section class="teaching-widget" data-widget="mapper" aria-labelledby="mapper-heading" hidden>
+  <div class="widget-heading"><span class="widget-kicker">Explore the worked example</span>
+  <h4 id="mapper-heading">Which observations create the edges?</h4></div>
+  <p id="mapper-help">Keep a, b, c, d at 0, 1, 2, 3. Expand the closed base intervals [0,1], [1,2], [2,3] by δ on each side, clipping to [0,3]. At δ = 0.50 this is exactly the cover in the table above.</p>
+  <label class="widget-slider-label" for="mapper-expansion">Expansion δ <output id="mapper-value" for="mapper-expansion">0.50</output></label>
+  <input id="mapper-expansion" type="range" min="0" max="1.2" step="0.05" value="0.5" aria-describedby="mapper-help">
+  <div class="widget-presets" aria-label="Example expansions">
+    <button type="button" data-expansion="0">Touching endpoints · 0</button>
+    <button type="button" data-expansion="0.5">Worked example · 0.50</button>
+    <button type="button" data-expansion="1">Triple overlap · 1.00</button>
+  </div>
+  <label class="widget-radius" for="mapper-radius">Local connection radius
+    <select id="mapper-radius"><option value="1.1">1.10 — connect adjacent observations</option><option value="0.9">0.90 — keep observations separate</option></select>
+  </label>
+  <div class="widget-views">
+    <svg data-view="cover" viewBox="0 0 360 320" role="img" aria-labelledby="mapper-cover-title mapper-cover-desc"></svg>
+    <svg data-view="graph" viewBox="0 0 360 320" role="img" aria-labelledby="mapper-graph-title mapper-graph-desc"></svg>
+  </div>
+  <div class="widget-table"><table><caption>Memberships after local clustering</caption><thead><tr><th scope="col">Cover interval</th><th scope="col">Pullback</th><th scope="col">Graph nodes</th></tr></thead><tbody data-memberships></tbody></table></div>
+  <p class="widget-status" data-status role="status" aria-live="polite" aria-atomic="true"></p>
+  <p class="widget-note" data-interpretation></p>
+</section>
+<script src="assets/teaching-widgets.js" defer></script>
+```

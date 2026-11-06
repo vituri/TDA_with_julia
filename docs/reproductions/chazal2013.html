@@ -385,6 +385,30 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Cohen-Steiner et al.&nbsp;(2007): persistence stability</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reproductions/fasy2014.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Fasy et al.&nbsp;(2014): confidence sets for persistence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reproductions/nicolau2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Nicolau et al.&nbsp;(2011): Mapper relative to a healthy state</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reproductions/circular-coordinates2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">de Silva, Morozov, and Vejdemo-Johansson (2011): persistent cohomology and circular coordinates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reproductions/reininghaus2015.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Reininghaus et al.&nbsp;(2015): Persistence Scale-Space Kernels</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -399,7 +423,13 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Term finder</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -431,7 +461,8 @@ window.Quarto = {
   <li><a href="#results-on-every-released-point" id="toc-results-on-every-released-point" class="nav-link" data-scroll-target="#results-on-every-released-point"><span class="header-section-number">20.4</span> Results on every released point</a></li>
   <li><a href="#audit-the-implementation" id="toc-audit-the-implementation" class="nav-link" data-scroll-target="#audit-the-implementation"><span class="header-section-number">20.5</span> Audit the implementation</a></li>
   <li><a href="#run-and-verify" id="toc-run-and-verify" class="nav-link" data-scroll-target="#run-and-verify"><span class="header-section-number">20.6</span> Run and verify</a></li>
-  <li><a href="#what-has-been-reproduced" id="toc-what-has-been-reproduced" class="nav-link" data-scroll-target="#what-has-been-reproduced"><span class="header-section-number">20.7</span> What has been reproduced?</a></li>
+  <li><a href="#check-your-interpretation" id="toc-check-your-interpretation" class="nav-link" data-scroll-target="#check-your-interpretation"><span class="header-section-number">20.7</span> Check your interpretation</a></li>
+  <li><a href="#what-has-been-reproduced" id="toc-what-has-been-reproduced" class="nav-link" data-scroll-target="#what-has-been-reproduced"><span class="header-section-number">20.8</span> What has been reproduced?</a></li>
   </ul>
 </nav>
     </div>
@@ -459,6 +490,8 @@ window.Quarto = {
 
 <p>The JuliaTDA implementation recovers <strong>two spiral-shaped clusters</strong> from all 114,562 points in the original authors’ released benchmark. Both documented graph radii give the expected large-scale structure. At the smaller radius, the final height filter removes 17,688 points; at the larger radius, every point belongs to one of the two clusters.</p>
 <p>This is a reproduction of the <strong>released benchmark and its README commands</strong>, with a qualitative comparison to the paper. The released file is a different realization from the 10,000-point example in the publication. An independent audit also reveals differences in some peak deaths and eight final assignments at the smaller radius. Those differences are retained in the outputs and discussed below.</p>
+<p>Read the <a href="../tomato.html#sec-peak-lifetime">ToMATo peak-lifetime calculation</a> first. The large point count changes the computational budget, not the meaning of a peak, saddle, or height filter. Here the density comes with the data, so we can separately ask whether the graph-and-merging stages reproduce the intended behavior.</p>
+<p>The paper also uses <em>distance to measure</em>: for a fixed neighbor count <span class="math inline">\(k\)</span>, take the root mean square of the <span class="math inline">\(k\)</span> nearest distances, <span class="math inline">\(\sqrt{\sum_{j=1}^k d_j^2/k}\)</span>. Its reciprocal is large in locally concentrated regions. For distances 1 and 2 it is <span class="math inline">\(\sqrt{5/2}\)</span> and the reciprocal is about 0.632. This differs from the reciprocal maximum distance, which would be 0.5. Naming the estimator is not enough to identify the arithmetic.</p>
 <section id="the-paper-and-the-target" class="level2" data-number="20.1">
 <h2 data-number="20.1" class="anchored" data-anchor-id="the-paper-and-the-target"><span class="header-section-number">20.1</span> The paper and the target</h2>
 <p>Frédéric Chazal, Leonidas J. Guibas, Steve Y. Oudot and Primoz Skraba introduced ToMATo in <em>Persistence-Based Clustering in Riemannian Manifolds</em>, <a href="https://doi.org/10.1145/2535927">Journal of the ACM 60(6), article 41 (2013)</a>. We use the <a href="https://geometrica.saclay.inria.fr/data/Steve.Oudot/clustering/jacm_oudot.pdf">authors’ journal manuscript</a>, especially Figure 2, Section 5.1 and Figures 6–8.</p>
@@ -575,10 +608,10 @@ cdb64bbd14837a43bf3229c1a7500f7a662ac45ad0c40f2821473580965c82a3</code></pre>
 </section>
 <section id="results-on-every-released-point" class="level2" data-number="20.4">
 <h2 data-number="20.4" class="anchored" data-anchor-id="results-on-every-released-point"><span class="header-section-number">20.4</span> Results on every released point</h2>
-<div id="fig-tomato-reproduction-spirals" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-tomato-reproduction-spirals" class="quarto-float quarto-figure quarto-figure-center anchored" alt="All 114,562 released points.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-tomato-reproduction-spirals-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="experiments/chazal2013/results/spirals.png" class="img-fluid figure-img">
+<img src="experiments/chazal2013/results/spirals.png" class="img-fluid figure-img" alt="All 114,562 released points.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tomato-reproduction-spirals-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;20.1: All 114,562 released points. Left: the supplied density. Middle: ToMATo at radius 10, with filtered points in gray. Right: radius 25 assigns the whole dataset to two spirals. Blue and orange identify retained clusters, not ground-truth labels.
@@ -628,10 +661,10 @@ Figure&nbsp;20.1: All 114,562 released points. Left: the supplied density. Middl
 </tbody>
 </table>
 <p>At radius 10, <strong>15.44%</strong> of points receive label <code>0</code>. The retained populations trace the two spirals, while many sparse background components are removed. At radius 25, the graph is connected, all points are assigned, and the two spiral populations remain visible. These outcomes match the qualitative behavior described by the archive README.</p>
-<div id="fig-tomato-reproduction-persistence" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-tomato-reproduction-persistence" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Peak lifetime versus birth density from the unmodified Julia library.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-tomato-reproduction-persistence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="experiments/chazal2013/results/persistence.png" class="img-fluid figure-img">
+<img src="experiments/chazal2013/results/persistence.png" class="img-fluid figure-img" alt="Peak lifetime versus birth density from the unmodified Julia library.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tomato-reproduction-persistence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;20.2: Peak lifetime versus birth density from the unmodified Julia library. The dashed horizontal line is the merging threshold. Essential records are shown below each panel; the dashed vertical line there is the height filter. Radius 10 has three additional essential records caused by the library’s strict handling of equal densities, as discussed in the audit.
@@ -716,6 +749,7 @@ Figure&nbsp;20.2: Peak lifetime versus birth density from the unmodified Julia l
 </section>
 <section id="audit-the-implementation" class="level2" data-number="20.5">
 <h2 data-number="20.5" class="anchored" data-anchor-id="audit-the-implementation"><span class="header-section-number">20.5</span> Audit the implementation</h2>
+<p>An implementation <em>audit</em> compares more than a plot or cluster count. The independent sweep below uses <em>union–find</em>, a data structure that tracks which vertices belong to each growing component. A component’s <em>root</em> is its current representative identifier. If roots change during a merge, later comparisons must use the updated representatives.</p>
 <p>A reproduction should also test whether a plausible picture hides a computational difference. <a href="experiments/chazal2013/audit.jl">audit.jl</a> implements an independent union-find sweep of the density graph. Final plots and cluster counts above still come from the unmodified <code>ToMATo.jl</code> implementation.</p>
 <p>The audit makes two comparisons. First, it uses the library’s same strict condition that a neighbor must have higher density. This isolates merge bookkeeping. Second, it allows previously processed equal-density vertices, matching a deterministic total ordering of a graph superlevel filtration.</p>
 <table class="caption-top table">
@@ -783,8 +817,28 @@ Figure&nbsp;20.2: Peak lifetime versus birth density from the unmodified Julia l
 <p>The scripts use the local <code>ToMATo.jl</code> and <code>MetricSpaces.jl</code> packages directly. The private environment avoids changing the book environment or the earlier Mapper reproduction. Julia 1.12.5 was used for the recorded run. The command reuses existing native package images and disables new ones because the host cache filesystem ran out of space during Makie linking; this affects startup and compilation, not the algorithm. <code>tar</code> is required to read the compressed archive. A missing archive is downloaded from the recorded source and checked before use. The chapter itself uses static code and precomputed images, so book rendering requires neither Julia execution nor network access.</p>
 <p>Checks cover dataset integrity, row count, graph radius bounds, graph size, documented cluster sizes and filtering, the persistence gap, threshold sensitivity, audit agreement at radius 25, and a hand-verifiable three-peak merge. <a href="experiments/chazal2013/results/summary.csv">summary.csv</a> contains the numerical comparison. <a href="experiments/chazal2013/results/provenance.toml">provenance.toml</a> records package-source fingerprints and the environment checksum; <a href="experiments/chazal2013/results/runtime.csv">runtime.csv</a> records observed timings, including first-call compilation where applicable.</p>
 </section>
-<section id="what-has-been-reproduced" class="level2" data-number="20.7">
-<h2 data-number="20.7" class="anchored" data-anchor-id="what-has-been-reproduced"><span class="header-section-number">20.7</span> What has been reproduced?</h2>
+<section id="check-your-interpretation" class="level2" data-number="20.7">
+<h2 data-number="20.7" class="anchored" data-anchor-id="check-your-interpretation"><span class="header-section-number">20.7</span> Check your interpretation</h2>
+<p>At radius 10, does agreement on “two clusters” prove agreement on every point and persistence pair?</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Worked answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Worked answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>No.&nbsp;Two algorithms can return the same count while assigning some observations differently or pairing peaks with different saddles. Here the independent audit identifies those differences explicitly. The broad spiral pattern is recovered, while exact numerical agreement has a narrower scope.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="what-has-been-reproduced" class="level2" data-number="20.8">
+<h2 data-number="20.8" class="anchored" data-anchor-id="what-has-been-reproduced"><span class="header-section-number">20.8</span> What has been reproduced?</h2>
 <p>We recovered the released benchmark’s <strong>two prominent spirals</strong>, the effect of changing the graph radius, and the documented removal of disconnected background components. We did not recover the exact 10k realization, the unpublished density settings, or a numerical accuracy score from the publication. There are no source class labels, so reporting accuracy or adjusted Rand index would require invented ground truth.</p>
 <p>The experiment demonstrates the intended geometric behavior with the JuliaTDA tools while documenting their current numerical limits. It also leaves a concrete next step: after merge bookkeeping and equal-density handling are repaired in a separate library task, rerun the same saved file and compare the raw outputs against the independent audit.</p>
 

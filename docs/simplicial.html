@@ -369,6 +369,30 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Cohen-Steiner et al.&nbsp;(2007): persistence stability</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/fasy2014.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Fasy et al.&nbsp;(2014): confidence sets for persistence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/nicolau2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Nicolau et al.&nbsp;(2011): Mapper relative to a healthy state</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/circular-coordinates2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">de Silva, Morozov, and Vejdemo-Johansson (2011): persistent cohomology and circular coordinates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/reininghaus2015.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Reininghaus et al.&nbsp;(2015): Persistence Scale-Space Kernels</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -383,7 +407,13 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Term finder</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -408,13 +438,15 @@ window.Quarto = {
   <li><a href="#graphs" id="toc-graphs" class="nav-link" data-scroll-target="#graphs"><span class="header-section-number">3.2</span> Graphs</a>
   <ul class="collapse">
   <li><a href="#the-essence-of-a-circle" id="toc-the-essence-of-a-circle" class="nav-link" data-scroll-target="#the-essence-of-a-circle"><span class="header-section-number">3.2.1</span> The essence of a circle</a></li>
+  <li><a href="#sec-graph-cycles" id="toc-sec-graph-cycles" class="nav-link" data-scroll-target="#sec-graph-cycles"><span class="header-section-number">3.2.2</span> Counting graph cycles</a></li>
   </ul></li>
   <li><a href="#simplices-and-their-faces" id="toc-simplices-and-their-faces" class="nav-link" data-scroll-target="#simplices-and-their-faces"><span class="header-section-number">3.3</span> Simplices and their faces</a></li>
   <li><a href="#sec-geometric-realization" id="toc-sec-geometric-realization" class="nav-link" data-scroll-target="#sec-geometric-realization"><span class="header-section-number">3.4</span> Abstract objects, geometric spaces</a></li>
   <li><a href="#sec-data-to-sc" id="toc-sec-data-to-sc" class="nav-link" data-scroll-target="#sec-data-to-sc"><span class="header-section-number">3.5</span> From data to simplicial complexes</a>
   <ul class="collapse">
   <li><a href="#sec-rips-definition" id="toc-sec-rips-definition" class="nav-link" data-scroll-target="#sec-rips-definition"><span class="header-section-number">3.5.1</span> Vietoris–Rips complex</a></li>
-  <li><a href="#čech-complex" id="toc-čech-complex" class="nav-link" data-scroll-target="#čech-complex"><span class="header-section-number">3.5.2</span> Čech complex</a></li>
+  <li><a href="#sec-covers-nerves" id="toc-sec-covers-nerves" class="nav-link" data-scroll-target="#sec-covers-nerves"><span class="header-section-number">3.5.2</span> Covers and nerves</a></li>
+  <li><a href="#čech-as-a-nerve" id="toc-čech-as-a-nerve" class="nav-link" data-scroll-target="#čech-as-a-nerve"><span class="header-section-number">3.5.3</span> Čech as a nerve</a></li>
   </ul></li>
   <li><a href="#sec-square-complexes" id="toc-sec-square-complexes" class="nav-link" data-scroll-target="#sec-square-complexes"><span class="header-section-number">3.6</span> Our square at three scales</a></li>
   <li><a href="#the-role-of-scale" id="toc-the-role-of-scale" class="nav-link" data-scroll-target="#the-role-of-scale"><span class="header-section-number">3.7</span> The role of scale</a></li>
@@ -451,12 +483,12 @@ window.Quarto = {
 <section id="the-infinite-through-a-window" class="level2" data-number="3.1">
 <h2 data-number="3.1" class="anchored" data-anchor-id="the-infinite-through-a-window"><span class="header-section-number">3.1</span> The infinite through a window</h2>
 <p>A circle, a torus, and the real line contain infinitely many points. A computer has a finite amount of memory, and so do I. We need a finite description that still remembers something about the shape.</p>
-<p>As <a href="topology.html#sec-square-topology" class="quarto-xref"><span>Section 2.4</span></a> showed, a finite metric point cloud has a discrete topology. Just storing a list of points gives us no loops. This does not make every finite topological space uninteresting—non-discrete finite topologies exist—but it explains why a list of measurements needs another construction.</p>
+<p>As <a href="topology.html#sec-square-topology" class="quarto-xref"><span>Section 2.6</span></a> showed, a finite metric point cloud has a discrete topology. Just storing a list of points gives us no loops. This does not make every finite topological space uninteresting—non-discrete finite topologies exist—but it explains why a list of measurements needs another construction.</p>
 <p>Mathematics often handles the infinite with finite descriptions. Induction uses a starting case and a rule for the next case. A finite-dimensional vector space uses a finite basis to describe infinitely many vectors. Simplicial complexes offer a similar bargain: finitely many building blocks can describe a space with infinitely many points.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="images/Dominoeffect.png" class="img-fluid figure-img"></p>
-<figcaption>Induction as a domino pushing the next piece. Infinite dominoes would require infinite patience. Source: Wikimedia Commons.</figcaption>
+<p><img src="images/Dominoeffect.png" class="img-fluid figure-img" alt="A domino pushes the next piece, illustrating the repeated step in induction."></p>
+<figcaption>A domino pushes the next piece, illustrating the repeated step in induction. A starting case and a rule can describe an unbounded process; a finite complex will instead describe a space using finitely many types of pieces. Infinite dominoes would require infinite patience. Source: Wikimedia Commons.</figcaption>
 </figure>
 </div>
 </section>
@@ -465,21 +497,21 @@ window.Quarto = {
 <p>Euler studied the bridges of Königsberg in 1736 because he wanted to visit the city but was too lazy<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> to walk around like a normal person. Could he cross each bridge exactly once?</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="images/sc-bridge.png" class="img-fluid figure-img"></p>
-<figcaption>Can you cross each bridge once and only once? Spoiler: no. Source: Wikimedia Commons.</figcaption>
+<p><img src="images/sc-bridge.png" class="img-fluid figure-img" alt="The seven bridges of Königsberg connect four land regions."></p>
+<figcaption>The seven bridges of Königsberg connect four land regions. The question concerns crossing each bridge exactly once; bridge lengths and the shapes of the riverbanks do not affect that question. Source: Wikimedia Commons.</figcaption>
 </figure>
 </div>
 <p>Forget the geography for a moment. Represent each land region by a vertex and each bridge by an edge:</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="images/sc-bridges2.png" class="img-fluid figure-img"></p>
-<figcaption>The map of Königsberg if the city were a green carpet. Source: Wikimedia Commons.</figcaption>
+<p><img src="images/sc-bridges2.png" class="img-fluid figure-img" alt="Keep the four land regions and their bridge connections while simplifying the geography."></p>
+<figcaption>Keep the four land regions and their bridge connections while simplifying the geography. This step removes irrelevant shape detail before replacing each region by a vertex. Source: Wikimedia Commons.</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="images/sc-bridges3.png" class="img-fluid figure-img"></p>
-<figcaption>A graph representing the bridge problem. Parallel bridges are distinct edges. Source: Wikimedia Commons.</figcaption>
+<p><img src="images/sc-bridges3.png" class="img-fluid figure-img" alt="The bridge problem as a multigraph: one vertex per land region and one edge per bridge."></p>
+<figcaption>The bridge problem as a multigraph: one vertex per land region and one edge per bridge. Parallel bridges remain distinct edges. Count the incident edges at each vertex to apply the odd-degree argument in the text. Source: Wikimedia Commons.</figcaption>
 </figure>
 </div>
 <p>An edge records a pairwise relation. The bridge example is a <em>multigraph</em>, because two land regions can have more than one bridge between them. Most graphs in this book are simpler:</p>
@@ -487,21 +519,28 @@ window.Quarto = {
 <p><span class="theorem-title"><strong>Definition 3.1</strong></span> A <em>simple undirected graph</em> is a pair <span class="math inline">\(G=(V,E)\)</span>, with vertex set <span class="math inline">\(V\)</span> and edges that are two-element subsets <span class="math inline">\(\{v,w\}\subseteq V\)</span>. There are no repeated edges or edges from a vertex to itself.</p>
 <p>A <em>directed graph</em> instead uses ordered pairs <span class="math inline">\((v,w)\)</span>, often written <span class="math inline">\(v\to w\)</span>. Unless stated otherwise, our graphs are undirected.</p>
 </div>
+<p>A vertex’s <em>degree</em> is the number of incident edges (counting parallel bridges separately in the multigraph). A <em>path</em> joins vertices through consecutive edges. A <em>connected component</em> is a maximal group of vertices joined by paths. A <em>clique</em> is a set of vertices in which every pair has an edge; three mutually linked vertices are a three-vertex clique. These words will describe both complexes and neighborhood graphs later.</p>
 <p>At every intermediate stop on a bridge-crossing walk, an arrival must pair with a departure. Thus at most two vertices—the start and the finish—can have odd degree. All four land regions in the Königsberg graph have odd degree, so the proposed walk is impossible. A finite description has answered the question without making Euler wear out his shoes.</p>
 <section id="the-essence-of-a-circle" class="level3" data-number="3.2.1">
 <h3 data-number="3.2.1" class="anchored" data-anchor-id="the-essence-of-a-circle"><span class="header-section-number">3.2.1</span> The essence of a circle</h3>
 <p>A geometric circle is the set of points a fixed distance from a center. Topologically, it is also what we get by joining the ends of an interval.</p>
-<div id="fig-simplicial-circle" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-simplicial-circle" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three vertices and three edges forming an unfilled triangular graph.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-simplicial-circle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/sc-circle.png" class="img-fluid figure-img">
+<img src="images/sc-circle.png" class="img-fluid figure-img" alt="Three vertices and three edges forming an unfilled triangular graph.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-simplicial-circle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3.1: A poorly drawn graph representing a circle.
+Figure&nbsp;3.1: Three vertices joined in a closed path, with no triangular face. The edges include all points along their segments, so this graph’s realization is a circle even though its drawing is triangular.
 </figcaption>
 </figure>
 </div>
 <p>The drawing has three vertices and three edges. The <strong>geometric realization</strong> of this graph includes every point along the edges, not just the three vertices; it is homeomorphic to a circle. There is no filled triangular face. That missing face will become very important.</p>
+</section>
+<section id="sec-graph-cycles" class="level3" data-number="3.2.2">
+<h3 data-number="3.2.2" class="anchored" data-anchor-id="sec-graph-cycles"><span class="header-section-number">3.2.2</span> Counting graph cycles</h3>
+<p>A <em>tree</em> is a connected graph with no cycles; it joins <span class="math inline">\(V\)</span> vertices using <span class="math inline">\(V-1\)</span> edges. Choose a spanning tree within each of a graph’s <span class="math inline">\(c\)</span> connected components, keeping all vertices. These trees use <span class="math inline">\(V-c\)</span> edges altogether. Each remaining edge closes one additional independent cycle, giving</p>
+<p><span class="math display">\[\text{independent graph cycles}=E-V+c.\]</span></p>
+<p>For the three-edge triangle, this is <span class="math inline">\(3-3+1=1\)</span>. For a square with one diagonal, it is <span class="math inline">\(5-4+1=2\)</span>: the two smaller triangles generate the outside square cycle as well. In the next chapter this count will be called the graph’s first Betti number. The formula applies to a graph viewed as edges with <strong>no filled faces</strong>; adding triangles changes the question.</p>
 </section>
 </section>
 <section id="simplices-and-their-faces" class="level2" data-number="3.3">
@@ -512,12 +551,25 @@ Figure&nbsp;3.1: A poorly drawn graph representing a circle.
 <p>A nonempty member <span class="math inline">\(\sigma\in K\)</span> is a <em>simplex</em>. If <span class="math inline">\(\sigma\)</span> has <span class="math inline">\(k+1\)</span> vertices, its dimension is <span class="math inline">\(k\)</span>. Its subsets are its <em>faces</em>. We include the empty face by convention, but do not count it when computing ordinary homology.</p>
 </div>
 <p>Thus a <span class="math inline">\(0\)</span>-simplex is a vertex, a <span class="math inline">\(1\)</span>-simplex an edge, a <span class="math inline">\(2\)</span>-simplex a filled triangle, and a <span class="math inline">\(3\)</span>-simplex a filled tetrahedron. Including <span class="math inline">\(\{a,b,c\}\)</span> requires including its three edges and three vertices. The converse fails: having all three edges does not force an abstract complex to contain the triangle.</p>
+<p>Follow the same three vertices through <a href="#fig-building-simplices" class="quarto-xref">Figure&nbsp;<span>3.2</span></a>. The last step changes the complex even though its vertices and edges stay fixed. These are four illustrative abstract complexes; an equilateral triangle’s Rips filtration would add all three edges and the filling together.</p>
+<div class="teaching-diagram">
+<div id="fig-building-simplices" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four complexes on a,b,c: three isolated vertices, a two-edge path, an unfilled triangular cycle, and a filled triangle. Only the last contains the triangular face.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-building-simplices-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/teaching/simplices.svg" class="img-fluid figure-img" alt="Four complexes on a,b,c: three isolated vertices, a two-edge path, an unfilled triangular cycle, and a filled triangle. Only the last contains the triangular face.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-building-simplices-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.2: From vertices to a filling. Blue segments are included edges; the shaded region is an included 2-simplex. White interior in panel 3 means that no face is present. Compare panels 3 and 4 before counting loops.
+</figcaption>
+</figure>
+</div>
+</div>
 <p>The intersection of two simplices is automatically a face of both. This follows from closure under subsets; we do not need a second axiom for the abstract definition.</p>
 </section>
 <section id="sec-geometric-realization" class="level2" data-number="3.4">
 <h2 data-number="3.4" class="anchored" data-anchor-id="sec-geometric-realization"><span class="header-section-number">3.4</span> Abstract objects, geometric spaces</h2>
 <p>The definition is a list of subsets; it says nothing about coordinates. To turn this list into a space, realize each simplex as a solid geometric simplex and glue matching faces.</p>
-<p>For <span class="math inline">\(n\)</span> vertices, there is a convenient construction in <span class="math inline">\(\mathbb R^n\)</span>. Assign vertex <span class="math inline">\(i\)</span> the standard basis vector <span class="math inline">\(e_i\)</span>. For every <span class="math inline">\(\sigma\in K\)</span>, take the convex hull of its assigned vertices. Their union is the <em>geometric realization</em>, written <span class="math inline">\(|K|\)</span>:</p>
+<p>For <span class="math inline">\(n\)</span> vertices, there is a convenient construction in <span class="math inline">\(\mathbb R^n\)</span>. Assign vertex <span class="math inline">\(i\)</span> the standard basis vector <span class="math inline">\(e_i\)</span>, with a 1 in coordinate <span class="math inline">\(i\)</span> and zeros elsewhere. For every <span class="math inline">\(\sigma\in K\)</span>, take the <em>convex hull</em> of its assigned vertices: all weighted averages with nonnegative weights summing to one. Two vertices give every point on their joining segment; three give a filled triangle. Their union is the <em>geometric realization</em>, written <span class="math inline">\(|K|\)</span>:</p>
 <p><span class="math display">\[
 |K|=\left\{\sum_{i=1}^n t_i e_i\ \middle|\ t_i\geq0,\ \sum_i t_i=1,
 \ \{i:t_i&gt;0\}\in K\right\}.
@@ -540,21 +592,72 @@ d(x,x')\leq\epsilon\qquad\text{for every }x,x'\in\sigma.
 <p>We use the <strong>diameter convention</strong>: <span class="math inline">\(\epsilon\)</span> is the largest allowed pairwise distance, not a ball radius. Some references use a different factor of two, so always check the convention before comparing scales.</p>
 <p>First build a graph linking points at distance at most <span class="math inline">\(\epsilon\)</span>. Then fill every clique: three mutually linked vertices give a triangle, four give a tetrahedron, and so on. This automatically includes all faces. Notice the difference from the graph in <a href="#fig-simplicial-circle" class="quarto-xref">Figure&nbsp;<span>3.1</span></a>: in a Rips complex, a complete three-vertex graph comes with its filling.</p>
 </section>
-<section id="čech-complex" class="level3" data-number="3.5.2">
-<h3 data-number="3.5.2" class="anchored" data-anchor-id="čech-complex"><span class="header-section-number">3.5.2</span> Čech complex</h3>
+<section id="sec-covers-nerves" class="level3" data-number="3.5.2">
+<h3 data-number="3.5.2" class="anchored" data-anchor-id="sec-covers-nerves"><span class="header-section-number">3.5.2</span> Covers and nerves</h3>
+<p>Before defining the next data construction, we need the operation that turns overlapping sets into simplices.</p>
+<p>A <em>cover</em> of <span class="math inline">\(Y\)</span> is a family of sets <span class="math inline">\(U_i\subseteq Y\)</span> whose union is <span class="math inline">\(Y\)</span>. Its <em>nerve</em> has one vertex per set and a simplex on indices <span class="math inline">\(i_0,\ldots,i_k\)</span> exactly when <span class="math inline">\(U_{i_0}\cap\cdots\cap U_{i_k}\)</span> is nonempty. This is a simplicial complex because a common point in several sets also lies in every smaller selection of those sets. Its <em>1-skeleton</em> keeps only vertices and edges, producing an overlap graph.</p>
+<p>For finite memberships, one observation can witness an intersection:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cover sets</th>
+<th>Pairwise intersections</th>
+<th>Triple intersection</th>
+<th>Full nerve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\{1,2\},\{2,3\},\{1,3\}\)</span></td>
+<td>All nonempty</td>
+<td>Empty</td>
+<td>Three edges, no filling</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\{1,2\},\{2,3\},\{2,4\}\)</span></td>
+<td>All nonempty</td>
+<td><span class="math inline">\(\{2\}\)</span></td>
+<td>Three edges and a filled triangle</td>
+</tr>
+</tbody>
+</table>
+<p>The overlap graphs look identical; their nerves have different loops. Keep this example in mind for Mapper. A nerve does not automatically have the topology of the covered space: that conclusion needs hypotheses about the sets and their intersections.</p>
+<p>In <a href="#fig-nerve-witnesses" class="quarto-xref">Figure&nbsp;<span>3.3</span></a>, read an edge’s orange number as an observation shared by its two endpoint sets. Then check whether one observation belongs to <strong>all three</strong> sets. That second question decides whether to include the face.</p>
+<div class="teaching-diagram">
+<div id="fig-nerve-witnesses" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Left: A={1,2}, B={2,3}, C={1,3}, with edge witnesses 2,3,1 and no triple witness. Right: A={1,2}, B={2,3}, C={2,4}, with observation 2 in every set and a filled triangle.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-nerve-witnesses-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/teaching/nerve-witnesses.svg" class="img-fluid figure-img" alt="Left: A={1,2}, B={2,3}, C={1,3}, with edge witnesses 2,3,1 and no triple witness. Right: A={1,2}, B={2,3}, C={2,4}, with observation 2 in every set and a filled triangle.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-nerve-witnesses-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.3: Two covers with the same three-edge graph. On the left, separate observations witness the three pairwise intersections. On the right, observation 2 witnesses the triple intersection and supplies a filled face in the full nerve. The graph alone discards this distinction.
+</figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section id="čech-as-a-nerve" class="level3" data-number="3.5.3">
+<h3 data-number="3.5.3" class="anchored" data-anchor-id="čech-as-a-nerve"><span class="header-section-number">3.5.3</span> Čech as a nerve</h3>
 <p>Fix an ambient metric space containing <span class="math inline">\(X\)</span>, and place a <strong>closed</strong> ball of radius <span class="math inline">\(\epsilon/2\)</span> at each data point. The <em>Čech complex</em> contains <span class="math inline">\(\sigma\)</span> when those balls have a common intersection:</p>
 <p><span class="math display">\[
 \bigcap_{x\in\sigma}\overline B(x,\epsilon/2)\neq\emptyset.
 \]</span></p>
 <p>The ambient space matters: an intersection in <span class="math inline">\(\mathbb R^2\)</span> is different from an intersection restricted to the finite set <span class="math inline">\(X\)</span>.</p>
-<p>In Euclidean space, these balls and their nonempty intersections are convex, hence contractible. The nerve theorem for a finite family of convex sets implies that the Čech realization has the homotopy type of their union <span class="citation" data-cites="edelsbrunner2010">(<a href="references.html#ref-edelsbrunner2010" role="doc-biblioref">Edelsbrunner and Harer 2010</a>)</span>. “Same homotopy type” is weaker than “homeomorphic,” but it is enough to preserve homology.</p>
+<p>In Euclidean space, these balls and their nonempty intersections are <em>convex</em>: they contain the straight segment between any two of their points. Sliding along such segments to one chosen point makes a nonempty convex set contractible, in the sense of <a href="topology.html#sec-homotopy" class="quarto-xref"><span>Section 2.4</span></a>. The nerve theorem for a finite family of convex sets implies that the Čech realization has the homotopy type of their union <span class="citation" data-cites="edelsbrunner2010">(<a href="references.html#ref-edelsbrunner2010" role="doc-biblioref">Edelsbrunner and Harer 2010</a>)</span>. This is weaker than being homeomorphic, but it is enough to preserve homology.</p>
 <p>The corresponding general theorem uses a <em>good cover</em>: nonempty finite intersections must be contractible, together with appropriate cover hypotheses, such as a finite open cover. Balls in an arbitrary metric space do not automatically satisfy this condition. The Čech definition still makes sense there; the Euclidean conclusion does not follow merely because we named the sets balls.</p>
 <p>Rips needs only pairwise distances; Čech requires testing common intersections. This helps explain why Rips is convenient for general data, while Čech and its Euclidean relatives offer a closer connection to unions of balls. We revisit the computational choices in <a href="./computing_ph.html">Computing persistent homology</a>.</p>
+<p>For an equilateral triangle of side <span class="math inline">\(1\)</span> in the plane, Rips adds the filled triangle at diameter scale <span class="math inline">\(1\)</span>. Čech at that same scale uses balls of radius <span class="math inline">\(1/2\)</span>: each pair meets, but all three do not. Their first common point is the triangle’s center, at radius <span class="math inline">\(1/\sqrt3\)</span>, so the Čech triangle enters at diameter scale <span class="math inline">\(2/\sqrt3\approx1.155\)</span>. This gives Čech a short unfilled loop where Rips has none. The constructions use the same observations and comparable units, yet answer different geometric questions.</p>
 </section>
 </section>
 <section id="sec-square-complexes" class="level2" data-number="3.6">
 <h2 data-number="3.6" class="anchored" data-anchor-id="sec-square-complexes"><span class="header-section-number">3.6</span> Our square at three scales</h2>
-<p>Label the square corners in cyclic order as in <a href="topology.html#sec-square-topology" class="quarto-xref"><span>Section 2.4</span></a>. Their Euclidean distance matrix is</p>
+<p>Label the square corners in cyclic order as in <a href="topology.html#sec-square-topology" class="quarto-xref"><span>Section 2.6</span></a>. Their Euclidean distance matrix is</p>
 <p><span class="math display">\[
 D=\begin{array}{c|cccc}
 &amp;a&amp;b&amp;c&amp;d\\\hline

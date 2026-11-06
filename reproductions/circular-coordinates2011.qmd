@@ -5,12 +5,48 @@ execute:
 
 # de Silva, Morozov, and Vejdemo-Johansson (2011): persistent cohomology and circular coordinates {#sec-reproduction-circular-coordinates}
 
-A circle has one intrinsic parameter, but that parameter wraps around. An ordinary real coordinate must introduce a discontinuity. [de Silva, Morozov, and Vejdemo-Johansson, *Persistent Cohomology and Circular Coordinates*](https://doi.org/10.1007/s00454-011-9344-x), published in *Discrete & Computational Geometry* **45**, 737–759 (2011), turns a persistent cohomology class into a smooth coordinate with values in $\mathbb R/\mathbb Z$.
+A circle has one intrinsic parameter, but that parameter wraps around. An ordinary real coordinate must introduce a discontinuity. [de Silva, Morozov, and Vejdemo-Johansson, *Persistent Cohomology and Circular Coordinates*](https://doi.org/10.1007/s00454-011-9344-x), published in *Discrete & Computational Geometry* **45**, 737–759 (2011), turns a persistent cohomology class into a smooth coordinate with values in $\mathbb R/\mathbb Z$: real numbers identified when they differ by an integer. Thus 0, 1, and 2 describe the same phase; 0.25 means a quarter-turn. We display such coordinates in $[0,1)$, with 0 and 1 understood to meet.
 
 We reproduce the **noisy circle in Section 3.3/Figure 2** and the **torus in Section 3.7/Figure 6** of the [full 2011 author manuscript](https://mrzv.org/publications/circular/full-dcg/). The executed Julia pipeline recovers a degree-one circle coordinate, a localized noise coordinate, and two independent torus coordinates. It also reveals a substantial ambiguity in reconstructing the torus generator from the published radius terminology.
 
 ::: {.callout-note title="Source version and reproduction scope"}
 The full 2011 manuscript specifies **200 noisy-circle points**. The older arXiv:0905.4887v1 describes 400 points and has a different author list and implementation. We follow the full version. The consulted publication and author page did not provide its original random realizations or seeds, so our data are newly generated from the stated distributions with a recorded seed. This is a reproduction of the procedure and qualitative findings, with numerical agreement measured explicitly.
+:::
+
+## From chains to cochains: the missing prerequisite {#sec-cohomology-bridge}
+
+Review [chains, boundaries, and coefficient fields](../homology.qmd#sec-homology-coefficients). Homology combines simplices into cycles. *Cohomology* instead assigns measurements to those simplices and asks which measurements consistently detect cycles.
+
+A **0-cochain** assigns a value $f_i$ to each vertex. A **1-cochain** assigns a value $\alpha(ij)$ to every oriented edge, with $\alpha(ji)=-\alpha(ij)$. The *coboundary* of $f$ is the edge difference
+
+$$ (d_0f)(ij)=f_j-f_i. $$
+
+A **1-cocycle** is an edge assignment whose oriented sum around every filled triangle vanishes:
+
+$$ (d_1\alpha)(ijk)=\alpha(jk)-\alpha(ik)+\alpha(ij)=0. $$
+
+Here $d_0,d_1$ are coboundary operators, not distance functions. Two cocycles represent the same cohomology class when their difference is $d_0f$ for some vertex values. In the earlier quotient language, $H^1=\ker d_1/\operatorname{im}d_0$. The superscript distinguishes cohomology from homology's $H_1$. With the earlier simplex orderings, $d_0$ and $d_1$ are transposes of the edge and triangle boundary matrices. This is enough cohomology for the construction below.
+
+### One loop, one edge measurement
+
+Take the unfilled triangle graph with edges oriented $a\to b\to c\to a$. Assign edge values $\alpha=(1,0,0)$ in that order. There is no filled triangle imposing a cocycle constraint. The sum around the graph loop is 1. No vertex difference $d_0f$ can produce that sum, since
+
+$$(f_b-f_a)+(f_c-f_b)+(f_a-f_c)=0.$$
+
+Thus $\alpha$ is a nonzero cohomology class. Adding a filled triangle would impose a zero sum and make this particular assignment invalid as a cocycle. Like homology, cohomology depends on which fillings are present.
+
+The sum of an integer cocycle along a closed edge walk is its *period*. For a circle coordinate this gives the *winding degree*: how many turns, with sign, the coordinate makes along that loop. A degree-one coordinate goes around once; degree two goes around twice. A constant phase shift changes neither degree nor class.
+
+### Why smoothing needs vertex potentials
+
+We can distribute the edge measurement more evenly without changing its period. Add $d_0f$ with vertex potentials $f=(0,-2/3,-1/3)$. The three oriented edge values become $(1/3,1/3,1/3)$, still summing to 1. Their squared sum falls from 1 to $1/3$. The vertex phases $f\bmod1$ are $(0,1/3,2/3)$, evenly spaced around the circle. The larger computation solves this same least-squares problem on many edges. *Harmonic smoothing* chooses the smallest squared edge values within the class.
+
+Adding a constant to every potential leaves all edge differences unchanged. Choosing one vertex potential to be zero is an *anchor* or *gauge choice*, needed to fix that freedom separately in each connected component.
+
+Follow @fig-circular-coordinate in edge order $ab,bc,ca$. The potential changes along those arrows are $(-2/3,1/3,1/3)$; adding them to $(1,0,0)$ gives the three equal edge values. Only after that calculation do we reduce the vertex potentials modulo 1. This reduction explains why a negative potential can give a positive displayed phase.
+
+::: {.teaching-diagram}
+![The three-edge circular-coordinate calculation. Arrows fix edge orientation; orange numbers are edge measurements. Smoothing redistributes the period 1 without changing it. Reducing the vertex potentials modulo 1 gives phases 0, 1/3, and 2/3, displayed counterclockwise around the final circle. No triangular face is present in the first two panels.](../images/teaching/circular-coordinate.svg){#fig-circular-coordinate fig-alt="On an unfilled oriented triangle, edge values (1,0,0) become (1/3,1/3,1/3) after adding differences of vertex potentials (0,-2/3,-1/3). Their phases modulo one are evenly spaced at 0,1/3,2/3 on a circle."}
 :::
 
 ## Reconstruct the published synthetic data
@@ -66,6 +102,8 @@ We use $\mathbb F_{47}$, the paper's example prime; it does not specify a prime 
 
 `TDARipserer` computes persistent cohomology and explicit representatives. At a selected scale $\delta$, we retain edges and triangles already present, restrict the representative to those edges, and replace residues modulo 47 by integers in $[-23,23]$.
 
+Changing from finite-field values to integers is called *lifting*. Modulo 47, the sum $1+23+23=47$ is zero; over the integers it is not. Thus a finite-field triangle relation can fail after selecting integer representatives. We must test integer triangle sums rather than assume that changing the stored number type preserves the cocycle.
+
 A residue conversion alone does not prove that the result is an integer cocycle. We check every triangle:
 
 $$
@@ -83,6 +121,8 @@ $$
 $$
 
 We fix one potential to zero in each connected component. The full 2011 manuscript uses Dionysus and LSQR; our implementation uses Julia sparse QR for the same unweighted least-squares objective. The resulting $h$ should satisfy both $d_1h=0$ and $B^\mathsf T h=0$, and its periods around closed graph cycles should equal those of $\alpha$.
+
+The incidence matrix has one row per oriented edge and one column per vertex, with $-1$ at the starting vertex and $+1$ at the ending vertex. Hence $Bf$ is the vector of potential differences just calculated. The condition $d_1h=0$ checks triangle consistency; $B^\mathsf T h=0$ is the least-squares stationarity condition, saying no further vertex-potential adjustment lowers the energy. Sparse QR and LSQR are numerical methods for solving that least-squares system; understanding their implementations is not needed to interpret the phases.
 
 The complete, executable implementation is [run.jl](experiments/circular-coordinates2011/run.jl). After running it from the workspace root, its central solve can be inspected directly:
 
@@ -106,7 +146,7 @@ sum(abs2, α), sum(abs2, h)  # (24, 2.3100664201105845)
 
 At $\delta=0.4$, one persistent class remains. It gives a global angular coordinate. At $\delta=0.14$, six classes are alive. Following the paper's low-persistence comparison, we select the least-persistent active finite class with lifetime greater than $10^{-6}$. The particular representative selected for the published figure is unavailable, so our rule makes this choice reproducible.
 
-![Reproduction of the noisy-circle experiment. Dashed green lines mark the global coordinate scale. Orange triangles mark deaths beyond the filtration cutoff. The middle row is the global coordinate; the bottom row is a low-persistence local coordinate. All points and plots were computed in Julia.](experiments/circular-coordinates2011/figures/noisy_circle_reproduction.png){#fig-circular-noisy-circle width=100%}
+![Reproduction of the noisy-circle experiment. Dashed green lines mark the global coordinate scale. Orange triangles mark deaths beyond the filtration cutoff. The middle row is the global coordinate; the bottom row is a low-persistence local coordinate. All points and plots were computed in Julia.](experiments/circular-coordinates2011/figures/noisy_circle_reproduction.png){#fig-circular-noisy-circle width=100% fig-alt="Reproduction of the noisy-circle experiment."}
 
 We compare a coordinate $\theta$ with a known phase $u$ using circular association
 
@@ -114,7 +154,7 @@ $$
 \mathcal R=\left|\frac1n\sum_i e^{2\pi\mathrm i(\theta_i-su_i)}\right|,
 $$
 
-where $s\in\{-1,1\}$ allows orientation reversal. The argument of that mean determines the optimal phase offset. Phase RMSE uses shortest wrapped differences after alignment. Association detects agreement with the parameter; a separate graph-cycle calculation checks topological winding.
+where $s\in\{-1,1\}$ allows orientation reversal. The argument of that mean determines the optimal phase offset. Phase *root mean squared error* (RMSE) is the square root of the mean squared shortest wrapped difference after alignment. For phases 0.99 and 0.01 the wrapped separation is 0.02 cycles, rather than 0.98. One cycle is $360^\circ$. Association detects agreement with the parameter; a separate graph-cycle calculation checks topological winding.
 
 | Circle coordinate | Birth | Death | $\mathcal R$ | Aligned phase RMSE | Largest fraction in one of 20 histogram bins |
 |---|---:|---:|---:|---:|---:|
@@ -123,17 +163,19 @@ where $s\in\{-1,1\}$ allows orientation reversal. The argument of that mean dete
 
 The global cocycle has integer period $+1$ on an actual closed cycle of the Rips graph whose known angular winding is $+1$. Smoothing preserves that period to $2.3\times10^{-16}$. The local class has period $1$ on a cycle with **zero original angular winding**: it identifies a small noise hole, rather than one traversal of the clean circle.
 
-The global histogram covers the circle broadly but is visibly nonuniform. Its entropy is 2.715743 nats, compared with 0.484848 for the local coordinate and $\log20=2.995732$ for a perfectly uniform 20-bin histogram. This recovers the published contrast between a global parameter and a spiky local coordinate, without claiming exact uniformity.
+The global histogram covers the circle broadly but is visibly nonuniform. For bin fractions $p_j$, its *entropy* is $-\sum_jp_j\log p_j$ (with $0\log0=0$). Natural logarithms give units called nats. The global histogram has entropy 2.715743 nats, compared with 0.484848 for the local coordinate and $\log20=2.995732$ for a perfectly uniform 20-bin histogram. This recovers the published contrast between a global parameter and a spiky local coordinate, without claiming exact uniformity.
 
 At the local scale the graph has **17 connected components**. Their relative phase offsets are undetermined. Our zero anchor in each component contributes to the concentration near zero; consequently the local histogram is conditional on that gauge choice. The cocycle's localized integer period is stronger evidence than its histogram alone.
 
-![The noisy-circle barcode computed with TDAplots. The final bar continues beyond the cutoff at 0.5; the infinity label records censoring within this truncated computation.](experiments/circular-coordinates2011/figures/circle_H1_barcode.png){#fig-circular-circle-barcode width=75%}
+![The noisy-circle barcode computed with TDAplots. The final bar continues beyond the cutoff at 0.5; the infinity label records censoring within this truncated computation.](experiments/circular-coordinates2011/figures/circle_H1_barcode.png){#fig-circular-circle-barcode width=75% fig-alt="The noisy-circle barcode computed with TDAplots."}
 
 ## Recover two torus coordinates
 
+The *longitude* runs around the torus's main ring; the *meridian* runs around its tube. Their two phases give intrinsic coordinates, each wrapping modulo one. The degree pair $(m,n)$ records winding in those two generating directions. A pair is *primitive* when its entries have no common factor greater than one; an integer degree matrix with determinant $\pm1$ has an integer inverse, so it gives a full change of angular basis rather than a multiple covering.
+
 The literal major-$2$/minor-$1$ torus has exactly two classes alive at $\delta=1.6$. Their coordinate functions recover longitude and meridian, with signs and ordering that depend on the cohomology basis.
 
-![Persistent cohomology and inferred hue coordinates on the noisy torus, using the literal inner/outer surface-radius interpretation.](experiments/circular-coordinates2011/figures/torus_coordinates.png){#fig-circular-torus width=100%}
+![Persistent cohomology and inferred hue coordinates on the noisy torus, using the literal inner/outer surface-radius interpretation.](experiments/circular-coordinates2011/figures/torus_coordinates.png){#fig-circular-torus width=100% fig-alt="Persistent cohomology and inferred hue coordinates on the noisy torus, using the literal inner/outer surface-radius interpretation."}
 
 | Inferred coordinate | Birth | Death | Angular association | Aligned RMSE | Degree in (longitude, meridian) |
 |---|---:|---:|---:|---:|---|
@@ -142,7 +184,7 @@ The literal major-$2$/minor-$1$ torus has exactly two classes alive at $\delta=1
 
 The inferred-versus-inferred scatter plot occupies the parameter square, while each coordinate correlates mainly with one original angle. Our sign/order differs from Figure 6, where the authors report meridian degree $-1$ and longitude degree $+1$. Those labels are not invariant properties of a persistence basis.
 
-![Six correlation plots for the literal torus reconstruction. A falling diagonal identifies reversed longitude; a rising diagonal identifies meridian. The cross-coordinate panels span the square.](experiments/circular-coordinates2011/figures/torus_correlations.png){#fig-circular-torus-correlations width=100%}
+![Six correlation plots for the literal torus reconstruction. A falling diagonal identifies reversed longitude; a rising diagonal identifies meridian. The cross-coordinate panels span the square.](experiments/circular-coordinates2011/figures/torus_correlations.png){#fig-circular-torus-correlations width=100% fig-alt="Six correlation plots for the literal torus reconstruction."}
 
 We do not infer degrees from these plots alone. On two recorded closed Rips graph cycles, the original angular winding vectors are $(1,0)$ and $(0,1)$. Integrating both integer cocycles gives the matrix
 
@@ -171,13 +213,13 @@ A_{\mathrm{alternative}}=\begin{pmatrix}0&1\\-1&0\end{pmatrix},
 \qquad\det A_{\mathrm{alternative}}=1.
 $$
 
-![Executed sensitivity audit using identical phases and noise. The top row uses the literal surface-radius interpretation; the bottom row uses major3/minor1. Both recover independent angles, while their persistence diagrams and complex sizes differ.](experiments/circular-coordinates2011/figures/torus_radius_audit.png){#fig-circular-radius-audit width=100%}
+![Executed sensitivity audit using identical phases and noise. The top row uses the literal surface-radius interpretation; the bottom row uses major3/minor1. Both recover independent angles, while their persistence diagrams and complex sizes differ.](experiments/circular-coordinates2011/figures/torus_radius_audit.png){#fig-circular-radius-audit width=100% fig-alt="Executed sensitivity audit using identical phases and noise."}
 
 This result suggests radius terminology as a plausible source of disagreement. It does **not** identify the authors' original generator or recover their exact sample. Neither interpretation reproduces their claim of essentially perfect angular recovery numerically; both retain appreciable meridian distortion under our measured RMSE.
 
 ## Compare the current Julia circular-coordinate API
 
-`TDARipserer.CircularCoordinates` implements the later Perea sparse principal-$\mathbb Z$-bundle construction, according to its local documentation. Even when every point is a landmark, its partition-of-unity extension differs from the 2011 vertex construction. We therefore test it separately on the same noisy circle.
+`TDARipserer.CircularCoordinates` implements a later circular-coordinate construction by Perea, according to its local documentation. It extends local coordinates using a *partition of unity*: nonnegative weights supported on landmark neighborhoods that sum to one at each covered point. Even when every point is a landmark, this weighted extension differs from the 2011 vertex construction. We therefore test it separately on the same noisy circle.
 
 We pass the ordered indices of **all 200 points** as landmarks. A full-filtration preliminary computation provides a finite death for the longest class, allowing coverage to be chosen so that the API's smoothing scale is $0.5$, with cover radius $0.25$. The coverage value is 0.0667269102. The original global vertex coordinate used $\delta=0.4$, so scale and extension method both differ.
 
@@ -192,6 +234,15 @@ api_coordinate = cc(points)[:, 1]
 ```
 
 The API returns all 200 coordinates, with angular association **0.967301** and winding degree $-1$ on the recorded circle loop. After sign and offset alignment, its RMSE against our 2011 vertex coordinate is **0.013858 cycles**, or $4.99^\circ$. This supports consistency between the two constructions on this example; it is not independent verification, because both use the same cohomology backend.
+
+## Check your interpretation
+
+Why does adding a vertex difference $d_0f$ smooth an edge cocycle without changing its period around a closed walk?
+
+::: {.callout-note collapse="true" title="Worked answer"}
+The added differences telescope to zero: every visited vertex contributes once on arrival and once with the opposite sign on departure. Local edge values can change while the total winding remains fixed. The small triangle example spreads the value 1 over three edges without erasing its class.
+:::
+
 
 ## Reproduction files and scientific checks
 

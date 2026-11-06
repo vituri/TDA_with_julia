@@ -340,6 +340,30 @@ div.csl-indent {
  <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Cohen-Steiner et al.&nbsp;(2007): persistence stability</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/fasy2014.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Fasy et al.&nbsp;(2014): confidence sets for persistence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/nicolau2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Nicolau et al.&nbsp;(2011): Mapper relative to a healthy state</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/circular-coordinates2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">de Silva, Morozov, and Vejdemo-Johansson (2011): persistent cohomology and circular coordinates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/reininghaus2015.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Reininghaus et al.&nbsp;(2015): Persistence Scale-Space Kernels</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -354,7 +378,13 @@ div.csl-indent {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Term finder</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -375,7 +405,8 @@ div.csl-indent {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#the-first-experiment" id="toc-the-first-experiment" class="nav-link active" data-scroll-target="#the-first-experiment">The first experiment</a></li>
+  <li><a href="#sec-reading-reproductions" id="toc-sec-reading-reproductions" class="nav-link active" data-scroll-target="#sec-reading-reproductions">How to read this part</a></li>
+  <li><a href="#the-first-experiment" id="toc-the-first-experiment" class="nav-link" data-scroll-target="#the-first-experiment">The first experiment</a></li>
   <li><a href="#further-papers" id="toc-further-papers" class="nav-link" data-scroll-target="#further-papers">Further papers</a></li>
   </ul>
 </nav>
@@ -412,6 +443,69 @@ div.csl-indent {
 <li><strong>Sensitivity and verification.</strong> Check the implementation and expose the effects of choices that are not fully specified in the publication.</li>
 </ol>
 <p>We distinguish an exact numerical match from a qualitative recovery of a pattern. An unsuccessful match is also useful: it can reveal a missing variable, an undocumented parameter, or an implementation convention that changes the analysis.</p>
+<section id="sec-reading-reproductions" class="level2">
+<h2 class="anchored" data-anchor-id="sec-reading-reproductions">How to read this part</h2>
+<p>These chapters retain the full experiment records, but the first reading does not require following every acquisition command. Begin with the scientific question, the small mathematical example, and the result figures. Then inspect the parameter choices and sensitivity checks. Read provenance and execution details when you want to rerun or audit the experiment.</p>
+<p>A <em>checksum</em> is a fingerprint of a file’s bytes; <em>provenance</em> records where the inputs came from and which transformations produced the outputs. These establish what was computed, not whether the biological or geometric interpretation is correct. An independent implementation check asks a different question from repeating the same program twice.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Experiment</th>
+<th>Background from this book</th>
+<th>Additional idea explained in the chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Reaven–Miller Mapper</td>
+<td>Mapper, density, single linkage</td>
+<td>Translating overlap conventions and reading branches</td>
+</tr>
+<tr class="even">
+<td>Lum and Nicolau cancer analyses</td>
+<td>General Mapper and preprocessing</td>
+<td>Expression measurements, annotation, and reference-model residuals</td>
+</tr>
+<tr class="odd">
+<td>ToMATo spirals</td>
+<td>Graph superlevels and peak lifetimes</td>
+<td>Supplied density versus a newly estimated density</td>
+</tr>
+<tr class="even">
+<td>Perea–Harer signals</td>
+<td>Delay windows and finite-field homology</td>
+<td>Why arithmetic modulo different primes changes a class</td>
+</tr>
+<tr class="odd">
+<td>Stability</td>
+<td>Bottleneck distance and cubical sublevels</td>
+<td>Comparing a diagram change with a function change</td>
+</tr>
+<tr class="even">
+<td>Fasy confidence sets</td>
+<td>The uncertainty chapter</td>
+<td>A population target, a confidence radius, and diagonal exclusion</td>
+</tr>
+<tr class="odd">
+<td>Circular coordinates</td>
+<td>Chains, boundaries, and persistence</td>
+<td>Cochains, cocycles, and winding around a loop</td>
+</tr>
+<tr class="even">
+<td>Scale-space kernels</td>
+<td>Diagram vectorization and held-out evaluation</td>
+<td>Similarity kernels, SVMs, and nested cross-validation</td>
+</tr>
+</tbody>
+</table>
+<p>The ordinary chapters execute during a book build. These reproductions instead display recorded figures and static code listings. Their private environments isolate dependencies; their run commands regenerate the numerical artifacts. “Book directory” means <code>TDA_with_julia/</code>; “workspace root” means its parent, which also contains the JuliaTDA package repositories. Follow each chapter’s specified starting directory.</p>
+<p>For each conclusion, ask three separate questions: did we use the intended observations, implement the stated mathematical operation, and recover the reported result? Agreement on the first two can coexist with a numerical mismatch on the third.</p>
+</section>
 <section id="the-first-experiment" class="level2">
 <h2 class="anchored" data-anchor-id="the-first-experiment">The first experiment</h2>
 <p>We begin with <a href="./reproduction-mapper2007.html">Mapper on the Reaven–Miller diabetes data</a>, targeting Figure 5 of <span class="citation" data-cites="mapper">Singh et al. (<a href="references.html#ref-mapper" role="doc-biblioref">2007</a>)</span>. The outcome is a <strong>partial qualitative reproduction</strong>. Some configurations recover the two low-density flares, while the automatic bandwidth produces a chain. The chapter includes both outcomes.</p>
@@ -419,20 +513,21 @@ div.csl-indent {
 </section>
 <section id="further-papers" class="level2">
 <h2 class="anchored" data-anchor-id="further-papers">Further papers</h2>
-<p>Four additional chapters compare JuliaTDA computations with published targets:</p>
+<p>Eight additional chapters compare JuliaTDA computations with published targets:</p>
 <ul>
 <li><a href="./reproductions/lum2013.html">Lum et al.&nbsp;(2013)</a>: a partial reconstruction of Mapper on the public GSE2034 breast cancer cohort, with verified clinical alignment and explicit preprocessing assumptions.</li>
 <li><a href="./reproductions/chazal2013.html">Chazal et al.&nbsp;(2013)</a>: the full author-released ToMATo twin-spirals benchmark, including an independent merge audit.</li>
 <li><a href="./reproductions/perea-harer2015.html">Perea and Harer (2015)</a>: the specified sliding-window signals and coefficient-field comparison from Figure 3, with the remaining numerical mismatch documented.</li>
 <li><a href="./reproductions/stability2007.html">Cohen-Steiner et al.&nbsp;(2007)</a>: a numerical verification of the stability theorem on a new cubical example. This target is a mathematical bound, rather than a published empirical figure.</li>
+<li><a href="./reproductions/fasy2014.html">Fasy et al.&nbsp;(2014)</a>: the uniform-circle experiment from Figure 6, recovering the density-bootstrap decision and exposing subsampling sensitivity.</li>
+<li><a href="./reproductions/nicolau2011.html">Nicolau et al.&nbsp;(2011)</a>: an executed PAD/Mapper reconstruction on the historical NKI295 tumors and BCN13 normal reference, with the unresolved gene mapping and subgroup comparison documented.</li>
+<li><a href="./reproductions/circular-coordinates2011.html">de Silva, Morozov, and Vejdemo-Johansson (2011)</a>: harmonic circular coordinates on the noisy circle and torus, with integer degree certificates and an audit of the torus-radius terminology.</li>
+<li><a href="./reproductions/reininghaus2015.html">Reininghaus et al.&nbsp;(2015)</a>: kernel SVM classification and nearest-neighbor retrieval on preserved SHREC14 diagrams, with all ten HKS settings and the remaining discrepancies reported.</li>
 </ul>
-<p>Each chapter includes executed analyses, saved results, figures, verification and commands for rerunning its private experiment. The PAD/Mapper analysis of <span class="citation" data-cites="nicolau2011">Nicolau et al. (<a href="references.html#ref-nicolau2011" role="doc-biblioref">2011</a>)</span> remains a future target.</p>
+<p>Each chapter includes executed analyses, saved results, figures, verification and commands for rerunning its private experiment. The book embeds saved figures; numerical reproduction is a separate, explicit run.</p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
-<div id="ref-nicolau2011" class="csl-entry" role="listitem">
-Nicolau, Monica, Arnold J. Levine, and Gunnar Carlsson. 2011. <span>“Topology Based Data Analysis Identifies a Subgroup of Breast Cancers with a Unique Mutational Profile and Excellent Survival.”</span> <em>Proceedings of the National Academy of Sciences</em> 108 (17): 7265–70. <a href="https://doi.org/10.1073/pnas.1102826108">https://doi.org/10.1073/pnas.1102826108</a>.
-</div>
 <div id="ref-mapper" class="csl-entry" role="listitem">
 Singh, Gurjeet, Facundo Mémoli, and Gunnar Carlsson. 2007. <span>“Topological Methods for the Analysis of High Dimensional Data Sets and 3D Object Recognition.”</span> <em>Eurographics Symposium on Point-Based Graphics</em>, 91–100. <a href="https://doi.org/10.2312/SPBG/SPBG07/091-100">https://doi.org/10.2312/SPBG/SPBG07/091-100</a>.
 </div>

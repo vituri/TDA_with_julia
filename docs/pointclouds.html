@@ -404,6 +404,30 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Cohen-Steiner et al.&nbsp;(2007): persistence stability</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/fasy2014.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Fasy et al.&nbsp;(2014): confidence sets for persistence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/nicolau2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Nicolau et al.&nbsp;(2011): Mapper relative to a healthy state</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/circular-coordinates2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">de Silva, Morozov, and Vejdemo-Johansson (2011): persistent cohomology and circular coordinates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/reininghaus2015.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Reininghaus et al.&nbsp;(2015): Persistence Scale-Space Kernels</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -418,7 +442,13 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Term finder</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -449,7 +479,7 @@ window.Quarto = {
   <li><a href="#distance-metrics" id="toc-distance-metrics" class="nav-link" data-scroll-target="#distance-metrics"><span class="header-section-number">5.4</span> Distance metrics</a></li>
   <li><a href="#sec-preprocessing" id="toc-sec-preprocessing" class="nav-link" data-scroll-target="#sec-preprocessing"><span class="header-section-number">5.5</span> Preprocessing is part of the geometry</a></li>
   <li><a href="#sampling-outliers-and-computational-cost" id="toc-sampling-outliers-and-computational-cost" class="nav-link" data-scroll-target="#sampling-outliers-and-computational-cost"><span class="header-section-number">5.6</span> Sampling, outliers, and computational cost</a></li>
-  <li><a href="#density-estimation" id="toc-density-estimation" class="nav-link" data-scroll-target="#density-estimation"><span class="header-section-number">5.7</span> Density estimation</a></li>
+  <li><a href="#sec-density-estimation" id="toc-sec-density-estimation" class="nav-link" data-scroll-target="#sec-density-estimation"><span class="header-section-number">5.7</span> Density estimation</a></li>
   <li><a href="#nearest-neighbors-and-local-neighborhoods" id="toc-nearest-neighbors-and-local-neighborhoods" class="nav-link" data-scroll-target="#nearest-neighbors-and-local-neighborhoods"><span class="header-section-number">5.8</span> Nearest neighbors and local neighborhoods</a></li>
   <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">5.9</span> Summary</a></li>
   <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">5.10</span> Exercises</a>
@@ -502,14 +532,17 @@ And Eternity in an hour.”<br>
 <li>3D scans in <span class="math inline">\(\mathbb{R}^3\)</span>;</li>
 <li>images viewed as points in <span class="math inline">\(\mathbb{R}^{784}\)</span>;</li>
 <li>sensor measurements in <span class="math inline">\(\mathbb{R}^d\)</span>;</li>
-<li>word embeddings in <span class="math inline">\(\mathbb{R}^{300}\)</span> or higher.</li>
+<li>numerical vector representations of words in <span class="math inline">\(\mathbb{R}^{300}\)</span> or higher.</li>
 </ul>
 <p>Throughout this book, the conceptual convention is still the same as before: one point per column, one coordinate per row. In the local JuliaTDA stack, point clouds are represented by <code>EuclideanSpace</code> objects from <code>MetricSpaces.jl</code>. If your data already comes as a <code>d \times n</code> matrix, <code>EuclideanSpace(M)</code> converts it. When you want a matrix back for plotting or inspection, use <code>as_matrix(X)</code>.</p>
+<p>For example,</p>
+<p><span class="math display">\[M=\begin{pmatrix}0&amp;1&amp;1\\0&amp;0&amp;1\end{pmatrix}\]</span></p>
+<p>contains three observations <span class="math inline">\((0,0),(1,0),(1,1)\)</span> with two coordinates each. Transposing it would instead describe two observations with three coordinates each. Matrix shape is part of the data’s meaning, not merely an API preference. A <em>feature</em> is one measured or derived coordinate used to represent an observation.</p>
 </section>
 <section id="generating-point-clouds" class="level2" data-number="5.2">
 <h2 data-number="5.2" class="anchored" data-anchor-id="generating-point-clouds"><span class="header-section-number">5.2</span> Generating point clouds</h2>
 <p>Synthetic datasets are useful because we know their geometry in advance. The <code>MetricSpaces.Datasets</code> module provides convenient generators for standard shapes:</p>
-<div id="306bb361" class="cell" data-execution_count="2">
+<div id="377bdbdd" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CairoMakie</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">MetricSpaces</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">MetricSpaces.Datasets</span></span>
@@ -521,7 +554,8 @@ And Eternity in an hour.”<br>
 </div>
 <section id="circles-and-spheres" class="level3" data-number="5.2.1">
 <h3 data-number="5.2.1" class="anchored" data-anchor-id="circles-and-spheres"><span class="header-section-number">5.2.1</span> Circles and spheres</h3>
-<div id="cfd229f0" class="cell" data-execution_count="3">
+<p>The argument <code>dim</code> is the <strong>ambient coordinate dimension</strong>: <code>sphere(..., dim = 2)</code> samples a circle in the plane, while <code>dim = 3</code> samples a sphere surface in space. Their <em>intrinsic dimensions</em>, the numbers of coordinates needed locally along the shapes, are one and two, respectively. Neither generator samples a filled disk or a solid ball.</p>
+<div id="cell-fig-sampled-circle-sphere" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>circle <span class="op">=</span> <span class="fu">sphere</span>(<span class="fl">200</span>, dim <span class="op">=</span> <span class="fl">2</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>sphere3d <span class="op">=</span> <span class="fu">sphere</span>(<span class="fl">500</span>, dim <span class="op">=</span> <span class="fl">3</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -544,9 +578,14 @@ And Eternity in an hour.”<br>
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="3">
-<div>
-<figure class="figure">
-<p><img src="pointclouds_files/figure-html/cell-3-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-sampled-circle-sphere" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Samples from a circle in two coordinates and a sphere surface in three. The axes are ambient coordinates: their number does not equal intrinsic dimension. The finite observations acquire loops or surfaces only after a construction such as a simplicial complex.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sampled-circle-sphere-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="pointclouds_files/figure-html/fig-sampled-circle-sphere-output-2.svg" class="img-fluid figure-img" alt="Samples from a circle in two coordinates and a sphere surface in three. The axes are ambient coordinates: their number does not equal intrinsic dimension. The finite observations acquire loops or surfaces only after a construction such as a simplicial complex.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sampled-circle-sphere-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.1: Samples from a circle in two coordinates and a sphere surface in three. The axes are ambient coordinates: their number does not equal intrinsic dimension. The finite observations acquire loops or surfaces only after a construction such as a simplicial complex.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -554,7 +593,7 @@ And Eternity in an hour.”<br>
 </section>
 <section id="torus" class="level3" data-number="5.2.2">
 <h3 data-number="5.2.2" class="anchored" data-anchor-id="torus"><span class="header-section-number">5.2.2</span> Torus</h3>
-<div id="3fc4b7d6" class="cell" data-execution_count="4">
+<div id="cell-fig-sampled-torus" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>torus_cloud <span class="op">=</span> <span class="fu">torus</span>(<span class="fl">1000</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>torus_mat <span class="op">=</span> <span class="fu">as_matrix</span>(torus_cloud)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -571,9 +610,14 @@ And Eternity in an hour.”<br>
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="4">
-<div>
-<figure class="figure">
-<p><img src="pointclouds_files/figure-html/cell-4-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-sampled-torus" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A thousand sampled observations on a torus surface, shown in three ambient coordinates. The view suggests two directions around the surface, but its apparent openings are not a calculation of homology.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sampled-torus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="pointclouds_files/figure-html/fig-sampled-torus-output-2.svg" class="img-fluid figure-img" alt="A thousand sampled observations on a torus surface, shown in three ambient coordinates. The view suggests two directions around the surface, but its apparent openings are not a calculation of homology.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sampled-torus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.2: A thousand sampled observations on a torus surface, shown in three ambient coordinates. The view suggests two directions around the surface, but its apparent openings are not a calculation of homology.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -583,7 +627,7 @@ And Eternity in an hour.”<br>
 <section id="loading-benchmark-datasets" class="level2" data-number="5.3">
 <h2 data-number="5.3" class="anchored" data-anchor-id="loading-benchmark-datasets"><span class="header-section-number">5.3</span> Loading benchmark datasets</h2>
 <p>The <code>clustering datasets/</code> folder contains synthetic FCPS benchmark datasets designed to challenge clustering algorithms <span class="citation" data-cites="data5010013">(<a href="references.html#ref-data5010013" role="doc-biblioref">Ultsch and Lötsch 2020</a>)</span>. They have known labels, which let us examine errors instead of merely admiring a scatter plot. The <a href="./mapper.html">Mapper chapter</a> uses real iris measurements.</p>
-<div id="b71d719a" class="cell" data-execution_count="5">
+<div id="cell-fig-hepta-cloud" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">DelimitedFiles</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>hepta_raw <span class="op">=</span> <span class="fu">readdlm</span>(<span class="st">"clustering datasets/Hepta.csv"</span>, <span class="ch">','</span>, <span class="dt">Any</span>)</span>
@@ -604,14 +648,19 @@ And Eternity in an hour.”<br>
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="5">
-<div>
-<figure class="figure">
-<p><img src="pointclouds_files/figure-html/cell-5-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-hepta-cloud" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The three-dimensional Hepta benchmark, colored by its supplied group labels. Colors are annotations for later comparisons, not distances or results of a clustering algorithm.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hepta-cloud-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="pointclouds_files/figure-html/fig-hepta-cloud-output-2.svg" class="img-fluid figure-img" alt="The three-dimensional Hepta benchmark, colored by its supplied group labels. Colors are annotations for later comparisons, not distances or results of a clustering algorithm.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hepta-cloud-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.3: The three-dimensional Hepta benchmark, colored by its supplied group labels. Colors are annotations for later comparisons, not distances or results of a clustering algorithm.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<div id="b5afba0a" class="cell" data-execution_count="6">
+<div id="cell-fig-target-cloud" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>target_raw <span class="op">=</span> <span class="fu">readdlm</span>(<span class="st">"clustering datasets/Target.csv"</span>, <span class="ch">','</span>, <span class="dt">Any</span>)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>target <span class="op">=</span> <span class="fu">EuclideanSpace</span>(<span class="fu">permutedims</span>(<span class="fu">Float64</span>.(target_raw[<span class="fl">2</span><span class="op">:</span><span class="kw">end</span>, <span class="fl">2</span><span class="op">:</span><span class="kw">end</span>])))</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>target_labels <span class="op">=</span> <span class="fu">Int</span>.(target_raw[<span class="fl">2</span><span class="op">:</span><span class="kw">end</span>, <span class="fl">1</span>])</span>
@@ -630,9 +679,14 @@ And Eternity in an hour.”<br>
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="6">
-<div>
-<figure class="figure">
-<p><img src="pointclouds_files/figure-html/cell-6-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-target-cloud" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The two-dimensional Target benchmark with its supplied labels. Inspect the small outlying groups as well as the large ring and center; a method that finds only two groups does not recover all benchmark classes.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-target-cloud-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="pointclouds_files/figure-html/fig-target-cloud-output-2.svg" class="img-fluid figure-img" alt="The two-dimensional Target benchmark with its supplied labels. Inspect the small outlying groups as well as the large ring and center; a method that finds only two groups does not recover all benchmark classes.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-target-cloud-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.4: The two-dimensional Target benchmark with its supplied labels. Inspect the small outlying groups as well as the large ring and center; a method that finds only two groups does not recover all benchmark classes.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -642,7 +696,7 @@ And Eternity in an hour.”<br>
 <h2 data-number="5.4" class="anchored" data-anchor-id="distance-metrics"><span class="header-section-number">5.4</span> Distance metrics</h2>
 <p>The choice of distance function profoundly affects any analysis. The same finite set of points can look very different depending on which notion of distance we put on it.</p>
 <div id="def-metric" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5.2</strong></span> A <em>metric</em> on a set <span class="math inline">\(X\)</span> is a function <span class="math inline">\(d : X \times X \to \mathbb{R}\)</span> satisfying:</p>
+<p><span class="theorem-title"><strong>Definition 5.2</strong></span> A reminder of <a href="./topology.html#sec-metric-spaces">metric spaces</a>: a <em>metric</em> on a set <span class="math inline">\(X\)</span> is a function <span class="math inline">\(d : X \times X \to \mathbb{R}\)</span> satisfying:</p>
 <ol type="1">
 <li><span class="math inline">\(d(x, y) \geq 0\)</span> and <span class="math inline">\(d(x, y) = 0 \iff x = y\)</span>;</li>
 <li><span class="math inline">\(d(x, y) = d(y, x)\)</span>;</li>
@@ -650,7 +704,7 @@ And Eternity in an hour.”<br>
 </ol>
 </div>
 <p><code>MetricSpaces.jl</code> exports several common dissimilarities. Euclidean, city-block, and Chebyshev are metrics; the usual cosine dissimilarity is not:</p>
-<div id="80086c5e" class="cell" data-execution_count="7">
+<div id="221dfa55" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> [<span class="fl">1.0</span>, <span class="fl">2.0</span>, <span class="fl">3.0</span>]</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> [<span class="fl">4.0</span>, <span class="fl">5.0</span>, <span class="fl">6.0</span>]</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -666,7 +720,7 @@ Cosine:    0.025368153802923787</code></pre>
 </div>
 </div>
 <p>Cosine dissimilarity can assign zero to distinct positive multiples of a vector and can violate the triangle inequality. It is useful when direction matters, but do not apply a theorem for metric spaces without checking its assumptions. Angular distance between normalized nonzero vectors is a metric on the unit sphere. On the original unnormalized observations it identifies vectors with the same direction.</p>
-<div id="9ac96202" class="cell" data-execution_count="8">
+<div id="0ce23951" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>a, b, c <span class="op">=</span> [<span class="fl">1.0</span>, <span class="fl">0.0</span>], [<span class="fl">1.0</span>, <span class="fl">1.0</span>], [<span class="fl">0.0</span>, <span class="fl">1.0</span>]</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Cosine triangle: "</span>, <span class="fu">dist_cosine</span>(a, c), <span class="st">" versus "</span>,</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>        <span class="fu">dist_cosine</span>(a, b) <span class="op">+</span> <span class="fu">dist_cosine</span>(b, c))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -675,7 +729,7 @@ Cosine:    0.025368153802923787</code></pre>
 </div>
 </div>
 <p>For point clouds, we often compute the full pairwise distance matrix:</p>
-<div id="397dfe56" class="cell" data-execution_count="9">
+<div id="0eae8316" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> <span class="fu">sphere</span>(<span class="fl">6</span>, dim <span class="op">=</span> <span class="fl">2</span>)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>D <span class="op">=</span> <span class="fu">pairwise_distance</span>(X, X, dist_euclidean)</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>D</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -690,6 +744,7 @@ Cosine:    0.025368153802923787</code></pre>
 </div>
 </div>
 <p>The matrix <span class="math inline">\(D\)</span> stores all pairwise distances <span class="math inline">\(D_{ij} = d(x_i, x_j)\)</span>. Up to isometry, this matrix contains all the geometric information about the point cloud.</p>
+<p>An <em>isometry</em> is a bijection preserving every pairwise distance. For our three-column matrix above, the distance matrix is <span class="math inline">\(\left(\begin{smallmatrix}0&amp;1&amp;\sqrt2\\1&amp;0&amp;1\\\sqrt2&amp;1&amp;0\end{smallmatrix}\right)\)</span>. Row and column <span class="math inline">\(j\)</span> now refer to the same observation, unlike the coordinate matrix where rows and columns have different jobs. A metric distance matrix is square, symmetric, zero on the diagonal, and must also satisfy the triangle inequality.</p>
 </section>
 <section id="sec-preprocessing" class="level2" data-number="5.5">
 <h2 data-number="5.5" class="anchored" data-anchor-id="sec-preprocessing"><span class="header-section-number">5.5</span> Preprocessing is part of the geometry</h2>
@@ -699,7 +754,8 @@ Cosine:    0.025368153802923787</code></pre>
 z_{ij}=\frac{x_{ij}-\mu_i}{s_i}.
 \]</span></p>
 <p>Here we fit the means and standard deviations on a reference sample. For prediction, this must be the <strong>training sample</strong>, and the same parameters must transform validation and test observations. Independently standardizing each group would make their distances incomparable.</p>
-<div id="b6ffbd70" class="cell" data-execution_count="10">
+<p>Here <span class="math inline">\(x_{ij}\)</span> is coordinate <span class="math inline">\(i\)</span> of observation <span class="math inline">\(j\)</span>, <span class="math inline">\(\mu_i\)</span> is its reference mean, and <span class="math inline">\(s_i\)</span> its reference standard deviation. <em>Training</em> data fit a transformation or model; <em>validation</em> data help choose settings; a <em>test</em> set is held aside for the final evaluation. Information from the test set must not determine a fitted mean, feature grid, or chosen parameter. The <a href="./digits.html">digits chapter</a> follows one example through all three stages.</p>
+<div id="83b5a6f7" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">fit_standardization</span>(M)</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    mu <span class="op">=</span> <span class="fu">mean</span>(M, dims <span class="op">=</span> <span class="fl">2</span>)</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    scale <span class="op">=</span> <span class="fu">std</span>(M, dims <span class="op">=</span> <span class="fl">2</span>, corrected <span class="op">=</span> <span class="cn">false</span>)</span>
@@ -728,7 +784,7 @@ Standardized distance: 2.579</code></pre>
 </section>
 <section id="sampling-outliers-and-computational-cost" class="level2" data-number="5.6">
 <h2 data-number="5.6" class="anchored" data-anchor-id="sampling-outliers-and-computational-cost"><span class="header-section-number">5.6</span> Sampling, outliers, and computational cost</h2>
-<p>A dense cloud may contain more observations than we can afford to process. Random subsampling approximates the sampling distribution; farthest-point sampling emphasizes geometric coverage. Neither preserves every small feature automatically.</p>
+<p>A dense cloud may contain more observations than we can afford to process. Random subsampling represents the observed frequencies in expectation; farthest-point sampling emphasizes geometric coverage. A farthest-point scheme starts with a landmark and repeatedly selects the observation farthest from its nearest existing landmark. Neither preserves every small feature automatically.</p>
 <div id="cell-fig-sampling-comparison" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>X_dense <span class="op">=</span> <span class="fu">sphere</span>(<span class="fl">400</span>, dim <span class="op">=</span> <span class="fl">2</span>)</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>ids_random <span class="op">=</span> <span class="fu">randperm</span>(<span class="fu">MersenneTwister</span>(<span class="fl">4</span>), <span class="fu">length</span>(X_dense))[<span class="fl">1</span><span class="op">:</span><span class="fl">40</span>]</span>
@@ -752,13 +808,13 @@ Standardized distance: 2.579</code></pre>
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="11">
-<div id="fig-sampling-comparison" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-sampling-comparison" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Forty red observations selected from the same 400-point gray circle. Random sampling preserves sampling weights in expectation; farthest-point sampling spreads representatives over the geometric support. Compare the gaps between selected points, not their displayed count, which is the same in both panels.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-sampling-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="pointclouds_files/figure-html/fig-sampling-comparison-output-2.svg" class="img-fluid figure-img">
+<img src="pointclouds_files/figure-html/fig-sampling-comparison-output-2.svg" class="img-fluid figure-img" alt="Forty red observations selected from the same 400-point gray circle. Random sampling preserves sampling weights in expectation; farthest-point sampling spreads representatives over the geometric support. Compare the gaps between selected points, not their displayed count, which is the same in both panels.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sampling-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.1: Forty observations selected from the same 400-point circle. Random sampling preserves sampling weights in expectation; farthest-point sampling spreads representatives over the geometric support.
+Figure&nbsp;5.5: Forty red observations selected from the same 400-point gray circle. Random sampling preserves sampling weights in expectation; farthest-point sampling spreads representatives over the geometric support. Compare the gaps between selected points, not their displayed count, which is the same in both panels.
 </figcaption>
 </figure>
 </div>
@@ -767,10 +823,11 @@ Figure&nbsp;5.1: Forty observations selected from the same 400-point circle. Ran
 <p>A rare population can disappear from a small random sample. Farthest-point sampling can devote several landmarks to extreme outliers. Check coverage and repeat the analysis at more than one sample size before interpreting a small feature. The <a href="./uncertainty.html">uncertainty chapter</a> distinguishes such sensitivity checks from statistical confidence statements.</p>
 <p>The full distance matrix requires <span class="math inline">\(n^2\)</span> entries: 10,000 observations give 100 million Float64 values, about 800 MB before overhead. Rips computations may require many simplices in addition to that matrix. Use a smaller demonstration first, select the filtration appropriate for the input, and measure elapsed time rather than assuming that compiled code makes the combinatorics disappear.</p>
 </section>
-<section id="density-estimation" class="level2" data-number="5.7">
-<h2 data-number="5.7" class="anchored" data-anchor-id="density-estimation"><span class="header-section-number">5.7</span> Density estimation</h2>
+<section id="sec-density-estimation" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="sec-density-estimation"><span class="header-section-number">5.7</span> Density estimation</h2>
 <p>Given a point cloud, a natural question is: where are the points concentrated? Density estimation assigns a “height” to each point and turns the cloud into a discrete landscape. <code>MetricSpaces.jl</code> provides a kernel density estimator for exactly that.</p>
-<div id="2220d4d5" class="cell" data-execution_count="12">
+<p>A <em>kernel</em> here is a function assigning a large contribution to nearby observations and a smaller contribution to distant ones. Its <em>bandwidth</em> <span class="math inline">\(h&gt;0\)</span> sets what counts as near: we evaluate the kernel at distance divided by <span class="math inline">\(h\)</span>. A density <em>mode</em> is a local maximum of the resulting landscape. We are estimating local concentration, not yet choosing clusters.</p>
+<div id="cell-fig-density-cloud" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Random</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> <span class="fu">MersenneTwister</span>(<span class="fl">42</span>)</span>
@@ -799,9 +856,14 @@ Figure&nbsp;5.1: Forty observations selected from the same 400-point circle. Ran
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="12">
-<div>
-<figure class="figure">
-<p><img src="pointclouds_files/figure-html/cell-12-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-density-cloud" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The same observations before and after coloring by Gaussian kernel density score at bandwidth 0.5. The sequential colors represent the score, not cluster membership. The compact group can be locally denser despite containing fewer points; density and population size are different quantities.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-density-cloud-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="pointclouds_files/figure-html/fig-density-cloud-output-2.svg" class="img-fluid figure-img" alt="The same observations before and after coloring by Gaussian kernel density score at bandwidth 0.5. The sequential colors represent the score, not cluster membership. The compact group can be locally denser despite containing fewer points; density and population size are different quantities.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-density-cloud-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.6: The same observations before and after coloring by Gaussian kernel density score at bandwidth 0.5. The sequential colors represent the score, not cluster membership. The compact group can be locally denser despite containing fewer points; density and population size are different quantities.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -811,6 +873,7 @@ Figure&nbsp;5.1: Forty observations selected from the same 400-point circle. Ran
 \mathrm{dens}(x) = \frac{1}{|X|} \sum_{y \in X} K\!\left(\frac{d(x, y)}{h}\right),
 \]</span></p>
 <p>For the default Gaussian kernel, <span class="math inline">\(K(t)=\exp(-t^2/2)\)</span>. This metric-space score omits the Euclidean <span class="math inline">\(h^{-p}\)</span> normalization constant; it measures relative local concentration, rather than a normalized probability density across different bandwidths. Changing <span class="math inline">\(h\)</span> therefore changes both smoothness and the numerical scale relevant to a ToMATo threshold. Larger <span class="math inline">\(h\)</span> produces smoother densities; smaller <span class="math inline">\(h\)</span> reveals finer local structure. Density estimation is one of the basic ingredients behind the ToMATo clustering algorithm that we will study later.</p>
+<p>For a hand calculation, take three observations at locations <span class="math inline">\(0,0,2\)</span> and <span class="math inline">\(h=1\)</span>. The score at zero is <span class="math inline">\((1+1+e^{-2})/3\approx0.712\)</span>; at two it is <span class="math inline">\((e^{-2}+e^{-2}+1)/3\approx0.424\)</span>. The repeated zero counts twice because it is two observations. Replacing the sample by its two distinct locations would change both scores. This is why removing duplicates is consequential for density even when it leaves the geometric support unchanged.</p>
 </section>
 <section id="nearest-neighbors-and-local-neighborhoods" class="level2" data-number="5.8">
 <h2 data-number="5.8" class="anchored" data-anchor-id="nearest-neighbors-and-local-neighborhoods"><span class="header-section-number">5.8</span> Nearest neighbors and local neighborhoods</h2>
@@ -821,7 +884,7 @@ Figure&nbsp;5.1: Forty observations selected from the same 400-point circle. Ran
 <li>the directed <span class="math inline">\(k\)</span>-nearest-neighbor relation, where each point selects its <span class="math inline">\(k\)</span> closest other observations. For an undirected graph, specify either the union rule (an edge when either point selects the other) or the mutual rule (both must select each other). These can have different connectivity.</li>
 </ul>
 <p><code>MetricSpaces.jl</code> exposes those local queries directly:</p>
-<div id="a3ad7ef5" class="cell" data-execution_count="13">
+<div id="c13beb2f" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> <span class="fu">sphere</span>(<span class="fl">80</span>, dim <span class="op">=</span> <span class="fl">2</span>)</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>center <span class="op">=</span> X[<span class="fl">1</span>]</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>

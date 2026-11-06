@@ -29,6 +29,14 @@ explicit gene-symbol join. Consequently, our graph and gene list are not the
 paper's graph and 262-gene list, and we do not label a local region as the
 published c-MYB-positive subgroup.
 
+## Reading the measurements and the reference model
+
+Read [preprocessing](../pointclouds.qmd#sec-preprocessing), [Mapper](../mapper.qmd#sec-mapper-by-hand), and the expression-measurement bridge in the [Lum chapter](lum2013.qmd). A *normal reference* is a set of samples used to fit the comparison model; a tumor *residual* is the part not represented by that model. It can reflect biology, measurement differences, or model limitations. Its magnitude is not a calibrated disease probability.
+
+Some identifiers refer to different levels of the assay. A *probe* is a measured assay feature. A *gene symbol* is a readable annotation such as `MYB`. A *UniGene cluster* is a historical grouping of transcript sequences; its versioned identifier is not interchangeable with a gene symbol. *Imputation* fills missing measurements using a stated estimation rule. A *join* aligns records by an identifier. Losing or merging identifiers in a join changes the feature space before Mapper ever sees it.
+
+ER-positive denotes the recorded estrogen-receptor category. c-MYB refers to the protein associated with the `MYB` gene; c-MYB-high is a statement about a chosen expression or protein criterion, not another name for every ER-positive tumor. The historical subgroup and its criterion must be recovered to reproduce that subgroup's reported outcomes.
+
 ## Recover the historical inputs
 
 The data used here have two different origins. The tumor cohort is the
@@ -112,6 +120,8 @@ size(data.N)  # (8940, 13), matched historical normal reference
 
 ## Rebuild DSGA before drawing a graph
 
+A *least-squares fit* chooses coefficients to minimize the sum of squared reconstruction errors. “No intercept” means fitting a linear subspace through zero, rather than an affine plane shifted away from zero. The *singular value decomposition* writes a matrix as orthonormal directions with nonnegative strength values; keeping its largest directions gives a chosen-rank linear model. Orthonormal vectors have unit length and pairwise zero dot products. These are the operations behind FLAT and the HSM, not additional topology.
+
 The [supporting information](https://pmc.ncbi.nlm.nih.gov/articles/instance/3084136/bin/1102826108_pnas.201102826SI.pdf)
 fixes several details omitted from simplified accounts of PAD. Columns are
 normalized to the mean Euclidean magnitude of the normal columns. FLAT replaces
@@ -129,6 +139,8 @@ $$
 
 This is a linear model through the origin. We do not center gene rows, add a
 regression intercept, or apply PCA directly to the tumor cohort.
+
+For a two-coordinate model, let healthy variation span the horizontal axis, with basis vector $U=(1,0)^\mathsf T$. A measurement $t=(3,4)^\mathsf T$ has $N_c(t)=(3,0)^\mathsf T$ and $D_c(t)=(0,4)^\mathsf T$. They add to $t$, and their dot product is zero. The residual norm is 4, so the fourth-power filter would be $4^4=256$. Changing the healthy subspace changes that residual even though the measurement is fixed. The real calculation applies the same projection to thousands of feature coordinates.
 
 The FLAT step in our script is short enough to inspect:
 
@@ -176,7 +188,7 @@ selection = select_genes(result.Dc)
 A = hcat(result.L1, result.Dc)[selection.selected, :]
 ```
 
-![The recovered normal-model and residual-selection diagnostics.](experiments/nicolau2011/results/dsga_diagnostics.png){#fig-nicolau-dsga width=100%}
+![The recovered normal-model and residual-selection diagnostics.](experiments/nicolau2011/results/dsga_diagnostics.png){#fig-nicolau-dsga width=100% fig-alt="The recovered normal-model and residual-selection diagnostics."}
 
 ## Construct Mapper with the published cover
 
@@ -218,7 +230,7 @@ coordinates. `TDAmapper.classical_mapper` builds the cover clusters and their
 intersection nerve. `TDAplots.layout_spring` supplies a seeded drawing; it does
 not decide graph edges.
 
-![Local Mapper graphs using the published filter power and an order-preserving power-one control. ER colors are clinical annotations added after construction.](experiments/nicolau2011/results/mapper.png){#fig-nicolau-mapper width=100%}
+![Local Mapper graphs using the published filter power and an order-preserving power-one control. ER colors are clinical annotations added after construction.](experiments/nicolau2011/results/mapper.png){#fig-nicolau-mapper width=100% fig-alt="Local Mapper graphs using the published filter power and an order-preserving power-one control."}
 
 ## Compare numerical results without selecting a favorable subgroup
 
@@ -256,7 +268,7 @@ considerably smaller than 262.
 
 The HSM projection satisfies the relative orthogonality check to
 **$2.08\times10^{-16}$**; reconstructing `Nc + Dc` gives zero residual at the
-stored floating-point precision. The Wold diagnostic has a small local rise
+stored floating-point precision. The *Wold diagnostic* compares the squared singular value at a candidate rank with the remaining squared singular values, with a dimension adjustment; it is used here as a model-rank diagnostic. It has a small local rise
 at dimension 10 and a much larger value at 12. We use 10 because it is the
 published setting, rather than claiming that the recovered gene subset
 independently establishes the same dimension choice. The median full matched-gene
@@ -264,7 +276,7 @@ residual norm is **38.95 for held-out normals and 108.27 for tumors**.
 The median selected-gene filter is **575.09 versus 275,669.45**. These are
 descriptive properties of this aligned dataset, not calibrated disease scores.
 
-![Sensitivity to HSM dimension, local clustering cutoff, and filter power. Cells count Mapper nodes; their number ranges from 15 to 33.](experiments/nicolau2011/results/sensitivity.png){#fig-nicolau-sensitivity width=100%}
+![Sensitivity to HSM dimension, local clustering cutoff, and filter power. Cells count Mapper nodes; their number ranges from 15 to 33.](experiments/nicolau2011/results/sensitivity.png){#fig-nicolau-sensitivity width=100% fig-alt="Sensitivity to HSM dimension, local clustering cutoff, and filter power."}
 
 The 18 prespecified configurations combine HSM dimensions 8, 10, and 12;
 filter powers 1 and 4; and first-empty-bin histograms with 5, 10, and 20 bins.
@@ -287,6 +299,15 @@ They are not inputs to FLAT, HSM selection, gene thresholds, distances, or Mappe
 The full cohort has 226 ER-positive tumors and 79 recorded deaths, with a
 median observed survival/follow-up time of 7.225 years. This whole-cohort
 description does not test the paper's c-MYB-positive survival claim.
+
+## Check your interpretation
+
+Why are 22 graph nodes after singleton pruning not a reproduction of the paper's 22-tumor subgroup?
+
+::: {.callout-note collapse="true" title="Worked answer"}
+A graph node represents an overlapping group of samples, whereas the published number counts distinct selected tumors. The same tumor can occur in several nodes. Reproduction needs the subgroup's actual patient IDs and selection criterion, not a coincidence between two counts of different objects.
+:::
+
 
 ## Rerun and inspect the evidence
 

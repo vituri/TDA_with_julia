@@ -404,6 +404,30 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Cohen-Steiner et al.&nbsp;(2007): persistence stability</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/fasy2014.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Fasy et al.&nbsp;(2014): confidence sets for persistence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/nicolau2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Nicolau et al.&nbsp;(2011): Mapper relative to a healthy state</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/circular-coordinates2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">de Silva, Morozov, and Vejdemo-Johansson (2011): persistent cohomology and circular coordinates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/reininghaus2015.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Reininghaus et al.&nbsp;(2015): Persistence Scale-Space Kernels</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -418,7 +442,13 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Term finder</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -443,11 +473,11 @@ window.Quarto = {
   <li><a href="#a-point-cloud-with-three-peaks" id="toc-a-point-cloud-with-three-peaks" class="nav-link" data-scroll-target="#a-point-cloud-with-three-peaks"><span class="header-section-number">10.2</span> A point cloud with three peaks</a></li>
   <li><a href="#density" id="toc-density" class="nav-link" data-scroll-target="#density"><span class="header-section-number">10.3</span> Density</a></li>
   <li><a href="#the-proximity-graph" id="toc-the-proximity-graph" class="nav-link" data-scroll-target="#the-proximity-graph"><span class="header-section-number">10.4</span> The proximity graph</a></li>
-  <li><a href="#too-many-peaks" id="toc-too-many-peaks" class="nav-link" data-scroll-target="#too-many-peaks"><span class="header-section-number">10.5</span> Too many peaks</a></li>
-  <li><a href="#what-is-a-peaks-lifetime" id="toc-what-is-a-peaks-lifetime" class="nav-link" data-scroll-target="#what-is-a-peaks-lifetime"><span class="header-section-number">10.6</span> What is a peak’s lifetime?</a>
+  <li><a href="#sec-peak-lifetime" id="toc-sec-peak-lifetime" class="nav-link" data-scroll-target="#sec-peak-lifetime"><span class="header-section-number">10.5</span> What is a peak’s lifetime?</a>
   <ul class="collapse">
-  <li><a href="#equal-heights-need-a-separate-check" id="toc-equal-heights-need-a-separate-check" class="nav-link" data-scroll-target="#equal-heights-need-a-separate-check"><span class="header-section-number">10.6.1</span> Equal heights need a separate check</a></li>
+  <li><a href="#equal-heights-need-a-separate-check" id="toc-equal-heights-need-a-separate-check" class="nav-link" data-scroll-target="#equal-heights-need-a-separate-check"><span class="header-section-number">10.5.1</span> Equal heights need a separate check</a></li>
   </ul></li>
+  <li><a href="#too-many-peaks" id="toc-too-many-peaks" class="nav-link" data-scroll-target="#too-many-peaks"><span class="header-section-number">10.6</span> Too many peaks</a></li>
   <li><a href="#merging-short-lived-peaks" id="toc-merging-short-lived-peaks" class="nav-link" data-scroll-target="#merging-short-lived-peaks"><span class="header-section-number">10.7</span> Merging short-lived peaks</a></li>
   <li><a href="#choosing-tau" id="toc-choosing-tau" class="nav-link" data-scroll-target="#choosing-tau"><span class="header-section-number">10.8</span> Choosing <span class="math inline">\(\tau\)</span></a></li>
   <li><a href="#the-original-algorithm" id="toc-the-original-algorithm" class="nav-link" data-scroll-target="#the-original-algorithm"><span class="header-section-number">10.9</span> The original algorithm</a></li>
@@ -485,11 +515,12 @@ window.Quarto = {
 <li>a density function on that space;</li>
 <li>a proximity graph telling us which points count as neighbors.</li>
 </ul>
-<p>Once those ingredients are in place, ToMATo climbs the density landscape, tracks how peaks merge, and uses persistence to decide how much of that landscape to retain <span class="citation" data-cites="tomato">(<a href="references.html#ref-tomato" role="doc-biblioref">Chazal et al. 2013</a>)</span>. A persistent peak has a large height above its connecting saddle in the chosen density and graph; whether it represents a useful cluster is a separate question.</p>
+<p>Once those ingredients are in place, ToMATo climbs the density landscape, tracks how peaks merge, and uses persistence to decide how much of that landscape to retain <span class="citation" data-cites="tomato">(<a href="references.html#ref-tomato" role="doc-biblioref">Chazal et al. 2013</a>)</span>. A persistent peak has a large height above its connecting <em>saddle</em>: the highest level at which a path first joins it to a higher peak as we lower the density threshold. Whether it represents a useful cluster is a separate question.</p>
 <p>One good way to understand ToMATo is to pretend we are inventing it from scratch. We will start with a toy point cloud, turn it into a landscape, and then ask how to follow that landscape toward stable peaks.</p>
+<p>You need <a href="./pointclouds.html#sec-density-estimation">density scores and bandwidth</a>, graph components, and the <a href="./persistence.html#sec-barcodes-diagrams">birth–death interpretation</a>. Here <span class="math inline">\(H_0\)</span> follows components of <strong>density superlevels on a fixed graph</strong>. It is not the Rips filtration obtained by increasing an edge-length threshold. Our examples explain this change of parameter before using its persistence threshold.</p>
 <section id="setup" class="level2" data-number="10.1">
 <h2 data-number="10.1" class="anchored" data-anchor-id="setup"><span class="header-section-number">10.1</span> Setup</h2>
-<div id="cc8cceff" class="cell" data-execution_count="2">
+<div id="e33e33c3" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CairoMakie</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">MetricSpaces</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">TDAplots</span></span>
@@ -501,7 +532,7 @@ window.Quarto = {
 <section id="a-point-cloud-with-three-peaks" class="level2" data-number="10.2">
 <h2 data-number="10.2" class="anchored" data-anchor-id="a-point-cloud-with-three-peaks"><span class="header-section-number">10.2</span> A point cloud with three peaks</h2>
 <p>We start with a synthetic dataset containing two large clusters and one smaller one:</p>
-<div id="bbffc897" class="cell" data-execution_count="3">
+<div id="cell-fig-tomato-input" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> <span class="fu">MersenneTwister</span>(<span class="fl">0</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> <span class="fu">EuclideanSpace</span>(</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">hcat</span>(</span>
@@ -525,9 +556,14 @@ window.Quarto = {
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="3">
-<div>
-<figure class="figure">
-<p><img src="tomato_files/figure-html/cell-3-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-tomato-input" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The seeded two-dimensional mixture: two large populations and one smaller compact population. All dots initially have the same meaning; the three groups are properties of the generator, not labels already supplied to ToMATo.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tomato-input-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="tomato_files/figure-html/fig-tomato-input-output-2.svg" class="img-fluid figure-img" alt="The seeded two-dimensional mixture: two large populations and one smaller compact population. All dots initially have the same meaning; the three groups are properties of the generator, not labels already supplied to ToMATo.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tomato-input-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.1: The seeded two-dimensional mixture: two large populations and one smaller compact population. All dots initially have the same meaning; the three groups are properties of the generator, not labels already supplied to ToMATo.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -537,7 +573,7 @@ window.Quarto = {
 <section id="density" class="level2" data-number="10.3">
 <h2 data-number="10.3" class="anchored" data-anchor-id="density"><span class="header-section-number">10.3</span> Density</h2>
 <p>The local JuliaTDA stack provides a kernel density estimator in <code>MetricSpaces.jl</code>:</p>
-<div id="a07b28f3" class="cell" data-execution_count="4">
+<div id="cell-fig-tomato-density" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>ds <span class="op">=</span> <span class="fu">kde</span>(X, bandwidth <span class="op">=</span> <span class="fl">0.5</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> <span class="fu">Figure</span>(size <span class="op">=</span> (<span class="fl">800</span>, <span class="fl">400</span>))</span>
@@ -556,15 +592,20 @@ window.Quarto = {
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="4">
-<div>
-<figure class="figure">
-<p><img src="tomato_files/figure-html/cell-4-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-tomato-density" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The same mixture in spatial coordinates, with density score added as color on the right. Bandwidth 0.5 controls smoothing. Color now measures local density, so similarly colored observations need not belong to the same cluster.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tomato-density-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="tomato_files/figure-html/fig-tomato-density-output-2.svg" class="img-fluid figure-img" alt="The same mixture in spatial coordinates, with density score added as color on the right. Bandwidth 0.5 controls smoothing. Color now measures local density, so similarly colored observations need not belong to the same cluster.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tomato-density-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.2: The same mixture in spatial coordinates, with density score added as color on the right. Bandwidth 0.5 controls smoothing. Color now measures local density, so similarly colored observations need not belong to the same cluster.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
 <p>The corresponding density landscape looks like a collection of mountains:</p>
-<div id="cac4f043" class="cell" data-execution_count="5">
+<div id="cell-fig-tomato-landscape" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> <span class="fu">Figure</span>()</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> <span class="fu">Axis3</span>(fig[<span class="fl">1</span>, <span class="fl">1</span>], title <span class="op">=</span> <span class="st">"Density landscape"</span>)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">scatter!</span>(ax, Xmat[<span class="fl">1</span>, <span class="op">:</span>], Xmat[<span class="fl">2</span>, <span class="op">:</span>], ds, color <span class="op">=</span> ds, markersize <span class="op">=</span> <span class="fl">4</span>)</span>
@@ -578,9 +619,14 @@ window.Quarto = {
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="5">
-<div>
-<figure class="figure">
-<p><img src="tomato_files/figure-html/cell-5-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-tomato-landscape" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The density score lifted into a third coordinate above the original two-dimensional mixture. Height and color encode the same score. Local summits suggest candidate peaks; the graph, introduced next, determines which paths can join them.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tomato-landscape-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="tomato_files/figure-html/fig-tomato-landscape-output-2.svg" class="img-fluid figure-img" alt="The density score lifted into a third coordinate above the original two-dimensional mixture. Height and color encode the same score. Local summits suggest candidate peaks; the graph, introduced next, determines which paths can join them.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tomato-landscape-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.3: The density score lifted into a third coordinate above the original two-dimensional mixture. Height and color encode the same score. Local summits suggest candidate peaks; the graph, introduced next, determines which paths can join them.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -596,7 +642,7 @@ window.Quarto = {
 <section id="the-proximity-graph" class="level2" data-number="10.4">
 <h2 data-number="10.4" class="anchored" data-anchor-id="the-proximity-graph"><span class="header-section-number">10.4</span> The proximity graph</h2>
 <p>ToMATo does not work directly with all pairwise distances. Instead, it builds a graph whose vertices are the points of <span class="math inline">\(X\)</span> and whose edges connect nearby points:</p>
-<div id="89f6fb9b" class="cell" data-execution_count="6">
+<div id="cell-fig-tomato-proximity" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> <span class="fu">proximity_graph</span>(X, <span class="fl">0.5</span>; min_k_ball <span class="op">=</span> <span class="fl">4</span>, max_k_ball <span class="op">=</span> <span class="fl">6</span>, k_nn <span class="op">=</span> <span class="fl">3</span>)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tomato_graph_plot</span>(X, g, ds)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -609,9 +655,14 @@ window.Quarto = {
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="6">
-<div>
-<figure class="figure">
-<p><img src="tomato_files/figure-html/cell-6-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-tomato-proximity" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The proximity graph on the same observations, colored by density score. Edges are the allowed routes for climbing and merging peaks. The nearest-neighbor fallback and candidate cap mean this is not simply the graph of all pairs within radius 0.5.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tomato-proximity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="tomato_files/figure-html/fig-tomato-proximity-output-2.svg" class="img-fluid figure-img" alt="The proximity graph on the same observations, colored by density score. Edges are the allowed routes for climbing and merging peaks. The nearest-neighbor fallback and candidate cap mean this is not simply the graph of all pairs within radius 0.5.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tomato-proximity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.4: The proximity graph on the same observations, colored by density score. Edges are the allowed routes for climbing and merging peaks. The nearest-neighbor fallback and candidate cap mean this is not simply the graph of all pairs within radius 0.5.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -625,7 +676,7 @@ window.Quarto = {
 <p>For the call above, a radius ball with fewer than four <em>other</em> points triggers the three-nearest-neighbor fallback. The implementation truncates the candidate list to six entries <strong>before removing the point itself</strong>. It can therefore select five or six other vertices, depending on whether its own ID survived the truncation. Finally, the edges are made undirected: other points can choose it too, so its final degree can exceed six.</p>
 <p>There is another implementation detail: radius-query results are sorted by observation ID, not distance. Capping a dense ball keeps the first IDs, so changing the row order can change the graph even when coordinates are unchanged. This is not a closest-six-neighbor rule. Record the ordering and check sensitivity to permutations when this cap is active; the book preserves a fixed order for reproducibility.</p>
 <p>We can inspect that effect rather than guessing from the parameter names:</p>
-<div id="781f38bd" class="cell" data-execution_count="7">
+<div id="aa4398e4" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>(vertices <span class="op">=</span> <span class="fu">nv</span>(g), edges <span class="op">=</span> <span class="fu">ne</span>(g), degree_range <span class="op">=</span> <span class="fu">extrema</span>(<span class="fu">degree</span>(g)),</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a> components <span class="op">=</span> <span class="fu">length</span>(<span class="fu">connected_components</span>(g)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="7">
@@ -640,63 +691,51 @@ window.Quarto = {
 </ul>
 <p>That is the core idea behind ToMATo.</p>
 </section>
-<section id="too-many-peaks" class="level2" data-number="10.5">
-<h2 data-number="10.5" class="anchored" data-anchor-id="too-many-peaks"><span class="header-section-number">10.5</span> Too many peaks</h2>
-<p>If we run ToMATo with <span class="math inline">\(\tau = 0\)</span>, then every little bump in the density can survive as its own cluster:</p>
-<div id="52fffd12" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>clusters_raw, _ <span class="op">=</span> <span class="fu">tomato</span>(X, g, ds, <span class="fl">0.0</span>)</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tomato_graph_plot</span>(X, g, <span class="fu">float</span>.(clusters_raw))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Found `resolution` in the theme when creating a `Scene`. The `resolution` keyword for `Scene`s and `Figure`s has been deprecated. Use `Figure(; size = ...` or `Scene(; size = ...)` instead, which better reflects that this is a unitless size and not a pixel resolution. The key could also come from `set_theme!` calls or related theming functions.
-
-<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ Makie ~/.julia/packages/Makie/UjJJY/src/scenes.jl:238</span>
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="8">
-<div>
-<figure class="figure">
-<p><img src="tomato_files/figure-html/cell-8-output-2.svg" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>This usually over-segments the data. Every tiny bump in the density can survive as its own cluster, even when it is obviously just a wrinkle on the side of a larger mountain.</p>
-</section>
-<section id="what-is-a-peaks-lifetime" class="level2" data-number="10.6">
-<h2 data-number="10.6" class="anchored" data-anchor-id="what-is-a-peaks-lifetime"><span class="header-section-number">10.6</span> What is a peak’s lifetime?</h2>
+<section id="sec-peak-lifetime" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="sec-peak-lifetime"><span class="header-section-number">10.5</span> What is a peak’s lifetime?</h2>
 <p>Unlike the distance filtrations we used earlier, density is read <strong>from high to low</strong>. At level <span class="math inline">\(a\)</span>, retain vertices with <span class="math inline">\(f(x)\geq a\)</span> and the graph edges joining retained vertices. This is a <em>superlevel filtration</em>.</p>
 <p>Imagine a path of five vertices with heights <code>10, 6, 4, 5, 8</code>. The first peak appears at height 10, and the second at height 8. At height 4, the middle vertex joins their two components. The lower peak dies at that saddle, so its lifetime is <span class="math inline">\(8-4=4\)</span>. The higher peak survives. No mountaineering equipment required.</p>
-<div id="44973fea" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>peak_X <span class="op">=</span> <span class="fu">EuclideanSpace</span>(<span class="fu">reshape</span>(<span class="fu">collect</span>(<span class="fl">0.0</span><span class="op">:</span><span class="fl">4.0</span>), <span class="fl">1</span>, <span class="op">:</span>))</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>peak_graph <span class="op">=</span> <span class="fu">SimpleGraph</span>(<span class="fl">5</span>)</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">4</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">add_edge!</span>(peak_graph, i, i <span class="op">+</span> <span class="fl">1</span>)</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>peak_density <span class="op">=</span> [<span class="fl">10.0</span>, <span class="fl">6.0</span>, <span class="fl">4.0</span>, <span class="fl">5.0</span>, <span class="fl">8.0</span>]</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>_, peak_pairs <span class="op">=</span> <span class="fu">tomato</span>(peak_X, peak_graph, peak_density, <span class="cn">Inf</span>)</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>peak_pairs</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="9">
+<div id="6924e989" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>peak_X <span class="op">=</span> <span class="fu">EuclideanSpace</span>(<span class="fu">reshape</span>(<span class="fu">collect</span>(<span class="fl">0.0</span><span class="op">:</span><span class="fl">4.0</span>), <span class="fl">1</span>, <span class="op">:</span>))</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>peak_graph <span class="op">=</span> <span class="fu">SimpleGraph</span>(<span class="fl">5</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">4</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">add_edge!</span>(peak_graph, i, i <span class="op">+</span> <span class="fl">1</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>peak_density <span class="op">=</span> [<span class="fl">10.0</span>, <span class="fl">6.0</span>, <span class="fl">4.0</span>, <span class="fl">5.0</span>, <span class="fl">8.0</span>]</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>_, peak_pairs <span class="op">=</span> <span class="fu">tomato</span>(peak_X, peak_graph, peak_density, <span class="cn">Inf</span>)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>peak_pairs</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="8">
 <pre><code>Dict{Int64, Vector{&lt;:Real}} with 2 entries:
   5 =&gt; [8.0, 4.0]
   1 =&gt; [10.0, Inf]</code></pre>
 </div>
 </div>
-<p>The pair for vertex 5 is <code>[8.0, 4.0]</code>. The survivor is stored as <code>[10.0, Inf]</code>; <code>Inf</code> here is a <strong>sentinel for no observed merge</strong>, not a density level above the peak. For finite pairs, birth exceeds death and lifetime is birth minus death. With <span class="math inline">\(\tau=3\)</span> both peaks remain; with <span class="math inline">\(\tau=5\)</span> they merge. This implementation uses a strict comparison, so a peak whose lifetime is exactly <span class="math inline">\(\tau\)</span> remains.</p>
-<section id="equal-heights-need-a-separate-check" class="level3" data-number="10.6.1">
-<h3 data-number="10.6.1" class="anchored" data-anchor-id="equal-heights-need-a-separate-check"><span class="header-section-number">10.6.1</span> Equal heights need a separate check</h3>
+<p>The pair for vertex 5 is <code>[8.0, 4.0]</code>. The survivor is stored as <code>[10.0, Inf]</code>; <code>Inf</code> here is a <strong>sentinel for no observed merge</strong>, not a density level above the peak. For finite pairs, birth exceeds death and lifetime is birth minus death. The merging threshold <span class="math inline">\(\tau\geq0\)</span> sets the minimum retained finite lifetime. With <span class="math inline">\(\tau=3\)</span> both peaks remain; with <span class="math inline">\(\tau=5\)</span> they merge. This implementation uses a strict comparison, so a peak whose lifetime is exactly <span class="math inline">\(\tau\)</span> remains.</p>
+<p>Read <a href="#fig-tomato-peaks" class="quarto-xref">Figure&nbsp;<span>10.5</span></a> from the highest level downward. An edge enters only when both its endpoint vertices have entered. At level 5 the two sides are still separate; admitting the height-4 vertex completes the connecting path. This is why the saddle height, rather than the distance between the peaks, determines the finite lifetime.</p>
+<div class="teaching-diagram">
+<div id="fig-tomato-peaks" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Path heights 10,6,4,5,8. Superlevels at 9,7,5,4 have respectively one, two, two, and one connected components. The peak born at 8 merges at 4 and has lifetime 4.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tomato-peaks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/teaching/tomato-peaks.svg" class="img-fluid figure-img" alt="Path heights 10,6,4,5,8. Superlevels at 9,7,5,4 have respectively one, two, two, and one connected components. The peak born at 8 merges at 4 and has lifetime 4.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tomato-peaks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.5: The five-vertex superlevel calculation. Left: the vertical orange interval measures the lower peak’s height 8 above the saddle 4. Right: filled dots and thick edges show the graph retained at four decreasing density levels; hollow dots mark excluded vertices. The two components join at level 4.
+</figcaption>
+</figure>
+</div>
+</div>
+<section id="equal-heights-need-a-separate-check" class="level3" data-number="10.5.1">
+<h3 data-number="10.5.1" class="anchored" data-anchor-id="equal-heights-need-a-separate-check"><span class="header-section-number">10.5.1</span> Equal heights need a separate check</h3>
 <p>A genuine graph superlevel filtration inserts a connected plateau at one height. It should not invent several persistent components simply because its vertices tie.</p>
 <p>The frozen ToMATo implementation used in this edition follows only <strong>strictly higher</strong> neighbors. Equal-density edges are ignored. On a connected constant-density path, it consequently reports three surviving peaks:</p>
-<div id="be4cdf4f" class="cell" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>flat_X <span class="op">=</span> <span class="fu">EuclideanSpace</span>(<span class="fu">reshape</span>([<span class="fl">0.0</span>, <span class="fl">1.0</span>, <span class="fl">2.0</span>], <span class="fl">1</span>, <span class="op">:</span>))</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>flat_graph <span class="op">=</span> <span class="fu">SimpleGraph</span>(<span class="fl">3</span>)</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">add_edge!</span>(flat_graph, <span class="fl">1</span>, <span class="fl">2</span>)</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">add_edge!</span>(flat_graph, <span class="fl">2</span>, <span class="fl">3</span>)</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>flat_labels, flat_pairs <span class="op">=</span> <span class="fu">tomato</span>(flat_X, flat_graph, <span class="fu">ones</span>(<span class="fl">3</span>), <span class="fl">1.0</span>)</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Reported clusters on a connected plateau: "</span>, <span class="fu">length</span>(<span class="fu">unique</span>(flat_labels)))</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Peaks with no recorded merge: "</span>, <span class="fu">count</span>(p <span class="op">-&gt;</span> !<span class="fu">isfinite</span>(p[<span class="fl">2</span>]), <span class="fu">values</span>(flat_pairs)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="5e7225c6" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>flat_X <span class="op">=</span> <span class="fu">EuclideanSpace</span>(<span class="fu">reshape</span>([<span class="fl">0.0</span>, <span class="fl">1.0</span>, <span class="fl">2.0</span>], <span class="fl">1</span>, <span class="op">:</span>))</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>flat_graph <span class="op">=</span> <span class="fu">SimpleGraph</span>(<span class="fl">3</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">add_edge!</span>(flat_graph, <span class="fl">1</span>, <span class="fl">2</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">add_edge!</span>(flat_graph, <span class="fl">2</span>, <span class="fl">3</span>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>flat_labels, flat_pairs <span class="op">=</span> <span class="fu">tomato</span>(flat_X, flat_graph, <span class="fu">ones</span>(<span class="fl">3</span>), <span class="fl">1.0</span>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Reported clusters on a connected plateau: "</span>, <span class="fu">length</span>(<span class="fu">unique</span>(flat_labels)))</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Peaks with no recorded merge: "</span>, <span class="fu">count</span>(p <span class="op">-&gt;</span> !<span class="fu">isfinite</span>(p[<span class="fl">2</span>]), <span class="fu">values</span>(flat_pairs)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Reported clusters on a connected plateau: 3
 Peaks with no recorded merge: 3</code></pre>
@@ -705,10 +744,40 @@ Peaks with no recorded merge: 3</code></pre>
 <p>The mathematical superlevel graph has only one component here. This is a limitation of the implementation’s tie handling, not evidence for three populations. Check equal scores, particularly with duplicates or quantized densities, before interpreting the output. An implementation that handles plateaus must process their connected same-height vertices together, or use a justified tie policy that preserves the filtration. Our five-vertex peak calculation has distinct heights and does not encounter this issue.</p>
 </section>
 </section>
+<section id="too-many-peaks" class="level2" data-number="10.6">
+<h2 data-number="10.6" class="anchored" data-anchor-id="too-many-peaks"><span class="header-section-number">10.6</span> Too many peaks</h2>
+<p>If we run ToMATo with <span class="math inline">\(\tau = 0\)</span>, then every little bump in the density can survive as its own cluster:</p>
+<div id="cell-fig-tomato-unmerged" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>clusters_raw, _ <span class="op">=</span> <span class="fu">tomato</span>(X, g, ds, <span class="fl">0.0</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tomato_graph_plot</span>(X, g, <span class="fu">float</span>.(clusters_raw))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<div class="ansi-escaped-output">
+<pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Found `resolution` in the theme when creating a `Scene`. The `resolution` keyword for `Scene`s and `Figure`s has been deprecated. Use `Figure(; size = ...` or `Scene(; size = ...)` instead, which better reflects that this is a unitless size and not a pixel resolution. The key could also come from `set_theme!` calls or related theming functions.
+
+<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ Makie ~/.julia/packages/Makie/UjJJY/src/scenes.jl:238</span>
+</pre>
+</div>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="10">
+<div id="fig-tomato-unmerged" class="quarto-float quarto-figure quarto-figure-center anchored" alt="ToMATo labels at zero persistence threshold on the fixed proximity graph. Colors distinguish returned labels, not density. Small density fluctuations can seed separate regions, motivating the peak-lifetime calculation.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tomato-unmerged-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="tomato_files/figure-html/fig-tomato-unmerged-output-2.svg" class="img-fluid figure-img" alt="ToMATo labels at zero persistence threshold on the fixed proximity graph. Colors distinguish returned labels, not density. Small density fluctuations can seed separate regions, motivating the peak-lifetime calculation.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tomato-unmerged-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.6: ToMATo labels at zero persistence threshold on the fixed proximity graph. Colors distinguish returned labels, not density. Small density fluctuations can seed separate regions, motivating the peak-lifetime calculation.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>This usually over-segments the data. Every tiny bump in the density can survive as its own cluster, even when it is obviously just a wrinkle on the side of a larger mountain.</p>
+</section>
 <section id="merging-short-lived-peaks" class="level2" data-number="10.7">
 <h2 data-number="10.7" class="anchored" data-anchor-id="merging-short-lived-peaks"><span class="header-section-number">10.7</span> Merging short-lived peaks</h2>
 <p>ToMATo fixes that by merging peaks whose lifetimes are too short. The parameter <span class="math inline">\(\tau\)</span> sets the persistence threshold:</p>
-<div id="5d1cd66e" class="cell" data-execution_count="11">
+<div id="cell-fig-tomato-three-clusters" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>τ <span class="op">=</span> <span class="fl">0.01</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>clusters, _ <span class="op">=</span> <span class="fu">tomato</span>(X, g, ds, τ, max_cluster_height <span class="op">=</span> τ)</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -722,15 +791,20 @@ Peaks with no recorded merge: 3</code></pre>
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="11">
-<div>
-<figure class="figure">
-<p><img src="tomato_files/figure-html/cell-11-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-tomato-three-clusters" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Returned labels at τ = 0.01 with the separate absolute peak-height threshold also set to 0.01. This seeded run has three positive cluster labels. Label 0, if present, groups low-peak-density observations and need not be a connected cluster.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tomato-three-clusters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="tomato_files/figure-html/fig-tomato-three-clusters-output-2.svg" class="img-fluid figure-img" alt="Returned labels at τ = 0.01 with the separate absolute peak-height threshold also set to 0.01. This seeded run has three positive cluster labels. Label 0, if present, groups low-peak-density observations and need not be a connected cluster.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tomato-three-clusters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.7: Returned labels at τ = 0.01 with the separate absolute peak-height threshold also set to 0.01. This seeded run has three positive cluster labels. Label 0, if present, groups low-peak-density observations and need not be a connected cluster.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
 <p>Now the seed and parameters above recover three positive cluster labels. We can check the count explicitly:</p>
-<div id="870cb662" class="cell" data-execution_count="12">
+<div id="c669a1d0" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(<span class="fu">filter</span>(<span class="fu">&gt;</span>(<span class="fl">0</span>), <span class="fu">unique</span>(clusters)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="12">
 <pre><code>3</code></pre>
@@ -741,7 +815,7 @@ Peaks with no recorded merge: 3</code></pre>
 <section id="choosing-tau" class="level2" data-number="10.8">
 <h2 data-number="10.8" class="anchored" data-anchor-id="choosing-tau"><span class="header-section-number">10.8</span> Choosing <span class="math inline">\(\tau\)</span></h2>
 <p>The usual workflow is to run ToMATo once with <span class="math inline">\(\tau = \infty\)</span> and inspect the birth-death pairs of the peaks:</p>
-<div id="70511b18" class="cell" data-execution_count="13">
+<div id="cell-fig-tomato-lifetimes" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>_, births_and_deaths <span class="op">=</span> <span class="fu">tomato</span>(X, g, ds, <span class="cn">Inf</span>)</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Show finite lifetimes honestly, with survivors drawn in a separate strip.</span></span>
@@ -779,16 +853,21 @@ Peaks with no recorded merge: 3</code></pre>
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="13">
-<div>
-<figure class="figure">
-<p><img src="tomato_files/figure-html/cell-13-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-tomato-lifetimes" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Finite peaks plotted by birth density and lifetime above their saddle. The dashed red line is τ = 0.01; points below it merge, while points at or above it pass the persistence comparison. The lower strip shows peaks with no recorded merge, without assigning them an invented finite lifetime.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tomato-lifetimes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="tomato_files/figure-html/fig-tomato-lifetimes-output-2.svg" class="img-fluid figure-img" alt="Finite peaks plotted by birth density and lifetime above their saddle. The dashed red line is τ = 0.01; points below it merge, while points at or above it pass the persistence comparison. The lower strip shows peaks with no recorded merge, without assigning them an invented finite lifetime.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tomato-lifetimes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.8: Finite peaks plotted by birth density and lifetime above their saddle. The dashed red line is τ = 0.01; points below it merge, while points at or above it pass the persistence comparison. The lower strip shows peaks with no recorded merge, without assigning them an invented finite lifetime.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
 <p>The horizontal coordinate is <strong>birth density</strong>, and the vertical coordinate is <strong>lifetime</strong>, not death density. Finite points above the red line survive this persistence threshold; points below it merge. Triangles in the bottom strip represent the peaks that never merge in the graph, so we do not assign them an invented finite lifetime. A disconnected graph can have several such survivors.</p>
 <p>If we increase <span class="math inline">\(\tau\)</span> further, the small cluster eventually merges into one of the large ones:</p>
-<div id="eb0136bb" class="cell" data-execution_count="14">
+<div id="cell-fig-tomato-two-clusters" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>τ <span class="op">=</span> <span class="fl">0.04</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>clusters_merged, _ <span class="op">=</span> <span class="fu">tomato</span>(X, g, ds, τ, max_cluster_height <span class="op">=</span> τ)</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -802,14 +881,19 @@ Peaks with no recorded merge: 3</code></pre>
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="14">
-<div>
-<figure class="figure">
-<p><img src="tomato_files/figure-html/cell-14-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-tomato-two-clusters" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The same observations at τ = 0.04 and absolute peak-height threshold 0.04, leaving two positive labels. Both thresholds changed, so this comparison alone does not isolate the effect of persistence merging. Cluster colors are categorical IDs.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tomato-two-clusters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="tomato_files/figure-html/fig-tomato-two-clusters-output-2.svg" class="img-fluid figure-img" alt="The same observations at τ = 0.04 and absolute peak-height threshold 0.04, leaving two positive labels. Both thresholds changed, so this comparison alone does not isolate the effect of persistence merging. Cluster colors are categorical IDs.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tomato-two-clusters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.9: The same observations at τ = 0.04 and absolute peak-height threshold 0.04, leaving two positive labels. Both thresholds changed, so this comparison alone does not isolate the effect of persistence merging. Cluster colors are categorical IDs.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<div id="ecf41750" class="cell" data-execution_count="15">
+<div id="dad39401" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(<span class="fu">filter</span>(<span class="fu">&gt;</span>(<span class="fl">0</span>), <span class="fu">unique</span>(clusters_merged)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="15">
 <pre><code>2</code></pre>
@@ -822,7 +906,7 @@ Peaks with no recorded merge: 3</code></pre>
 <p>Here is the original schematic description from <span class="citation" data-cites="tomato">(<a href="references.html#ref-tomato" role="doc-biblioref">Chazal et al. 2013</a>)</span>:</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="images/tomato-algorithm.png" class="img-fluid figure-img"></p>
+<p><img src="images/tomato-algorithm.png" class="img-fluid figure-img" alt="The original ToMATo algorithm."></p>
 <figcaption>The original ToMATo algorithm. Here, <span class="math inline">\(G\)</span> is the proximity graph, <span class="math inline">\(\tilde{f}\)</span> is the density vector, <span class="math inline">\(\tau\)</span> is the persistence threshold, <span class="math inline">\(\mathcal{N}\)</span> is the neighborhood of <span class="math inline">\(x\)</span> with points higher than <span class="math inline">\(x\)</span>, and <span class="math inline">\(r\)</span> stores the cluster of each point.</figcaption>
 </figure>
 </div>

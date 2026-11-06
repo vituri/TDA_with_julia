@@ -11,7 +11,7 @@ The knowledge of Topological Data Analysis (TDA, for short) is spread across pap
 
 In this book, we will outline the main methods used to analyse data with topology and work through some non-trivial examples. Besides, it is a healthy way I found to practice Julia and study TDA again.
 
-The readers who are afraid of Mathematics are urged to at least understand the intuitive notions of the definitions and results presented here. This is why I will give many informal descriptions of the ideas and objects before formalising them. Keep in mind, however, that Mathematics is the language that best describes abstractions and the use of logic, and **you can only learn a language by using it**. For those who love math, I hope the "intuitive notions" won't seem too boring.
+You do not need to have studied topology. We start with pictures and small examples, give the definitions that make them precise, and return to those examples to check the calculation. If a formula feels unfamiliar, follow what it does to the square or triangle before trying to remember its notation. The worked answers are part of the exposition: predicting an answer and then correcting it is useful mathematical practice.
 
 This book will teach the basics of topology and data analysis needed to understand TDA; unfortunately, **we will not teach you Julia** directly. For that, there are many excellent resources. See, for example:
 
@@ -20,3 +20,7 @@ This book will teach the basics of topology and data analysis needed to understa
 - [Data Science in Julia for Hackers](https://datasciencejuliahackers.com/)
 
 You can, however, learn something from the code examples and modify them to your needs.
+
+Start with the [reading guide and notation](intro.qmd#sec-reading-guide). Read each chapter's code blocks in order, using a fresh Julia session for a new chapter. The paper reproductions have separate environments and saved outputs; their commands explain when a calculation must be run separately. The [term finder](glossary.qmd) points back to definitions when you return to the book later.
+
+The teaching diagrams reuse the small examples from the text: follow the same vertex labels, observations, or intervals from one panel to the next. Captions explain the colors and what to inspect. On a narrow screen, wide diagrams can be scrolled sideways to keep their labels readable. The HTML chapters on [persistence](persistence.qmd#sec-barcodes-diagrams) and [Mapper](mapper.qmd#sec-mapper-by-hand) also include sliders; predict the next change before moving a control. Their static figures and worked calculations remain available when printing or reading without JavaScript.

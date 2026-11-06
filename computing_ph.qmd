@@ -11,6 +11,8 @@ In the previous chapter we traced a loop through a filtration by hand. Now we as
 
 By the end of this chapter, you should be able to choose a filtration, read the result, and explain what a computational threshold leaves unknown.
 
+If you came here from the quick start, first read the [square's barcode](persistence.qmd#sec-barcodes-diagrams). You need the distinction between a cycle and its homology class, the meaning of $H_0$ and $H_1$, and birth/death coordinates. A *vectorization*, used below, turns a variable-length diagram into a fixed-length list of numbers that can be compared by an ordinary statistical model.
+
 ## A noisy circle
 
 ```{julia}
@@ -25,6 +27,9 @@ using Random
 Use equally spaced angles so that this example isolates coordinate noise from sampling gaps. Both the spacing and the random seed are part of the experiment.
 
 ```{julia}
+#| label: fig-noisy-circle-cloud
+#| fig-cap: "One hundred observations near the unit circle, using the fixed noise seed in the code. The central gap motivates the persistence calculation; the scatter plot alone does not tell us its birth or death scale."
+#| fig-alt: "One hundred observations near the unit circle, using the fixed noise seed in the code. The central gap motivates the persistence calculation; the scatter plot alone does not tell us its birth or death scale."
 θ = 2π .* collect(0:99) ./ 100
 circle_mat = permutedims(hcat(cos.(θ), sin.(θ))) .+
     0.05 .* randn(MersenneTwister(42), 2, 100)
@@ -49,12 +54,18 @@ println("H₁ (birth, death): ", [(birth(bar), death(bar)) for bar in result[2]]
 ## Reading the plots
 
 ```{julia}
+#| label: fig-noisy-circle-diagram
+#| fig-cap: "Persistence diagrams for the noisy circle. Axes are birth and death in the Rips edge-length convention. The long-lived H₁ point is separated from the diagonal; H₀ records component mergers. An infinity marker is displayed separately from finite death values."
+#| fig-alt: "Persistence diagrams for the noisy circle. Axes are birth and death in the Rips edge-length convention. The long-lived H₁ point is separated from the diagonal; H₀ records component mergers. An infinity marker is displayed separately from finite death values."
 persistence_plot(result)
 ```
 
 A finite diagram point $(b,d)$ represents an interval $[b,d)$, with persistence $d-b$. Its $L^\infty$ distance to the diagonal is $(d-b)/2$; these are related quantities, not the same number. Look for a separated $H_1$ point and compare it with the short intervals. For this controlled circle we know why a long loop should be present. In an unknown dataset, length alone would not establish significance.
 
 ```{julia}
+#| label: fig-noisy-circle-barcode
+#| fig-cap: "The same intervals as the preceding diagram, arranged as horizontal bars. Their horizontal coordinate is Rips scale; vertical ordering is for display. Read a bar's length as persistence, and count the bars crossing a scale to recover its Betti number."
+#| fig-alt: "The same intervals as the preceding diagram, arranged as horizontal bars. Their horizontal coordinate is Rips scale; vertical ordering is for display. Read a bar's length as persistence, and count the bars crossing a scale to recover its Betti number."
 barcode_plot(result)
 ```
 
@@ -64,13 +75,15 @@ Each bar tracks a homology class, not an individual edge. A loop's representativ
 
 The input structure determines which construction is appropriate [@edelsbrunner2010].
 
+A *Voronoi cell* consists of locations nearest to one data point. The *Delaunay complex* records which of those cells intersect; in nondegenerate Euclidean data it forms a triangulation. Alpha restricts radius-$r$ balls to their Voronoi cells and takes the nerve. This retains the union-of-balls connection while using fewer candidate simplices in low dimensions. A cubical complex instead uses vertices, edges, squares, cubes, and their faces aligned with a grid. Neither is simply a faster spelling of Rips.
+
 | Filtration | Useful input | What its scale means | Main computational issue |
 |---|---|---|---|
 | Rips | A point cloud or arbitrary finite metric | Maximum allowed pairwise distance in a simplex | Many cliques; cost rises quickly with sample size, threshold, and homology dimension |
 | Alpha | Euclidean coordinates, especially in 2D or 3D | Ball geometry, restricted through a Delaunay triangulation | Sparse in low ambient dimension; triangulations become expensive in higher dimension |
 | Cubical | A scalar array on a regular grid | A function value or intensity threshold | Exploits grid adjacency; cost depends on grid size and dimension |
 
-For Rips, $n$ points can have $\binom n2$ edges and $\binom n3$ triangles; this is why increasing both the point count and homology dimension is dangerous. The algorithm avoids explicitly storing every simplex, but combinatorial growth remains. Start with a modest subsample and a low `dim_max`, inspect coverage, and increase them only as needed.
+For Rips, $n$ points can have $\binom n2=n(n-1)/2$ edges and $\binom n3=n(n-1)(n-2)/6$ triangles; this is why increasing both the point count and homology dimension is dangerous. The algorithm avoids explicitly storing every simplex, but combinatorial growth remains. Start with a modest subsample and a low `dim_max`, inspect coverage, and increase them only as needed.
 
 `threshold` is a **maximum filtration scale**. `cutoff` is a **minimum persistence retained in the output**. They answer different questions. A small threshold can leave a real feature censored; a large cutoff can remove a real short feature. Neither is a statistical test.
 
@@ -85,9 +98,9 @@ println("Longest finite H₁ interval, Alpha: ",
     maximum(persistence(bar) for bar in result_alpha[2] if isfinite(bar)))
 ```
 
-This implementation uses **circumdiameters** for Alpha, rather than the circumradii common in other software. Rips also uses a diameter convention. The numeric units are comparable, but the filtrations and their interval endpoints need not be identical. Always check the convention before comparing results from different implementations.
+A circumcircle passes through a triangle's vertices; its circumradius is the circle's radius, and its circumdiameter is twice that radius. This implementation uses **circumdiameters** for Alpha, rather than the circumradii common in other software. Rips also uses a diameter convention. The numeric units are comparable, but the filtrations and their interval endpoints need not be identical. Always check the convention before comparing results from different implementations.
 
-## Cubical sublevels and superlevels
+## Cubical sublevels and superlevels {#sec-cubical-filtrations}
 
 In this implementation, array entries give the birth values of grid vertices. An edge or square appears at the maximum of the values at its vertices. Thus `Cubical(f)` includes the vertices with $f\leq a$, and the cells all of whose vertices are present. It approximates a sublevel set using the grid.
 
@@ -107,6 +120,9 @@ At level 1 the eight outer vertices and boundary edges form a loop. Squares touc
 On a larger grid, consider a bright annulus:
 
 ```{julia}
+#| label: fig-cubical-ring-threshold
+#| fig-cap: "A ring-shaped intensity field and its binary superlevel mask at 0.5. The left colors show intensity; the right colors distinguish retained from excluded grid sites. Lowering the intensity cutoff grows the retained ring and eventually fills its center."
+#| fig-alt: "A ring-shaped intensity field and its binary superlevel mask at 0.5. The left colors show intensity; the right colors distinguish retained from excluded grid sites. Lowering the intensity cutoff grows the retained ring and eventually fills its center."
 x = range(-2, 2; length = 50)
 y = range(-2, 2; length = 50)
 f = [exp(-((sqrt(xi^2 + yi^2) - 1)^2) / 0.05) for xi in x, yi in y]
@@ -122,6 +138,9 @@ fig
 Sublevels start with the dark regions; they do not grow out of the bright peaks. To insert bright values first, use $g=M-f$, where $M=\max f$. Then $g\leq a$ is exactly $f\geq M-a$. The returned diagram is expressed in $g$ coordinates: increasing its scale means decreasing the original intensity threshold. A birth at $b$ corresponds to intensity $M-b$, and a finite death at $d$ corresponds to $M-d$.
 
 ```{julia}
+#| label: fig-cubical-ring-diagram
+#| fig-cap: "Persistence for the ring image after replacing intensity f by max(f) − f. Birth and death therefore use the reversed-intensity parameter, not Euclidean distance or the original intensity cutoff. Increasing this parameter grows superlevels of the original image."
+#| fig-alt: "Persistence for the ring image after replacing intensity f by max(f) − f. Birth and death therefore use the reversed-intensity parameter, not Euclidean distance or the original intensity cutoff. Increasing this parameter grows superlevels of the original image."
 result_sublevel = ripserer(Cubical(f), dim_max = 1)
 result_superlevel = ripserer(Cubical(maximum(f) .- f), dim_max = 1)
 persistence_plot(result_superlevel)
@@ -129,15 +148,18 @@ persistence_plot(result_superlevel)
 
 The bright annulus creates a superlevel loop before its interior is included. All entries eventually enter this finite array, so the final rectangle is filled. If your application means to exclude background entirely, a late background value alone is not sufficient: stop the filtration before that value, or use an explicitly masked construction. We make that choice carefully in the digits chapter.
 
-## Three ways to make a fixed feature vector
+## Three ways to make a fixed feature vector {#sec-vectorization}
 
 Diagrams have varying numbers of points. Fixed-size summaries let ordinary statistical models consume them, at the cost of losing information.
 
-A **persistence image** changes coordinates to $(b,d-b)$, applies a weight that vanishes at the diagonal, smooths the points, and discretizes the surface [@persistenceimages2017]. `sigma` controls the Gaussian width in filtration units; `size` controls resolution. The grid is fitted on a *collection*, not separately on each sample. A constant birth coordinate can yield a single-column image in this package.
+A **persistence image** changes coordinates to $(b,d-b)$, applies a weight that vanishes at the diagonal, smooths the points with Gaussian bumps, and turns the resulting surface into a finite grid of values [@persistenceimages2017]. A Gaussian bump is a smooth bell-shaped contribution centered at a diagram point; `sigma` controls its width in filtration units; `size` controls resolution. The grid is fitted on a *collection*, not separately on each sample. A constant birth coordinate can yield a single-column image in this package.
 
 Here two noisy samples share one fitted transformation:
 
 ```{julia}
+#| label: fig-shared-persistence-image
+#| fig-cap: "The first noisy-circle H₁ diagram transformed on a grid fitted jointly to the two training diagrams. Axes index birth and persistence bins, and color is the smoothed weighted feature value. A bright pixel is a diagram-derived feature, not a location in the original cloud."
+#| fig-alt: "The first noisy-circle H₁ diagram transformed on a grid fitted jointly to the two training diagrams. Axes index birth and persistence bins, and color is the smoothed weighted feature value. A bright pixel is a diagram-derived feature, not a location in the original cloud."
 circle2_mat = permutedims(hcat(cos.(θ), sin.(θ))) .+
     0.10 .* randn(MersenneTwister(43), 2, 100)
 result2 = ripserer(Rips(EuclideanSpace(circle2_mat)), dim_max = 1)
@@ -156,7 +178,32 @@ The package ignores infinite bars in persistence images. If every training diagr
 
 A **Betti curve** counts the intervals alive at scale $t$. A **landscape** replaces an interval $[b,d)$ by the tent $\max(0,\min(t-b,d-t))$; its first layer is the highest tent at each $t$, its second layer the second-highest, and so on [@landscapes2015]. Unlike a Betti curve, its height encodes how far a feature is from dying or being born.
 
+### Two bars, three representations
+
+Take the two finite intervals $[1,5)$ and $[2,4)$. Their birth–persistence coordinates are $(1,4)$ and $(2,2)$, the two locations to smooth when making a persistence image. Before any smoothing, the other two summaries can be calculated by hand:
+
+| Scale $t$ | Betti count | First landscape | Second landscape |
+|---:|---:|---:|---:|
+| 1 | 1 | 0 | 0 |
+| 2 | 2 | 1 | 0 |
+| 3 | 2 | 2 | 1 |
+| 4 | 1 | 1 | 0 |
+| 5 | 0 | 0 | 0 |
+
+At $t=3$, the tents have heights $\min(3-1,5-3)=2$ and $\min(3-2,4-3)=1$. Sorting those heights gives the two landscape layers. At $t=2$, the second bar is alive but its tent height is zero: a Betti count and a landscape encode different information. A persistence image instead makes a small array of smoothed, weighted contributions. Flattening that array in the same order for every sample gives a feature vector; array entries are now feature coordinates, not observations.
+
+Follow these same two bars through @fig-two-bars. In the landscape panel, the first layer happens to come entirely from $[1,5)$ because its tent contains the other one; in general, the interval supplying a layer can change with $t$. Notice that the persistence image's vertical axis is **lifetime**, whereas the diagram's vertical axis is **death**.
+
+::: {.teaching-diagram}
+![The same intervals in six views. Blue identifies the longer interval and orange the shorter one before aggregation. The dotted line at t=3 gives Betti count 2 and landscape heights 2 and 1. The image uses lifetime weights, Gaussian width σ=0.4, and exact pixel integrals on a fixed 12×12 grid over [0,6]²; its color is integrated weight, not a count of intervals. These explicit illustrative settings differ from the noisy-circle example above.](images/teaching/two-bars.svg){#fig-two-bars fig-alt="Barcode and diagram for [1,5) and [2,4), a Betti step curve, two nested landscape tents, birth-persistence points (1,4) and (2,2), and their weighted Gaussian persistence image."}
+:::
+
+### Fit once, transform many diagrams
+
 ```{julia}
+#| label: fig-circle-curves-landscapes
+#| fig-cap: "The same two training diagrams summarized as Betti curves and first landscapes on shared grids. Colors distinguish the two samples in both panels. Betti counts are evaluated at bucket midpoints; connecting lines are a display convention. A first landscape records only the highest tent at each scale."
+#| fig-alt: "The same two training diagrams summarized as Betti curves and first landscapes on shared grids. Colors distinguish the two samples in both panels. Betti counts are evaluated at bucket midpoints; connecting lines are a display convention. A first landscape records only the highest tent at each scale."
 betti_transform = BettiCurve(training_diagrams; length = 80, integrate = false)
 landscape_transform = Landscape(1, training_diagrams; length = 80)
 betti_features = betti_transform.(training_diagrams)
@@ -198,6 +245,14 @@ println("Bottleneck distance: ", round(Bottleneck()(result[2], result2[2]); digi
 println("W₁ distance: ", round(Wasserstein(1, Inf)(result[2], result2[2]); digits = 4))
 ```
 
+For another hand check, a diagram consisting of those two bars has bottleneck distance $2$ to the empty diagram. The individual diagonal costs are $4/2=2$ and $2/2=1$, so its $W_1$ distance is $3$, and its $W_2$ distance is $\sqrt{2^2+1^2}=\sqrt5$. Bottleneck takes the largest cost; Wasserstein accumulates costs. Here the subscript $p$ is a choice of distance exponent, not the ambient data dimension.
+
+Why divide lifetime by two? In @fig-diagonal-matching, moving $(1,5)$ to $(3,3)$ changes each coordinate by 2. Moving to any other diagonal point makes at least one change larger. The $L^\infty$ cost is the largest coordinate change, so it is 2; it is not the Euclidean length of the drawn segment.
+
+::: {.teaching-diagram}
+![Matching to the diagonal. The orange segment joins (1,5) to its optimal diagonal partner (3,3); the dotted horizontal and vertical moves each have magnitude 2. The right panel combines this cost with the second bar's cost 1, illustrating the different bottleneck, W₁, and W₂ aggregations.](images/teaching/diagonal-matching.svg){#fig-diagonal-matching fig-alt="Birth-death point (1,5) matched to (3,3) with coordinate changes of magnitude 2. Costs 2 and 1 yield bottleneck distance 2, Wasserstein-one distance 3, and Wasserstein-two distance square root of 5 to the empty diagram."}
+:::
+
 Many small discrepancies can increase Wasserstein distance while leaving bottleneck distance small. Infinite intervals need a declared policy; an unmatched essential interval cannot be sent to the diagonal at finite cost. The shape chapter explains an explicit common-window policy and the exact distance to an empty diagram.
 
 ## A torus: interpreting an incomplete recovery
@@ -205,6 +260,9 @@ Many small discrepancies can increase Wasserstein distance while leaving bottlen
 A torus surface has Betti numbers $(1,2,1)$. Does a small noisy sample automatically give that barcode? Let us inspect rather than promise it.
 
 ```{julia}
+#| label: fig-torus-truncated-barcode
+#| fig-cap: "Rips barcodes of 120 noisy torus observations, computed only through edge-length scale 2. A bar reaching the computational horizon has an unobserved death. The H₁ and H₂ results below must be checked against this range and the finite sampling, rather than assumed to equal the ideal torus Betti numbers."
+#| fig-alt: "Rips barcodes of 120 noisy torus observations, computed only through edge-length scale 2. A bar reaching the computational horizon has an unobserved death. The H₁ and H₂ results below must be checked against this range and the finite sampling, rather than assumed to equal the ideal torus Betti numbers."
 rng = MersenneTwister(17)
 θ_torus = 2π .* rand(rng, 120)
 φ_torus = 2π .* rand(rng, 120)

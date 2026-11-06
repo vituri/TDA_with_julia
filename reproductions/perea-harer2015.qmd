@@ -13,6 +13,12 @@ Here we reproduce the two explicitly specified signals in **Section 6.3 and Figu
 This is a reproduction of a fully specified synthetic experiment and several associated geometric checks. There is no observational dataset to download for this target: its correct data are the paper's two formulas evaluated at its stated sample times. We save those evaluations and their sliding windows as CSV files. The noise and window sweeps below are our own diagnostic extensions; they do not reproduce the separate classification experiment in Section 7.
 :::
 
+## Before the coefficient comparison
+
+Review [delay windows](../timeseries.qmd) and [coefficient fields](../homology.qmd#sec-homology-coefficients). A *harmonic* here is a sinusoid at an integer multiple of a fundamental frequency: $\cos(2t)$ is the second harmonic of $\cos t$. Its amplitude is its multiplier. These signals have the same component frequencies, but weight their harmonics differently.
+
+Arithmetic in $\mathbb F_3=\{0,1,2\}$ is modulo three: $1+1=2$ and $2+1=0$. In particular, $2$ is nonzero and invertible, unlike in $\mathbb F_2$, where $2=0$. Geometry can impose a relation involving two copies of a cycle, so this arithmetic difference can change the homology of the *same complex*. The coefficients are part of the mathematical question, not a numerical-precision setting.
+
 ## The published target
 
 The paper gives
@@ -103,13 +109,15 @@ The following values were computed from the saved windows, without tuning their 
 | $g_2$ | $\mathbb F_2$ | 0.060398 | 1.600438 | 1.540040 | 0.889143 |
 | $g_2$ | $\mathbb F_3$ | 0.060398 | 1.610676 | 1.550278 | 0.895053 |
 
-![Our reproduction of the four-panel layout of Figure 3. Rows correspond to signals and columns to coefficient fields. Every panel uses the same edge-length scale. Multiple coincident or nearly coincident intervals overlap in this view.](experiments/perea-harer2015/figures/figure3_reproduction.png){#fig-perea-coefficients width=90%}
+![Our reproduction of the four-panel layout of Figure 3. Rows correspond to signals and columns to coefficient fields. Every panel uses the same edge-length scale. Multiple coincident or nearly coincident intervals overlap in this view.](experiments/perea-harer2015/figures/figure3_reproduction.png){#fig-perea-coefficients width=90% fig-alt="Our reproduction of the four-panel layout of Figure 3."}
 
 For $g_1$, changing from $\mathbb F_2$ to $\mathbb F_3$ increases maximum persistence by **0.415972**, approximately **36.8%**. Over $\mathbb F_2$, the initial loop dies near 1.2 and another loop, born near 1.2, survives until 1.617578. Over $\mathbb F_3$, one class survives across that transition. For $g_2$, the change in maximum persistence is much smaller: **0.010238**, approximately **0.7%**.
 
+A *Möbius strip* is made by gluing the ends of a rectangular strip after one half-twist. It has one boundary curve. In its integer first homology, this boundary goes twice around the central loop: $[\text{boundary}]=2[\text{center}]$. Modulo two that boundary class becomes zero; modulo three it remains a nonzero multiple of the center class. This small relation explains how adding a strip can kill a boundary-loop class over one field while preserving it over another. It gives the algebraic mechanism for the paper's geometric argument, rather than deriving all of the sampled filtration's endpoints.
+
 The paper explains the pronounced $g_1$ effect through a Möbius strip that appears as more cross-window edges enter the filtration. Its boundary behaves differently over characteristic two and an odd characteristic. This is a concrete reason to record the coefficient field when reporting a periodicity score. A pipeline that always uses the default `modulus=2` can miss the stronger persistence visible over $\mathbb F_3$.
 
-![The computed $H_1$ barcode for $g_1$ over $\mathbb F_3$, drawn with `TDAplots.barcode_plot`. Many bars close to scale 1.2 are very short; the longest bar is the one used in the score.](experiments/perea-harer2015/figures/g1_F3_barcode.png){#fig-perea-barcode width=75%}
+![The computed $H_1$ barcode for $g_1$ over $\mathbb F_3$, drawn with `TDAplots.barcode_plot`. Many bars close to scale 1.2 are very short; the longest bar is the one used in the score.](experiments/perea-harer2015/figures/g1_F3_barcode.png){#fig-perea-barcode width=75% fig-alt="The computed $H_1$ barcode for $g_1$ over $\\mathbb F_3$, drawn with `TDAplots.barcode_plot`."}
 
 ### How close are we to the original Figure 3?
 
@@ -190,6 +198,8 @@ Every endpoint agrees with this analytic reference within $9.89\times10^{-15}$. 
 
 Our extensions vary the delay through 15 ratios of $2\pi/5$, retaining $M=4$, the original 151 sample times, and $\mathbb F_3$. The normalized mixture scores do **not** have their global maximum at the published delay: $g_1$ reaches 0.926034 at a window of 0.32 periods, and $g_2$ reaches 0.896161 at 0.24 periods, compared with their published-window scores 0.892594 and 0.895053. The near-period window has a clear theoretical justification, but this finite experiment does not justify treating it as the unique optimum for every signal.
 
+A *Gram matrix* lists pairwise dot products of vectors. For the two vectors spanning the cosine-window ellipse, its eigenvalues give the squared axis lengths. An eigenvalue is the scaling factor of a nonzero vector whose direction is preserved by the matrix. The next check uses only this small linear-algebra calculation; it does not infer axes from a noisy scatter plot.
+
 For the pure cosine, we separately retain the *unnormalized ellipse geometry* from Section 2.1, dividing all windows by the same factor $\sqrt{5/2}$. Per-window unit normalization would remove that radial geometry. The squared axes are
 
 $$
@@ -197,9 +207,11 @@ a_{\pm}^2=1\pm\frac{1}{5}
 \left|\frac{\sin(5\tau)}{\sin\tau}\right|.
 $$
 
+A *Gram matrix* lists the pairwise dot products of a collection of vectors. For the two vectors spanning this ellipse, its eigenvalues give the squared principal axis lengths. An eigenvalue is the scaling factor of a nonzero vector whose direction is preserved by the matrix. These two-dimensional calculations check the embedding geometry separately from persistence.
+
 Their direct Gram-matrix eigenvalues agree with this formula within $4.44\times10^{-16}$. Equal axes occur at several resonances, including window fractions 0.4 and 0.8, so even a pure cosine need not yield a unique period estimate from a window sweep alone.
 
-![Our extensions: normalized harmonic mixtures across window sizes; raw cosine ellipse geometry; finite-sample convergence; and two control distributions. The controls use ten explicitly saved seeds each. These are diagnostic extensions, not the paper's Section 7 experiments.](experiments/perea-harer2015/figures/sensitivity_and_controls.png){#fig-perea-sensitivity width=100%}
+![Our extensions: normalized harmonic mixtures across window sizes; raw cosine ellipse geometry; finite-sample convergence; and two control distributions. The controls use ten explicitly saved seeds each. These are diagnostic extensions, not the paper's Section 7 experiments.](experiments/perea-harer2015/figures/sensitivity_and_controls.png){#fig-perea-sensitivity width=100% fig-alt="Our extensions: normalized harmonic mixtures across window sizes; raw cosine ellipse geometry; finite-sample convergence; and two control distributions."}
 
 For an ordering control, we sample $g_1$ at 271 equally spaced times and randomly permute those observations. A second control generates 271 independent Gaussian observations. Each produces 151 ordinary, nonwrapping windows with coordinate lag 30, the discrete equivalent of $\tau=2\pi/5$. This matches the number of windows and coordinates while avoiding an artificial cyclic closure of the noise sequence.
 
@@ -209,6 +221,15 @@ For an ordering control, we sample $g_1$ at 271 equally spaced times and randoml
 | Independent Gaussian observations | 0.203134 | 0.173529 | 0.218770 |
 
 Both controls fall well below the two original $\mathbb F_3$ scores. This supports the importance of ordered oscillatory structure in this example. Ten realizations do not establish a classifier's sensitivity, specificity, or a generally valid significance cutoff. Overlapping windows are also dependent observations.
+
+## Check your interpretation
+
+Why is the $\mathbb F_2$ result below the displayed lower-bound expression not a counterexample to Theorem 6.8?
+
+::: {.callout-note collapse="true" title="Worked answer"}
+The theorem requires a prime $p>N$, where $N=2$ is the largest harmonic present here. The field $\mathbb F_3$ satisfies that requirement; $\mathbb F_2$ does not. A theorem's formula cannot be detached from its hypotheses. The actual calculation still provides useful evidence that the coefficient choice affects this score.
+:::
+
 
 ## Reproducibility and remaining limits
 

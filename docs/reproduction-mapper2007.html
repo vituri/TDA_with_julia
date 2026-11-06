@@ -404,6 +404,30 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Cohen-Steiner et al.&nbsp;(2007): persistence stability</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/fasy2014.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Fasy et al.&nbsp;(2014): confidence sets for persistence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/nicolau2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Nicolau et al.&nbsp;(2011): Mapper relative to a healthy state</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/circular-coordinates2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">de Silva, Morozov, and Vejdemo-Johansson (2011): persistent cohomology and circular coordinates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/reininghaus2015.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Reininghaus et al.&nbsp;(2015): Persistence Scale-Space Kernels</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -418,7 +442,13 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Term finder</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -454,7 +484,8 @@ window.Quarto = {
   </ul></li>
   <li><a href="#examine-sensitivity" id="toc-examine-sensitivity" class="nav-link" data-scroll-target="#examine-sensitivity"><span class="header-section-number">18.7</span> Examine sensitivity</a></li>
   <li><a href="#run-the-complete-experiment-and-inspect-its-checks" id="toc-run-the-complete-experiment-and-inspect-its-checks" class="nav-link" data-scroll-target="#run-the-complete-experiment-and-inspect-its-checks"><span class="header-section-number">18.8</span> Run the complete experiment and inspect its checks</a></li>
-  <li><a href="#what-has-been-reproduced" id="toc-what-has-been-reproduced" class="nav-link" data-scroll-target="#what-has-been-reproduced"><span class="header-section-number">18.9</span> What has been reproduced?</a></li>
+  <li><a href="#check-your-interpretation" id="toc-check-your-interpretation" class="nav-link" data-scroll-target="#check-your-interpretation"><span class="header-section-number">18.9</span> Check your interpretation</a></li>
+  <li><a href="#what-has-been-reproduced" id="toc-what-has-been-reproduced" class="nav-link" data-scroll-target="#what-has-been-reproduced"><span class="header-section-number">18.10</span> What has been reproduced?</a></li>
   </ul>
 </nav>
     </div>
@@ -482,6 +513,7 @@ window.Quarto = {
 
 <p>The original Mapper paper, <span class="citation" data-cites="mapper">Singh et al. (<a href="references.html#ref-mapper" role="doc-biblioref">2007</a>)</span>, includes an analysis of 145 subjects from the Reaven–Miller diabetes study. Its Figure 5 shows a region of high density with two flares ending in lower-density nodes. We will try to recover this structure with the tools introduced in the <a href="./mapper.html">Mapper chapter</a>.</p>
 <p><strong>The outcome is a partial qualitative reproduction.</strong> Wider kernels recover a branched graph, but the automatic bandwidth produces a chain. Our graphs are coarser than the published figure, and we have not matched its individual nodes or their memberships.</p>
+<p>For the method, first work through <a href="./mapper.html#sec-mapper-by-hand">Mapper by hand</a> and <a href="./clustering.html">single linkage</a>. A <em>flare</em> here means a branch extending from a central graph region toward an endpoint, not a separately defined biological class. Node <em>degree</em> counts incident edges; degree at least three marks a possible branch point. These graph descriptions guide comparison, but the patient memberships are needed to decide what the branch contains.</p>
 <section id="what-the-paper-specifies" class="level2" data-number="18.1">
 <h2 data-number="18.1" class="anchored" data-anchor-id="what-the-paper-specifies"><span class="header-section-number">18.1</span> What the paper specifies</h2>
 <p>The target experiment uses a Gaussian density filter, single-linkage clustering, and covers with <strong>3 or 4 intervals and 50% overlap</strong>. The text mentions six measurements, including age. The two public distributions we found contain five measurements and the class annotation. The kernel bandwidth, histogram bin count, and preprocessing for this experiment are not specified in the paper.</p>
@@ -651,6 +683,7 @@ w = \frac{L}{k-(k-1)g}, \qquad s=(1-g)w.
 <span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    ]</span>
 <span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">R1Cover</span>(f, <span class="fu">ManualCover</span>(U))</span>
 <span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For example, on a normalized filter range <span class="math inline">\([0,1]\)</span>, four intervals with 50% overlap have width <span class="math inline">\(1/(4-3/2)=0.4\)</span> and step 0.2. They are <span class="math inline">\([0,0.4]\)</span>, <span class="math inline">\([0.2,0.6]\)</span>, <span class="math inline">\([0.4,0.8]\)</span>, and <span class="math inline">\([0.6,1]\)</span>. An observation at filter value 0.3 belongs to the first two pullbacks, which can create a Mapper edge. The 50% refers to overlap divided by interval width, not a fraction of observations.</p>
 <p>This is not the same as <code>Uniform(expansion=0.5)</code>: <code>expansion</code> has a different meaning, and <code>Uniform</code> centers intervals at division points that include the endpoints. The alignment of the cover can affect the result as well as its overlap.</p>
 </section>
 <section id="cluster-the-pullbacks-and-construct-mapper" class="level2" data-number="18.5">
@@ -976,8 +1009,28 @@ Figure&nbsp;18.3: Numbers of branch nodes across bandwidths and bin counts, for 
 </table>
 <p>Equivalent node, edge, membership, interval, and filter files are available for each of the six illustrated models. The run metadata fingerprints the package source files actually used, including the frozen book snapshots. These fingerprints also capture uncommitted changes when running with sibling checkouts; commit IDs alone would not describe those changes.</p>
 </section>
-<section id="what-has-been-reproduced" class="level2" data-number="18.9">
-<h2 data-number="18.9" class="anchored" data-anchor-id="what-has-been-reproduced"><span class="header-section-number">18.9</span> What has been reproduced?</h2>
+<section id="check-your-interpretation" class="level2" data-number="18.9">
+<h2 data-number="18.9" class="anchored" data-anchor-id="check-your-interpretation"><span class="header-section-number">18.9</span> Check your interpretation</h2>
+<p>Why does recovering a branched tree not establish recovery of the published flares?</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Worked answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Worked answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Many different memberships can produce a tree with a degree-three node. The match requires the relevant low-density endpoints and their subjects, not only a branch count. Here some endpoint compositions agree qualitatively, but the graph sizes and exact memberships have not been matched.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="what-has-been-reproduced" class="level2" data-number="18.10">
+<h2 data-number="18.10" class="anchored" data-anchor-id="what-has-been-reproduced"><span class="header-section-number">18.10</span> What has been reproduced?</h2>
 <p>We recovered a high-density region connected to two lower-density endpoints in several explicitly recorded configurations, including endpoints enriched for the two historical diabetic labels. We did not recover the published nodes, their sizes, or their exact memberships. The graphs are coarser, the automatic bandwidth gives a different structure, and the public dataset lacks the age variable mentioned in the paper.</p>
 <p>A more faithful match requires the missing measurement and the original bandwidth, preprocessing, and histogram convention. The paper’s torus and 3D shape-recognition experiments are outside this first reproduction.</p>
 

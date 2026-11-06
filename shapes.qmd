@@ -11,6 +11,8 @@ How can we tell whether two shapes are similar? A persistence diagram gives us o
 
 In this chapter we build a small library of noisy shapes, compare their $H_1$ diagrams, and create shared persistence-image features. The aim is to understand what this representation keeps and what it loses, rather than to declare every shape recognizable from its barcode.
 
+You need [diagram distances and vectorization](computing_ph.qmd#sec-vectorization) and [metric preprocessing](pointclouds.qmd#sec-preprocessing). A shape here means a sampled geometric object, not just its homeomorphism class: two differently sized circles are topologically equivalent but can have different diagrams. If size should be ignored, one possible choice is to divide each cloud by its diameter before constructing its filtration. That also makes results sensitive to how the diameter is estimated, especially in the presence of outliers.
+
 ## A reproducible shape library
 
 ```{julia}
@@ -60,7 +62,7 @@ diagrams = [ripserer(Rips(X; threshold = comparison_scale), dim_max = 1) for X i
 
 The samples have matched point counts, but the geometry and sampling densities differ. These differences can affect the diagrams as much as the number of holes does. For an application, record the units, metric, preprocessing, sample sizes, and filtration horizon along with the distances.
 
-## What to do with bars that survive the computation
+## What to do with bars that survive the computation {#sec-censored-shapes}
 
 A bar printed with death `Inf` in this calculation may simply survive the threshold 3.0. We have not observed its death; it is **right-censored**. Comparing the raw diagrams can give infinite distances if the counts of such bars differ. Replacing that infinity by an arbitrary number would change the meaning of the distance.
 
@@ -94,6 +96,9 @@ $$
 The helper below uses this exact formula when one side is empty and the package's matching algorithm otherwise. Making the empty case explicit also lets us check the answer by hand. Its inputs must be finite; a raw infinite interval requires an explicit policy first.
 
 ```{julia}
+#| label: fig-shape-distance-matrix
+#| fig-cap: "Pairwise W₁ distances between the windowed H₁ diagrams of fifteen complete point clouds, three per shape type. Each row or column is a cloud, not an individual observation. Colors use the common distance scale at right; similar within-type blocks suggest repeatability under the stated sampling and truncation policy."
+#| fig-alt: "Pairwise W₁ distances between the windowed H₁ diagrams of fifteen complete point clouds, three per shape type. Each row or column is a cloud, not an individual observation. Colors use the common distance scale at right; similar within-type blocks suggest repeatability under the stated sampling and truncation policy."
 function finite_wasserstein1(left, right)
     all(isfinite, left) && all(isfinite, right) ||
         throw(ArgumentError("Apply an explicit finite-window policy first"))
@@ -122,6 +127,8 @@ hm = heatmap!(ax, dist_matrix)
 Colorbar(fig[1, 2], hm, label = "Distance")
 fig
 ```
+
+Read the heatmap as a matrix of *between-cloud* distances. Row $i$ and column $j$ refer to two whole clouds, not two observations within a cloud. Its diagonal is zero and its entries are symmetric. For diagrams $D=\{[1,5)\}$ and $E=\{[1.2,4.8)\}$, matching their single points costs 0.2, less than deleting both to the diagonal. If instead $E$ is empty, the distance is 2. Thus neither an empty signature nor a low distance requires the original point clouds to coincide.
 
 Look for small distances among repeated samples, then check the exceptions. Three samples per class are far too few to establish a reliable classifier, and matching point counts does not guarantee matching coverage of the underlying surfaces.
 

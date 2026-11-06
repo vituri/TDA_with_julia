@@ -407,6 +407,30 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Cohen-Steiner et al.&nbsp;(2007): persistence stability</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/fasy2014.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Fasy et al.&nbsp;(2014): confidence sets for persistence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/nicolau2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Nicolau et al.&nbsp;(2011): Mapper relative to a healthy state</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/circular-coordinates2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">de Silva, Morozov, and Vejdemo-Johansson (2011): persistent cohomology and circular coordinates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/reininghaus2015.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Reininghaus et al.&nbsp;(2015): Persistence Scale-Space Kernels</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -421,7 +445,13 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Term finder</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -485,9 +515,10 @@ window.Quarto = {
 <li>inspect peak persistence;</li>
 <li>choose <span class="math inline">\(\tau\)</span> and cluster.</li>
 </ol>
+<p>Read the <a href="./tomato.html#sec-peak-lifetime">five-vertex peak example</a> before interpreting these diagrams. Recall that bandwidth smooths density, the graph controls paths, <span class="math inline">\(\tau\)</span> thresholds <strong>peak minus saddle</strong>, and the separate height filter can assign label 0. We will compare both success and failure against supplied benchmark labels; those labels are used for evaluation, not as inputs to ToMATo.</p>
 <section id="setup" class="level2" data-number="14.1">
 <h2 data-number="14.1" class="anchored" data-anchor-id="setup"><span class="header-section-number">14.1</span> Setup</h2>
-<div id="37ccaef5" class="cell" data-execution_count="2">
+<div id="60f9a7e5" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CairoMakie</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">DelimitedFiles</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">MetricSpaces</span></span>
@@ -497,7 +528,7 @@ window.Quarto = {
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">DataFrames</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Graphs</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="09b9626b" class="cell" data-execution_count="3">
+<div id="fb7c9b5f" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">load_fcps</span>(name)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    raw <span class="op">=</span> <span class="fu">readdlm</span>(<span class="st">"clustering datasets/</span><span class="sc">$</span>name<span class="st">.csv"</span>, <span class="ch">','</span>, <span class="dt">Any</span>)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    X <span class="op">=</span> <span class="fu">EuclideanSpace</span>(<span class="fu">permutedims</span>(<span class="fu">Float64</span>.(raw[<span class="fl">2</span><span class="op">:</span><span class="kw">end</span>, <span class="fl">2</span><span class="op">:</span><span class="kw">end</span>])))</span>
@@ -534,7 +565,7 @@ window.Quarto = {
 <section id="target" class="level2" data-number="14.2">
 <h2 data-number="14.2" class="anchored" data-anchor-id="target"><span class="header-section-number">14.2</span> Target</h2>
 <p><code>Target</code> has a 395-point ring, a 363-point central population, and four tiny three-point groups. Its six benchmark labels ask us to preserve the tiny groups too. Finding only a ring and a core would answer a different, coarser question.</p>
-<div id="37551803" class="cell" data-execution_count="4">
+<div id="cell-fig-target-tomato-density" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>target_X, target_labels <span class="op">=</span> <span class="fu">load_fcps</span>(<span class="st">"Target"</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>target_mat <span class="op">=</span> <span class="fu">as_matrix</span>(target_X)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -555,15 +586,20 @@ window.Quarto = {
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="4">
-<div>
-<figure class="figure">
-<p><img src="clustering_tomato_files/figure-html/cell-4-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-target-tomato-density" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Target with benchmark labels on the left and density scores at bandwidth 0.35 on the right. The ring, center, and four tiny groups define six benchmark classes. Density colors measure the estimated landscape and need not align with those classes.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-target-tomato-density-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="clustering_tomato_files/figure-html/fig-target-tomato-density-output-2.svg" class="img-fluid figure-img" alt="Target with benchmark labels on the left and density scores at bandwidth 0.35 on the right. The ring, center, and four tiny groups define six benchmark classes. Density colors measure the estimated landscape and need not align with those classes.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-target-tomato-density-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.1: Target with benchmark labels on the left and density scores at bandwidth 0.35 on the right. The ring, center, and four tiny groups define six benchmark classes. Density colors measure the estimated landscape and need not align with those classes.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
 <p>The density has several peaks. Before calling them populations, remember that a density estimate can split a single labeled group into multiple modes. We retain the benchmark coordinates; bandwidth and graph radius are measured in those coordinate units.</p>
-<div id="80ca58b9" class="cell" data-execution_count="5">
+<div id="cell-fig-target-tomato-graph" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>target_g <span class="op">=</span> <span class="fu">proximity_graph</span>(target_X, <span class="fl">0.35</span>; min_k_ball <span class="op">=</span> <span class="fl">5</span>, max_k_ball <span class="op">=</span> <span class="fl">12</span>, k_nn <span class="op">=</span> <span class="fl">5</span>)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tomato_graph_plot</span>(target_X, target_g, target_ds)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -576,22 +612,27 @@ window.Quarto = {
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="5">
-<div>
-<figure class="figure">
-<p><img src="clustering_tomato_files/figure-html/cell-5-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-target-tomato-graph" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The Target proximity graph colored by density score. Edges specify the allowed merge paths; the five-neighbor fallback can span farther than radius 0.35. Connectivity here affects peak lifetimes before τ is selected.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-target-tomato-graph-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="clustering_tomato_files/figure-html/fig-target-tomato-graph-output-2.svg" class="img-fluid figure-img" alt="The Target proximity graph colored by density score. Edges specify the allowed merge paths; the five-neighbor fallback can span farther than radius 0.35. Connectivity here affects peak lifetimes before τ is selected.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-target-tomato-graph-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.2: The Target proximity graph colored by density score. Edges specify the allowed merge paths; the five-neighbor fallback can span farther than radius 0.35. Connectivity here affects peak lifetimes before τ is selected.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
 <p>This graph specifies the paths along which ToMATo can climb or join peaks. The five-neighbor fallback may add edges beyond radius 0.35; an undirected vertex can also receive edges from other vertices despite the per-point candidate cap.</p>
-<div id="70a4f376" class="cell" data-execution_count="6">
+<div id="a333f3b8" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>(degree_range <span class="op">=</span> <span class="fu">extrema</span>(<span class="fu">degree</span>(target_g)),</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a> graph_components <span class="op">=</span> <span class="fu">length</span>(<span class="fu">connected_components</span>(target_g)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="6">
 <pre><code>(degree_range = (5, 188), graph_components = 2)</code></pre>
 </div>
 </div>
-<div id="490d358e" class="cell" data-execution_count="7">
+<div id="cell-fig-target-tomato-lifetimes" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>_, target_births_and_deaths <span class="op">=</span> <span class="fu">tomato</span>(target_X, target_g, target_ds, <span class="cn">Inf</span>)</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">peak_lifetime_plot</span>(target_births_and_deaths, tau <span class="op">=</span> <span class="fl">0.01</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -604,15 +645,20 @@ window.Quarto = {
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="7">
-<div>
-<figure class="figure">
-<p><img src="clustering_tomato_files/figure-html/cell-7-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-target-tomato-lifetimes" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Target peak birth density versus lifetime, with τ = 0.01 shown by the red line. The lower strip holds peaks without a recorded merge. These values describe the supplied graph and density, not agreement with the benchmark labels.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-target-tomato-lifetimes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="clustering_tomato_files/figure-html/fig-target-tomato-lifetimes-output-2.svg" class="img-fluid figure-img" alt="Target peak birth density versus lifetime, with τ = 0.01 shown by the red line. The lower strip holds peaks without a recorded merge. These values describe the supplied graph and density, not agreement with the benchmark labels.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-target-tomato-lifetimes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.3: Target peak birth density versus lifetime, with τ = 0.01 shown by the red line. The lower strip holds peaks without a recorded merge. These values describe the supplied graph and density, not agreement with the benchmark labels.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
 <p>The horizontal axis shows birth density and the vertical axis shows lifetime above a saddle. Read the graph-component survivors separately: they have no observed finite death. Long lifetime is evidence about this landscape, not a promise of agreement with the supplied labels.</p>
-<div id="32a74b07" class="cell" data-execution_count="8">
+<div id="cell-fig-target-tomato-labels" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>τ_target <span class="op">=</span> <span class="fl">0.01</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>target_clusters, _ <span class="op">=</span> <span class="fu">tomato</span>(</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    target_X,</span>
@@ -632,9 +678,14 @@ window.Quarto = {
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="8">
-<div>
-<figure class="figure">
-<p><img src="clustering_tomato_files/figure-html/cell-8-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-target-tomato-labels" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The three fitted Target groups at τ = 0.01 and the same absolute peak-height threshold. Colors identify fitted labels. The ring is recovered, but the center splits and the tiny groups are absorbed; the contingency table below identifies these errors precisely.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-target-tomato-labels-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="clustering_tomato_files/figure-html/fig-target-tomato-labels-output-2.svg" class="img-fluid figure-img" alt="The three fitted Target groups at τ = 0.01 and the same absolute peak-height threshold. Colors identify fitted labels. The ring is recovered, but the center splits and the tiny groups are absorbed; the contingency table below identifies these errors precisely.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-target-tomato-labels-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.4: The three fitted Target groups at τ = 0.01 and the same absolute peak-height threshold. Colors identify fitted labels. The ring is recovered, but the center splits and the tiny groups are absorbed; the contingency table below identifies these errors precisely.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -643,7 +694,7 @@ window.Quarto = {
 <h3 data-number="14.2.1" class="anchored" data-anchor-id="a-result-that-needs-explaining"><span class="header-section-number">14.2.1</span> A result that needs explaining</h3>
 <p>The clustering has <strong>three</strong> groups. The ring is recovered, but the central population is split into 249 and 114 points. All four tiny groups are absorbed into central clusters. This is a failure to recover the six benchmark labels, even though the colored scatter plot can look quite persuasive.</p>
 <p>Count the intersections instead of trusting the colors:</p>
-<div id="0172b748" class="cell" data-execution_count="9">
+<div id="12158919" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>truth_ids <span class="op">=</span> <span class="fu">sort</span>(<span class="fu">unique</span>(target_labels))</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>cluster_ids <span class="op">=</span> <span class="fu">sort</span>(<span class="fu">unique</span>(target_clusters))</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>target_counts <span class="op">=</span> [<span class="fu">count</span>((target_labels <span class="op">.==</span> r) <span class="op">.&amp;</span> (target_clusters <span class="op">.==</span> c))</span>
@@ -718,8 +769,9 @@ window.Quarto = {
 </div>
 </div>
 </div>
+<p>A <em>contingency table</em> cross-tabulates memberships: rows are benchmark classes, columns are fitted clusters, and each entry counts observations in both. A row spread across columns indicates a split; a column containing several rows indicates a merge. Cluster numbers themselves have no order or meaning. For true labels <code>(A,A,B,B)</code> and predictions <code>(7,7,3,3)</code>, the partition is perfect despite having no matching label names. This is why we compare memberships rather than subtracting label integers.</p>
 <p>The <em>adjusted Rand index</em> (ARI) compares whether pairs of points are together in both partitions, correcting for chance agreement. It equals 1 for identical partitions up to relabeling; values near zero indicate chance-level agreement, and negative values are possible. This comparison uses all points, including any label <code>0</code> as one predicted category.</p>
-<div id="cf1d68bb" class="cell" data-execution_count="10">
+<div id="1f97fe96" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>target_ari <span class="op">=</span> <span class="fu">first</span>(<span class="fu">randindex</span>(target_labels, target_clusters))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="10">
 <pre><code>0.7893027587257725</code></pre>
@@ -730,7 +782,7 @@ window.Quarto = {
 <section id="change-one-ingredient-at-a-time" class="level3" data-number="14.2.2">
 <h3 data-number="14.2.2" class="anchored" data-anchor-id="change-one-ingredient-at-a-time"><span class="header-section-number">14.2.2</span> Change one ingredient at a time</h3>
 <p>Keep <code>max_cluster_height = 0.01</code> fixed so that the following comparisons separate density estimation, graph construction, and persistence merging:</p>
-<div id="c8cbcece" class="cell" data-execution_count="11">
+<div id="6215e093" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>target_settings <span class="op">=</span> [</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    (radius <span class="op">=</span> <span class="fl">0.35</span>, bandwidth <span class="op">=</span> <span class="fl">0.35</span>, tau <span class="op">=</span> <span class="fl">0.01</span>),</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    (radius <span class="op">=</span> <span class="fl">0.35</span>, bandwidth <span class="op">=</span> <span class="fl">0.35</span>, tau <span class="op">=</span> <span class="fl">0.03</span>),</span>
@@ -832,7 +884,7 @@ window.Quarto = {
 <section id="hepta" class="level2" data-number="14.3">
 <h2 data-number="14.3" class="anchored" data-anchor-id="hepta"><span class="header-section-number">14.3</span> Hepta</h2>
 <p><code>Hepta</code> is a three-dimensional dataset with well-separated dense regions. It is a useful contrast with <code>Target</code>: the geometry is simpler, but the data now lives in three dimensions.</p>
-<div id="667cbe37" class="cell" data-execution_count="12">
+<div id="cell-fig-hepta-tomato-density" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>hepta_X, hepta_labels <span class="op">=</span> <span class="fu">load_fcps</span>(<span class="st">"Hepta"</span>)</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>hepta_mat <span class="op">=</span> <span class="fu">as_matrix</span>(hepta_X)</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -853,15 +905,20 @@ window.Quarto = {
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="12">
-<div>
-<figure class="figure">
-<p><img src="clustering_tomato_files/figure-html/cell-12-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-hepta-tomato-density" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Hepta benchmark labels and density scores at bandwidth 0.8 on the same three-dimensional observations. Density is a continuous score, whereas the benchmark colors identify categories.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hepta-tomato-density-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="clustering_tomato_files/figure-html/fig-hepta-tomato-density-output-2.svg" class="img-fluid figure-img" alt="Hepta benchmark labels and density scores at bandwidth 0.8 on the same three-dimensional observations. Density is a continuous score, whereas the benchmark colors identify categories.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hepta-tomato-density-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.5: Hepta benchmark labels and density scores at bandwidth 0.8 on the same three-dimensional observations. Density is a continuous score, whereas the benchmark colors identify categories.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
 <p>Here the density picture is more straightforward: several compact high-density regions stand apart clearly.</p>
-<div id="5b2aa130" class="cell" data-execution_count="13">
+<div id="cell-fig-hepta-tomato-graph" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>hepta_g <span class="op">=</span> <span class="fu">proximity_graph</span>(hepta_X, <span class="fl">1.0</span>; min_k_ball <span class="op">=</span> <span class="fl">4</span>, max_k_ball <span class="op">=</span> <span class="fl">12</span>, k_nn <span class="op">=</span> <span class="fl">4</span>)</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tomato_graph_plot</span>(hepta_X, hepta_g, hepta_ds)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -874,14 +931,19 @@ window.Quarto = {
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="13">
-<div>
-<figure class="figure">
-<p><img src="clustering_tomato_files/figure-html/cell-13-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-hepta-tomato-graph" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The Hepta proximity graph colored by density. Check the links between visible groups: the graph determines whether their peaks can ever merge, independently of how far apart they appear in this projection.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hepta-tomato-graph-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="clustering_tomato_files/figure-html/fig-hepta-tomato-graph-output-2.svg" class="img-fluid figure-img" alt="The Hepta proximity graph colored by density. Check the links between visible groups: the graph determines whether their peaks can ever merge, independently of how far apart they appear in this projection.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hepta-tomato-graph-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.6: The Hepta proximity graph colored by density. Check the links between visible groups: the graph determines whether their peaks can ever merge, independently of how far apart they appear in this projection.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<div id="88d15e05" class="cell" data-execution_count="14">
+<div id="cell-fig-hepta-tomato-lifetimes" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>_, hepta_births_and_deaths <span class="op">=</span> <span class="fu">tomato</span>(hepta_X, hepta_g, hepta_ds, <span class="cn">Inf</span>)</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">peak_lifetime_plot</span>(hepta_births_and_deaths, tau <span class="op">=</span> <span class="fl">0.02</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -894,14 +956,19 @@ window.Quarto = {
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="14">
-<div>
-<figure class="figure">
-<p><img src="clustering_tomato_files/figure-html/cell-14-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-hepta-tomato-lifetimes" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Hepta finite peak lifetimes above the saddle, plotted against birth density. The red line is τ = 0.02. Peaks in the bottom strip have no observed merge and are not assigned finite lifetimes.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hepta-tomato-lifetimes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="clustering_tomato_files/figure-html/fig-hepta-tomato-lifetimes-output-2.svg" class="img-fluid figure-img" alt="Hepta finite peak lifetimes above the saddle, plotted against birth density. The red line is τ = 0.02. Peaks in the bottom strip have no observed merge and are not assigned finite lifetimes.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hepta-tomato-lifetimes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.7: Hepta finite peak lifetimes above the saddle, plotted against birth density. The red line is τ = 0.02. Peaks in the bottom strip have no observed merge and are not assigned finite lifetimes.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<div id="d17cdf26" class="cell" data-execution_count="15">
+<div id="cell-fig-hepta-tomato-labels" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>τ_hepta <span class="op">=</span> <span class="fl">0.02</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>hepta_clusters, _ <span class="op">=</span> <span class="fu">tomato</span>(</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    hepta_X,</span>
@@ -921,14 +988,19 @@ window.Quarto = {
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="15">
-<div>
-<figure class="figure">
-<p><img src="clustering_tomato_files/figure-html/cell-15-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-hepta-tomato-labels" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Hepta labels returned at τ = 0.02 and absolute peak-height threshold 0.02. Colors indicate cluster IDs without numerical order. Compare memberships with the benchmark through the adjusted Rand index below; matching colors across separate plots is not a validity check.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hepta-tomato-labels-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="clustering_tomato_files/figure-html/fig-hepta-tomato-labels-output-2.svg" class="img-fluid figure-img" alt="Hepta labels returned at τ = 0.02 and absolute peak-height threshold 0.02. Colors indicate cluster IDs without numerical order. Compare memberships with the benchmark through the adjusted Rand index below; matching colors across separate plots is not a validity check.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hepta-tomato-labels-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.8: Hepta labels returned at τ = 0.02 and absolute peak-height threshold 0.02. Colors indicate cluster IDs without numerical order. Compare memberships with the benchmark through the adjusted Rand index below; matching colors across separate plots is not a validity check.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<div id="d831277a" class="cell" data-execution_count="16">
+<div id="02ef38ac" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>(positive_clusters <span class="op">=</span> <span class="fu">length</span>(<span class="fu">filter</span>(<span class="fu">&gt;</span>(<span class="fl">0</span>), <span class="fu">unique</span>(hepta_clusters))),</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a> adjusted_rand <span class="op">=</span> <span class="fu">first</span>(<span class="fu">randindex</span>(hepta_labels, hepta_clusters)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="16">

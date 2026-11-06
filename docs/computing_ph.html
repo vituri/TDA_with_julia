@@ -404,6 +404,30 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Cohen-Steiner et al.&nbsp;(2007): persistence stability</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/fasy2014.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Fasy et al.&nbsp;(2014): confidence sets for persistence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/nicolau2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Nicolau et al.&nbsp;(2011): Mapper relative to a healthy state</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/circular-coordinates2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">de Silva, Morozov, and Vejdemo-Johansson (2011): persistent cohomology and circular coordinates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/reininghaus2015.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Reininghaus et al.&nbsp;(2015): Persistence Scale-Space Kernels</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -418,7 +442,13 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Term finder</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -442,8 +472,12 @@ window.Quarto = {
   <li><a href="#a-noisy-circle" id="toc-a-noisy-circle" class="nav-link active" data-scroll-target="#a-noisy-circle"><span class="header-section-number">8.1</span> A noisy circle</a></li>
   <li><a href="#reading-the-plots" id="toc-reading-the-plots" class="nav-link" data-scroll-target="#reading-the-plots"><span class="header-section-number">8.2</span> Reading the plots</a></li>
   <li><a href="#choosing-a-filtration-and-controlling-cost" id="toc-choosing-a-filtration-and-controlling-cost" class="nav-link" data-scroll-target="#choosing-a-filtration-and-controlling-cost"><span class="header-section-number">8.3</span> Choosing a filtration and controlling cost</a></li>
-  <li><a href="#cubical-sublevels-and-superlevels" id="toc-cubical-sublevels-and-superlevels" class="nav-link" data-scroll-target="#cubical-sublevels-and-superlevels"><span class="header-section-number">8.4</span> Cubical sublevels and superlevels</a></li>
-  <li><a href="#three-ways-to-make-a-fixed-feature-vector" id="toc-three-ways-to-make-a-fixed-feature-vector" class="nav-link" data-scroll-target="#three-ways-to-make-a-fixed-feature-vector"><span class="header-section-number">8.5</span> Three ways to make a fixed feature vector</a></li>
+  <li><a href="#sec-cubical-filtrations" id="toc-sec-cubical-filtrations" class="nav-link" data-scroll-target="#sec-cubical-filtrations"><span class="header-section-number">8.4</span> Cubical sublevels and superlevels</a></li>
+  <li><a href="#sec-vectorization" id="toc-sec-vectorization" class="nav-link" data-scroll-target="#sec-vectorization"><span class="header-section-number">8.5</span> Three ways to make a fixed feature vector</a>
+  <ul class="collapse">
+  <li><a href="#two-bars-three-representations" id="toc-two-bars-three-representations" class="nav-link" data-scroll-target="#two-bars-three-representations"><span class="header-section-number">8.5.1</span> Two bars, three representations</a></li>
+  <li><a href="#fit-once-transform-many-diagrams" id="toc-fit-once-transform-many-diagrams" class="nav-link" data-scroll-target="#fit-once-transform-many-diagrams"><span class="header-section-number">8.5.2</span> Fit once, transform many diagrams</a></li>
+  </ul></li>
   <li><a href="#diagram-distances" id="toc-diagram-distances" class="nav-link" data-scroll-target="#diagram-distances"><span class="header-section-number">8.6</span> Diagram distances</a></li>
   <li><a href="#a-torus-interpreting-an-incomplete-recovery" id="toc-a-torus-interpreting-an-incomplete-recovery" class="nav-link" data-scroll-target="#a-torus-interpreting-an-incomplete-recovery"><span class="header-section-number">8.7</span> A torus: interpreting an incomplete recovery</a></li>
   <li><a href="#predict-before-running" id="toc-predict-before-running" class="nav-link" data-scroll-target="#predict-before-running"><span class="header-section-number">8.8</span> Predict before running</a></li>
@@ -478,9 +512,10 @@ window.Quarto = {
 </blockquote>
 <p>In the previous chapter we traced a loop through a filtration by hand. Now we ask Julia to do the bookkeeping. The local stack separates three jobs: <code>TDARipserer.jl</code> computes persistence, <code>TDAPersistenceDiagrams.jl</code> compares and vectorizes diagrams, and <code>TDAplots.jl</code> draws them.</p>
 <p>By the end of this chapter, you should be able to choose a filtration, read the result, and explain what a computational threshold leaves unknown.</p>
+<p>If you came here from the quick start, first read the <a href="./persistence.html#sec-barcodes-diagrams">square’s barcode</a>. You need the distinction between a cycle and its homology class, the meaning of <span class="math inline">\(H_0\)</span> and <span class="math inline">\(H_1\)</span>, and birth/death coordinates. A <em>vectorization</em>, used below, turns a variable-length diagram into a fixed-length list of numbers that can be compared by an ordinary statistical model.</p>
 <section id="a-noisy-circle" class="level2" data-number="8.1">
 <h2 data-number="8.1" class="anchored" data-anchor-id="a-noisy-circle"><span class="header-section-number">8.1</span> A noisy circle</h2>
-<div id="3c93dfa2" class="cell" data-execution_count="2">
+<div id="35628277" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CairoMakie</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">MetricSpaces</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">TDAPersistenceDiagrams</span></span>
@@ -489,7 +524,7 @@ window.Quarto = {
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Random</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Use equally spaced angles so that this example isolates coordinate noise from sampling gaps. Both the spacing and the random seed are part of the experiment.</p>
-<div id="3a62bdfb" class="cell" data-execution_count="3">
+<div id="cell-fig-noisy-circle-cloud" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>θ <span class="op">=</span> <span class="fl">2</span>π <span class="op">.*</span> <span class="fu">collect</span>(<span class="fl">0</span><span class="op">:</span><span class="fl">99</span>) <span class="op">./</span> <span class="fl">100</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>circle_mat <span class="op">=</span> <span class="fu">permutedims</span>(<span class="fu">hcat</span>(<span class="fu">cos</span>.(θ), <span class="fu">sin</span>.(θ))) <span class="op">.+</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.05</span> <span class="op">.*</span> <span class="fu">randn</span>(<span class="fu">MersenneTwister</span>(<span class="fl">42</span>), <span class="fl">2</span>, <span class="fl">100</span>)</span>
@@ -508,15 +543,20 @@ window.Quarto = {
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="3">
-<div>
-<figure class="figure">
-<p><img src="computing_ph_files/figure-html/cell-3-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-noisy-circle-cloud" class="quarto-float quarto-figure quarto-figure-center anchored" alt="One hundred observations near the unit circle, using the fixed noise seed in the code. The central gap motivates the persistence calculation; the scatter plot alone does not tell us its birth or death scale.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-noisy-circle-cloud-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="computing_ph_files/figure-html/fig-noisy-circle-cloud-output-2.svg" class="img-fluid figure-img" alt="One hundred observations near the unit circle, using the fixed noise seed in the code. The central gap motivates the persistence calculation; the scatter plot alone does not tell us its birth or death scale.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-noisy-circle-cloud-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.1: One hundred observations near the unit circle, using the fixed noise seed in the code. The central gap motivates the persistence calculation; the scatter plot alone does not tell us its birth or death scale.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
 <p>The ideal circle has one connected component and one loop. The <em>finite sample</em> initially has 100 components and no loops; as we increase the Rips scale, adjacent points connect, a loop forms, and eventually triangles fill it. We are looking for that intermediate-scale loop, not for the Betti numbers of the isolated sample at scale zero.</p>
-<div id="3ae171a3" class="cell" data-execution_count="4">
+<div id="3404d723" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> <span class="fu">ripserer</span>(<span class="fu">Rips</span>(circle), dim_max <span class="op">=</span> <span class="fl">1</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"H₀: "</span>, <span class="fu">length</span>(result[<span class="fl">1</span>]), <span class="st">" intervals, "</span>, <span class="fu">count</span>(bar <span class="op">-&gt;</span> !<span class="fu">isfinite</span>(bar), result[<span class="fl">1</span>]), <span class="st">" essential"</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"H₁ (birth, death): "</span>, [(<span class="fu">birth</span>(bar), <span class="fu">death</span>(bar)) for bar <span class="kw">in</span> result[<span class="fl">2</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -529,7 +569,7 @@ H₁ (birth, death): [(0.18346835497460048, 0.1871114495614885), (0.072857642479
 </section>
 <section id="reading-the-plots" class="level2" data-number="8.2">
 <h2 data-number="8.2" class="anchored" data-anchor-id="reading-the-plots"><span class="header-section-number">8.2</span> Reading the plots</h2>
-<div id="676c93c9" class="cell" data-execution_count="5">
+<div id="cell-fig-noisy-circle-diagram" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">persistence_plot</span>(result)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <div class="ansi-escaped-output">
@@ -540,15 +580,20 @@ H₁ (birth, death): [(0.18346835497460048, 0.1871114495614885), (0.072857642479
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="5">
-<div>
-<figure class="figure">
-<p><img src="computing_ph_files/figure-html/cell-5-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-noisy-circle-diagram" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Persistence diagrams for the noisy circle. Axes are birth and death in the Rips edge-length convention. The long-lived H₁ point is separated from the diagonal; H₀ records component mergers. An infinity marker is displayed separately from finite death values.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-noisy-circle-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="computing_ph_files/figure-html/fig-noisy-circle-diagram-output-2.svg" class="img-fluid figure-img" alt="Persistence diagrams for the noisy circle. Axes are birth and death in the Rips edge-length convention. The long-lived H₁ point is separated from the diagonal; H₀ records component mergers. An infinity marker is displayed separately from finite death values.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-noisy-circle-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.2: Persistence diagrams for the noisy circle. Axes are birth and death in the Rips edge-length convention. The long-lived H₁ point is separated from the diagonal; H₀ records component mergers. An infinity marker is displayed separately from finite death values.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
 <p>A finite diagram point <span class="math inline">\((b,d)\)</span> represents an interval <span class="math inline">\([b,d)\)</span>, with persistence <span class="math inline">\(d-b\)</span>. Its <span class="math inline">\(L^\infty\)</span> distance to the diagonal is <span class="math inline">\((d-b)/2\)</span>; these are related quantities, not the same number. Look for a separated <span class="math inline">\(H_1\)</span> point and compare it with the short intervals. For this controlled circle we know why a long loop should be present. In an unknown dataset, length alone would not establish significance.</p>
-<div id="c99c699d" class="cell" data-execution_count="6">
+<div id="cell-fig-noisy-circle-barcode" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">barcode_plot</span>(result)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <div class="ansi-escaped-output">
@@ -559,9 +604,14 @@ H₁ (birth, death): [(0.18346835497460048, 0.1871114495614885), (0.072857642479
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="6">
-<div>
-<figure class="figure">
-<p><img src="computing_ph_files/figure-html/cell-6-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-noisy-circle-barcode" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The same intervals as the preceding diagram, arranged as horizontal bars. Their horizontal coordinate is Rips scale; vertical ordering is for display. Read a bar's length as persistence, and count the bars crossing a scale to recover its Betti number.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-noisy-circle-barcode-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="computing_ph_files/figure-html/fig-noisy-circle-barcode-output-2.svg" class="img-fluid figure-img" alt="The same intervals as the preceding diagram, arranged as horizontal bars. Their horizontal coordinate is Rips scale; vertical ordering is for display. Read a bar's length as persistence, and count the bars crossing a scale to recover its Betti number.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-noisy-circle-barcode-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.3: The same intervals as the preceding diagram, arranged as horizontal bars. Their horizontal coordinate is Rips scale; vertical ordering is for display. Read a bar’s length as persistence, and count the bars crossing a scale to recover its Betti number.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -571,6 +621,7 @@ H₁ (birth, death): [(0.18346835497460048, 0.1871114495614885), (0.072857642479
 <section id="choosing-a-filtration-and-controlling-cost" class="level2" data-number="8.3">
 <h2 data-number="8.3" class="anchored" data-anchor-id="choosing-a-filtration-and-controlling-cost"><span class="header-section-number">8.3</span> Choosing a filtration and controlling cost</h2>
 <p>The input structure determines which construction is appropriate <span class="citation" data-cites="edelsbrunner2010">(<a href="references.html#ref-edelsbrunner2010" role="doc-biblioref">Edelsbrunner and Harer 2010</a>)</span>.</p>
+<p>A <em>Voronoi cell</em> consists of locations nearest to one data point. The <em>Delaunay complex</em> records which of those cells intersect; in nondegenerate Euclidean data it forms a triangulation. Alpha restricts radius-<span class="math inline">\(r\)</span> balls to their Voronoi cells and takes the nerve. This retains the union-of-balls connection while using fewer candidate simplices in low dimensions. A cubical complex instead uses vertices, edges, squares, cubes, and their faces aligned with a grid. Neither is simply a faster spelling of Rips.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -607,10 +658,10 @@ H₁ (birth, death): [(0.18346835497460048, 0.1871114495614885), (0.072857642479
 </tr>
 </tbody>
 </table>
-<p>For Rips, <span class="math inline">\(n\)</span> points can have <span class="math inline">\(\binom n2\)</span> edges and <span class="math inline">\(\binom n3\)</span> triangles; this is why increasing both the point count and homology dimension is dangerous. The algorithm avoids explicitly storing every simplex, but combinatorial growth remains. Start with a modest subsample and a low <code>dim_max</code>, inspect coverage, and increase them only as needed.</p>
+<p>For Rips, <span class="math inline">\(n\)</span> points can have <span class="math inline">\(\binom n2=n(n-1)/2\)</span> edges and <span class="math inline">\(\binom n3=n(n-1)(n-2)/6\)</span> triangles; this is why increasing both the point count and homology dimension is dangerous. The algorithm avoids explicitly storing every simplex, but combinatorial growth remains. Start with a modest subsample and a low <code>dim_max</code>, inspect coverage, and increase them only as needed.</p>
 <p><code>threshold</code> is a <strong>maximum filtration scale</strong>. <code>cutoff</code> is a <strong>minimum persistence retained in the output</strong>. They answer different questions. A small threshold can leave a real feature censored; a large cutoff can remove a real short feature. Neither is a statistical test.</p>
 <p>For example, an Alpha computation uses the same 2D coordinates without requiring a Rips clique complex:</p>
-<div id="d5cc3311" class="cell" data-execution_count="7">
+<div id="1be65f8d" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>alpha_points <span class="op">=</span> [<span class="fu">Tuple</span>(circle_mat[<span class="op">:</span>, i]) for i <span class="kw">in</span> <span class="fu">axes</span>(circle_mat, <span class="fl">2</span>)]</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>result_alpha <span class="op">=</span> <span class="fu">ripserer</span>(<span class="fu">Alpha</span>(alpha_points), dim_max <span class="op">=</span> <span class="fl">1</span>)</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Longest finite H₁ interval, Rips: "</span>,</span>
@@ -622,13 +673,13 @@ H₁ (birth, death): [(0.18346835497460048, 0.1871114495614885), (0.072857642479
 Longest finite H₁ interval, Alpha: 1.5568758681806532</code></pre>
 </div>
 </div>
-<p>This implementation uses <strong>circumdiameters</strong> for Alpha, rather than the circumradii common in other software. Rips also uses a diameter convention. The numeric units are comparable, but the filtrations and their interval endpoints need not be identical. Always check the convention before comparing results from different implementations.</p>
+<p>A circumcircle passes through a triangle’s vertices; its circumradius is the circle’s radius, and its circumdiameter is twice that radius. This implementation uses <strong>circumdiameters</strong> for Alpha, rather than the circumradii common in other software. Rips also uses a diameter convention. The numeric units are comparable, but the filtrations and their interval endpoints need not be identical. Always check the convention before comparing results from different implementations.</p>
 </section>
-<section id="cubical-sublevels-and-superlevels" class="level2" data-number="8.4">
-<h2 data-number="8.4" class="anchored" data-anchor-id="cubical-sublevels-and-superlevels"><span class="header-section-number">8.4</span> Cubical sublevels and superlevels</h2>
+<section id="sec-cubical-filtrations" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="sec-cubical-filtrations"><span class="header-section-number">8.4</span> Cubical sublevels and superlevels</h2>
 <p>In this implementation, array entries give the birth values of grid vertices. An edge or square appears at the maximum of the values at its vertices. Thus <code>Cubical(f)</code> includes the vertices with <span class="math inline">\(f\leq a\)</span>, and the cells all of whose vertices are present. It approximates a sublevel set using the grid.</p>
 <p>A tiny example makes this inspectable:</p>
-<div id="57bfed87" class="cell" data-execution_count="8">
+<div id="b582c9a5" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>f_small <span class="op">=</span> [<span class="fl">1.0</span> <span class="fl">1.0</span> <span class="fl">1.0</span>; <span class="fl">1.0</span> <span class="fl">3.0</span> <span class="fl">1.0</span>; <span class="fl">1.0</span> <span class="fl">1.0</span> <span class="fl">1.0</span>]</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>small_result <span class="op">=</span> <span class="fu">ripserer</span>(<span class="fu">Cubical</span>(f_small), dim_max <span class="op">=</span> <span class="fl">1</span>)</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Cubical H₁ (birth, death): "</span>, [(<span class="fu">birth</span>(bar), <span class="fu">death</span>(bar)) for bar <span class="kw">in</span> small_result[<span class="fl">2</span>]])</span>
@@ -641,7 +692,7 @@ Longest finite H₁ interval, Alpha: 1.5568758681806532</code></pre>
 </div>
 <p>At level 1 the eight outer vertices and boundary edges form a loop. Squares touching the center must wait until level 3. Then the loop fills, giving the interval <span class="math inline">\([1,3)\)</span>.</p>
 <p>On a larger grid, consider a bright annulus:</p>
-<div id="c57ffe60" class="cell" data-execution_count="9">
+<div id="cell-fig-cubical-ring-threshold" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="fu">range</span>(<span class="op">-</span><span class="fl">2</span>, <span class="fl">2</span>; length <span class="op">=</span> <span class="fl">50</span>)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> <span class="fu">range</span>(<span class="op">-</span><span class="fl">2</span>, <span class="fl">2</span>; length <span class="op">=</span> <span class="fl">50</span>)</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> [<span class="fu">exp</span>(<span class="fu">-</span>((<span class="fu">sqrt</span>(xi<span class="op">^</span><span class="fl">2</span> <span class="op">+</span> yi<span class="op">^</span><span class="fl">2</span>) <span class="op">-</span> <span class="fl">1</span>)<span class="op">^</span><span class="fl">2</span>) <span class="op">/</span> <span class="fl">0.05</span>) for xi <span class="kw">in</span> x, yi <span class="kw">in</span> y]</span>
@@ -661,15 +712,20 @@ Longest finite H₁ interval, Alpha: 1.5568758681806532</code></pre>
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="9">
-<div>
-<figure class="figure">
-<p><img src="computing_ph_files/figure-html/cell-9-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-cubical-ring-threshold" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A ring-shaped intensity field and its binary superlevel mask at 0.5. The left colors show intensity; the right colors distinguish retained from excluded grid sites. Lowering the intensity cutoff grows the retained ring and eventually fills its center.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cubical-ring-threshold-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="computing_ph_files/figure-html/fig-cubical-ring-threshold-output-2.svg" class="img-fluid figure-img" alt="A ring-shaped intensity field and its binary superlevel mask at 0.5. The left colors show intensity; the right colors distinguish retained from excluded grid sites. Lowering the intensity cutoff grows the retained ring and eventually fills its center.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cubical-ring-threshold-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.4: A ring-shaped intensity field and its binary superlevel mask at 0.5. The left colors show intensity; the right colors distinguish retained from excluded grid sites. Lowering the intensity cutoff grows the retained ring and eventually fills its center.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
 <p>Sublevels start with the dark regions; they do not grow out of the bright peaks. To insert bright values first, use <span class="math inline">\(g=M-f\)</span>, where <span class="math inline">\(M=\max f\)</span>. Then <span class="math inline">\(g\leq a\)</span> is exactly <span class="math inline">\(f\geq M-a\)</span>. The returned diagram is expressed in <span class="math inline">\(g\)</span> coordinates: increasing its scale means decreasing the original intensity threshold. A birth at <span class="math inline">\(b\)</span> corresponds to intensity <span class="math inline">\(M-b\)</span>, and a finite death at <span class="math inline">\(d\)</span> corresponds to <span class="math inline">\(M-d\)</span>.</p>
-<div id="94f820f7" class="cell" data-execution_count="10">
+<div id="cell-fig-cubical-ring-diagram" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>result_sublevel <span class="op">=</span> <span class="fu">ripserer</span>(<span class="fu">Cubical</span>(f), dim_max <span class="op">=</span> <span class="fl">1</span>)</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>result_superlevel <span class="op">=</span> <span class="fu">ripserer</span>(<span class="fu">Cubical</span>(<span class="fu">maximum</span>(f) <span class="op">.-</span> f), dim_max <span class="op">=</span> <span class="fl">1</span>)</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">persistence_plot</span>(result_superlevel)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -682,21 +738,26 @@ Longest finite H₁ interval, Alpha: 1.5568758681806532</code></pre>
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="10">
-<div>
-<figure class="figure">
-<p><img src="computing_ph_files/figure-html/cell-10-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-cubical-ring-diagram" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Persistence for the ring image after replacing intensity f by max(f) − f. Birth and death therefore use the reversed-intensity parameter, not Euclidean distance or the original intensity cutoff. Increasing this parameter grows superlevels of the original image.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cubical-ring-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="computing_ph_files/figure-html/fig-cubical-ring-diagram-output-2.svg" class="img-fluid figure-img" alt="Persistence for the ring image after replacing intensity f by max(f) − f. Birth and death therefore use the reversed-intensity parameter, not Euclidean distance or the original intensity cutoff. Increasing this parameter grows superlevels of the original image.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cubical-ring-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.5: Persistence for the ring image after replacing intensity f by max(f) − f.&nbsp;Birth and death therefore use the reversed-intensity parameter, not Euclidean distance or the original intensity cutoff. Increasing this parameter grows superlevels of the original image.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
 <p>The bright annulus creates a superlevel loop before its interior is included. All entries eventually enter this finite array, so the final rectangle is filled. If your application means to exclude background entirely, a late background value alone is not sufficient: stop the filtration before that value, or use an explicitly masked construction. We make that choice carefully in the digits chapter.</p>
 </section>
-<section id="three-ways-to-make-a-fixed-feature-vector" class="level2" data-number="8.5">
-<h2 data-number="8.5" class="anchored" data-anchor-id="three-ways-to-make-a-fixed-feature-vector"><span class="header-section-number">8.5</span> Three ways to make a fixed feature vector</h2>
+<section id="sec-vectorization" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="sec-vectorization"><span class="header-section-number">8.5</span> Three ways to make a fixed feature vector</h2>
 <p>Diagrams have varying numbers of points. Fixed-size summaries let ordinary statistical models consume them, at the cost of losing information.</p>
-<p>A <strong>persistence image</strong> changes coordinates to <span class="math inline">\((b,d-b)\)</span>, applies a weight that vanishes at the diagonal, smooths the points, and discretizes the surface <span class="citation" data-cites="persistenceimages2017">(<a href="references.html#ref-persistenceimages2017" role="doc-biblioref">Adams et al. 2017</a>)</span>. <code>sigma</code> controls the Gaussian width in filtration units; <code>size</code> controls resolution. The grid is fitted on a <em>collection</em>, not separately on each sample. A constant birth coordinate can yield a single-column image in this package.</p>
+<p>A <strong>persistence image</strong> changes coordinates to <span class="math inline">\((b,d-b)\)</span>, applies a weight that vanishes at the diagonal, smooths the points with Gaussian bumps, and turns the resulting surface into a finite grid of values <span class="citation" data-cites="persistenceimages2017">(<a href="references.html#ref-persistenceimages2017" role="doc-biblioref">Adams et al. 2017</a>)</span>. A Gaussian bump is a smooth bell-shaped contribution centered at a diagram point; <code>sigma</code> controls its width in filtration units; <code>size</code> controls resolution. The grid is fitted on a <em>collection</em>, not separately on each sample. A constant birth coordinate can yield a single-column image in this package.</p>
 <p>Here two noisy samples share one fitted transformation:</p>
-<div id="91de8d28" class="cell" data-execution_count="11">
+<div id="cell-fig-shared-persistence-image" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>circle2_mat <span class="op">=</span> <span class="fu">permutedims</span>(<span class="fu">hcat</span>(<span class="fu">cos</span>.(θ), <span class="fu">sin</span>.(θ))) <span class="op">.+</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.10</span> <span class="op">.*</span> <span class="fu">randn</span>(<span class="fu">MersenneTwister</span>(<span class="fl">43</span>), <span class="fl">2</span>, <span class="fl">100</span>)</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>result2 <span class="op">=</span> <span class="fu">ripserer</span>(<span class="fu">Rips</span>(<span class="fu">EuclideanSpace</span>(circle2_mat)), dim_max <span class="op">=</span> <span class="fl">1</span>)</span>
@@ -718,16 +779,83 @@ Longest finite H₁ interval, Alpha: 1.5568758681806532</code></pre>
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="11">
-<div>
-<figure class="figure">
-<p><img src="computing_ph_files/figure-html/cell-11-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-shared-persistence-image" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The first noisy-circle H₁ diagram transformed on a grid fitted jointly to the two training diagrams. Axes index birth and persistence bins, and color is the smoothed weighted feature value. A bright pixel is a diagram-derived feature, not a location in the original cloud.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-shared-persistence-image-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="computing_ph_files/figure-html/fig-shared-persistence-image-output-2.svg" class="img-fluid figure-img" alt="The first noisy-circle H₁ diagram transformed on a grid fitted jointly to the two training diagrams. Axes index birth and persistence bins, and color is the smoothed weighted feature value. A bright pixel is a diagram-derived feature, not a location in the original cloud.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-shared-persistence-image-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.6: The first noisy-circle H₁ diagram transformed on a grid fitted jointly to the two training diagrams. Axes index birth and persistence bins, and color is the smoothed weighted feature value. A bright pixel is a diagram-derived feature, not a location in the original cloud.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
 <p>The package ignores infinite bars in persistence images. If every training diagram is empty or essential-only, there is no finite domain to fit: choose a justified explicit domain with <code>PersistenceImage((pmin, pmax), (bmin, bmax); ...)</code>. The fitted object then returns the same-shaped zero image for an empty diagram. The shape and digit chapters demonstrate these edge cases.</p>
 <p>A <strong>Betti curve</strong> counts the intervals alive at scale <span class="math inline">\(t\)</span>. A <strong>landscape</strong> replaces an interval <span class="math inline">\([b,d)\)</span> by the tent <span class="math inline">\(\max(0,\min(t-b,d-t))\)</span>; its first layer is the highest tent at each <span class="math inline">\(t\)</span>, its second layer the second-highest, and so on <span class="citation" data-cites="landscapes2015">(<a href="references.html#ref-landscapes2015" role="doc-biblioref">Bubenik 2015</a>)</span>. Unlike a Betti curve, its height encodes how far a feature is from dying or being born.</p>
-<div id="ee52f238" class="cell" data-execution_count="12">
+<section id="two-bars-three-representations" class="level3" data-number="8.5.1">
+<h3 data-number="8.5.1" class="anchored" data-anchor-id="two-bars-three-representations"><span class="header-section-number">8.5.1</span> Two bars, three representations</h3>
+<p>Take the two finite intervals <span class="math inline">\([1,5)\)</span> and <span class="math inline">\([2,4)\)</span>. Their birth–persistence coordinates are <span class="math inline">\((1,4)\)</span> and <span class="math inline">\((2,2)\)</span>, the two locations to smooth when making a persistence image. Before any smoothing, the other two summaries can be calculated by hand:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Scale <span class="math inline">\(t\)</span></th>
+<th style="text-align: right;">Betti count</th>
+<th style="text-align: right;">First landscape</th>
+<th style="text-align: right;">Second landscape</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>At <span class="math inline">\(t=3\)</span>, the tents have heights <span class="math inline">\(\min(3-1,5-3)=2\)</span> and <span class="math inline">\(\min(3-2,4-3)=1\)</span>. Sorting those heights gives the two landscape layers. At <span class="math inline">\(t=2\)</span>, the second bar is alive but its tent height is zero: a Betti count and a landscape encode different information. A persistence image instead makes a small array of smoothed, weighted contributions. Flattening that array in the same order for every sample gives a feature vector; array entries are now feature coordinates, not observations.</p>
+<p>Follow these same two bars through <a href="#fig-two-bars" class="quarto-xref">Figure&nbsp;<span>8.7</span></a>. In the landscape panel, the first layer happens to come entirely from <span class="math inline">\([1,5)\)</span> because its tent contains the other one; in general, the interval supplying a layer can change with <span class="math inline">\(t\)</span>. Notice that the persistence image’s vertical axis is <strong>lifetime</strong>, whereas the diagram’s vertical axis is <strong>death</strong>.</p>
+<div class="teaching-diagram">
+<div id="fig-two-bars" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Barcode and diagram for [1,5) and [2,4), a Betti step curve, two nested landscape tents, birth-persistence points (1,4) and (2,2), and their weighted Gaussian persistence image.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-two-bars-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/teaching/two-bars.svg" class="img-fluid figure-img" alt="Barcode and diagram for [1,5) and [2,4), a Betti step curve, two nested landscape tents, birth-persistence points (1,4) and (2,2), and their weighted Gaussian persistence image.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-two-bars-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.7: The same intervals in six views. Blue identifies the longer interval and orange the shorter one before aggregation. The dotted line at t=3 gives Betti count 2 and landscape heights 2 and 1. The image uses lifetime weights, Gaussian width σ=0.4, and exact pixel integrals on a fixed 12×12 grid over [0,6]²; its color is integrated weight, not a count of intervals. These explicit illustrative settings differ from the noisy-circle example above.
+</figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section id="fit-once-transform-many-diagrams" class="level3" data-number="8.5.2">
+<h3 data-number="8.5.2" class="anchored" data-anchor-id="fit-once-transform-many-diagrams"><span class="header-section-number">8.5.2</span> Fit once, transform many diagrams</h3>
+<div id="cell-fig-circle-curves-landscapes" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>betti_transform <span class="op">=</span> <span class="fu">BettiCurve</span>(training_diagrams; length <span class="op">=</span> <span class="fl">80</span>, integrate <span class="op">=</span> <span class="cn">false</span>)</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>landscape_transform <span class="op">=</span> <span class="fu">Landscape</span>(<span class="fl">1</span>, training_diagrams; length <span class="op">=</span> <span class="fl">80</span>)</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>betti_features <span class="op">=</span> <span class="fu">betti_transform</span>.(training_diagrams)</span>
@@ -756,14 +884,20 @@ Longest finite H₁ interval, Alpha: 1.5568758681806532</code></pre>
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="12">
-<div>
-<figure class="figure">
-<p><img src="computing_ph_files/figure-html/cell-12-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-circle-curves-landscapes" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The same two training diagrams summarized as Betti curves and first landscapes on shared grids. Colors distinguish the two samples in both panels. Betti counts are evaluated at bucket midpoints; connecting lines are a display convention. A first landscape records only the highest tent at each scale.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-circle-curves-landscapes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="computing_ph_files/figure-html/fig-circle-curves-landscapes-output-2.svg" class="img-fluid figure-img" alt="The same two training diagrams summarized as Betti curves and first landscapes on shared grids. Colors distinguish the two samples in both panels. Betti counts are evaluated at bucket midpoints; connecting lines are a display convention. A first landscape records only the highest tent at each scale.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-circle-curves-landscapes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.8: The same two training diagrams summarized as Betti curves and first landscapes on shared grids. Colors distinguish the two samples in both panels. Betti counts are evaluated at bucket midpoints; connecting lines are a display convention. A first landscape records only the highest tent at each scale.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
 <p><code>integrate = false</code> samples the Betti number at each bucket midpoint, giving integer counts. The default integrated Betti curve averages within each bucket and may give fractional values. The plotted line segments interpolate the sampled counts for display; fractional heights between midpoints are not actual Betti numbers. All these summaries must retain their training grid when transforming held-out data. A first landscape alone loses information about simultaneous loops; add more layers when that distinction matters.</p>
+</section>
 </section>
 <section id="diagram-distances" class="level2" data-number="8.6">
 <h2 data-number="8.6" class="anchored" data-anchor-id="diagram-distances"><span class="header-section-number">8.6</span> Diagram distances</h2>
@@ -774,7 +908,7 @@ d_B(D_1,D_2)=\inf_\gamma\sup_{x\in D_1^\Delta}\|x-\gamma(x)\|_\infty,
 W_p(D_1,D_2)=\left(\inf_\gamma\sum_{x\in D_1^\Delta}\|x-\gamma(x)\|_\infty^p\right)^{1/p}.
 \]</span></p>
 <p>For finite <span class="math inline">\(H_1\)</span> intervals we can compare the two circles directly:</p>
-<div id="616e140f" class="cell" data-execution_count="13">
+<div id="b584c663" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="pp">@assert</span> <span class="fu">all</span>(isfinite, result[<span class="fl">2</span>]) <span class="op">&amp;&amp;</span> <span class="fu">all</span>(isfinite, result2[<span class="fl">2</span>])</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Bottleneck distance: "</span>, <span class="fu">round</span>(<span class="fu">Bottleneck</span>()(result[<span class="fl">2</span>], result2[<span class="fl">2</span>]); digits <span class="op">=</span> <span class="fl">4</span>))</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"W₁ distance: "</span>, <span class="fu">round</span>(<span class="fu">Wasserstein</span>(<span class="fl">1</span>, <span class="cn">Inf</span>)(result[<span class="fl">2</span>], result2[<span class="fl">2</span>]); digits <span class="op">=</span> <span class="fl">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -783,12 +917,26 @@ W_p(D_1,D_2)=\left(\inf_\gamma\sum_{x\in D_1^\Delta}\|x-\gamma(x)\|_\infty^p\rig
 W₁ distance: 0.2625</code></pre>
 </div>
 </div>
+<p>For another hand check, a diagram consisting of those two bars has bottleneck distance <span class="math inline">\(2\)</span> to the empty diagram. The individual diagonal costs are <span class="math inline">\(4/2=2\)</span> and <span class="math inline">\(2/2=1\)</span>, so its <span class="math inline">\(W_1\)</span> distance is <span class="math inline">\(3\)</span>, and its <span class="math inline">\(W_2\)</span> distance is <span class="math inline">\(\sqrt{2^2+1^2}=\sqrt5\)</span>. Bottleneck takes the largest cost; Wasserstein accumulates costs. Here the subscript <span class="math inline">\(p\)</span> is a choice of distance exponent, not the ambient data dimension.</p>
+<p>Why divide lifetime by two? In <a href="#fig-diagonal-matching" class="quarto-xref">Figure&nbsp;<span>8.9</span></a>, moving <span class="math inline">\((1,5)\)</span> to <span class="math inline">\((3,3)\)</span> changes each coordinate by 2. Moving to any other diagonal point makes at least one change larger. The <span class="math inline">\(L^\infty\)</span> cost is the largest coordinate change, so it is 2; it is not the Euclidean length of the drawn segment.</p>
+<div class="teaching-diagram">
+<div id="fig-diagonal-matching" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Birth-death point (1,5) matched to (3,3) with coordinate changes of magnitude 2. Costs 2 and 1 yield bottleneck distance 2, Wasserstein-one distance 3, and Wasserstein-two distance square root of 5 to the empty diagram.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-diagonal-matching-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/teaching/diagonal-matching.svg" class="img-fluid figure-img" alt="Birth-death point (1,5) matched to (3,3) with coordinate changes of magnitude 2. Costs 2 and 1 yield bottleneck distance 2, Wasserstein-one distance 3, and Wasserstein-two distance square root of 5 to the empty diagram.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diagonal-matching-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.9: Matching to the diagonal. The orange segment joins (1,5) to its optimal diagonal partner (3,3); the dotted horizontal and vertical moves each have magnitude 2. The right panel combines this cost with the second bar’s cost 1, illustrating the different bottleneck, W₁, and W₂ aggregations.
+</figcaption>
+</figure>
+</div>
+</div>
 <p>Many small discrepancies can increase Wasserstein distance while leaving bottleneck distance small. Infinite intervals need a declared policy; an unmatched essential interval cannot be sent to the diagonal at finite cost. The shape chapter explains an explicit common-window policy and the exact distance to an empty diagram.</p>
 </section>
 <section id="a-torus-interpreting-an-incomplete-recovery" class="level2" data-number="8.7">
 <h2 data-number="8.7" class="anchored" data-anchor-id="a-torus-interpreting-an-incomplete-recovery"><span class="header-section-number">8.7</span> A torus: interpreting an incomplete recovery</h2>
 <p>A torus surface has Betti numbers <span class="math inline">\((1,2,1)\)</span>. Does a small noisy sample automatically give that barcode? Let us inspect rather than promise it.</p>
-<div id="a55fe918" class="cell" data-execution_count="14">
+<div id="cell-fig-torus-truncated-barcode" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> <span class="fu">MersenneTwister</span>(<span class="fl">17</span>)</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>θ_torus <span class="op">=</span> <span class="fl">2</span>π <span class="op">.*</span> <span class="fu">rand</span>(rng, <span class="fl">120</span>)</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>φ_torus <span class="op">=</span> <span class="fl">2</span>π <span class="op">.*</span> <span class="fu">rand</span>(rng, <span class="fl">120</span>)</span>
@@ -808,14 +956,19 @@ W₁ distance: 0.2625</code></pre>
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="14">
-<div>
-<figure class="figure">
-<p><img src="computing_ph_files/figure-html/cell-14-output-2.svg" class="img-fluid figure-img"></p>
+<div id="fig-torus-truncated-barcode" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Rips barcodes of 120 noisy torus observations, computed only through edge-length scale 2. A bar reaching the computational horizon has an unobserved death. The H₁ and H₂ results below must be checked against this range and the finite sampling, rather than assumed to equal the ideal torus Betti numbers.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-torus-truncated-barcode-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="computing_ph_files/figure-html/fig-torus-truncated-barcode-output-2.svg" class="img-fluid figure-img" alt="Rips barcodes of 120 noisy torus observations, computed only through edge-length scale 2. A bar reaching the computational horizon has an unobserved death. The H₁ and H₂ results below must be checked against this range and the finite sampling, rather than assumed to equal the ideal torus Betti numbers.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-torus-truncated-barcode-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.10: Rips barcodes of 120 noisy torus observations, computed only through edge-length scale 2. A bar reaching the computational horizon has an unobserved death. The H₁ and H₂ results below must be checked against this range and the finite sampling, rather than assumed to equal the ideal torus Betti numbers.
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
-<div id="a2998a48" class="cell" data-execution_count="15">
+<div id="ef1f78a7" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (k, diagram) <span class="kw">in</span> <span class="fu">enumerate</span>(result_torus)</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    lifetimes <span class="op">=</span> <span class="fu">sort</span>([<span class="fu">persistence</span>(bar) for bar <span class="kw">in</span> diagram if <span class="fu">isfinite</span>(bar)]; rev <span class="op">=</span> <span class="cn">true</span>)</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">println</span>(<span class="st">"H"</span>, k <span class="op">-</span> <span class="fl">1</span>, <span class="st">": finite lifetimes (largest first) = "</span>,</span>

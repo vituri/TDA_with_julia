@@ -12,7 +12,7 @@ jupyter: tda-book
 
 Topological data analysis is an exotic animal.
 
-How can one mix a field from abstract mathematics with real-world data? A cloud of finitely many distinct points, with its usual subspace topology, is discrete: every point sits alone, and there is no continuous loop to find. Finite topological spaces in general can be surprisingly rich; the problem here is specifically that a discrete cloud does not directly represent the shape we think it samples.
+How can one mix a field from abstract mathematics with real-world data? A *point cloud* is a finite collection of observations represented as points. A cloud of finitely many distinct points, with the topology inherited from ordinary Euclidean space, is discrete: every point sits alone, and there is no continuous loop to find. We will define topology and discreteness in the next chapter. The immediate problem is that isolated measurements do not directly contain the shape we think they sample.
 
 To connect the two, we use distances to build a family of geometric objects. Nearby observations become connected; triangles and higher-dimensional pieces fill in as the scale grows. We can then ask which components, loops, and cavities appear, and how long they survive.
 
@@ -20,7 +20,9 @@ Imagine points sampled around a circle. The mean lies near the empty center, and
 
 ### What information do the methods use?
 
-For a distance-based filtration, translating, rotating, or reflecting a Euclidean cloud preserves all distances and its persistence diagrams. Changing units, rescaling one coordinate, or replacing the metric can change them. For an image filtration, the chosen pixel values and spatial adjacency play that role.
+A *filtration* is a nested family of spaces: as its parameter grows, we add pieces and keep the pieces already present. A *persistence diagram* records when components or loops appear and disappear in that family. The quick start below gives a first reading of such a diagram; [Persistent homology](persistence.qmd) develops the formal definitions.
+
+For a filtration built from pairwise distances, translating, rotating, or reflecting a Euclidean cloud preserves all distances and its persistence diagrams. Changing units, rescaling one coordinate, or replacing the metric (the rule for measuring distance) can change them. For an image filtration, the chosen pixel values and spatial adjacency play that role.
 
 A filtration studies a range of scales, but we still choose the data representation, metric, filtration, and computational cutoff. A long interval can be useful evidence of structure at those scales. It is not automatically statistically significant, and a short interval can be meaningful at a finer scale. The [uncertainty chapter](uncertainty.qmd) will make that distinction concrete.
 
@@ -28,7 +30,7 @@ Stability theorems bound diagram changes under particular input perturbations [@
 
 The definitions work in many dimensions. The computational cost may not: the number of simplices can grow very quickly. We will use small examples whose results we can inspect before attempting larger ones.
 
-## How to read this book
+## How to read this book {#sec-reading-guide}
 
 You need basic familiarity with vectors, matrices, functions, and Julia arrays. Some linear algebra helps in the homology chapter; we work through the necessary finite-field matrix calculation rather than assuming that algebraic topology is already an old friend.
 
@@ -42,7 +44,35 @@ The book follows five main instructional parts, followed by paper reproductions 
 
 Each mathematical chapter starts with intuition, then specifies what we are calculating. Try the prediction exercises before opening their worked answers. They ask you to explain a result, not merely copy a command.
 
-For a first computational pass, run the quick start below, then read [point clouds](pointclouds.qmd) and [computing persistence](computing_ph.qmd). When the notation starts looking like a collection of insects, return to the square in [simplicial complexes](simplicial.qmd), [homology](homology.qmd), and [persistence](persistence.qmd). The applications link back to the definitions they use.
+The chapter order supplies the prerequisites for a complete first reading. For a shorter computational route, use the following bridges rather than assuming that every application stands alone:
+
+| Goal | Read first | Then try |
+|---|---|---|
+| Understand what a bar measures | The square in [complexes](simplicial.qmd#sec-square-complexes), [homology](homology.qmd#sec-square-homology), and [persistence](persistence.qmd#sec-square-persistence) | [Computing persistence](computing_ph.qmd) |
+| Explore overlapping local groups | [Point clouds](pointclouds.qmd), [clustering](clustering.qmd), and [covers and nerves](simplicial.qmd#sec-covers-nerves) | [Mapper](mapper.qmd), then [Ball Mapper](ballmapper.qmd) |
+| Cluster density peaks | [Density estimation](pointclouds.qmd#sec-density-estimation) and the [ToMATo path example](tomato.qmd#sec-peak-lifetime) | [Clustering with ToMATo](clustering_tomato.qmd) |
+| Build predictive features | [Diagram vectorization](computing_ph.qmd#sec-vectorization) and [evaluation vocabulary](uncertainty.qmd#sec-statistical-vocabulary) | [Digits](digits.qmd) or [shapes](shapes.qmd) |
+
+The paper reproductions are a second pass through the methods. Each gives its prerequisites and explains any additional mathematics before using it. You can read their questions, figures, and interpretations without first running their full experiments.
+
+### Notation we will use {#sec-notation}
+
+We assume basic sets, functions, vectors, matrix multiplication, means, and Julia arrays. Here is a reminder of the notation used to connect them:
+
+| Notation | Meaning | Small example |
+|---|---|---|
+| $x\in X$, $A\subseteq X$ | An element, and a subset | $2\in\{1,2\}$; $\{2\}\subseteq\{1,2\}$ |
+| $A\cup B$, $A\cap B$, $\emptyset$ | Union, intersection, empty set | $\{1,2\}\cap\{2,3\}=\{2\}$ |
+| $\lvert A\rvert$ | Number of elements of a finite set | $\lvert\{2,3\}\rvert=2$ |
+| $f:X\to Y$ | A function with input in $X$ and output in $Y$ | $f(x)=x^2$ on $\mathbb R$ |
+| $M\in\mathbb R^{p\times n}$ | $p$ coordinates for each of $n$ observations | `M[:, j]` is observation $j$ |
+| $\|v\|_2=\sqrt{\sum_i v_i^2}$ | Euclidean vector length | $\|(3,4)\|_2=5$ |
+| $\|v\|_\infty=\max_i\lvert v_i\rvert$ | Largest absolute coordinate | $\|(3,-4)\|_\infty=4$ |
+| $[b,d)$ | Parameters at least $b$ and strictly less than $d$ | $1\in[1,2)$ but $2\notin[1,2)$ |
+
+In $\|f-g\|_\infty$, the maximum is taken over inputs: the largest absolute difference between corresponding function values (a supremum if a maximum is not attained). For functions on three points with values $(1,4,2)$ and $(1.2,3.7,2)$, it is $0.3$.
+
+Some symbols have different jobs in different chapters. $d(x,y)$ is a distance, while $d$ in a pair $(b,d)$ is a death value. $|K|$ will mean the *geometric realization* of a complex, rather than its number of simplices; that notation is defined in the complexes chapter. New algebraic operations are explained in the homology chapter.
 
 ## Setting up Julia
 
@@ -69,6 +99,8 @@ This book teaches TDA rather than Julia itself. For language fundamentals, see [
 
 Let us make a circle before we define all the machinery. We use 40 equally spaced points, connect points according to their distance, and ask for components ($H_0$) and loops ($H_1$).
 
+Read the code in three stages: make a $2\times40$ coordinate matrix, wrap it as a point cloud, and pass a distance-based construction (`Rips`) to the persistence algorithm (`ripserer`). A *component* is a piece joined by paths; a loop is a closed route that may or may not have a filling. The formal meaning of the symbols $H_0$ and $H_1$ comes in [homology](homology.qmd). This first run is a preview, so you do not need those definitions to inspect its two plots.
+
 ```{julia}
 #| label: intro-quick-start
 using CairoMakie, MetricSpaces, TDARipserer, TDAPersistenceDiagrams, TDAplots
@@ -86,6 +118,7 @@ println("Longest loop lifetime: ", round(maximum(persistence, finite_loops), dig
 ```{julia}
 #| label: fig-intro-circle
 #| fig-cap: "Forty points on a unit circle and their persistence diagrams. In H₁, the point far from the diagonal records a loop that survives over a range of connection distances; it is not a point in the original cloud."
+#| fig-alt: "Forty points on a unit circle and their persistence diagrams. In H₁, the point far from the diagonal records a loop that survives over a range of connection distances; it is not a point in the original cloud."
 fig = Figure(size = (850, 350))
 ax = Axis(fig[1, 1], title = "Input cloud", aspect = DataAspect(),
           xlabel = "x", ylabel = "y")
@@ -110,7 +143,13 @@ In the left panel, each dot is an observation in the plane. In the right panel, 
 
 A point cloud is usually a `EuclideanSpace` from `MetricSpaces.jl`. In a $p \times n$ input matrix, each **column is one observation**, and each row is one coordinate. Use `as_matrix(X)` to recover a matrix for plotting.
 
-Unless a chapter says otherwise, persistent homology uses coefficients in the field $\mathbb F_2$. We distinguish geometric coordinates, filtration parameters, and diagram coordinates throughout. Rips uses a maximum **edge length** parameter; Čech balls and the alpha filtration have their own scale conventions, which we explain when comparing them.
+Unless a chapter says otherwise, persistence computations use arithmetic modulo two: coefficients are 0 or 1, and $1+1=0$. This coefficient system is called the field $\mathbb F_2$; [chains and coefficients](homology.qmd#sec-homology-coefficients) explain its role. We distinguish geometric coordinates, filtration parameters, and diagram coordinates throughout. Rips uses a maximum **edge length** parameter. Other constructions are defined before we compare their scales.
+
+### Running and reading the code
+
+Run a chapter's Julia blocks from top to bottom in one session, starting in the book directory. Later blocks reuse earlier variables; a new chapter should start with a fresh session. Julia's `f.(values)` applies `f` element by element, `M[:, j]` selects column `j`, and `; threshold = ...` passes a named option. In a notebook or the Julia prompt, a block's last expression displays its result; `println` displays text explicitly. An `@assert` checks a prediction and stops the calculation if it fails.
+
+Before studying plotting commands, identify the input, the quantity calculated, and the expected result in the prose. Folded code supplies drawing details or an optional implementation check. Reproduction chapters display saved results and use separate run commands; copying one of their middle blocks without its setup will not recreate the experiment.
 
 ## Exercises
 

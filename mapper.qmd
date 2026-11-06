@@ -3,13 +3,17 @@ title: "Classical Mapper"
 jupyter: tda-book
 ---
 
+Mapper lets one observation belong to several local groups, then draws how those groups overlap. That makes it different from a clustering partition. Read [covers, nerves, and 1-skeletons](simplicial.qmd#sec-covers-nerves) and [local clustering](clustering.qmd) first. We will follow a four-observation example before constructing the torus and Iris graphs.
+
 ## Reeb graph
 
-In topology, one way to visualize a complicated space is to collapse the connected components of the level sets of a function $f : X \to \mathbb{R}$. The result is the [Reeb graph](https://en.wikipedia.org/wiki/Reeb_graph).
+For a function $f:X\to\mathbb R$, the *level set* at $t$ is $f^{-1}(\{t\})=\{x:f(x)=t\}$. The function is also called a *filter* or *lens* when it organizes a Mapper construction. It need not be one of the measured coordinates.
+
+In topology, the Reeb construction identifies points lying in the same connected component of the same level set. On the familiar shapes considered here, the result is a [Reeb graph](https://en.wikipedia.org/wiki/Reeb_graph). For a sphere surface with height as its function, each nonextreme horizontal level is a circle. Collapsing each such circle to a point leaves an interval from the bottom to the top. We keep how level components connect, rather than their sizes or all their geometry.
 
 So instead of trying to look directly at a high-dimensional object, we look at how it changes along the values of a function. The Reeb graph records how those level sets split, merge, and loop.
 
-![The Reeb graph of a torus using the projection on the z-axis. Source: Wikipedia^[https://commons.wikimedia.org/wiki/File:3D-Leveltorus-Reebgraph.png]](images/reeb.png)
+![Height levels on a torus surface and the corresponding Reeb graph. Follow the connected level-set pieces as height changes: one component splits into two and later rejoins. Each graph point represents an entire connected component of a level set. Source: Wikimedia Commons^[https://commons.wikimedia.org/wiki/File:3D-Leveltorus-Reebgraph.png].](images/reeb.png){#fig-reeb-torus fig-alt="A torus sliced by horizontal levels, with its Reeb graph recording where level-set components split and merge."}
 
 ### The classical Mapper construction
 
@@ -24,7 +28,7 @@ The resulting clusters form a cover of the data. Here the Mapper **graph** is th
 
 For example, cover elements containing observations `{1, 2}` and `{2, 3}` give an edge because observation 2 belongs to both. Two clusters that merely lie close in feature space do not give an edge. The overlap of filter intervals makes shared membership possible; the local clustering decides which particular nodes share it.
 
-![](images/mapper.png)
+![The Mapper pipeline, read left to right: observations, filter values, an overlapping cover, local clusters, and their overlap graph. The colors identify local clusters, and the final node numbers refer to those clusters. Lines in the final graph record shared observations. The application labels in this schematic are illustrative; the same construction applies to our four-point example below.](images/mapper.png){#fig-mapper-pipeline fig-alt="A sampled figure-eight is filtered vertically, covered by overlapping horizontal bands, clustered within bands into seven colored groups, and summarized by a seven-node overlap graph."}
 
 This graph can shed light on the geometry of the dataset:
 
@@ -34,6 +38,34 @@ This graph can shed light on the geometry of the dataset:
 - loops and branches are questions to investigate through the underlying observations and parameter changes.
 
 A triangle in this graph need not be a hole in the full nerve: a triple intersection fills it. Nor does a graph loop by itself prove that the sampled population has a topological hole. The construction depends on the filter, cover, clustering, and sampling.
+
+## Four observations through every step {#sec-mapper-by-hand}
+
+Put observations $a,b,c,d$ at positions $0,1,2,3$ on a line and use position as the filter, $f(x)=x$. Cover its range with three overlapping intervals. In each inverse image, cluster by radius-graph connectivity with radius $1.1$:
+
+| Interval in filter space | Inverse image (also called a pullback) | Local clusters |
+|---|---|---|
+| $[0,1.5]$ | $\{a,b\}$ | One node $A=\{a,b\}$ |
+| $[0.5,2.5]$ | $\{b,c\}$ | One node $B=\{b,c\}$ |
+| $[1.5,3]$ | $\{c,d\}$ | One node $C=\{c,d\}$ |
+
+The nodes give the path $A$—$B$—$C$. Observation $b$ supplies the first edge and $c$ the second. There is no $A$—$C$ edge because those sets share no observation. The membership counts are $2+2+2=6$, though there are only four observations. Coloring each node by its mean filter value gives 0.5, 1.5, and 2.5; choosing another color statistic would not change these memberships.
+
+If we reduce the local radius to $0.9$, each two-observation pullback splits into singleton clusters. Cover intervals still overlap in filter space, but the graph no longer links different observations. This is why overlap and local clustering must be understood together. The larger Julia examples use these same steps.
+
+Trace observation $b$ down @fig-mapper-steps: it appears in two local groups and supplies one graph edge. Repeating that trace for $c$ explains the other edge. Neither a graph node nor an edge is a new observation.
+
+::: {.teaching-diagram}
+![Four observations, six memberships, three nodes. The horizontal coordinate is the filter value. Colored bands are cover intervals, and dots within each band are its pullback. With local radius 1.1, each pair forms one cluster. The final graph joins A to B through observation b and B to C through c.](images/teaching/mapper-steps.svg){#fig-mapper-steps fig-alt="The filter maps a,b,c,d to 0,1,2,3. Intervals [0,1.5], [0.5,2.5], [1.5,3] contain ab,bc,cd. Radius 1.1 yields nodes A={a,b}, B={b,c}, C={c,d}, with path edges witnessed by b and c."}
+:::
+
+::: {.interactive-only}
+Use the control below to change cover overlap and local clustering separately. Its expansion $\delta$ is measured in **data units**, not as a percentage or as the package's `expansion` parameter. At $\delta=0.5$ the three intervals reproduce the table exactly. Predict what happens at $\delta=1$ before moving the slider. Then keep the cover fixed and reduce the local radius to $0.9$.
+:::
+
+{{< include _includes/mapper-explorer.html >}}
+
+The static figure also gives a useful check without the controls. At $\delta=1$, the expanded intervals are $[0,2]$, $[0,3]$, and $[1,3]$. With radius $1.1$, each pullback is one cluster, and both $b$ and $c$ belong to all three nodes. The graph gains its third edge. As in @fig-nerve-witnesses, the full nerve also gains a filled triangle; a triangular **graph** cycle is not a hole in that full nerve. Smaller changes of interval endpoints can leave the memberships, and hence the graph, unchanged.
 
 ## An example in Julia
 
@@ -58,6 +90,9 @@ Random.seed!(2026)
 We work with a torus. It is a useful example because its Reeb graph under a coordinate projection has a recognizable loop-with-flares structure:
 
 ```{julia}
+#| label: fig-mapper-torus-filter
+#| fig-cap: "The sampled torus colored by its first coordinate, which is the filter used below. Positions are data coordinates; colors show how the cover of the filter range will slice the observations into overlapping local groups."
+#| fig-alt: "The sampled torus colored by its first coordinate, which is the filter used below. Positions are data coordinates; colors show how the cover of the filter range will slice the observations into overlapping local groups."
 X = torus(2000)
 fv = first.(X)
 Xmat = as_matrix(X)
@@ -92,6 +127,9 @@ mp
 And now we plot the Mapper graph, coloring each node by the mean filter value of the points it contains:
 
 ```{julia}
+#| label: fig-mapper-torus-graph
+#| fig-cap: "Classical Mapper for the torus filter with twelve expanded intervals and the stated local DBSCAN rule. Node colors are mean filter values. An edge means shared observations; distances in the graph layout are not distances between original torus points."
+#| fig-alt: "Classical Mapper for the torus filter with twelve expanded intervals and the stated local DBSCAN rule. Node colors are mean filter values. An edge means shared observations; distances in the graph layout are not distances between original torus points."
 mapper_plot(mp, node_values = node_colors(mp, fv))
 ```
 
@@ -118,6 +156,9 @@ The feature order is sepal length, sepal width, petal length, and petal width. W
 Our first filter is standardized **petal length**. This is a deliberate question: how does local similarity change along increasing petal length? Species labels are reserved for interpretation; they are not an input to the construction.
 
 ```{julia}
+#| label: fig-mapper-iris-filter
+#| fig-cap: "Iris Mapper using standardized petal length as the filter. Node size increases with membership count; light blue to orange shows increasing mean filter value. Node numbers identify membership lists for inspection, rather than flower classes."
+#| fig-alt: "Iris Mapper using standardized petal length as the filter. Node size increases with membership count; light blue to orange shows increasing mean filter value. Node numbers identify membership lists for inspection, rather than flower classes."
 iris_filter = vec(iris_Z[3, :])
 iris_cover = R1Cover(iris_filter, Uniform(length = 8, expansion = 0.35))
 iris_refiner = DBscan(radius = 0.65, min_neighbors = 1, min_cluster_size = 1)
@@ -145,6 +186,9 @@ The largest node contains 44 observations: 40 versicolor and four virginica. It 
 The same graph can be colored by a statistic **different from its filter**. Here we show the fraction of each node belonging to *Iris-setosa*:
 
 ```{julia}
+#| label: fig-mapper-iris-species
+#| fig-cap: "The same Iris graph recolored by the fraction of setosa observations per node: light blue is lower and orange higher. Nodes, edges, and memberships stay fixed. Species annotations were not used to build this graph, and a mean color can hide a mixed node."
+#| fig-alt: "The same Iris graph recolored by the fraction of setosa observations per node: light blue is lower and orange higher. Nodes, edges, and memberships stay fixed. Species annotations were not used to build this graph, and a mean color can hide a mixed node."
 setosa_indicator = Float64.(iris_species .== "Iris-setosa")
 mapper_plot(iris_mapper,
     node_values = node_colors(iris_mapper, setosa_indicator), show_node_ids = true,
@@ -154,6 +198,8 @@ mapper_plot(iris_mapper,
 Colors close to 1 mean all or nearly all members are setosa; colors close to 0 mean few are. Mixed nodes, especially among the other two species, deserve inspection. This is exploration of one small dataset, not a species classifier or a test of generalization.
 
 ## How sensitive is that picture?
+
+*Coverage* counts distinct observations represented by at least one node. An observation's *multiplicity* is its number of node memberships. A graph's *cycle rank* is its number of independent cycles, $E-V+c$, where $E$ counts edges, $V$ nodes, and $c$ components; [the spanning-tree argument](simplicial.qmd#sec-graph-cycles) explains this formula.
 
 We compare cover resolution, overlap, local radius, and filter choice. In addition to node and edge counts, record coverage, maximum observation multiplicity, graph components, and graph cycle rank $E-V+c$. Cycle rank belongs to the displayed graph, not necessarily to the data or the full nerve.
 
@@ -191,6 +237,9 @@ iris_sensitivity
 ```
 
 ```{julia}
+#| label: fig-mapper-iris-new-filter
+#| fig-cap: "Iris Mapper rebuilt using standardized sepal width, then colored by the setosa fraction. This changes the filter and memberships, unlike the preceding recoloring. Compare the component counts and coverage in the sensitivity table, as graph layouts can move nodes independently."
+#| fig-alt: "Iris Mapper rebuilt using standardized sepal width, then colored by the setosa fraction. This changes the filter and memberships, unlike the preceding recoloring. Compare the component counts and coverage in the sensitivity table, as graph layouts can move nodes independently."
 # The same metric and local clustering, with sepal width as the filter.
 mapper_plot(last(iris_alternatives),
     node_values = node_colors(last(iris_alternatives), setosa_indicator),

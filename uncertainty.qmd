@@ -8,6 +8,23 @@ We have found a long bar. Shall we frame it and hang it on the wall? Perhaps. Fi
 
 Persistence measures a lifetime in the chosen filtration. It is not a probability, a significance level, or a certificate that we have discovered a scientific mechanism. A large loop can be caused by the phenomenon we care about, by the way we collected the observations, or by a preprocessing decision. Those possibilities deserve different questions.
 
+## Statistical vocabulary for this chapter {#sec-statistical-vocabulary}
+
+A *population* is the distribution or collection we want to learn about; a *sample* is what we actually observe. Observations are *independent* when learning one does not change the distribution of the others under the model. We need a little more vocabulary before interpreting the experiments:
+
+| Term | Meaning here |
+|---|---|
+| Statistic | A number calculated from a sample, such as its longest loop lifetime |
+| Null model | A stated data-generating model used as a reference for comparison |
+| p-value | Under that model, the probability of a statistic at least as extreme as observed, in the specified direction |
+| Significance level $\alpha$ | A chosen bound on false rejection probability when the null model holds |
+| Quantile | A cutoff below which a specified fraction of values lies; a 90% empirical quantile is calculated from the observed values |
+| Bootstrap | Sampling observations with replacement from the observed sample and recomputing an estimator |
+| Subsampling | Selecting a smaller sample without replacement in the procedures discussed here |
+| Confidence set | A random set constructed by a procedure with a stated repeated-sampling coverage for a fixed population target |
+
+A p-value is not the probability that the null model is true. A 90% confidence procedure is one whose sets cover the target in 90% of repeated experiments under its assumptions; a numerical 90% quantile is not automatically such a procedure. We will use both kinds of quantities, keeping their interpretations separate.
+
 ## Three questions, three kinds of evidence
 
 | Question | What to examine | What this does not establish |
@@ -69,6 +86,7 @@ null_example = sample_disk(rng, n)
 ```{julia}
 #| label: fig-null-clouds
 #| fig-cap: "Two clouds with 80 observations: the noisy circle whose score we will test, and one independent sample from the uniform-disk null model."
+#| fig-alt: "Two clouds with 80 observations: the noisy circle whose score we will test, and one independent sample from the uniform-disk null model."
 fig = Figure(size = (800, 350))
 for (j, X, title) in [(1, observed, "Observed: noisy circle"),
                       (2, null_example, "One null sample: uniform disk")]
@@ -91,9 +109,15 @@ println("Observed score: ", round(observed_score, digits = 3))
 println("Monte Carlo p-value: ", p_value)
 ```
 
+If $B$ null simulations give scores $T_1,\ldots,T_B$, our Monte Carlo calculation is
+
+$$\widehat p=\frac{1+\#\{j:T_j\geq T_{\rm observed}\}}{B+1}.$$
+
+For example, if 3 of 99 simulated scores equal or exceed the observed score, we report $4/100=0.04$. With a prespecified level $\alpha=0.05$, this rule rejects the particular disk model. It does not say there is a 96% probability that a circle generated the data.
+
 The extra $1$ in both numerator and denominator prevents a reported p-value of zero. With 99 null simulations the smallest possible value is $0.01$. A larger simulation budget gives finer resolution, but it cannot repair an inappropriate null model.
 
-Under this fully specified null, the observed sample and the null simulations would be exchangeable. The rank-based calculation is therefore a Monte Carlo test for that model, with conservative treatment of ties. Our seeded noisy circle was generated from a different model, so the example is designed to illustrate a rejection; it is not evidence about an unknown real population.
+Under this fully specified null, the observed sample and the null simulations would be exchangeable: permuting their labels would leave their joint distribution unchanged. The rank-based calculation is therefore a Monte Carlo test for that model, with conservative treatment of ties. Our seeded noisy circle was generated from a different model, so the example is designed to illustrate a rejection; it is not evidence about an unknown real population.
 
 If we estimated the disk radius, selected the score, or tried many filtrations after inspecting the data, the calculation would need to account for those choices. Testing 20 variants and publishing the smallest p-value is not the same experiment as testing one prespecified statistic.
 
@@ -117,7 +141,8 @@ println("Exploratory 90% resampling radius: ",
 
 ```{julia}
 #| label: fig-null-and-bootstrap
-#| fig-cap: "Left: scores under the stated disk null, with the observed score marked in red. Right: bottleneck distances from empirical bootstrap replicas to the observed diagram. These distributions answer different questions."
+#| fig-cap: "Left: longest finite H₁ lifetimes from the disk null, with the observed circle score marked by the red line. Right: bottleneck distances from empirical bootstrap replicas to the observed diagram; the red line is their 90th percentile. The left compares against a stated null, while the right describes empirical resampling variability and is not automatically a calibrated confidence bound."
+#| fig-alt: "Left: longest finite H₁ lifetimes from the disk null, with the observed circle score marked by the red line. Right: bottleneck distances from empirical bootstrap replicas to the observed diagram; the red line is their 90th percentile. The left compares against a stated null, while the right describes empirical resampling variability and is not automatically a calibrated confidence bound."
 fig = Figure(size = (900, 350))
 ax1 = Axis(fig[1, 1], title = "Disk null distribution",
            xlabel = "Longest loop / diameter", ylabel = "Replicas")

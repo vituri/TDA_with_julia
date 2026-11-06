@@ -15,7 +15,7 @@ In this chapter we cover classical clustering methods, their strengths and limit
 ## What is a clustering?
 
 ::: {#def-clustering}
-A *clustering* of a set $X$ is a collection $C_1, \ldots, C_n \subset X$ such that $\bigcup C_i = X$ and $C_i \cap C_j = \emptyset$ for any $i \neq j$. In other words: it is a partition of $X$ into disjoint subsets. Each $C_i$ is called a *cluster*.
+A *clustering* of a set $X$ is a collection of nonempty sets $C_1, \ldots, C_k \subseteq X$ such that $\bigcup C_i = X$ and $C_i \cap C_j = \emptyset$ for any $i \neq j$. In other words: it is a partition of $X$ into disjoint subsets. Each $C_i$ is called a *cluster*.
 
 A *clustering method* assigns a label to each point, often after we choose a metric and parameters. Methods that allow unassigned points commonly reserve label `0` for noise. That is useful bookkeeping, but the noise points need not form one coherent cluster.
 :::
@@ -54,6 +54,9 @@ lsun_pts, lsun_labels = load_fcps("Lsun")
 Let's visualize them:
 
 ```{julia}
+#| label: fig-clustering-benchmarks
+#| fig-cap: "Four FCPS benchmark geometries with supplied class labels used as colors. Hepta and Chainlink use three coordinates; Target and Lsun use two. The shapes motivate different notions of a cluster, from compact groups to connected curved structures."
+#| fig-alt: "Four FCPS benchmark geometries with supplied class labels used as colors. Hepta and Chainlink use three coordinates; Target and Lsun use two. The shapes motivate different notions of a cluster, from compact groups to connected curved structures."
 fig = Figure(size = (800, 800))
 
 ax1 = Axis3(fig[1, 1], title = "Hepta")
@@ -104,7 +107,12 @@ The most popular clustering algorithm is *k-means*. The idea is simple:
 3. Recompute centroids as the mean of assigned points
 4. Repeat steps 2-3 until convergence
 
+For one step on a line, take observations $0,1,4,5$ and initial centers 0 and 4. Nearest-center assignment gives $\{0,1\}$ and $\{4,5\}$; their updated means are 0.5 and 4.5. The squared-distance objective falls from $0+1+0+1=2$ to $4(0.5)^2=1$. It stops improving here. In a more complicated dataset, convergence means that this iteration has stopped improving, not that it has found the best possible partition among all choices.
+
 ```{julia}
+#| label: fig-kmeans-hepta
+#| fig-cap: "Hepta benchmark labels beside a k-means fit with seven centers. Compare which observations stay together, not the numerical color labels: cluster IDs may be permuted without changing a partition."
+#| fig-alt: "Hepta benchmark labels beside a k-means fit with seven centers. Compare which observations stay together, not the numerical color labels: cluster IDs may be permuted without changing a partition."
 # K-means on Hepta (k=7, since we know there are 7 clusters)
 result_hepta = kmeans(hepta_pts, 7)
 km_labels_hepta = assignments(result_hepta)
@@ -119,9 +127,12 @@ scatter!(ax2, hepta_pts[1,:], hepta_pts[2,:], hepta_pts[3,:],
 fig
 ```
 
-K-means minimizes the sum of **squared Euclidean distances** to the assigned centroids. Compact, separated groups suit this objective, so Hepta is a friendly first example. The algorithm does not formally assume that every cluster is a sphere, but its nearest-centroid assignment partitions the ambient space into convex Voronoi cells. What happens with less friendly shapes?
+K-means seeks a small sum of **squared Euclidean distances** to the assigned centroids. Compact, separated groups suit this objective, so Hepta is a friendly first example. Each centroid's *Voronoi cell* is the region closer to it than to any other centroid. These regions are convex: they contain the line segment between any two of their points. What happens with less friendly shapes?
 
 ```{julia}
+#| label: fig-kmeans-target
+#| fig-cap: "Target benchmark labels beside a deliberately chosen two-center k-means fit. The fitted partition follows proximity to two centers and cannot represent the benchmark's six classes. This illustrates how the objective and chosen number of clusters shape the answer."
+#| fig-alt: "Target benchmark labels beside a deliberately chosen two-center k-means fit. The fitted partition follows proximity to two centers and cannot represent the benchmark's six classes. This illustrates how the objective and chosen number of clusters shape the answer."
 # A deliberate two-group model: this is not the benchmark's six labels.
 result_target = kmeans(target_pts, 2)
 km_labels_target = assignments(result_target)
@@ -155,7 +166,14 @@ Conventional DBSCAN has two main parameters, the neighborhood radius and the cor
 - `min_neighbors`: the minimum neighborhood count required for a core point (the package counts the point itself)
 - `min_cluster_size`: the minimum accepted size of a resulting cluster
 
+A *core point* has enough observations in its radius neighborhood. Core points linked by a chain of neighboring core points form a dense region. A *border point* lies near a core point without itself meeting the count; a point reached by neither rule is noise. Border points do not extend a core-point chain.
+
+For observations at $0,0.1,0.2,1.0$, radius $0.11$ and `min_neighbors = 3`, the point 0.1 is core because its neighborhood includes all first three observations. The points 0 and 0.2 are border, and 1.0 is noise. With `min_cluster_size = 3`, the first three observations form one accepted cluster. This separates the density rule from the final size rule before applying either to Target.
+
 ```{julia}
+#| label: fig-dbscan-target
+#| fig-cap: "Target labels beside DBSCAN at radius 0.5 with the stated density and size thresholds. Colors on the right represent fitted IDs; label 0 is the noise category. Connected dense regions can follow a ring, but small groups may fail the density requirement."
+#| fig-alt: "Target labels beside DBSCAN at radius 0.5 with the stated density and size thresholds. Colors on the right represent fitted IDs; label 0 is the noise category. Connected dense regions can follow a ring, but small groups may fail the density requirement."
 # DBSCAN on Target
 D_target = pairwise(Euclidean(), target_pts, dims = 2)
 result_db = dbscan(D_target, 0.5; metric = nothing,
@@ -198,7 +216,12 @@ Hierarchical clustering builds a tree (called a *dendrogram*) that shows how poi
 
 The "distance between clusters" can be defined in several ways (single linkage, complete linkage, average linkage, Ward's method, etc.).
 
+For clusters $A$ and $B$, *single linkage* uses $\min_{a\in A,b\in B}d(a,b)$, *complete linkage* uses the maximum, and *average linkage* uses the mean over those pairs. For $A=\{0,1\}$ and $B=\{3,5\}$ on the line, the pair distances are $3,5,2,4$: the three linkage values are 2, 5, and 3.5. A dendrogram's merge height is measured in the selected linkage, so its vertical axis needs that label.
+
 ```{julia}
+#| label: fig-ward-lsun
+#| fig-cap: "Lsun benchmark labels beside a three-group cut of Ward hierarchical clustering. Both panels use the original coordinates. Compare membership and boundaries: the cut fixes the number of groups, while the linkage rule determines which groups merge."
+#| fig-alt: "Lsun benchmark labels beside a three-group cut of Ward hierarchical clustering. Both panels use the original coordinates. Compare membership and boundaries: the cut fixes the number of groups, while the linkage rule determines which groups merge."
 # Hierarchical clustering on Lsun
 D_lsun = pairwise(Euclidean(), lsun_pts, dims = 2)
 hc = hclust(D_lsun, linkage = :ward)

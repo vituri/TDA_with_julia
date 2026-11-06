@@ -404,6 +404,30 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Cohen-Steiner et al.&nbsp;(2007): persistence stability</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/fasy2014.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Fasy et al.&nbsp;(2014): confidence sets for persistence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/nicolau2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Nicolau et al.&nbsp;(2011): Mapper relative to a healthy state</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/circular-coordinates2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">de Silva, Morozov, and Vejdemo-Johansson (2011): persistent cohomology and circular coordinates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/reininghaus2015.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Reininghaus et al.&nbsp;(2015): Persistence Scale-Space Kernels</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -418,7 +442,13 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Term finder</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -517,6 +547,7 @@ window.Quarto = {
 <p>For vertex values on a fixed complex <span class="math inline">\(K\)</span>, set</p>
 <p><span class="math display">\[F(\sigma)=\max_{v\in\sigma}f(v).\]</span></p>
 <p>The resulting lower-star filtration includes a simplex when all its vertices have entered. On a triangulated space with a piecewise-linear function, it gives a computable model for sublevel-set topology. Images have related cubical constructions, which we will use in <a href="./computing_ph.html">Computing persistent homology</a>.</p>
+<p>“Piecewise linear” means that vertex values are extended linearly across each simplex. For one edge with endpoint values 2 and 5, the vertex lower star has one vertex at level 2 and the whole edge at level 5. The continuous function already has part of the edge below 5; the discrete model need not contain exactly the same points to model its topology. For density, we will instead use <em>superlevels</em>, <span class="math inline">\(\{x:f(x)\geq a\}\)</span>, growing the retained region as <span class="math inline">\(a\)</span> decreases. Negating <span class="math inline">\(f\)</span> converts this to an increasing-parameter sublevel filtration.</p>
 <p>A filtration is a modeling choice: a Rips scale measures distance, an image threshold measures intensity, and a density filtration measures something else again. Their birth and death coordinates have different units and interpretations.</p>
 </section>
 </section>
@@ -550,7 +581,7 @@ window.Quarto = {
 <section id="see-the-three-complexes" class="level3" data-number="7.2.1">
 <h3 data-number="7.2.1" class="anchored" data-anchor-id="see-the-three-complexes"><span class="header-section-number">7.2.1</span> See the three complexes</h3>
 <p>The following computation uses four fixed points, with no randomness. We include the full range of square distances by setting the threshold to <span class="math inline">\(2\)</span>.</p>
-<div id="d67d8921" class="cell" data-execution_count="2">
+<div id="bddea2e1" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CairoMakie</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">TDARipserer</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">TDAPersistenceDiagrams</span></span>
@@ -628,10 +659,10 @@ window.Quarto = {
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="3">
-<div id="fig-square-filtration" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-square-filtration" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The square filtration: four points, a loop, and then a full simplex. The final panel draws a tetrahedral realization with new display coordinates; its filtration scale still comes from the original square distances. The tetrahedron includes its solid interior.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-square-filtration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="persistence_files/figure-html/fig-square-filtration-output-2.svg" class="img-fluid figure-img">
+<img src="persistence_files/figure-html/fig-square-filtration-output-2.svg" class="img-fluid figure-img" alt="The square filtration: four points, a loop, and then a full simplex. The final panel draws a tetrahedral realization with new display coordinates; its filtration scale still comes from the original square distances. The tetrahedron includes its solid interior.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-square-filtration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;7.1: The square filtration: four points, a loop, and then a full simplex. The final panel draws a tetrahedral realization with new display coordinates; its filtration scale still comes from the original square distances. The tetrahedron includes its solid interior.
@@ -646,6 +677,7 @@ Figure&nbsp;7.1: The square filtration: four points, a loop, and then a full sim
 <section id="sec-barcodes-diagrams" class="level2" data-number="7.3">
 <h2 data-number="7.3" class="anchored" data-anchor-id="sec-barcodes-diagrams"><span class="header-section-number">7.3</span> Barcodes and persistence diagrams</h2>
 <p>A <em>barcode</em> summarizes an interval decomposition of a persistence module. An interval module <span class="math inline">\(I[b,d)\)</span> is one copy of the field at each parameter <span class="math inline">\(b\leq t&lt;d\)</span>, zero outside, with identity maps between its nonzero levels. It is the algebraic version of a feature’s lifetime.</p>
+<p>The symbol <span class="math inline">\(\bigoplus\)</span> says that these interval modules are independent algebraic contributions. At any scale, keep one basis direction for each interval alive there. Between scales, carry a direction along its interval until that interval ends. The symbol <span class="math inline">\(\cong\)</span> means an <em>isomorphism</em>: an invertible change of coordinates preserving this vector-space structure and all its maps. You can read a barcode without proving this decomposition theorem; it explains why the interval bookkeeping is justified.</p>
 <p>For finite filtrations over a field, the module decomposes as</p>
 <p><span class="math display">\[\mathcal V\cong\bigoplus_\ell I[b_\ell,d_\ell).\]</span></p>
 <p>The intervals, including multiplicities, are uniquely determined even though the particular basis and representative cycles need not be. For finite filtration algorithms and their algebraic justification, see Zomorodian <span class="citation" data-cites="zomorodian2005">(<a href="references.html#ref-zomorodian2005" role="doc-biblioref">Zomorodian 2005</a>)</span>. More generally, real-indexed modules whose vector space at each parameter is finite-dimensional decompose into interval modules <span class="citation" data-cites="intervaldecomposition">(<a href="references.html#ref-intervaldecomposition" role="doc-biblioref">Crawley-Boevey 2015</a>)</span>. Arbitrary modules without such hypotheses need not have this description. The half-open convention here comes from including simplices at their entrance values in our finite filtration.</p>
@@ -718,10 +750,10 @@ H_1:&amp;[1,\sqrt2).
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="4">
-<div id="fig-square-barcode-diagram" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-square-barcode-diagram" class="quarto-float quarto-figure quarto-figure-center anchored" alt="One filtration, two summaries. Blue marks H₀ and orange marks H₁. The three finite H₀ bars overlap at the same diagram point, labeled ×3. Infinity is drawn at an arbitrary display position, not a measured death time. Closed birth markers and open death markers illustrate the half-open interval convention.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-square-barcode-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="persistence_files/figure-html/fig-square-barcode-diagram-output-2.svg" class="img-fluid figure-img">
+<img src="persistence_files/figure-html/fig-square-barcode-diagram-output-2.svg" class="img-fluid figure-img" alt="One filtration, two summaries. Blue marks H₀ and orange marks H₁. The three finite H₀ bars overlap at the same diagram point, labeled ×3. Infinity is drawn at an arbitrary display position, not a measured death time. Closed birth markers and open death markers illustrate the half-open interval convention.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-square-barcode-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;7.2: One filtration, two summaries. Blue marks H₀ and orange marks H₁. The three finite H₀ bars overlap at the same diagram point, labeled ×3. Infinity is drawn at an arbitrary display position, not a measured death time. Closed birth markers and open death markers illustrate the half-open interval convention.
@@ -736,6 +768,29 @@ Figure&nbsp;7.2: One filtration, two summaries. Blue marks H₀ and orange marks
 <p>An <em>essential</em> interval survives for the rest of the specified filtration. The square has one such ordinary <span class="math inline">\(H_0\)</span> interval: its final full simplex is connected.</p>
 <p>A computational threshold can also produce an infinite death in the returned diagram. If we stop the square filtration at <span class="math inline">\(1.2\)</span>, the loop has not yet died; software may report <span class="math inline">\([1,\infty)\)</span>. We know from the full calculation that it actually dies at <span class="math inline">\(\sqrt2\)</span>. In that truncated computation, infinity means <strong>death not observed within the range</strong>, rather than evidence of an eternal hole.</p>
 <p>Check the filtration’s threshold and diagram metadata when interpreting infinite intervals. Different numbers of infinite intervals can also make diagram distances infinite; replacing that distance by a convenient finite constant changes the mathematics. We revisit this issue in <a href="./shapes.html">Comparing shapes</a>.</p>
+<div class="interactive-only">
+<p>Use this control to follow one scale through both views. Predict the Betti numbers just below 1, at 1, at 1.41, and at 1.42. A vertical slice of the barcode should count the components and loop classes of the displayed complex. The static stages in <a href="#fig-square-filtration" class="quarto-xref">Figure&nbsp;<span>7.1</span></a> and the barcode in <a href="#fig-square-barcode-diagram" class="quarto-xref">Figure&nbsp;<span>7.2</span></a> give the same comparison in print.</p>
+</div>
+<noscript><p class="interactive-only">The interactive control needs JavaScript. Follow the <a href="#fig-square-filtration">static complex stages</a> and <a href="#fig-square-barcode-diagram">barcode</a> to make the same comparison.</p></noscript>
+<section class="teaching-widget" data-widget="rips" aria-labelledby="rips-heading" hidden="">
+  <div class="widget-heading"><span class="widget-kicker">Explore the worked example</span>
+  <h4 id="rips-heading" class="anchored">One square, changing scale</h4></div>
+  <p id="rips-help">Move the edge-length threshold. Watch the complex and the live barcode together. The square's side length is 1 and its diagonal is √2 ≈ 1.414.</p>
+  <label class="widget-slider-label" for="rips-scale">Scale ε <output id="rips-value" for="rips-scale">1.00</output></label>
+  <input id="rips-scale" type="range" min="0" max="2" step="0.01" value="1" aria-describedby="rips-help">
+  <div class="widget-presets" aria-label="Example scales">
+    <button type="button" data-scale="0.5">Four points · 0.50</button>
+    <button type="button" data-scale="1">Loop · 1.00</button>
+    <button type="button" data-scale="1.5">Filled · 1.50</button>
+  </div>
+  <div class="widget-views">
+    <svg data-view="complex" viewbox="0 0 360 320" role="img" aria-labelledby="rips-complex-title rips-complex-desc"></svg>
+    <svg data-view="barcode" viewbox="0 0 360 320" role="img" aria-labelledby="rips-barcode-title rips-barcode-desc"></svg>
+  </div>
+  <p class="widget-status" data-status="" role="status" aria-live="polite" aria-atomic="true"></p>
+  <p class="widget-note">Edges enter at ε = 1. At ε = √2, both diagonals, all four faces, and the solid tetrahedron enter together. The final drawing changes coordinates to show the abstract tetrahedron. Blue bars record H₀; the orange bar records H₁. A dot on the moving line marks an interval alive at ε.</p>
+</section>
+<script src="assets/teaching-widgets.js" defer=""></script>
 </section>
 <section id="lifetime-is-not-significance" class="level3" data-number="7.3.2">
 <h3 data-number="7.3.2" class="anchored" data-anchor-id="lifetime-is-not-significance"><span class="header-section-number">7.3.2</span> Lifetime is not significance</h3>
@@ -750,6 +805,9 @@ Figure&nbsp;7.2: One filtration, two summaries. Blue marks H₀ and orange marks
 d_B(D,E)=\inf_\gamma\ \sup_p\|p-\gamma(p)\|_\infty,
 \]</span></p>
 <p>where <span class="math inline">\(\gamma\)</span> ranges over these matchings. This is the smallest possible largest displacement.</p>
+<p>Here the matching cost uses the largest coordinate change:</p>
+<p><span class="math display">\[\|(b,d)-(b',d')\|_\infty=\max(|b-b'|,|d-d'|).\]</span></p>
+<p>Moving a point from <span class="math inline">\((1,5)\)</span> to <span class="math inline">\((1.2,4.8)\)</span> costs <span class="math inline">\(0.2\)</span>: both endpoint changes fit inside a square of that radius. “Infimum” means the greatest lower bound over all permitted matchings; in our finite comparisons, an optimal matching achieves the minimum.</p>
 <p>The cheapest diagonal match for <span class="math inline">\((b,d)\)</span> uses <span class="math inline">\(((b+d)/2,(b+d)/2)\)</span> and costs <span class="math inline">\((d-b)/2\)</span>. Our square’s finite <span class="math inline">\(H_1\)</span> point therefore has distance</p>
 <p><span class="math display">\[\frac{\sqrt2-1}{2}\approx0.2071\]</span></p>
 <p>from the empty diagram. An empty diagram is a valid summary; we do not need to assign it an arbitrary comparison value.</p>
@@ -768,6 +826,7 @@ d_B(D,E)=\inf_\gamma\ \sup_p\|p-\gamma(p)\|_\infty,
 <p>Stability bounds changes in the <strong>summary</strong> under specified changes in the <strong>input</strong>. The bound depends on what input and filtration we use.</p>
 <section id="perturbing-a-function-on-the-same-space" class="level3" data-number="7.6.1">
 <h3 data-number="7.6.1" class="anchored" data-anchor-id="perturbing-a-function-on-the-same-space"><span class="header-section-number">7.6.1</span> Perturbing a function on the same space</h3>
+<p>Here <em>triangulable</em> means representable as the realization of a simplicial complex. <em>Tameness</em> imposes finiteness on homology and its critical changes; the finite piecewise-linear setting described below is the sufficient case we use, rather than a prerequisite in more general topology. The quantity <span class="math inline">\(\|f-g\|_\infty\)</span> is the largest absolute change in corresponding function values, as in the <a href="./intro.html#sec-notation">notation guide</a>.</p>
 <p>For tame continuous real-valued functions <span class="math inline">\(f,g\)</span> on the same triangulable space, with the same coefficient field, sublevel-set persistence satisfies <span class="citation" data-cites="stability">(<a href="references.html#ref-stability" role="doc-biblioref">Cohen-Steiner et al. 2007</a>)</span></p>
 <p><span class="math display">\[d_B(\operatorname{Dgm}_k(f),\operatorname{Dgm}_k(g))\leq\|f-g\|_\infty.\]</span></p>
 <p>Finite piecewise-linear functions on a finite complex give a concrete setting where the required finiteness conditions hold. If every function value changes by at most <span class="math inline">\(\delta\)</span>, every sublevel set for <span class="math inline">\(f\)</span> at <span class="math inline">\(t\)</span> lies inside the sublevel set for <span class="math inline">\(g\)</span> at <span class="math inline">\(t+\delta\)</span>, and conversely. This explains why birth and death scales can be controlled by that shift.</p>
@@ -780,6 +839,9 @@ d_B(\operatorname{Dgm}_k\mathrm{VR}(X),
      \operatorname{Dgm}_k\mathrm{VR}(Y))\leq2d_H(X,Y),
 \]</span></p>
 <p>where <span class="math inline">\(d_H\)</span> is the Hausdorff distance: the largest distance required to find a nearby point in the other set. A more general statement uses <span class="math inline">\(2d_{GH}(X,Y)\)</span> for finite metric spaces without a shared ambient space.</p>
+<p>Explicitly,</p>
+<p><span class="math display">\[d_H(X,Y)=\max\left(\max_{x\in X}\min_{y\in Y}d(x,y),\ \max_{y\in Y}\min_{x\in X}d(x,y)\right).\]</span></p>
+<p>Both directions are needed: <span class="math inline">\(X=\{0\}\)</span> and <span class="math inline">\(Y=\{0,10\}\)</span> have directed distances 0 and 10, hence Hausdorff distance 10. The optional generalization <span class="math inline">\(d_{GH}\)</span> is the <em>Gromov–Hausdorff distance</em>, obtained by infimizing Hausdorff distance over isometric placements of the two metric spaces in a common space. Our numerical examples use the simpler shared-ambient version.</p>
 <p>The factor two has a geometric reason. If each endpoint of a pair can move by at most <span class="math inline">\(\delta\)</span>, its pairwise distance can change by as much as <span class="math inline">\(2\delta\)</span>. A Rips simplex at scale <span class="math inline">\(t\)</span> can therefore be compared with one at scale <span class="math inline">\(t+2\delta\)</span>. For example, moving every square corner by at most <span class="math inline">\(0.01\)</span> bounds the diagram change by <span class="math inline">\(0.02\)</span> under the stated metric assumptions.</p>
 <p>These are bounds for the full specified filtrations. Independently truncating computations can conceal matching deaths, so an infinity in a limited output requires care. Stability is also not a guarantee that a sampled cloud recovers the topology of an unknown underlying object. It controls sensitivity to perturbation, not scientific truth or statistical significance.</p>
 </section>

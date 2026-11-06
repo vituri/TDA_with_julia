@@ -49,6 +49,83 @@ figcaption {
     line-height: 1.5;
 }
 
+/* MathJax's clipped MathML remains available to assistive technology without
+   its invisible layout box creating horizontal overflow. */
+#quarto-document-content mjx-assistive-mml {
+    width: 1px !important;
+    height: 1px !important;
+}
+
+/* Teaching diagrams keep their labels legible; narrow screens can scroll the
+   image itself while the explanatory caption stays within the reading column. */
+.teaching-diagram .quarto-figure > figure > p,
+.teaching-diagram .quarto-figure > figure > div[aria-describedby] {
+    overflow-x: auto;
+    max-width: 100%;
+}
+.teaching-diagram img {
+    display: block;
+    width: 100%;
+    min-width: 620px;
+    max-width: none;
+}
+.teaching-widget {
+    margin: 1.75rem 0;
+    padding: 1.25rem;
+    border: 1px solid #c5d2dd;
+    border-top: 3px solid #167d8d;
+    border-radius: .3rem;
+    background: #f8fafc;
+    color: #193247;
+}
+.teaching-widget[hidden] { display: none; }
+.widget-kicker {
+    color: #526675;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+}
+.widget-heading h4 { margin: .25rem 0 1rem; font-size: 1.3rem; }
+.teaching-widget p { font-size: .94rem; }
+.widget-slider-label { display: flex; justify-content: space-between; font-weight: 600; }
+.widget-slider-label output { font-variant-numeric: tabular-nums; }
+.teaching-widget input[type="range"] { width: 100%; accent-color: #167d8d; min-height: 44px; }
+.widget-presets { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.teaching-widget button, .teaching-widget select {
+    color: #193247;
+    background: white;
+    border: 1px solid #91a4b2;
+    border-radius: .2rem;
+    min-height: 44px;
+    padding: .4rem .65rem;
+    font: inherit;
+    font-size: .85rem;
+    cursor: pointer;
+}
+.teaching-widget button:hover { background: #e7edf2; }
+.teaching-widget :focus-visible { outline: 3px solid #bd5b16; outline-offset: 3px; }
+.widget-radius { display: flex; flex-direction: column; gap: .35rem; font-size: .94rem; }
+.widget-radius select { max-width: 100%; }
+.widget-views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin-top: 1rem; }
+.widget-views svg { display: block; width: 100%; height: auto; background: white; font-family: system-ui, sans-serif; }
+.widget-status { padding: .75rem; background: #e7f0f2; border-left: 3px solid #167d8d; }
+.widget-table { max-width: 100%; overflow-x: auto; }
+.widget-table table { font-size: .85rem; width: 100%; }
+.widget-table caption { caption-side: top; color: #526675; }
+.widget-note { color: #526675; margin-bottom: 0; }
+@media (max-width: 600px) {
+    .teaching-widget { padding: .75rem; }
+    .widget-views { grid-template-columns: 1fr; }
+    .teaching-widget button { flex: 1 1 auto; }
+}
+@media print {
+    .teaching-widget, .interactive-only { display: none !important; }
+    .teaching-diagram img { min-width: 0; max-width: 100%; }
+    .teaching-diagram .quarto-figure > figure > p,
+    .teaching-diagram .quarto-figure > figure > div[aria-describedby] { overflow: visible; }
+}
+
 .callout .callout-body {
     line-height: 1.55;
 }
@@ -74,6 +151,20 @@ pre.sourceCode {
 }
 
 @media (max-width: 767.98px) {
+    /* Let readers scroll a wide calculation without shifting the whole page. */
+    #quarto-document-content table,
+    #quarto-document-content mjx-container[display="true"] {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    #quarto-document-content mjx-container[display="true"] {
+        text-align: left;
+    }
+
+    .footnotes a, .csl-entry a { overflow-wrap: anywhere; }
+
     .quarto-cover-image {
         float: none;
         display: block;

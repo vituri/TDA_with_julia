@@ -404,6 +404,30 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Cohen-Steiner et al.&nbsp;(2007): persistence stability</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/fasy2014.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Fasy et al.&nbsp;(2014): confidence sets for persistence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/nicolau2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Nicolau et al.&nbsp;(2011): Mapper relative to a healthy state</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/circular-coordinates2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">de Silva, Morozov, and Vejdemo-Johansson (2011): persistent cohomology and circular coordinates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproductions/reininghaus2015.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Reininghaus et al.&nbsp;(2015): Persistence Scale-Space Kernels</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -418,7 +442,13 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Term finder</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -439,15 +469,16 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#three-questions-three-kinds-of-evidence" id="toc-three-questions-three-kinds-of-evidence" class="nav-link active" data-scroll-target="#three-questions-three-kinds-of-evidence"><span class="header-section-number">9.1</span> Three questions, three kinds of evidence</a></li>
-  <li><a href="#a-stated-null-model" id="toc-a-stated-null-model" class="nav-link" data-scroll-target="#a-stated-null-model"><span class="header-section-number">9.2</span> A stated null model</a></li>
-  <li><a href="#sampling-variation-an-exploratory-bootstrap" id="toc-sampling-variation-an-exploratory-bootstrap" class="nav-link" data-scroll-target="#sampling-variation-an-exploratory-bootstrap"><span class="header-section-number">9.3</span> Sampling variation: an exploratory bootstrap</a></li>
-  <li><a href="#robustness-has-limits" id="toc-robustness-has-limits" class="nav-link" data-scroll-target="#robustness-has-limits"><span class="header-section-number">9.4</span> Robustness has limits</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">9.5</span> Exercises</a>
+  <li><a href="#sec-statistical-vocabulary" id="toc-sec-statistical-vocabulary" class="nav-link active" data-scroll-target="#sec-statistical-vocabulary"><span class="header-section-number">9.1</span> Statistical vocabulary for this chapter</a></li>
+  <li><a href="#three-questions-three-kinds-of-evidence" id="toc-three-questions-three-kinds-of-evidence" class="nav-link" data-scroll-target="#three-questions-three-kinds-of-evidence"><span class="header-section-number">9.2</span> Three questions, three kinds of evidence</a></li>
+  <li><a href="#a-stated-null-model" id="toc-a-stated-null-model" class="nav-link" data-scroll-target="#a-stated-null-model"><span class="header-section-number">9.3</span> A stated null model</a></li>
+  <li><a href="#sampling-variation-an-exploratory-bootstrap" id="toc-sampling-variation-an-exploratory-bootstrap" class="nav-link" data-scroll-target="#sampling-variation-an-exploratory-bootstrap"><span class="header-section-number">9.4</span> Sampling variation: an exploratory bootstrap</a></li>
+  <li><a href="#robustness-has-limits" id="toc-robustness-has-limits" class="nav-link" data-scroll-target="#robustness-has-limits"><span class="header-section-number">9.5</span> Robustness has limits</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">9.6</span> Exercises</a>
   <ul class="collapse">
-  <li><a href="#a-circle-twice-as-large" id="toc-a-circle-twice-as-large" class="nav-link" data-scroll-target="#a-circle-twice-as-large"><span class="header-section-number">9.5.1</span> 1. A circle twice as large</a></li>
-  <li><a href="#a-very-small-p-value" id="toc-a-very-small-p-value" class="nav-link" data-scroll-target="#a-very-small-p-value"><span class="header-section-number">9.5.2</span> 2. A very small p-value</a></li>
-  <li><a href="#a-bootstrap-confidence-claim" id="toc-a-bootstrap-confidence-claim" class="nav-link" data-scroll-target="#a-bootstrap-confidence-claim"><span class="header-section-number">9.5.3</span> 3. A bootstrap confidence claim</a></li>
+  <li><a href="#a-circle-twice-as-large" id="toc-a-circle-twice-as-large" class="nav-link" data-scroll-target="#a-circle-twice-as-large"><span class="header-section-number">9.6.1</span> 1. A circle twice as large</a></li>
+  <li><a href="#a-very-small-p-value" id="toc-a-very-small-p-value" class="nav-link" data-scroll-target="#a-very-small-p-value"><span class="header-section-number">9.6.2</span> 2. A very small p-value</a></li>
+  <li><a href="#a-bootstrap-confidence-claim" id="toc-a-bootstrap-confidence-claim" class="nav-link" data-scroll-target="#a-bootstrap-confidence-claim"><span class="header-section-number">9.6.3</span> 3. A bootstrap confidence claim</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -476,8 +507,59 @@ window.Quarto = {
 
 <p>We have found a long bar. Shall we frame it and hang it on the wall? Perhaps. First we should ask what made it long.</p>
 <p>Persistence measures a lifetime in the chosen filtration. It is not a probability, a significance level, or a certificate that we have discovered a scientific mechanism. A large loop can be caused by the phenomenon we care about, by the way we collected the observations, or by a preprocessing decision. Those possibilities deserve different questions.</p>
-<section id="three-questions-three-kinds-of-evidence" class="level2" data-number="9.1">
-<h2 data-number="9.1" class="anchored" data-anchor-id="three-questions-three-kinds-of-evidence"><span class="header-section-number">9.1</span> Three questions, three kinds of evidence</h2>
+<section id="sec-statistical-vocabulary" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="sec-statistical-vocabulary"><span class="header-section-number">9.1</span> Statistical vocabulary for this chapter</h2>
+<p>A <em>population</em> is the distribution or collection we want to learn about; a <em>sample</em> is what we actually observe. Observations are <em>independent</em> when learning one does not change the distribution of the others under the model. We need a little more vocabulary before interpreting the experiments:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Meaning here</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Statistic</td>
+<td>A number calculated from a sample, such as its longest loop lifetime</td>
+</tr>
+<tr class="even">
+<td>Null model</td>
+<td>A stated data-generating model used as a reference for comparison</td>
+</tr>
+<tr class="odd">
+<td>p-value</td>
+<td>Under that model, the probability of a statistic at least as extreme as observed, in the specified direction</td>
+</tr>
+<tr class="even">
+<td>Significance level <span class="math inline">\(\alpha\)</span></td>
+<td>A chosen bound on false rejection probability when the null model holds</td>
+</tr>
+<tr class="odd">
+<td>Quantile</td>
+<td>A cutoff below which a specified fraction of values lies; a 90% empirical quantile is calculated from the observed values</td>
+</tr>
+<tr class="even">
+<td>Bootstrap</td>
+<td>Sampling observations with replacement from the observed sample and recomputing an estimator</td>
+</tr>
+<tr class="odd">
+<td>Subsampling</td>
+<td>Selecting a smaller sample without replacement in the procedures discussed here</td>
+</tr>
+<tr class="even">
+<td>Confidence set</td>
+<td>A random set constructed by a procedure with a stated repeated-sampling coverage for a fixed population target</td>
+</tr>
+</tbody>
+</table>
+<p>A p-value is not the probability that the null model is true. A 90% confidence procedure is one whose sets cover the target in 90% of repeated experiments under its assumptions; a numerical 90% quantile is not automatically such a procedure. We will use both kinds of quantities, keeping their interpretations separate.</p>
+</section>
+<section id="three-questions-three-kinds-of-evidence" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="three-questions-three-kinds-of-evidence"><span class="header-section-number">9.2</span> Three questions, three kinds of evidence</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -511,8 +593,8 @@ window.Quarto = {
 </table>
 <p>The <a href="./persistence.html#sec-stability">stability theorem</a> answers the first question. Statistical inference needs sampling and model assumptions as well. Confidence-set results for persistence diagrams are developed in <span class="citation" data-cites="bootstrap2014">(<a href="references.html#ref-bootstrap2014" role="doc-biblioref">Fasy et al. 2014</a>)</span>; their guarantees belong to their hypotheses, not to every script with a resampling loop.</p>
 </section>
-<section id="a-stated-null-model" class="level2" data-number="9.2">
-<h2 data-number="9.2" class="anchored" data-anchor-id="a-stated-null-model"><span class="header-section-number">9.2</span> A stated null model</h2>
+<section id="a-stated-null-model" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="a-stated-null-model"><span class="header-section-number">9.3</span> A stated null model</h2>
 <p>Suppose our question is whether a cloud has more ring-like structure than we would expect from independent points uniformly sampled inside the unit disk. This is a deliberately specific null model. “There is no interesting structure” would be a much harder model to simulate!</p>
 <p>We will compare a noisy circle with disk samples containing the same number of observations. To remove overall size from this particular comparison, use the longest finite <span class="math inline">\(H_1\)</span> lifetime divided by the cloud diameter:</p>
 <p><span class="math display">\[
@@ -520,7 +602,7 @@ T(X)=\frac{\max\{d-b:(b,d)\in\operatorname{Dgm}_1(X),\ d&lt;\infty\}}
 {\operatorname{diam}(X)},
 \]</span></p>
 <p>with <span class="math inline">\(T(X)=0\)</span> when there are no finite loops. This is invariant under uniform scaling. It is still a summary of the chosen Rips filtration, not a complete description of shape.</p>
-<div id="eb14e8a2" class="cell" data-execution_count="3">
+<div id="1e8db15f" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">sample_disk</span>(rng, n)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    theta <span class="op">=</span> <span class="fl">2</span>pi <span class="op">.*</span> <span class="fu">rand</span>(rng, n)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    radius <span class="op">=</span> <span class="fu">sqrt</span>.(<span class="fu">rand</span>(rng, n))</span>
@@ -595,10 +677,10 @@ T(X)=\frac{\max\{d-b:(b,d)\in\operatorname{Dgm}_1(X),\ d&lt;\infty\}}
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="4">
-<div id="fig-null-clouds" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-null-clouds" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two clouds with 80 observations: the noisy circle whose score we will test, and one independent sample from the uniform-disk null model.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-null-clouds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="uncertainty_files/figure-html/fig-null-clouds-output-2.svg" class="img-fluid figure-img">
+<img src="uncertainty_files/figure-html/fig-null-clouds-output-2.svg" class="img-fluid figure-img" alt="Two clouds with 80 observations: the noisy circle whose score we will test, and one independent sample from the uniform-disk null model.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-null-clouds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;9.1: Two clouds with 80 observations: the noisy circle whose score we will test, and one independent sample from the uniform-disk null model.
@@ -608,7 +690,7 @@ Figure&nbsp;9.1: Two clouds with 80 observations: the noisy circle whose score w
 </div>
 </div>
 <p>Now simulate independent null datasets, recomputing the entire statistic for each one:</p>
-<div id="a81d8db4" class="cell" data-execution_count="5">
+<div id="9de82042" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> <span class="fl">99</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>observed_score <span class="op">=</span> <span class="fu">loop_score</span>(observed)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>null_scores <span class="op">=</span> [<span class="fu">loop_score</span>(<span class="fu">sample_disk</span>(rng, n)) for _ <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span>B]</span>
@@ -620,14 +702,17 @@ Figure&nbsp;9.1: Two clouds with 80 observations: the noisy circle whose score w
 Monte Carlo p-value: 0.01</code></pre>
 </div>
 </div>
+<p>If <span class="math inline">\(B\)</span> null simulations give scores <span class="math inline">\(T_1,\ldots,T_B\)</span>, our Monte Carlo calculation is</p>
+<p><span class="math display">\[\widehat p=\frac{1+\#\{j:T_j\geq T_{\rm observed}\}}{B+1}.\]</span></p>
+<p>For example, if 3 of 99 simulated scores equal or exceed the observed score, we report <span class="math inline">\(4/100=0.04\)</span>. With a prespecified level <span class="math inline">\(\alpha=0.05\)</span>, this rule rejects the particular disk model. It does not say there is a 96% probability that a circle generated the data.</p>
 <p>The extra <span class="math inline">\(1\)</span> in both numerator and denominator prevents a reported p-value of zero. With 99 null simulations the smallest possible value is <span class="math inline">\(0.01\)</span>. A larger simulation budget gives finer resolution, but it cannot repair an inappropriate null model.</p>
-<p>Under this fully specified null, the observed sample and the null simulations would be exchangeable. The rank-based calculation is therefore a Monte Carlo test for that model, with conservative treatment of ties. Our seeded noisy circle was generated from a different model, so the example is designed to illustrate a rejection; it is not evidence about an unknown real population.</p>
+<p>Under this fully specified null, the observed sample and the null simulations would be exchangeable: permuting their labels would leave their joint distribution unchanged. The rank-based calculation is therefore a Monte Carlo test for that model, with conservative treatment of ties. Our seeded noisy circle was generated from a different model, so the example is designed to illustrate a rejection; it is not evidence about an unknown real population.</p>
 <p>If we estimated the disk radius, selected the score, or tried many filtrations after inspecting the data, the calculation would need to account for those choices. Testing 20 variants and publishing the smallest p-value is not the same experiment as testing one prespecified statistic.</p>
 </section>
-<section id="sampling-variation-an-exploratory-bootstrap" class="level2" data-number="9.3">
-<h2 data-number="9.3" class="anchored" data-anchor-id="sampling-variation-an-exploratory-bootstrap"><span class="header-section-number">9.3</span> Sampling variation: an exploratory bootstrap</h2>
+<section id="sampling-variation-an-exploratory-bootstrap" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="sampling-variation-an-exploratory-bootstrap"><span class="header-section-number">9.4</span> Sampling variation: an exploratory bootstrap</h2>
 <p>Resampling the observed points asks a different question: how sensitive is this observed diagram to the empirical sampling distribution?</p>
-<div id="c55cbd57" class="cell" data-execution_count="6">
+<div id="85ce1611" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>original_h1 <span class="op">=</span> <span class="fu">ripserer</span>(<span class="fu">Rips</span>(observed), dim_max <span class="op">=</span> <span class="fl">1</span>)[<span class="fl">2</span>]</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>M <span class="op">=</span> <span class="fu">as_matrix</span>(observed)</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>bootstrap_distances <span class="op">=</span> <span class="fu">map</span>(<span class="fl">1</span><span class="op">:</span><span class="fl">99</span>) <span class="cf">do</span> _</span>
@@ -663,13 +748,13 @@ Monte Carlo p-value: 0.01</code></pre>
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="7">
-<div id="fig-null-and-bootstrap" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-null-and-bootstrap" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Left: longest finite H₁ lifetimes from the disk null, with the observed circle score marked by the red line. Right: bottleneck distances from empirical bootstrap replicas to the observed diagram; the red line is their 90th percentile. The left compares against a stated null, while the right describes empirical resampling variability and is not automatically a calibrated confidence bound.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-null-and-bootstrap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="uncertainty_files/figure-html/fig-null-and-bootstrap-output-2.svg" class="img-fluid figure-img">
+<img src="uncertainty_files/figure-html/fig-null-and-bootstrap-output-2.svg" class="img-fluid figure-img" alt="Left: longest finite H₁ lifetimes from the disk null, with the observed circle score marked by the red line. Right: bottleneck distances from empirical bootstrap replicas to the observed diagram; the red line is their 90th percentile. The left compares against a stated null, while the right describes empirical resampling variability and is not automatically a calibrated confidence bound.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-null-and-bootstrap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9.2: Left: scores under the stated disk null, with the observed score marked in red. Right: bottleneck distances from empirical bootstrap replicas to the observed diagram. These distributions answer different questions.
+Figure&nbsp;9.2: Left: longest finite H₁ lifetimes from the disk null, with the observed circle score marked by the red line. Right: bottleneck distances from empirical bootstrap replicas to the observed diagram; the red line is their 90th percentile. The left compares against a stated null, while the right describes empirical resampling variability and is not automatically a calibrated confidence bound.
 </figcaption>
 </figure>
 </div>
@@ -680,8 +765,8 @@ Figure&nbsp;9.2: Left: scores under the stated disk null, with the observed scor
 <p>A diagram point of lifetime <span class="math inline">\(\ell\)</span> has <span class="math inline">\(L^\infty\)</span> distance <span class="math inline">\(\ell/2\)</span> from the diagonal. If a <em>valid</em> bottleneck confidence radius is <span class="math inline">\(c\)</span>, points with <span class="math inline">\(\ell&gt;2c\)</span> cannot disappear into the diagonal within that confidence set. The geometry explains the threshold; the statistical argument must establish the radius.</p>
 <p>The examples here assume independent observations. Delay-embedding windows from one time series overlap and are dependent. Resampling those windows as though they were independent does not create valid independent replicates; use independent recordings or a resampling scheme justified for the temporal dependence.</p>
 </section>
-<section id="robustness-has-limits" class="level2" data-number="9.4">
-<h2 data-number="9.4" class="anchored" data-anchor-id="robustness-has-limits"><span class="header-section-number">9.4</span> Robustness has limits</h2>
+<section id="robustness-has-limits" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="robustness-has-limits"><span class="header-section-number">9.5</span> Robustness has limits</h2>
 <p>Hausdorff stability does not make Rips persistence immune to outliers. A single distant observation can make the Hausdorff distance large. Likewise, changing the metric or bandwidth changes the question; it is not a small perturbation of a fixed analysis merely because the same data file is used.</p>
 <p>Before interpreting a result, record:</p>
 <ol type="1">
@@ -692,10 +777,10 @@ Figure&nbsp;9.2: Left: scores under the stated disk null, with the observed scor
 </ol>
 <p>Independent replicate clouds can be compared through shared-grid landscapes or other summaries <span class="citation" data-cites="landscapes2015">(<a href="references.html#ref-landscapes2015" role="doc-biblioref">Bubenik 2015</a>)</span>. For prediction, fit preprocessing and vectorization on training data, choose parameters on validation data, and evaluate once on held-out data. The <a href="./digits.html">digits chapter</a> follows that separation.</p>
 </section>
-<section id="exercises" class="level2" data-number="9.5">
-<h2 data-number="9.5" class="anchored" data-anchor-id="exercises"><span class="header-section-number">9.5</span> Exercises</h2>
-<section id="a-circle-twice-as-large" class="level3" data-number="9.5.1">
-<h3 data-number="9.5.1" class="anchored" data-anchor-id="a-circle-twice-as-large"><span class="header-section-number">9.5.1</span> 1. A circle twice as large</h3>
+<section id="exercises" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="exercises"><span class="header-section-number">9.6</span> Exercises</h2>
+<section id="a-circle-twice-as-large" class="level3" data-number="9.6.1">
+<h3 data-number="9.6.1" class="anchored" data-anchor-id="a-circle-twice-as-large"><span class="header-section-number">9.6.1</span> 1. A circle twice as large</h3>
 <p>If all coordinates are multiplied by <span class="math inline">\(2\)</span>, what happens to Rips birth and death values? What happens to <span class="math inline">\(T(X)\)</span>?</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Worked answer">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
@@ -714,8 +799,8 @@ Figure&nbsp;9.2: Left: scores under the stated disk null, with the observed scor
 </div>
 </div>
 </section>
-<section id="a-very-small-p-value" class="level3" data-number="9.5.2">
-<h3 data-number="9.5.2" class="anchored" data-anchor-id="a-very-small-p-value"><span class="header-section-number">9.5.2</span> 2. A very small p-value</h3>
+<section id="a-very-small-p-value" class="level3" data-number="9.6.2">
+<h3 data-number="9.6.2" class="anchored" data-anchor-id="a-very-small-p-value"><span class="header-section-number">9.6.2</span> 2. A very small p-value</h3>
 <p>None of 99 null scores equals or exceeds the observed score. What p-value do we report, and does it prove that the data came from a circle?</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Worked answer">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
@@ -734,8 +819,8 @@ Figure&nbsp;9.2: Left: scores under the stated disk null, with the observed scor
 </div>
 </div>
 </section>
-<section id="a-bootstrap-confidence-claim" class="level3" data-number="9.5.3">
-<h3 data-number="9.5.3" class="anchored" data-anchor-id="a-bootstrap-confidence-claim"><span class="header-section-number">9.5.3</span> 3. A bootstrap confidence claim</h3>
+<section id="a-bootstrap-confidence-claim" class="level3" data-number="9.6.3">
+<h3 data-number="9.6.3" class="anchored" data-anchor-id="a-bootstrap-confidence-claim"><span class="header-section-number">9.6.3</span> 3. A bootstrap confidence claim</h3>
 <p>Why is the empirical 90% quantile above insufficient, by itself, to claim 90% population coverage? What changes for overlapping time-series windows?</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Worked answer">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">

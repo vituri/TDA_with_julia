@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.35">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>26&nbsp; Reininghaus et al.&nbsp;(2015): Persistence Scale-Space Kernels – Topological Data Analysis with Julia</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../summary.html" rel="next">
+<link href="../reproductions/circular-coordinates2011.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-46f66b053e56abd73bb6e954d61a315b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-66196b26bc71d39a5d05b86c9547f414.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../reproducing-papers.html">Reproducing Famous Papers</a></li><li class="breadcrumb-item"><a href="../reproductions/reininghaus2015.html"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Reininghaus et al.&nbsp;(2015): Persistence Scale-Space Kernels</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Topological Data Analysis with Julia</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/vituri/TDA_with_julia" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Topology</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../topology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Topology</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../simplicial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Simplicial complexes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../homology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Simplicial homology</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Working with Data</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pointclouds.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Point clouds and distances</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../clustering.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Clustering</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Persistent Homology</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../persistence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Persistent homology</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../computing_ph.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Computing persistent homology in Julia</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Uncertainty: which holes should we trust?</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">TDA Methods</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tomato.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">ToMATo</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../mapper.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Classical Mapper</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ballmapper.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Ball Mapper</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../mapper-general.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Mapper: the general case</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Applications</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../clustering_tomato.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Clustering with ToMATo</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../digits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Classifying hand-written digits</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../timeseries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Time series analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../shapes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Shape analysis and comparison</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../reproducing-papers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reproducing Famous Papers</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reproduction-mapper2007.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Reproducing Mapper: the Reaven–Miller experiment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reproductions/lum2013.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Lum et al.&nbsp;(2013): Mapper on breast cancer expression data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reproductions/chazal2013.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">ToMATo: recovering the twin spirals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reproductions/perea-harer2015.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Perea and Harer (2015): sliding windows, periodicity, and coefficients</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reproductions/stability2007.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Cohen-Steiner et al.&nbsp;(2007): persistence stability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reproductions/fasy2014.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Fasy et al.&nbsp;(2014): confidence sets for persistence</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reproductions/nicolau2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Nicolau et al.&nbsp;(2011): Mapper relative to a healthy state</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reproductions/circular-coordinates2011.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">de Silva, Morozov, and Vejdemo-Johansson (2011): persistent cohomology and circular coordinates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reproductions/reininghaus2015.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Reininghaus et al.&nbsp;(2015): Persistence Scale-Space Kernels</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Closing</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Term finder</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-kernel-learning-bridge" id="toc-sec-kernel-learning-bridge" class="nav-link active" data-scroll-target="#sec-kernel-learning-bridge"><span class="header-section-number">26.1</span> Reading bridge: from diagrams to a classifier</a></li>
+  <li><a href="#sec-reproduction-reininghaus2015" id="toc-sec-reproduction-reininghaus2015" class="nav-link" data-scroll-target="#sec-reproduction-reininghaus2015"><span class="header-section-number">26.2</span> Reconstructing the SHREC14 benchmark</a></li>
+  <li><a href="#recovering-the-correct-data" id="toc-recovering-the-correct-data" class="nav-link" data-scroll-target="#recovering-the-correct-data"><span class="header-section-number">26.3</span> Recovering the correct data</a></li>
+  <li><a href="#evaluating-the-local-kernel" id="toc-evaluating-the-local-kernel" class="nav-link" data-scroll-target="#evaluating-the-local-kernel"><span class="header-section-number">26.4</span> Evaluating the local kernel</a>
+  <ul class="collapse">
+  <li><a href="#read-the-reflected-point-formula-on-one-bar" id="toc-read-the-reflected-point-formula-on-one-bar" class="nav-link" data-scroll-target="#read-the-reflected-point-formula-on-one-bar"><span class="header-section-number">26.4.1</span> Read the reflected-point formula on one bar</a></li>
+  </ul></li>
+  <li><a href="#matching-the-evaluation-protocol" id="toc-matching-the-evaluation-protocol" class="nav-link" data-scroll-target="#matching-the-evaluation-protocol"><span class="header-section-number">26.5</span> Matching the evaluation protocol</a></li>
+  <li><a href="#actual-results" id="toc-actual-results" class="nav-link" data-scroll-target="#actual-results"><span class="header-section-number">26.6</span> Actual results</a></li>
+  <li><a href="#check-your-interpretation" id="toc-check-your-interpretation" class="nav-link" data-scroll-target="#check-your-interpretation"><span class="header-section-number">26.7</span> Check your interpretation</a></li>
+  <li><a href="#re-running-and-auditing" id="toc-re-running-and-auditing" class="nav-link" data-scroll-target="#re-running-and-auditing"><span class="header-section-number">26.8</span> Re-running and auditing</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../reproducing-papers.html">Reproducing Famous Papers</a></li><li class="breadcrumb-item"><a href="../reproductions/reininghaus2015.html"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Reininghaus et al.&nbsp;(2015): Persistence Scale-Space Kernels</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Reininghaus et al.&nbsp;(2015): Persistence Scale-Space Kernels</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="sec-kernel-learning-bridge" class="level2" data-number="26.1">
+<h2 data-number="26.1" class="anchored" data-anchor-id="sec-kernel-learning-bridge"><span class="header-section-number">26.1</span> Reading bridge: from diagrams to a classifier</h2>
+<p>Read <a href="../computing_ph.html#sec-vectorization">diagram summaries</a> and the <a href="../digits.html">digits evaluation protocol</a> first. A <em>mesh</em> describes a surface by vertices and faces. The <em>heat kernel signature</em> (HKS) assigns each mesh vertex a scalar describing the return of an idealized heat diffusion after a selected time. Thresholding those vertex values gives a filtration. The source preserves diagrams at ten HKS times, labeled <span class="math inline">\(t_i\)</span>; those mesh times are distinct from the diagram-kernel parameter <span class="math inline">\(\sigma\)</span> introduced below.</p>
+<p>A machine-learning <strong>kernel</strong> compares two whole inputs by a scalar similarity <span class="math inline">\(k(F,G)\)</span>. It acts like a dot product <span class="math inline">\(\langle\Phi(F),\Phi(G)\rangle\)</span> in a feature space, without requiring us to store <span class="math inline">\(\Phi(F)\)</span> explicitly. This differs from the density-estimation kernel, which weighted individual neighbor distances. For diagrams <span class="math inline">\(D_1,\ldots,D_n\)</span>, the <strong>Gram matrix</strong> is <span class="math inline">\(K_{ij}=k(D_i,D_j)\)</span>. A valid real kernel gives a symmetric positive semidefinite matrix: <span class="math inline">\(v^\mathsf T Kv\geq0\)</span> for every real vector <span class="math inline">\(v\)</span>.</p>
+<p>A <em>support vector machine</em> (SVM) fits separating decision functions in that feature space, balancing a wide separation margin against classification errors. Its cost parameter <span class="math inline">\(C\)</span> controls the penalty for training errors. Kernel scale and <span class="math inline">\(C\)</span> are settings to select on training data; neither is a homology dimension. <em>Nearest-neighbor retrieval</em> instead returns the most similar other object, and is correct here when that object has the query’s identity label. These are different evaluation tasks.</p>
+</section>
+<section id="sec-reproduction-reininghaus2015" class="level2" data-number="26.2">
+<h2 data-number="26.2" class="anchored" data-anchor-id="sec-reproduction-reininghaus2015"><span class="header-section-number">26.2</span> Reconstructing the SHREC14 benchmark</h2>
+<p>Using preserved SHREC14 diagrams, our local kernel and SVM pipeline reaches <strong>96.22 ± 1.07%</strong> classification accuracy at HKS <span class="math inline">\(t_2\)</span> and <strong>89.11 ± 3.43%</strong> at <span class="math inline">\(t_{10}\)</span>. The corresponding published values are 99.3 ± 0.9% and 91.0 ± 4.0%. Classification is reasonably close across several settings, while the nearest-neighbor retrieval table has substantial discrepancies. This chapter records a completed empirical reconstruction with those discrepancies intact.</p>
+<p>The target is Jan Reininghaus, Stefan Huber, Ulrich Bauer and Roland Kwitt’s <a href="https://openaccess.thecvf.com/content_cvpr_2015/papers/Reininghaus_A_Stable_Multi-Scale_2015_CVPR_paper.pdf"><strong>A Stable Multi-Scale Kernel for Topological Machine Learning</strong>, CVPR 2015, pp.&nbsp;4741–4748</a>. We reconstruct its synthetic SHREC 2014 experiments: 300 human meshes, 15 identities, 20 poses each, and ten HKS filtrations. Tables 1 and 3 evaluate finite <span class="math inline">\(H_1\)</span> diagrams using kernel SVMs and nearest-neighbor retrieval, respectively.</p>
+</section>
+<section id="recovering-the-correct-data" class="level2" data-number="26.3">
+<h2 data-number="26.3" class="anchored" data-anchor-id="recovering-the-correct-data"><span class="header-section-number">26.3</span> Recovering the correct data</h2>
+<p>The original <a href="https://github.com/rkwitt/persistence-learning">persistence-learning repository</a> contains an annuli demonstration and an OASIS processing example associated with a later NIPS paper. Those examples do not supply the CVPR SHREC benchmark. An attempted download of the original Outex texture archive failed because its official hostname did not resolve; we therefore selected SHREC’s preserved diagrams rather than substituting another texture dataset.</p>
+<p>The provenance chain is unusually useful. Section 8.4 of <a href="https://arxiv.org/html/1902.07190v2#S8.SS4">Perea, Munch and Khasawneh’s 2019 preprint</a> describes using the same 300 pairs of SHREC diagrams at ten HKS parameters. Its acknowledgments credit Ulrich Bauer for providing that dataset. The <a href="https://github.com/lucho8908/adaptive_template_systems/blob/3e217d151d09e5eed213f927960986854331c148/Examples/Shapes/Uli_data/Uli_data.csv"><code>Uli_data.csv</code> redistribution</a> and the accompanying <a href="https://github.com/lucho8908/adaptive_template_systems/blob/3e217d151d09e5eed213f927960986854331c148/Examples/Shapes/Uli_data/UliShapeData.ipynb">notebook</a> preserve all ten settings and explicitly map IDs to the 15 identities.</p>
+<p>We downloaded that CSV at commit <code>3e217d151d09e5eed213f927960986854331c148</code>. Its SHA256 is:</p>
+<pre class="text"><code>80cfce72ee053ffac2ee82e7358118bc43907930262b795ef443460a3abcd042</code></pre>
+<p>The CSV names are misleading: <code>freq</code> is the zero-based shape ID, and <code>trial</code> is the HKS setting index 1–10. The identity is <code>fld(freq,20)+1</code>. Consecutive blocks correspond to male, female and child identities, with neutral, bodybuilder, fat, thin and average body shapes within each group. This is classification of individual body models across poses, not a three-class sex/age problem.</p>
+<p>The file has 210,816 records. Selecting <code>dim == 1</code> retains 152,892 finite <span class="math inline">\(H_1\)</span> records; 5,576 have equal birth and death after CSV rounding and contribute exactly zero to our kernel. We keep <strong>all 147,316 positive-lifetime pairs</strong>, without a persistence cutoff or subsampling. Negative dimension codes mark essential features: 9,290 such records across both homology dimensions are excluded, matching the original executable’s dimension selection. Their stored death coordinates are finite caps and must not be interpreted as genuine deaths. At <span class="math inline">\(t_{10}\)</span>, rounding leaves 17 diagrams empty.</p>
+<p>We start after filtration and persistence computation. Numerical HKS times, mesh preprocessing, full-precision diagrams and the original random splits are not reconstructed from this CSV. The indices <span class="math inline">\(t_i\)</span> identify preserved settings, not known numerical heat times. Coordinate units remain exactly those of the stored HKS values; there is no per-diagram rescaling.</p>
+<div id="fig-reininghaus-diagrams" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three preserved $H_1$ diagrams at $t_2$ and $t_{10}$.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-reininghaus-diagrams-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="experiments/reininghaus2015/figures/preserved-diagrams.png" class="img-fluid figure-img" alt="Three preserved $H_1$ diagrams at $t_2$ and $t_{10}$.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-reininghaus-diagrams-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;26.1: Three preserved <span class="math inline">\(H_1\)</span> diagrams at <span class="math inline">\(t_2\)</span> and <span class="math inline">\(t_{10}\)</span>. The source shape IDs are 0, 100 and 200; colors distinguish three identities. Axis ranges differ because these are different stored HKS filtrations.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="evaluating-the-local-kernel" class="level2" data-number="26.4">
+<h2 data-number="26.4" class="anchored" data-anchor-id="evaluating-the-local-kernel"><span class="header-section-number">26.4</span> Evaluating the local kernel</h2>
+<p>For finite diagrams <span class="math inline">\(F, G\)</span>, the scale-space kernel is</p>
+<p><span class="math display">\[
+k_\sigma (F, G)=\frac{1}{8\pi\sigma}
+\sum_{p\in F}\sum_{q\in G}
+\left[
+e^{-\|p-q\|^2/(8\sigma)}-
+e^{-\|p-\bar q\|^2/(8\sigma)}
+\right],\qquad \bar q=(q_2, q_1).
+\]</span></p>
+<p>Here <code>sigma</code> is a <strong>heat diffusion time</strong>, with squared coordinate units; it is not a Gaussian standard deviation. In the primary run we use <code>TDAPersistenceDiagrams.PersistenceScaleSpaceKernel</code> directly, including the factor <span class="math inline">\(1/(8\pi\sigma)\)</span>. Its stable <code>expm1</code> evaluation preserves the difference between the two exponentials for points close to the diagonal. Threading changes how matrix entries are scheduled, without approximating the kernel.</p>
+<section id="read-the-reflected-point-formula-on-one-bar" class="level3" data-number="26.4.1">
+<h3 data-number="26.4.1" class="anchored" data-anchor-id="read-the-reflected-point-formula-on-one-bar"><span class="header-section-number">26.4.1</span> Read the reflected-point formula on one bar</h3>
+<p>Here <span class="math inline">\(\|\cdot\|\)</span> is Euclidean length in the birth–death plane, and <span class="math inline">\(\bar q\)</span> reflects <span class="math inline">\(q\)</span> across the diagonal by swapping birth and death. The first exponential rewards nearby diagram points. Subtracting the reflected contribution makes a point exactly on the diagonal contribute zero, consistently with treating zero-lifetime features as absent.</p>
+<p>For a single bar <span class="math inline">\([0,2)\)</span> and <span class="math inline">\(\sigma=1\)</span>, the self-kernel is</p>
+<p><span class="math display">\[k_1(\{(0,2)\},\{(0,2)\})=\frac{1-e^{-1}}{8\pi}.\]</span></p>
+<p>Indeed, the direct squared distance is 0 and the reflected squared distance from <span class="math inline">\((0,2)\)</span> to <span class="math inline">\((2,0)\)</span> is 8. An empty diagram has kernel value zero against every diagram, since its sum has no terms. This small calculation checks the sign, exponent, and prefactor before using the large Gram matrices.</p>
+<p>An audit of the author’s <code>diagram_distance.cpp</code> found another convention: its command-line <code>--time T</code> evaluates exactly <span class="math inline">\(k_{T/4}\)</span>. Thus a comparison with our kernel requires <strong><code>T = 4sigma</code></strong>. The four signed reflected-point terms and the half-plane prefactor give the same kernel, without an extra normalization constant. Passing the same numerical parameter to both implementations would compare different diffusion scales.</p>
+<p>The following runnable snippet uses the actual <span class="math inline">\(t_2\)</span> diagrams. Run it from the monorepo root with the private environment described below.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">TDAPersistenceDiagrams</span>, <span class="bu">LIBSVM</span>, <span class="bu">DelimitedFiles</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>experiment <span class="op">=</span> <span class="fu">abspath</span>(<span class="st">"TDA_with_julia/reproductions/experiments/reininghaus2015"</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">include</span>(<span class="fu">joinpath</span>(experiment, <span class="st">"common.jl"</span>))</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> <span class="fu">load_data</span>() <span class="co"># verifies the pinned SHA256</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Reuse the audited winner selected solely by inner CV in outer split1.</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>scores <span class="op">=</span> <span class="fu">readdlm</span>(<span class="fu">joinpath</span>(RESULTS, <span class="st">"classification.csv"</span>), <span class="ch">','</span>, <span class="dt">Float64</span>;</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>                 header<span class="op">=</span><span class="cn">true</span>)[<span class="fl">1</span>]</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>chosen <span class="op">=</span> scores[<span class="fu">findfirst</span>((scores[<span class="op">:</span>,<span class="fl">1</span>] <span class="op">.==</span> <span class="fl">2</span>) <span class="op">.&amp;</span> (scores[<span class="op">:</span>,<span class="fl">2</span>] <span class="op">.==</span> <span class="fl">1</span>)), <span class="op">:</span>]</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>splits <span class="op">=</span> <span class="fu">readdlm</span>(<span class="fu">joinpath</span>(RESULTS, <span class="st">"splits.csv"</span>), <span class="ch">','</span>; header<span class="op">=</span><span class="cn">true</span>)[<span class="fl">1</span>]</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>train <span class="op">=</span> <span class="fu">Int</span>.(splits[(splits[<span class="op">:</span>,<span class="fl">1</span>] <span class="op">.==</span> <span class="fl">1</span>) <span class="op">.&amp;</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>                   (splits[<span class="op">:</span>,<span class="fl">4</span>] <span class="op">.==</span> <span class="st">"train"</span>), <span class="fl">2</span>]) <span class="op">.+</span> <span class="fl">1</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>test <span class="op">=</span> <span class="fu">Int</span>.(splits[(splits[<span class="op">:</span>,<span class="fl">1</span>] <span class="op">.==</span> <span class="fl">1</span>) <span class="op">.&amp;</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>                  (splits[<span class="op">:</span>,<span class="fl">4</span>] <span class="op">.==</span> <span class="st">"test"</span>), <span class="fl">2</span>]) <span class="op">.+</span> <span class="fl">1</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>kernel <span class="op">=</span> <span class="fu">PersistenceScaleSpaceKernel</span>(sigma<span class="op">=</span>chosen[<span class="fl">3</span>])</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>K <span class="op">=</span> <span class="fu">Matrix</span>(<span class="fu">kernel_matrix</span>(kernel, data.diagrams[<span class="fl">2</span>]))</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> <span class="fu">svmtrain</span>(K[train,train], data.labels[train];</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>                 kernel<span class="op">=</span>LIBSVM.Kernel.Precomputed, cost<span class="op">=</span>chosen[<span class="fl">4</span>], nt<span class="op">=</span><span class="fl">1</span>)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>predicted, _ <span class="op">=</span> <span class="fu">svmpredict</span>(model, K[train,test]; nt<span class="op">=</span><span class="fl">1</span>)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="pp">@assert</span> <span class="fu">count</span>(predicted <span class="op">.==</span> data.labels[test]) <span class="op">==</span> <span class="fu">Int</span>(chosen[<span class="fl">7</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="matching-the-evaluation-protocol" class="level2" data-number="26.5">
+<h2 data-number="26.5" class="anchored" data-anchor-id="matching-the-evaluation-protocol"><span class="header-section-number">26.5</span> Matching the evaluation protocol</h2>
+<p>A split is <em>stratified</em> when it preserves the chosen representation of each class. In <em>cross-validation</em> (CV), divide training observations into folds, fit on all but one fold, predict the held-out fold, and repeat. In <em>nested</em> evaluation, this parameter selection happens wholly inside an outer training set; an outer test set is used only after choosing the settings. Ten inner folds are not ten new independent datasets.</p>
+<p>Our classification run uses ten new stratified 70/30 splits: 14 training and 6 test examples per identity, hence 210 train and 90 test shapes. Seed 20150315 and the complete split manifest are saved. Every HKS setting uses the same outer splits. Within each training set, a fixed stratified ten-fold partition selects both parameters; the outer test labels never enter that selection.</p>
+<p>The locally specified grids are</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>SIGMAS <span class="op">=</span> <span class="fl">2.0</span> <span class="op">.^</span> (<span class="op">-</span><span class="fl">12</span><span class="op">:</span><span class="fl">2</span><span class="op">:</span><span class="fl">16</span>) <span class="co">#15 heat times</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>COSTS  <span class="op">=</span> <span class="fl">2.0</span> <span class="op">.^</span> (<span class="op">-</span><span class="fl">5</span><span class="op">:</span><span class="fl">2</span><span class="op">:</span><span class="fl">15</span>)  <span class="co">#11 SVM costs</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For each candidate, we accumulate its 210 held-out training predictions. Ties select the smallest <code>sigma</code>, then the smallest <code>C</code>. The winning model is fitted to all 210 training examples and evaluated once on the 90 test examples. We evaluate all ten preserved HKS settings; none is selected by its outer test accuracy. This required 165,000 inner SVM fits across 100 outer evaluations. The original search grids and random seeds were not released, so these are explicit reconstruction choices. Some inner-CV winners reach the upper cost boundary; the finite search range remains a limitation.</p>
+<p>Retrieval uses the squared distance in the kernel feature space (the <em>reproducing kernel Hilbert space</em>, or RKHS), <span class="math inline">\(k (F, F)+k (G, G)-2 k (F, G)\)</span>, excludes the query itself, and ranks the other 299 shapes. Table 3 reports the best nearest-neighbor accuracy over a scale range. We therefore report an <strong>oracle maximum on all 300 labeled queries</strong>, not a held-out accuracy estimate. After the coarse search, a separate retrieval-only step adds half-power scales within ± 1.5 units on the log₂ scale around each coarse winner. These refined scales never enter the SVM search. Exact ties are resolved by source shape ID.</p>
+<p>For a small distance example, suppose two diagrams have self-kernels 4 and 9 and mutual kernel 5. Their squared feature-space distance is <span class="math inline">\(4+9-2(5)=3\)</span>, so their distance is <span class="math inline">\(\sqrt3\)</span>. This identity is the usual expansion of a squared vector difference; a larger similarity alone is not a distance unless the self-similarities are also considered. Tiny negative squared values caused by floating-point cancellation may be rounded to zero; a substantial negative value would contradict the kernel geometry.</p>
+<p>The term <em>oracle maximum</em> below means the best result selected after examining the labeled query results over the scale search. It describes that search on those queries; a prospective accuracy claim would need an evaluation set whose labels were not used to choose the scale.</p>
+</section>
+<section id="actual-results" class="level2" data-number="26.6">
+<h2 data-number="26.6" class="anchored" data-anchor-id="actual-results"><span class="header-section-number">26.6</span> Actual results</h2>
+<p>The primary results use the unnormalized kernel. Classification values below are mean ± sample standard deviation over ten local splits; nearest-neighbor values are the refined oracle percentage. Published entries come from Tables 1 and 3 of the CVPR paper.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 19%">
+<col style="width: 19%">
+<col style="width: 19%">
+<col style="width: 19%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">HKS</th>
+<th style="text-align: right;">Published SVM (%)</th>
+<th style="text-align: right;">Local SVM (%)</th>
+<th style="text-align: right;">Published NN (%)</th>
+<th style="text-align: right;">Local NN (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(t_1\)</span></td>
+<td style="text-align: right;">94.7 ± 5.1</td>
+<td style="text-align: right;">96.44 ± 1.64</td>
+<td style="text-align: right;">88.7</td>
+<td style="text-align: right;">92.67</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(t_2\)</span></td>
+<td style="text-align: right;">99.3 ± 0.9</td>
+<td style="text-align: right;">96.22 ± 1.07</td>
+<td style="text-align: right;">94.7</td>
+<td style="text-align: right;">83.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(t_3\)</span></td>
+<td style="text-align: right;">96.3 ± 2.2</td>
+<td style="text-align: right;">94.56 ± 1.61</td>
+<td style="text-align: right;">91.3</td>
+<td style="text-align: right;">67.67</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(t_4\)</span></td>
+<td style="text-align: right;">97.3 ± 1.9</td>
+<td style="text-align: right;">90.67 ± 1.83</td>
+<td style="text-align: right;">93.0</td>
+<td style="text-align: right;">88.33</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(t_5\)</span></td>
+<td style="text-align: right;">96.3 ± 2.5</td>
+<td style="text-align: right;">91.67 ± 1.76</td>
+<td style="text-align: right;">92.3</td>
+<td style="text-align: right;">90.67</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(t_6\)</span></td>
+<td style="text-align: right;">93.7 ± 3.2</td>
+<td style="text-align: right;">92.89 ± 2.04</td>
+<td style="text-align: right;">77.3</td>
+<td style="text-align: right;">92.33</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(t_7\)</span></td>
+<td style="text-align: right;">88.0 ± 4.5</td>
+<td style="text-align: right;">94.33 ± 2.84</td>
+<td style="text-align: right;">80.0</td>
+<td style="text-align: right;">92.33</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(t_8\)</span></td>
+<td style="text-align: right;">88.3 ± 6.0</td>
+<td style="text-align: right;">89.56 ± 5.00</td>
+<td style="text-align: right;">80.7</td>
+<td style="text-align: right;">88.67</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(t_9\)</span></td>
+<td style="text-align: right;">88.0 ± 5.8</td>
+<td style="text-align: right;">90.33 ± 3.01</td>
+<td style="text-align: right;">83.0</td>
+<td style="text-align: right;">92.33</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(t_{10}\)</span></td>
+<td style="text-align: right;">91.0 ± 4.0</td>
+<td style="text-align: right;">89.11 ± 3.43</td>
+<td style="text-align: right;">69.3</td>
+<td style="text-align: right;">89.00</td>
+</tr>
+</tbody>
+</table>
+<div id="fig-reininghaus-benchmark" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Published and local results across all ten HKS indices.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-reininghaus-benchmark-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="experiments/reininghaus2015/figures/benchmark.png" class="img-fluid figure-img" alt="Published and local results across all ten HKS indices.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-reininghaus-benchmark-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;26.2: Published and local results across all ten HKS indices. Classification bars show sample standard deviations, not confidence intervals. The green retrieval curve is a separately labeled normalization sensitivity analysis.
+</figcaption>
+</figure>
+</div>
+<p>The largest classification differences are −6.63 percentage points at <span class="math inline">\(t_4\)</span> and +6.33 at <span class="math inline">\(t_7\)</span>. The late-setting result <span class="math inline">\(t_{10}\)</span> is close to the published classification figure, but its retrieval score is 19.70 points higher. Conversely, retrieval at <span class="math inline">\(t_3\)</span> is 23.63 points lower. Refining the scale search raises <span class="math inline">\(t_2\)</span> retrieval from 79.67% to 83.00%, but does not recover 94.7%. These gaps are too large to describe as agreement with the original table.</p>
+<p>Because the authors’ later software also provides unit-diagonal Gram normalization, we ran a separate sensitivity analysis on the same splits. For nonzero embeddings we use <span class="math inline">\(K_{ij}/\sqrt{K_{ii}K_{jj}}\)</span>; zero embeddings retain zero rows. At <span class="math inline">\(t_2\)</span>, normalized classification is 96.11 ± 1.31%; at <span class="math inline">\(t_{10}\)</span> it is 92.00 ± 2.50%. Refined normalized retrieval is 81.00% and 89.33%, respectively. Normalization affects the outcomes and does not resolve the retrieval mismatch. It is not silently substituted into the primary results.</p>
+<div id="fig-reininghaus-scale" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Nearest-neighbor accuracy over the actual scale grid at $t_2$ and $t_{10}$.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-reininghaus-scale-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="experiments/reininghaus2015/figures/scale-sensitivity.png" class="img-fluid figure-img" alt="Nearest-neighbor accuracy over the actual scale grid at $t_2$ and $t_{10}$.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-reininghaus-scale-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;26.3: Nearest-neighbor accuracy over the actual scale grid at <span class="math inline">\(t_2\)</span> and <span class="math inline">\(t_{10}\)</span>. Horizontal orange lines are the published oracle scores; both local curves are evaluated on all labeled queries.
+</figcaption>
+</figure>
+</div>
+<p>The available evidence identifies the source diagrams with the original benchmark, but it does not identify which missing detail explains each gap. Rounded coordinates, unknown preprocessing, search ranges and evaluation choices are possible contributors; this experiment does not establish their individual effects. The numerical kernel audit and label/split checks rule out several local implementation errors, while leaving full end-to-end reproduction unresolved.</p>
+</section>
+<section id="check-your-interpretation" class="level2" data-number="26.7">
+<h2 data-number="26.7" class="anchored" data-anchor-id="check-your-interpretation"><span class="header-section-number">26.7</span> Check your interpretation</h2>
+<p>Why is the best retrieval percentage over all labeled queries different from an outer-test SVM accuracy?</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Worked answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Worked answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The retrieval scale was chosen using those same query labels, so its reported maximum benefits from that selection. The SVM’s scale and cost were chosen by inner CV without outer-test labels. The two numbers describe different procedures and cannot be interpreted as interchangeable held-out estimates.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="re-running-and-auditing" class="level2" data-number="26.8">
+<h2 data-number="26.8" class="anchored" data-anchor-id="re-running-and-auditing"><span class="header-section-number">26.8</span> Re-running and auditing</h2>
+<p>From the monorepo root, instantiate the private environment and execute the primary pipeline. These commands require Julia; the recorded run used Julia 1.12.5, LIBSVM 0.8.1 and CairoMakie 0.14.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">JULIA_PKG_PRECOMPILE_AUTO</span><span class="op">=</span>0</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="va">repro_dir</span><span class="op">=</span>TDA_with_julia/reproductions/experiments/reininghaus2015</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">REININGHAUS_CACHE</span><span class="op">=</span><span class="st">"</span><span class="va">$repro_dir</span><span class="st">/.cache"</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">"</span><span class="va">$REININGHAUS_CACHE</span><span class="st">"</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="ex">julia</span> <span class="at">--compiled-modules</span><span class="op">=</span>existing <span class="at">--pkgimages</span><span class="op">=</span>existing <span class="st">"</span><span class="va">$repro_dir</span><span class="st">/setup.jl"</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="ex">julia</span> <span class="at">--threads</span><span class="op">=</span>4 <span class="at">--compiled-modules</span><span class="op">=</span>existing <span class="at">--pkgimages</span><span class="op">=</span>existing <span class="dt">\</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">--project</span><span class="op">=</span><span class="st">"</span><span class="va">$repro_dir</span><span class="st">/environment"</span> <span class="st">"</span><span class="va">$repro_dir</span><span class="st">/run.jl"</span> <span class="at">--all-classification</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="ex">julia</span> <span class="at">--threads</span><span class="op">=</span>4 <span class="at">--compiled-modules</span><span class="op">=</span>existing <span class="at">--pkgimages</span><span class="op">=</span>existing <span class="dt">\</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">--project</span><span class="op">=</span><span class="st">"</span><span class="va">$repro_dir</span><span class="st">/environment"</span> <span class="st">"</span><span class="va">$repro_dir</span><span class="st">/retrieval_refine.jl"</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="ex">julia</span> <span class="at">--threads</span><span class="op">=</span>4 <span class="at">--compiled-modules</span><span class="op">=</span>existing <span class="at">--pkgimages</span><span class="op">=</span>existing <span class="dt">\</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">--project</span><span class="op">=</span><span class="st">"</span><span class="va">$repro_dir</span><span class="st">/environment"</span> <span class="st">"</span><span class="va">$repro_dir</span><span class="st">/verify.jl"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The <a href="experiments/reininghaus2015/README.md">experiment README</a> gives the download, normalization and figure commands. Source URLs, commit hashes and file hashes are in <a href="experiments/reininghaus2015/source-provenance.toml">source-provenance.toml</a>. The main calculation took about 558 seconds with four Julia threads and one BLAS thread; retrieval refinement took about 60 seconds. Those timings exclude environment setup and figure rendering.</p>
+<p>Verification compares our kernel with an independent 256-bit evaluation of the reflected-point formula, including real diagrams, duplicate points, near-diagonal points and empty/essential-only diagrams. It checks positive semidefiniteness of the selected 300×300 Gram matrices, excludes self queries, audits class counts and all split memberships, confirms that CV winners maximize training validation scores, and recounts every test prediction. The primary audit passes 1,272 assertions, with maximum relative kernel error <span class="math inline">\(2.1\times10^{-15}\)</span> on non-negligible tested values. The separate normalization audit passes 890 assertions. A further test confirms the executable’s <code>T = 4sigma</code> conversion without any extra multiplicative factor. Precomputed CSVs and PNGs make this chapter render without executing Julia or contacting a dataset server.</p>
+<p>The detailed evidence is available in <a href="experiments/reininghaus2015/results/classification_summary.csv">classification_summary.csv</a>, <a href="experiments/reininghaus2015/results/retrieval_refined.csv">retrieval_refined.csv</a>, <a href="experiments/reininghaus2015/results/splits.csv">splits.csv</a>, <a href="experiments/reininghaus2015/results/cv_grid.csv">cv_grid.csv</a>, and <a href="experiments/reininghaus2015/results/verification.toml">verification.toml</a>.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/vituri\.github\.io\/TDA_with_julia\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../reproductions/circular-coordinates2011.html" class="pagination-link" aria-label="de Silva, Morozov, and Vejdemo-Johansson (2011): persistent cohomology and circular coordinates">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">de Silva, Morozov, and Vejdemo-Johansson (2011): persistent cohomology and circular coordinates</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../summary.html" class="pagination-link" aria-label="Summary and further reading">
+        <span class="nav-page-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Summary and further reading</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
