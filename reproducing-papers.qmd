@@ -42,7 +42,22 @@ A *checksum* is a fingerprint of a file's bytes; *provenance* records where the 
 | Circular coordinates | Chains, boundaries, and persistence | Cochains, cocycles, and winding around a loop |
 | Scale-space kernels | Diagram vectorization and held-out evaluation | Similarity kernels, SVMs, and nested cross-validation |
 
-The ordinary chapters execute during a book build. These reproductions instead display recorded figures and static code listings. Their private environments isolate dependencies; their run commands regenerate the numerical artifacts. “Book directory” means `TDA_with_julia/`; “workspace root” means its parent, which also contains the JuliaTDA package repositories. Follow each chapter's specified starting directory.
+## Before running an experiment {#sec-experiment-setup}
+
+You can inspect every table and figure here without running an experiment. For a first reading, choose [Reaven–Miller](reproduction-mapper2007.qmd#compare-the-recorded-results) if you liked Mapper, or [the constant shift](reproductions/stability2007.qmd#numerical-results-and-an-independent-sanity-case) if you liked persistence. Explain the comparison to a friend before looking at the program.
+
+For a rerun, start in the **book directory** containing `Project.toml` and run `julia scripts/setup.jl --no-kernel` once. Each study has its own environment and uses JuliaTDA sources from `.book-packages/`. The **workspace root** in the commands is the parent of the book directory. If your download has a different folder name, substitute it for `TDA_with_julia` in those commands.
+
+| Study | Start in | First step after book setup |
+|---|---|---|
+| [Reaven–Miller](reproduction-mapper2007.qmd#prepare-the-environment) | Book directory | Run `reproductions/experiments/mapper2007/scripts/setup.jl` with Julia |
+| [Lum](reproductions/lum2013.qmd#checks-and-how-to-rerun) | Workspace root | Verify and prepare the original downloads with Python and gzip |
+| [Spirals](reproductions/chazal2013.qmd#run-and-verify) | Workspace root | Run the study's `setup.jl` and check that `tar` is installed |
+| [Perea–Harer](reproductions/perea-harer2015.qmd#reproducibility-and-remaining-limits), [stability](reproductions/stability2007.qmd#re-run-the-experiment), [Fasy](reproductions/fasy2014.qmd#re-run-the-experiment) | Workspace root | Run the selected study's `setup.jl` with Julia |
+| [Nicolau](reproductions/nicolau2011.qmd#rerun-and-inspect-the-evidence) | Workspace root | Instantiate the study environment for the supplied derived inputs |
+| [Circular coordinates](reproductions/circular-coordinates2011.qmd#reproduction-files-and-scientific-checks), [Reininghaus](reproductions/reininghaus2015.qmd#re-running-and-auditing) | Workspace root | Follow the linked commands for the private environment and data |
+
+The December edition refreshes the JuliaTDA dependencies in all nine environments. We reran the twin spirals and their independent audit with these sources. The other eight studies retain their earlier results and source fingerprints. A book build uses these saved results. To compare versions, rerun a study in a separate copy so you can inspect both sets of output.
 
 For each conclusion, ask three separate questions: did we use the intended observations, implement the stated mathematical operation, and recover the reported result? Agreement on the first two can coexist with a numerical mismatch on the third.
 

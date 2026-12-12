@@ -1,3 +1,4 @@
+include(joinpath(@__DIR__, "../../../scripts/experiment_sources.jl"))
 # Reproduce Perea & Harer, arXiv:1307.6188v2, Section 6.3 / Figure 3.
 # All arrays use columns as points. No original experimental dataset is required:
 # the paper explicitly supplies g1, g2, M, tau, and all sample times.
@@ -233,8 +234,8 @@ for module_ in (TDARipserer,TDAPersistenceDiagrams,MetricSpaces,TDAplots)
         for file in sourcefiles],"\n")))
     packages[string(module_)]=Dict("entrypoint"=>entry,"entrypoint_sha256"=>bytes2hex(sha256(read(entry))),
         "source_tree_sha256"=>treehash,
-        "git_head"=>strip(read(`git -C $root rev-parse HEAD`,String)),
-        "git_worktree_clean"=>isempty(strip(read(`git -C $root status --porcelain`,String))))
+        "git_head"=>source_revision(root).head,
+        "git_worktree_clean"=>!source_revision(root).dirty)
 end
 project=Base.active_project()
 manifest=joinpath(dirname(project),"Manifest.toml")

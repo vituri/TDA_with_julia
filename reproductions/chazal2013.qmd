@@ -5,9 +5,9 @@ execute:
 
 # ToMATo: recovering the twin spirals {#sec-reproduction-tomato2013}
 
-The JuliaTDA implementation recovers **two spiral-shaped clusters** from all 114,562 points in the original authors' released benchmark. Both documented graph radii give the expected large-scale structure. At the smaller radius, the final height filter removes 17,688 points; at the larger radius, every point belongs to one of the two clusters.
+The JuliaTDA implementation recovers **two spiral-shaped clusters** from all 114,562 points in the original authors' released benchmark. Both documented graph radii give the expected large-scale structure. At the smaller radius, the final height filter removes 17,680 points; at the larger radius, every point belongs to one of the two clusters.
 
-This is a reproduction of the **released benchmark and its README commands**, with a qualitative comparison to the paper. The released file is a different realization from the 10,000-point example in the publication. An independent audit also reveals differences in some peak deaths and eight final assignments at the smaller radius. Those differences are retained in the outputs and discussed below.
+This is a reproduction of the **released benchmark and its README commands**, with a qualitative comparison to the paper. The released file is a different realization from the 10,000-point example in the publication. The [independent audit](#audit-the-implementation) gives us a puzzle. How can two peaks have different recorded deaths in the two programs, yet both programs produce the same persistence diagram?
 
 Read the [ToMATo peak-lifetime calculation](../tomato.qmd#sec-peak-lifetime) first. The large point count changes the computational budget, not the meaning of a peak, saddle, or height filter. Here the density comes with the data, so we can separately ask whether the graph-and-merging stages reproduce the intended behavior.
 
@@ -117,12 +117,12 @@ Run with `Inf` to obtain the merge diagram. Run with `0` to see unmerged modes. 
 
 | Radius | Graph edges | Connected components | Unmerged peaks | Cluster 1 | Cluster 2 | Filtered points |
 |--:|--:|--:|--:|--:|--:|--:|
-| 10 | 941,251 | 2,411 | 8,613 | 48,215 | 48,659 | 17,688 |
+| 10 | 941,251 | 2,411 | 8,613 | 48,216 | 48,666 | 17,680 |
 | 25 | 5,864,965 | 1 | 942 | 58,955 | 55,607 | 0 |
 
-At radius 10, **15.44%** of points receive label `0`. The retained populations trace the two spirals, while many sparse background components are removed. At radius 25, the graph is connected, all points are assigned, and the two spiral populations remain visible. These outcomes match the qualitative behavior described by the archive README.
+At radius 10, **15.43%** of points receive label `0`. The retained populations trace the two spirals, while many sparse background components are removed. At radius 25, the graph is connected, all points are assigned, and the two spiral populations remain visible. These outcomes match the qualitative behavior described by the archive README.
 
-![Peak lifetime versus birth density from the unmodified Julia library. The dashed horizontal line is the merging threshold. Essential records are shown below each panel; the dashed vertical line there is the height filter. Radius 10 has three additional essential records caused by the library's strict handling of equal densities, as discussed in the audit.](experiments/chazal2013/results/persistence.png){#fig-tomato-reproduction-persistence fig-alt="Peak lifetime versus birth density from the unmodified Julia library."}
+![Peak lifetime versus birth density from the unmodified Julia library. The dashed horizontal line is the merging threshold. Essential records are shown below each panel; the dashed vertical line there is the height filter. Radius 10 has one additional essential record caused by the library's strict handling of equal densities, as discussed in the audit.](experiments/chazal2013/results/persistence.png){#fig-tomato-reproduction-persistence fig-alt="Peak lifetime versus birth density from the unmodified Julia library."}
 
 The largest finite lifetime is separated from the next largest:
 
@@ -155,18 +155,19 @@ The audit makes two comparisons. First, it uses the library's same strict condit
 
 | Diagnostic | Radius 10 | Radius 25 |
 |:--|--:|--:|
-| Library essential records | 2,414 | 1 |
+| Library essential records | 2,412 | 1 |
 | Exact graph components / total-order essential classes | 2,411 | 1 |
-| Peak death records differing from audit with the same tie rule | 22 of 8,613 | 6 of 942 |
-| Final assignments differing from audit with the same tie rule | **8 of 114,562** | **0** |
-| Final assignments differing from audit with total-order ties | 11 of 114,562 | 0 |
+| Peak death records differing from audit with the same tie rule | 2 of 8,613 | 2 of 942 |
+| Final assignments differing from audit with the same tie rule | **0 of 114,562** | **0** |
+| Final assignments differing from audit with total-order ties | 3 of 114,562 | 0 |
 
-There are two limitations in this checkout:
+**A merger you can check on paper.** Draw the three paths $1-6-7$, $2-5-7$ and $3-4-7$. Give vertices 1 through 7 the heights $12,11,10,9,8,7,6$ in that order. Just above level 6, there are three components. At 6, vertex 7 joins all three. Both younger peaks die at 6, even though the computer processes the three edges one at a time. [The seven-vertex check](experiments/chazal2013/check.jl) verifies both deaths in both implementations.
 
-1. **Equal densities.** The file has 62,293 distinct density values for 114,562 points. Strictly excluding equal-density neighbors can disconnect flat portions of the filtration. At radius 10 this produces three extra essential records. A graph superlevel filtration should have one essential class per connected component after all vertices appear.
-2. **A root can become stale during a merge.** Inside a vertex's neighbor loop, the library stores a cluster root in `c_max`. After merging that root into a higher one, it does not refresh `c_max` before the next neighbor. The independent sweep updates the root after every union. A seven-vertex example in `check.jl` verifies the correct deaths when three peaks meet at one saddle and exposes this difference in the library.
+The October run exposed a bookkeeping problem at such mergers. A cluster could change its representative while the program was still processing the same saddle. At radius 10, eight final labels disagreed with the independent sweep. The updated ToMATo source follows the surviving representative. Running the **same file** again gives agreement on every label under the same tie rule.
 
-Not all differing peak identities represent differing diagrams: two radius-25 records exchange death values between peaks with equal births. Nevertheless, other death discrepancies remain. Both audited diagrams agree with the library on the **two largest finite lifetimes**, and the independent implementations also find two retained clusters at the selected threshold. At radius 25 their final assignments agree exactly. At radius 10 the eight disagreements with the same tie rule amount to approximately **0.007%** of points.
+**Now look at the two remaining death discrepancies.** Peaks 79092 and 79154 have the same birth density, 0.00107851. At radius 10 one dies at 0.00107846 and the other at 0.000722581. The audit exchanges their names. At radius 25 the same exchange occurs with a different lower death. A persistence diagram forgets peak IDs, so the multiset of birth–death pairs agrees at each radius.
+
+**Equal densities still matter.** There are 62,293 distinct density values for 114,562 points. Strictly excluding equal-density neighbors can disconnect a plateau. At radius 10 the library records one extra essential class compared with the number of graph components. Allowing previously processed tied neighbors changes three labels. Can you explain why that is a different comparison from exchanging the names of two peaks?
 
 The saved [death audit](experiments/chazal2013/results/death_audit.csv) includes every peak, its raw death, its audited death and a disagreement flag. The label files preserve raw and both audited assignments for every original row. No library source is changed by this experiment.
 
@@ -187,7 +188,7 @@ julia --startup-file=no \
   TDA_with_julia/reproductions/experiments/chazal2013/check.jl
 ```
 
-The scripts use the local `ToMATo.jl` and `MetricSpaces.jl` packages directly. The private environment avoids changing the book environment or the earlier Mapper reproduction. Julia 1.12.5 was used for the recorded run. The command reuses existing native package images and disables new ones because the host cache filesystem ran out of space during Makie linking; this affects startup and compilation, not the algorithm. `tar` is required to read the compressed archive. A missing archive is downloaded from the recorded source and checked before use. The chapter itself uses static code and precomputed images, so book rendering requires neither Julia execution nor network access.
+The scripts use the local `ToMATo.jl` and `MetricSpaces.jl` packages directly. The private environment avoids changing the book environment or the earlier Mapper reproduction. Julia 1.12.5 was used for the recorded run. `tar` is required to read the compressed archive. A missing archive is downloaded from the recorded source and checked before use. The chapter itself uses static code and precomputed images, so book rendering requires neither Julia execution nor network access.
 
 Checks cover dataset integrity, row count, graph radius bounds, graph size, documented cluster sizes and filtering, the persistence gap, threshold sensitivity, audit agreement at radius 25, and a hand-verifiable three-peak merge. [summary.csv](experiments/chazal2013/results/summary.csv) contains the numerical comparison. [provenance.toml](experiments/chazal2013/results/provenance.toml) records package-source fingerprints and the environment checksum; [runtime.csv](experiments/chazal2013/results/runtime.csv) records observed timings, including first-call compilation where applicable.
 
@@ -204,4 +205,4 @@ No. Two algorithms can return the same count while assigning some observations d
 
 We recovered the released benchmark's **two prominent spirals**, the effect of changing the graph radius, and the documented removal of disconnected background components. We did not recover the exact 10k realization, the unpublished density settings, or a numerical accuracy score from the publication. There are no source class labels, so reporting accuracy or adjusted Rand index would require invented ground truth.
 
-The experiment demonstrates the intended geometric behavior with the JuliaTDA tools while documenting their current numerical limits. It also leaves a concrete next step: after merge bookkeeping and equal-density handling are repaired in a separate library task, rerun the same saved file and compare the raw outputs against the independent audit.
+The same two curves can settle a question about shape while leaving a question about individual points open. Ask for the diagram, the assignments and the tie rule before deciding what has been reproduced.

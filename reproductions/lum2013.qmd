@@ -25,6 +25,10 @@ on what is needed to make a published application reproducible: the right
 clinical table, explicit preprocessing, parameter translation, graph membership,
 and a numerical comparison that does not depend on the drawing.
 
+If you permute the outcomes, will any node suddenly contain both possible values? Check your prediction against the [outcome control](#outcome-is-a-filter-not-a-prediction).
+
+For a minimal illustration, give four patients a binary outcome `(0,0,1,1)` and use outcome-cover intervals that never contain both 0 and 1. Every pullback, and hence every refined node, is outcome-pure before expression distances are considered. Permuting the outcomes changes *which* patients are separated, but the cover still guarantees purity. This is the mechanism tested by the control, rather than evidence of predictive success.
+
 ## What is measured? A short reading bridge
 
 This chapter builds on [general Mapper](../mapper-general.qmd), especially filters with two coordinates. A *cohort* is the group of subjects being studied. A microarray *probe set* is an assay feature measuring signal associated with a target; several probe sets can map to the same gene. *Gene expression* concerns RNA abundance measured by the assay, rather than a DNA mutation. The matrix has assay features in rows and patients in columns.
@@ -273,8 +277,6 @@ the guaranteed separation. Removing the outcome lens produces mixed nodes and
 a 271-patient largest component. The numerical control results are retained in
 [outcome_control.csv](experiments/lum2013/results/outcome_control.csv).
 
-For a minimal illustration, give four patients a binary outcome `(0,0,1,1)` and use outcome-cover intervals that never contain both 0 and 1. Every pullback, and hence every refined node, is outcome-pure before expression distances are considered. Permuting the outcomes changes *which* patients are separated, but the cover still guarantees purity. This is the mechanism tested by the control, rather than evidence of predictive success.
-
 This distinction leaves Mapper useful for exploring structure *within* clinical
 groups. It prevents us from presenting a supervised construction as an
 independent predictor of relapse. We also do not infer a survival advantage
@@ -291,7 +293,7 @@ on the checked pairs. All 54 configurations retain every patient. Repeated
 numerical executions produced identical SHA-256 hashes for all 26 exported CSV
 files; this verifies deterministic outputs for the recorded data and settings.
 
-From the JuliaTDA workspace root:
+Complete [book setup](../reproducing-papers.qmd#sec-experiment-setup) once to unpack the JuliaTDA sources. Run the following from the workspace root.
 
 ```bash
 python3 TDA_with_julia/reproductions/experiments/lum2013/scripts/download.py

@@ -4,7 +4,7 @@ The figures in `images/teaching/` are small mathematical examples, separate from
 the recorded reproduction experiments. Their definitions and exact numbers are
 explained next to each figure in the chapter source.
 
-Rebuild the eleven committed SVGs with Python 3, NumPy, and Matplotlib:
+Rebuild the fourteen committed SVGs with Python 3, NumPy, and Matplotlib:
 
 ```bash
 python3 scripts/teaching_figures.py
@@ -39,6 +39,6 @@ After changes, render the book and check these mathematical cases in a browser:
 Check slider arrow keys, preset buttons, the radius selector, spoken value and
 status updates, 390-pixel layout, and print media. With JavaScript disabled, the
 controls should disappear while the static diagrams and explanatory text remain.
-Inspect all eleven diagrams at reading size and confirm that their captions and
+Inspect all fourteen diagrams at reading size and confirm that their captions and
 cross-references render. The SVG minimum width on small screens is deliberate;
 only the figure scrolls, not the whole page. Print removes that minimum width.

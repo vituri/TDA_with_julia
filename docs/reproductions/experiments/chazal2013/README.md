@@ -26,4 +26,4 @@ The private environment leaves shared environments unchanged. Julia 1.12.5 produ
 - `results/provenance.toml` and `runtime.csv`: environment/source fingerprints and observed timing.
 - `results/spirals.png` and `persistence.png`: precomputed figures for offline chapter rendering.
 
-The raw library recovers two clusters in both original README settings. An audit exposes equal-density handling and a stale cluster root inside the merge loop: some deaths at infinite threshold differ from exact union-find persistence, and eight final assignments differ at radius 10. At radius 25 final assignments agree exactly. These differences are reported explicitly; no library files are modified.
+With the bundled sources, all 114,562 labels at both radii agree with the independent sweep using the same strict tie rule. Two equal-birth peaks exchange deaths at each radius, leaving the multiset of intervals unchanged. Allowing already processed tied neighbors changes three labels at radius 10. See the chapter for the comparison with the October run.

@@ -18,6 +18,11 @@ for rendered_file in rendered:
         continue
     if relative.parent != Path(".") or relative.suffix != ".html":
         continue
+    page = (output / relative).read_text(encoding="utf-8")
+    for diagnostic in ("SYSTEM: caught exception", "Found `resolution` in the theme",
+                       "Failed to precompile "):
+        if diagnostic in page:
+            raise SystemExit(f"{relative} contains notebook diagnostics: {diagnostic}")
     qmd = relative.with_suffix(".qmd")
     if not qmd.is_file():
         continue

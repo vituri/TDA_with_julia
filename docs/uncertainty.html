@@ -363,6 +363,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Shape analysis and comparison</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="./reader-labs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Four investigations in Julia</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -469,9 +475,12 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#sec-statistical-vocabulary" id="toc-sec-statistical-vocabulary" class="nav-link active" data-scroll-target="#sec-statistical-vocabulary"><span class="header-section-number">9.1</span> Statistical vocabulary for this chapter</a></li>
-  <li><a href="#three-questions-three-kinds-of-evidence" id="toc-three-questions-three-kinds-of-evidence" class="nav-link" data-scroll-target="#three-questions-three-kinds-of-evidence"><span class="header-section-number">9.2</span> Three questions, three kinds of evidence</a></li>
-  <li><a href="#a-stated-null-model" id="toc-a-stated-null-model" class="nav-link" data-scroll-target="#a-stated-null-model"><span class="header-section-number">9.3</span> A stated null model</a></li>
+  <li><a href="#three-questions-three-kinds-of-evidence" id="toc-three-questions-three-kinds-of-evidence" class="nav-link active" data-scroll-target="#three-questions-three-kinds-of-evidence"><span class="header-section-number">9.1</span> Three questions, three kinds of evidence</a></li>
+  <li><a href="#sec-statistical-vocabulary" id="toc-sec-statistical-vocabulary" class="nav-link" data-scroll-target="#sec-statistical-vocabulary"><span class="header-section-number">9.2</span> Statistical vocabulary for this chapter</a></li>
+  <li><a href="#a-stated-null-model" id="toc-a-stated-null-model" class="nav-link" data-scroll-target="#a-stated-null-model"><span class="header-section-number">9.3</span> A stated null model</a>
+  <ul class="collapse">
+  <li><a href="#drawing-a-uniform-disk" id="toc-drawing-a-uniform-disk" class="nav-link" data-scroll-target="#drawing-a-uniform-disk"><span class="header-section-number">9.3.1</span> Drawing a uniform disk</a></li>
+  </ul></li>
   <li><a href="#sampling-variation-an-exploratory-bootstrap" id="toc-sampling-variation-an-exploratory-bootstrap" class="nav-link" data-scroll-target="#sampling-variation-an-exploratory-bootstrap"><span class="header-section-number">9.4</span> Sampling variation: an exploratory bootstrap</a></li>
   <li><a href="#robustness-has-limits" id="toc-robustness-has-limits" class="nav-link" data-scroll-target="#robustness-has-limits"><span class="header-section-number">9.5</span> Robustness has limits</a></li>
   <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">9.6</span> Exercises</a>
@@ -507,9 +516,44 @@ window.Quarto = {
 
 <p>We have found a long bar. Shall we frame it and hang it on the wall? Perhaps. First we should ask what made it long.</p>
 <p>Persistence measures a lifetime in the chosen filtration. It is not a probability, a significance level, or a certificate that we have discovered a scientific mechanism. A large loop can be caused by the phenomenon we care about, by the way we collected the observations, or by a preprocessing decision. Those possibilities deserve different questions.</p>
-<section id="sec-statistical-vocabulary" class="level2" data-number="9.1">
-<h2 data-number="9.1" class="anchored" data-anchor-id="sec-statistical-vocabulary"><span class="header-section-number">9.1</span> Statistical vocabulary for this chapter</h2>
-<p>A <em>population</em> is the distribution or collection we want to learn about; a <em>sample</em> is what we actually observe. Observations are <em>independent</em> when learning one does not change the distribution of the others under the model. We need a little more vocabulary before interpreting the experiments:</p>
+<section id="three-questions-three-kinds-of-evidence" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="three-questions-three-kinds-of-evidence"><span class="header-section-number">9.1</span> Three questions, three kinds of evidence</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>What to examine</th>
+<th>What this does not establish</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Does a small input perturbation change the diagram a little?</td>
+<td>A stability bound for the specified filtration and input distance</td>
+<td>Whether a feature has scientific meaning</td>
+</tr>
+<tr class="even">
+<td>Would another sample from the same population give a similar result?</td>
+<td>Independent replicate datasets, subsampling, or an appropriate bootstrap</td>
+<td>A universal null hypothesis of “no topology”</td>
+</tr>
+<tr class="odd">
+<td>Is the observed summary unusual under a stated model?</td>
+<td>A test statistic and simulations or permutations valid under that model</td>
+<td>That the alternative explanation is uniquely correct</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="./persistence.html#sec-stability">stability theorem</a> answers the first question. Statistical inference needs sampling and model assumptions as well. Confidence-set results for persistence diagrams are developed in <span class="citation" data-cites="bootstrap2014">(<a href="references.html#ref-bootstrap2014" role="doc-biblioref">Fasy et al. 2014</a>)</span>; their guarantees belong to their hypotheses, not to every script with a resampling loop.</p>
+</section>
+<section id="sec-statistical-vocabulary" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="sec-statistical-vocabulary"><span class="header-section-number">9.2</span> Statistical vocabulary for this chapter</h2>
+<p>A <em>population</em> is the distribution or collection we want to learn about; a <em>sample</em> is what we actually observe. Observations are <em>independent</em> when learning one does not change the distribution of the others under the model. Use the first rows for the disk comparison. Return to the last three when we resample the observed points.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -558,41 +602,6 @@ window.Quarto = {
 </table>
 <p>A p-value is not the probability that the null model is true. A 90% confidence procedure is one whose sets cover the target in 90% of repeated experiments under its assumptions; a numerical 90% quantile is not automatically such a procedure. We will use both kinds of quantities, keeping their interpretations separate.</p>
 </section>
-<section id="three-questions-three-kinds-of-evidence" class="level2" data-number="9.2">
-<h2 data-number="9.2" class="anchored" data-anchor-id="three-questions-three-kinds-of-evidence"><span class="header-section-number">9.2</span> Three questions, three kinds of evidence</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Question</th>
-<th>What to examine</th>
-<th>What this does not establish</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Does a small input perturbation change the diagram a little?</td>
-<td>A stability bound for the specified filtration and input distance</td>
-<td>Whether a feature has scientific meaning</td>
-</tr>
-<tr class="even">
-<td>Would another sample from the same population give a similar result?</td>
-<td>Independent replicate datasets, subsampling, or an appropriate bootstrap</td>
-<td>A universal null hypothesis of “no topology”</td>
-</tr>
-<tr class="odd">
-<td>Is the observed summary unusual under a stated model?</td>
-<td>A test statistic and simulations or permutations valid under that model</td>
-<td>That the alternative explanation is uniquely correct</td>
-</tr>
-</tbody>
-</table>
-<p>The <a href="./persistence.html#sec-stability">stability theorem</a> answers the first question. Statistical inference needs sampling and model assumptions as well. Confidence-set results for persistence diagrams are developed in <span class="citation" data-cites="bootstrap2014">(<a href="references.html#ref-bootstrap2014" role="doc-biblioref">Fasy et al. 2014</a>)</span>; their guarantees belong to their hypotheses, not to every script with a resampling loop.</p>
-</section>
 <section id="a-stated-null-model" class="level2" data-number="9.3">
 <h2 data-number="9.3" class="anchored" data-anchor-id="a-stated-null-model"><span class="header-section-number">9.3</span> A stated null model</h2>
 <p>Suppose our question is whether a cloud has more ring-like structure than we would expect from independent points uniformly sampled inside the unit disk. This is a deliberately specific null model. “There is no interesting structure” would be a much harder model to simulate!</p>
@@ -601,64 +610,42 @@ window.Quarto = {
 T(X)=\frac{\max\{d-b:(b,d)\in\operatorname{Dgm}_1(X),\ d&lt;\infty\}}
 {\operatorname{diam}(X)},
 \]</span></p>
-<p>with <span class="math inline">\(T(X)=0\)</span> when there are no finite loops. This is invariant under uniform scaling. It is still a summary of the chosen Rips filtration, not a complete description of shape.</p>
-<div id="1e8db15f" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">sample_disk</span>(rng, n)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    theta <span class="op">=</span> <span class="fl">2</span>pi <span class="op">.*</span> <span class="fu">rand</span>(rng, n)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    radius <span class="op">=</span> <span class="fu">sqrt</span>.(<span class="fu">rand</span>(rng, n))</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">EuclideanSpace</span>(<span class="fu">permutedims</span>(<span class="fu">hcat</span>(radius <span class="op">.*</span> <span class="fu">cos</span>.(theta),</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>                                  radius <span class="op">.*</span> <span class="fu">sin</span>.(theta))))</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">longest_finite_loop</span>(diagram)</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    lifetimes <span class="op">=</span> [<span class="fu">persistence</span>(interval) for interval <span class="kw">in</span> diagram if <span class="fu">isfinite</span>(interval)]</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">isempty</span>(lifetimes) ? <span class="fl">0.0</span> <span class="op">:</span> <span class="fu">maximum</span>(lifetimes)</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">loop_score</span>(X)</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    diameter <span class="op">=</span> <span class="fu">maximum</span>(<span class="fu">pairwise_distance</span>(X, X, dist_euclidean))</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    diameter <span class="op">==</span> <span class="fl">0</span> <span class="op">&amp;&amp;</span> <span class="cf">return</span> <span class="fl">0.0</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    diagrams <span class="op">=</span> <span class="fu">ripserer</span>(<span class="fu">Rips</span>(X), dim_max <span class="op">=</span> <span class="fl">1</span>)</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">longest_finite_loop</span>(diagrams[<span class="fl">2</span>]) <span class="op">/</span> diameter</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> <span class="fu">MersenneTwister</span>(<span class="fl">2026</span>)</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="fl">80</span></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> <span class="fl">2</span>pi <span class="op">.*</span> <span class="fu">rand</span>(rng, n)</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>observed <span class="op">=</span> <span class="fu">EuclideanSpace</span>(<span class="fu">permutedims</span>(<span class="fu">hcat</span>(<span class="fu">cos</span>.(theta), <span class="fu">sin</span>.(theta))) <span class="op">.+</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>                          <span class="fl">0.04</span> <span class="op">.*</span> <span class="fu">randn</span>(rng, <span class="fl">2</span>, n))</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>null_example <span class="op">=</span> <span class="fu">sample_disk</span>(rng, n)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="3">
-<pre><code>80-element Vector{StaticArraysCore.SVector{2, Float64}}:
- [-0.2962574166673057, -0.010230690757551565]
- [0.13146048289373805, -0.8274912107393614]
- [0.3836424699528844, 0.36104768055948605]
- [0.020459159245959143, -0.030311997912783054]
- [0.42838844420615213, 0.07244445683487455]
- [-0.18960938793770782, 0.6559049363190171]
- [-0.18582790055007833, 0.8414105094330758]
- [0.09375510253673362, 0.5805759936541519]
- [-0.5228844553042602, -0.4295294315085759]
- [-0.1289772161184637, -0.13252681923161708]
- [-0.2939543048587943, -0.3200516520553488]
- [-0.5821783382997918, 0.4585666430527983]
- [-0.2890900032701026, -0.691923712949285]
- ⋮
- [0.23816221325680834, -0.7821291114438914]
- [-0.709725799415186, -0.29127530525231327]
- [0.0810610848184865, -0.06435866797156757]
- [0.04999440729579359, -0.6683582015246661]
- [-0.7200542140929245, -0.5478199601124746]
- [-0.25859526696521834, -0.48651765103312566]
- [-0.7910352003486333, 0.3293870761842404]
- [0.8435398880054465, 0.5167674657084286]
- [-0.7267300821342446, -0.6772004230955166]
- [0.08083559624251302, -0.26652708954897436]
- [0.36056458872866926, 0.17239259303325905]
- [-0.115235470564038, 0.677478489062943]</code></pre>
+<p>with <span class="math inline">\(T(X)=0\)</span> when there are no finite loops or the diameter is zero. This is invariant under uniform scaling. It is still a summary of the chosen Rips filtration, not a complete description of shape.</p>
+<div id="uncertainty-setup" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CairoMakie</span>, <span class="bu">MetricSpaces</span>, <span class="bu">TDARipserer</span>, <span class="bu">TDAPersistenceDiagrams</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Random</span>, <span class="bu">Statistics</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<section id="drawing-a-uniform-disk" class="level3" data-number="9.3.1">
+<h3 data-number="9.3.1" class="anchored" data-anchor-id="drawing-a-uniform-disk"><span class="header-section-number">9.3.1</span> Drawing a uniform disk</h3>
+<p>What fraction of the points should fall within half the disk’s radius? The inner disk occupies a quarter of the area. A uniform radius would put <strong>half</strong> the points there. Instead draw <span class="math inline">\(U\)</span> uniformly on <span class="math inline">\([0,1]\)</span> and set <span class="math inline">\(R=\sqrt{U}\)</span>. Then <span class="math inline">\(P(R\le r)=P(U\le r^2)=r^2\)</span> for <span class="math inline">\(0\le r\le1\)</span>. That is the area fraction we want. Look for the square root in the code.</p>
+<div id="c444ab67" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">sample_disk</span>(rng, n)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    theta <span class="op">=</span> <span class="fl">2</span>pi <span class="op">.*</span> <span class="fu">rand</span>(rng, n)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    radius <span class="op">=</span> <span class="fu">sqrt</span>.(<span class="fu">rand</span>(rng, n))</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">EuclideanSpace</span>(<span class="fu">permutedims</span>(<span class="fu">hcat</span>(radius <span class="op">.*</span> <span class="fu">cos</span>.(theta),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>                                  radius <span class="op">.*</span> <span class="fu">sin</span>.(theta))))</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">longest_finite_loop</span>(diagram)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    lifetimes <span class="op">=</span> [<span class="fu">persistence</span>(interval) for interval <span class="kw">in</span> diagram if <span class="fu">isfinite</span>(interval)]</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">isempty</span>(lifetimes) ? <span class="fl">0.0</span> <span class="op">:</span> <span class="fu">maximum</span>(lifetimes)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">loop_score</span>(X)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    diameter <span class="op">=</span> <span class="fu">maximum</span>(<span class="fu">pairwise_distance</span>(X, X, dist_euclidean))</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    diameter <span class="op">==</span> <span class="fl">0</span> <span class="op">&amp;&amp;</span> <span class="cf">return</span> <span class="fl">0.0</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    diagrams <span class="op">=</span> <span class="fu">ripserer</span>(<span class="fu">Rips</span>(X), dim_max <span class="op">=</span> <span class="fl">1</span>)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">longest_finite_loop</span>(diagrams[<span class="fl">2</span>]) <span class="op">/</span> diameter</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> <span class="fu">MersenneTwister</span>(<span class="fl">2026</span>)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="fl">80</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> <span class="fl">2</span>pi <span class="op">.*</span> <span class="fu">rand</span>(rng, n)</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>observed <span class="op">=</span> <span class="fu">EuclideanSpace</span>(<span class="fu">permutedims</span>(<span class="fu">hcat</span>(<span class="fu">cos</span>.(theta), <span class="fu">sin</span>.(theta))) <span class="op">.+</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>                          <span class="fl">0.04</span> <span class="op">.*</span> <span class="fu">randn</span>(rng, <span class="fl">2</span>, n))</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>null_example <span class="op">=</span> <span class="fu">sample_disk</span>(rng, n);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="cell-fig-null-clouds" class="cell" data-execution_count="4">
+<div id="cell-fig-null-clouds" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> <span class="fu">Figure</span>(size <span class="op">=</span> (<span class="fl">800</span>, <span class="fl">350</span>))</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (j, X, title) <span class="kw">in</span> [(<span class="fl">1</span>, observed, <span class="st">"Observed: noisy circle"</span>),</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>                      (<span class="fl">2</span>, null_example, <span class="st">"One null sample: uniform disk"</span>)]</span>
@@ -668,19 +655,11 @@ T(X)=\frac{\max\{d-b:(b,d)\in\operatorname{Dgm}_1(X),\ d&lt;\infty\}}
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scatter!</span>(ax, M[<span class="fl">1</span>, <span class="op">:</span>], M[<span class="fl">2</span>, <span class="op">:</span>], markersize <span class="op">=</span> <span class="fl">5</span>)</span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Found `resolution` in the theme when creating a `Scene`. The `resolution` keyword for `Scene`s and `Figure`s has been deprecated. Use `Figure(; size = ...` or `Scene(; size = ...)` instead, which better reflects that this is a unitless size and not a pixel resolution. The key could also come from `set_theme!` calls or related theming functions.
-
-<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ Makie ~/.julia/packages/Makie/UjJJY/src/scenes.jl:238</span>
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="4">
+<div class="cell-output cell-output-display" data-execution_count="5">
 <div id="fig-null-clouds" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two clouds with 80 observations: the noisy circle whose score we will test, and one independent sample from the uniform-disk null model.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-null-clouds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="uncertainty_files/figure-html/fig-null-clouds-output-2.svg" class="img-fluid figure-img" alt="Two clouds with 80 observations: the noisy circle whose score we will test, and one independent sample from the uniform-disk null model.">
+<img src="uncertainty_files/figure-html/fig-null-clouds-output-1.svg" class="img-fluid figure-img" alt="Two clouds with 80 observations: the noisy circle whose score we will test, and one independent sample from the uniform-disk null model.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-null-clouds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;9.1: Two clouds with 80 observations: the noisy circle whose score we will test, and one independent sample from the uniform-disk null model.
@@ -690,7 +669,7 @@ Figure&nbsp;9.1: Two clouds with 80 observations: the noisy circle whose score w
 </div>
 </div>
 <p>Now simulate independent null datasets, recomputing the entire statistic for each one:</p>
-<div id="9de82042" class="cell" data-execution_count="5">
+<div id="acd96f14" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> <span class="fl">99</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>observed_score <span class="op">=</span> <span class="fu">loop_score</span>(observed)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>null_scores <span class="op">=</span> [<span class="fu">loop_score</span>(<span class="fu">sample_disk</span>(rng, n)) for _ <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span>B]</span>
@@ -702,17 +681,19 @@ Figure&nbsp;9.1: Two clouds with 80 observations: the noisy circle whose score w
 Monte Carlo p-value: 0.01</code></pre>
 </div>
 </div>
+<p>The seeded circle scores 0.606. None of the 99 disk samples scores that high. Counting the observed sample itself gives one out of 100, or <span class="math inline">\(0.01\)</span>. Under the uniform-disk model, a score this large would be unusual.</p>
 <p>If <span class="math inline">\(B\)</span> null simulations give scores <span class="math inline">\(T_1,\ldots,T_B\)</span>, our Monte Carlo calculation is</p>
 <p><span class="math display">\[\widehat p=\frac{1+\#\{j:T_j\geq T_{\rm observed}\}}{B+1}.\]</span></p>
-<p>For example, if 3 of 99 simulated scores equal or exceed the observed score, we report <span class="math inline">\(4/100=0.04\)</span>. With a prespecified level <span class="math inline">\(\alpha=0.05\)</span>, this rule rejects the particular disk model. It does not say there is a 96% probability that a circle generated the data.</p>
+<p>For comparison, imagine a different run in which 3 of 99 simulated scores equal or exceed the observed score. We would report <span class="math inline">\(4/100=0.04\)</span>. With a prespecified level <span class="math inline">\(\alpha=0.05\)</span>, this rule rejects the particular disk model. It does not say there is a 96% probability that a circle generated the data.</p>
 <p>The extra <span class="math inline">\(1\)</span> in both numerator and denominator prevents a reported p-value of zero. With 99 null simulations the smallest possible value is <span class="math inline">\(0.01\)</span>. A larger simulation budget gives finer resolution, but it cannot repair an inappropriate null model.</p>
 <p>Under this fully specified null, the observed sample and the null simulations would be exchangeable: permuting their labels would leave their joint distribution unchanged. The rank-based calculation is therefore a Monte Carlo test for that model, with conservative treatment of ties. Our seeded noisy circle was generated from a different model, so the example is designed to illustrate a rejection; it is not evidence about an unknown real population.</p>
 <p>If we estimated the disk radius, selected the score, or tried many filtrations after inspecting the data, the calculation would need to account for those choices. Testing 20 variants and publishing the smallest p-value is not the same experiment as testing one prespecified statistic.</p>
 </section>
+</section>
 <section id="sampling-variation-an-exploratory-bootstrap" class="level2" data-number="9.4">
 <h2 data-number="9.4" class="anchored" data-anchor-id="sampling-variation-an-exploratory-bootstrap"><span class="header-section-number">9.4</span> Sampling variation: an exploratory bootstrap</h2>
 <p>Resampling the observed points asks a different question: how sensitive is this observed diagram to the empirical sampling distribution?</p>
-<div id="85ce1611" class="cell" data-execution_count="6">
+<div id="0540e53e" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>original_h1 <span class="op">=</span> <span class="fu">ripserer</span>(<span class="fu">Rips</span>(observed), dim_max <span class="op">=</span> <span class="fl">1</span>)[<span class="fl">2</span>]</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>M <span class="op">=</span> <span class="fu">as_matrix</span>(observed)</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>bootstrap_distances <span class="op">=</span> <span class="fu">map</span>(<span class="fl">1</span><span class="op">:</span><span class="fl">99</span>) <span class="cf">do</span> _</span>
@@ -728,7 +709,7 @@ Monte Carlo p-value: 0.01</code></pre>
 <pre><code>Exploratory 90% resampling radius: 0.278</code></pre>
 </div>
 </div>
-<div id="cell-fig-null-and-bootstrap" class="cell" data-execution_count="7">
+<div id="cell-fig-null-and-bootstrap" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> <span class="fu">Figure</span>(size <span class="op">=</span> (<span class="fl">900</span>, <span class="fl">350</span>))</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>ax1 <span class="op">=</span> <span class="fu">Axis</span>(fig[<span class="fl">1</span>, <span class="fl">1</span>], title <span class="op">=</span> <span class="st">"Disk null distribution"</span>,</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>           xlabel <span class="op">=</span> <span class="st">"Longest loop / diameter"</span>, ylabel <span class="op">=</span> <span class="st">"Replicas"</span>)</span>
@@ -739,27 +720,20 @@ Monte Carlo p-value: 0.01</code></pre>
 <span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="fu">hist!</span>(ax2, bootstrap_distances, bins <span class="op">=</span> <span class="fl">15</span>)</span>
 <span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="fu">vlines!</span>(ax2, [resampling_radius], color <span class="op">=</span> <span class="op">:</span>firebrick, linewidth <span class="op">=</span> <span class="fl">2</span>)</span>
 <span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Found `resolution` in the theme when creating a `Scene`. The `resolution` keyword for `Scene`s and `Figure`s has been deprecated. Use `Figure(; size = ...` or `Scene(; size = ...)` instead, which better reflects that this is a unitless size and not a pixel resolution. The key could also come from `set_theme!` calls or related theming functions.
-
-<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ Makie ~/.julia/packages/Makie/UjJJY/src/scenes.jl:238</span>
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="7">
-<div id="fig-null-and-bootstrap" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Left: longest finite H₁ lifetimes from the disk null, with the observed circle score marked by the red line. Right: bottleneck distances from empirical bootstrap replicas to the observed diagram; the red line is their 90th percentile. The left compares against a stated null, while the right describes empirical resampling variability and is not automatically a calibrated confidence bound.">
+<div class="cell-output cell-output-display" data-execution_count="8">
+<div id="fig-null-and-bootstrap" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Left: longest finite H₁ lifetime divided by cloud diameter for each simulated disk, with the observed circle score marked by the red line. Right: bottleneck distances from empirical bootstrap replicas to the observed diagram; the red line is their 90th percentile. The left compares against a stated null, while the right describes empirical resampling variability and is not automatically a calibrated confidence bound.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-null-and-bootstrap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="uncertainty_files/figure-html/fig-null-and-bootstrap-output-2.svg" class="img-fluid figure-img" alt="Left: longest finite H₁ lifetimes from the disk null, with the observed circle score marked by the red line. Right: bottleneck distances from empirical bootstrap replicas to the observed diagram; the red line is their 90th percentile. The left compares against a stated null, while the right describes empirical resampling variability and is not automatically a calibrated confidence bound.">
+<img src="uncertainty_files/figure-html/fig-null-and-bootstrap-output-1.svg" class="img-fluid figure-img" alt="Left: longest finite H₁ lifetime divided by cloud diameter for each simulated disk, with the observed circle score marked by the red line. Right: bottleneck distances from empirical bootstrap replicas to the observed diagram; the red line is their 90th percentile. The left compares against a stated null, while the right describes empirical resampling variability and is not automatically a calibrated confidence bound.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-null-and-bootstrap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9.2: Left: longest finite H₁ lifetimes from the disk null, with the observed circle score marked by the red line. Right: bottleneck distances from empirical bootstrap replicas to the observed diagram; the red line is their 90th percentile. The left compares against a stated null, while the right describes empirical resampling variability and is not automatically a calibrated confidence bound.
+Figure&nbsp;9.2: Left: longest finite H₁ lifetime divided by cloud diameter for each simulated disk, with the observed circle score marked by the red line. Right: bottleneck distances from empirical bootstrap replicas to the observed diagram; the red line is their 90th percentile. The left compares against a stated null, while the right describes empirical resampling variability and is not automatically a calibrated confidence bound.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
+<p>The two red lines have different units. The left line marks a dimensionless ratio for the observed cloud. The right line, about 0.278 in this run, measures a distance between diagrams in the same length units as the cloud. Comparing the heights of the two histograms would answer neither question.</p>
 <p>Repeated observations do not add geometric locations to a Rips complex. After drawing with replacement, we keep each selected location once; a replica therefore usually has fewer distinct points than the original sample. This preserves the geometric support of the resample while avoiding duplicate-point warnings. It would not be appropriate for an estimator that uses multiplicities as weights.</p>
 <p>The radius contains approximately 90% of these <em>bootstrap distances</em>. We have not proved that it is a 90% confidence radius for the population diagram. Coverage for an underlying support or density requires an appropriate estimator, asymptotic conditions, and calibration; naive support resampling can behave poorly. Treat this small experiment as a diagnostic of empirical sampling variation, and consult <span class="citation" data-cites="bootstrap2014">(<a href="references.html#ref-bootstrap2014" role="doc-biblioref">Fasy et al. 2014</a>)</span> before attaching a confidence claim.</p>
 <p>A diagram point of lifetime <span class="math inline">\(\ell\)</span> has <span class="math inline">\(L^\infty\)</span> distance <span class="math inline">\(\ell/2\)</span> from the diagonal. If a <em>valid</em> bottleneck confidence radius is <span class="math inline">\(c\)</span>, points with <span class="math inline">\(\ell&gt;2c\)</span> cannot disappear into the diagonal within that confidence set. The geometry explains the threshold; the statistical argument must establish the radius.</p>

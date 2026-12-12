@@ -16,6 +16,8 @@ Read the [five-vertex peak example](tomato.qmd#sec-peak-lifetime) before interpr
 
 ## Setup
 
+{{< include _includes/figure-theme.qmd >}}
+
 ```{julia}
 using CairoMakie
 using DelimitedFiles
@@ -59,6 +61,8 @@ end
 ```
 
 ## Target
+
+Before looking at the reference labels, imagine two clients. One wants to separate a ring from its center. The other wants to locate groups as small as three points. For each, write down a failure you would refuse to accept even if the overall score looked excellent.
 
 `Target` has a 395-point ring, a 363-point central population, and four tiny three-point groups. Its six benchmark labels ask us to preserve the tiny groups too. Finding only a ring and a core would answer a different, coarser question.
 
@@ -256,6 +260,8 @@ The same recipe appears in both examples, but the parameters change:
 That is the practical side of ToMATo: the algorithm is simple, but the scale parameters still need to match the geometry of the dataset.
 
 The [graph construction](tomato.qmd) also caps dense radius neighborhoods by observation ID. The benchmark order is fixed here; a permutation sensitivity check is useful before treating these clusters as a property of geometry alone.
+
+In the [file-order investigation](reader-labs.qmd#lab-target), keep the scores fixed and shuffle the records. Can you change the graph while leaving the partition unchanged? What does it cost to remove the cap?
 
 ## Summary
 

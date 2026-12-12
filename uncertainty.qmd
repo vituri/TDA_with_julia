@@ -8,9 +8,19 @@ We have found a long bar. Shall we frame it and hang it on the wall? Perhaps. Fi
 
 Persistence measures a lifetime in the chosen filtration. It is not a probability, a significance level, or a certificate that we have discovered a scientific mechanism. A large loop can be caused by the phenomenon we care about, by the way we collected the observations, or by a preprocessing decision. Those possibilities deserve different questions.
 
+## Three questions, three kinds of evidence
+
+| Question | What to examine | What this does not establish |
+|---|---|---|
+| Does a small input perturbation change the diagram a little? | A stability bound for the specified filtration and input distance | Whether a feature has scientific meaning |
+| Would another sample from the same population give a similar result? | Independent replicate datasets, subsampling, or an appropriate bootstrap | A universal null hypothesis of “no topology” |
+| Is the observed summary unusual under a stated model? | A test statistic and simulations or permutations valid under that model | That the alternative explanation is uniquely correct |
+
+The [stability theorem](persistence.qmd#sec-stability) answers the first question. Statistical inference needs sampling and model assumptions as well. Confidence-set results for persistence diagrams are developed in [@bootstrap2014]; their guarantees belong to their hypotheses, not to every script with a resampling loop.
+
 ## Statistical vocabulary for this chapter {#sec-statistical-vocabulary}
 
-A *population* is the distribution or collection we want to learn about; a *sample* is what we actually observe. Observations are *independent* when learning one does not change the distribution of the others under the model. We need a little more vocabulary before interpreting the experiments:
+A *population* is the distribution or collection we want to learn about; a *sample* is what we actually observe. Observations are *independent* when learning one does not change the distribution of the others under the model. Use the first rows for the disk comparison. Return to the last three when we resample the observed points.
 
 | Term | Meaning here |
 |---|---|
@@ -25,16 +35,6 @@ A *population* is the distribution or collection we want to learn about; a *samp
 
 A p-value is not the probability that the null model is true. A 90% confidence procedure is one whose sets cover the target in 90% of repeated experiments under its assumptions; a numerical 90% quantile is not automatically such a procedure. We will use both kinds of quantities, keeping their interpretations separate.
 
-## Three questions, three kinds of evidence
-
-| Question | What to examine | What this does not establish |
-|---|---|---|
-| Does a small input perturbation change the diagram a little? | A stability bound for the specified filtration and input distance | Whether a feature has scientific meaning |
-| Would another sample from the same population give a similar result? | Independent replicate datasets, subsampling, or an appropriate bootstrap | A universal null hypothesis of “no topology” |
-| Is the observed summary unusual under a stated model? | A test statistic and simulations or permutations valid under that model | That the alternative explanation is uniquely correct |
-
-The [stability theorem](persistence.qmd#sec-stability) answers the first question. Statistical inference needs sampling and model assumptions as well. Confidence-set results for persistence diagrams are developed in [@bootstrap2014]; their guarantees belong to their hypotheses, not to every script with a resampling loop.
-
 ## A stated null model
 
 Suppose our question is whether a cloud has more ring-like structure than we would expect from independent points uniformly sampled inside the unit disk. This is a deliberately specific null model. “There is no interesting structure” would be a much harder model to simulate!
@@ -46,14 +46,19 @@ T(X)=\frac{\max\{d-b:(b,d)\in\operatorname{Dgm}_1(X),\ d<\infty\}}
 {\operatorname{diam}(X)},
 $$
 
-with $T(X)=0$ when there are no finite loops. This is invariant under uniform scaling. It is still a summary of the chosen Rips filtration, not a complete description of shape.
+with $T(X)=0$ when there are no finite loops or the diameter is zero. This is invariant under uniform scaling. It is still a summary of the chosen Rips filtration, not a complete description of shape.
+
+{{< include _includes/figure-theme.qmd >}}
 
 ```{julia}
 #| label: uncertainty-setup
-#| include: false
 using CairoMakie, MetricSpaces, TDARipserer, TDAPersistenceDiagrams
 using Random, Statistics
 ```
+
+### Drawing a uniform disk
+
+What fraction of the points should fall within half the disk's radius? The inner disk occupies a quarter of the area. A uniform radius would put **half** the points there. Instead draw $U$ uniformly on $[0,1]$ and set $R=\sqrt{U}$. Then $P(R\le r)=P(U\le r^2)=r^2$ for $0\le r\le1$. That is the area fraction we want. Look for the square root in the code.
 
 ```{julia}
 function sample_disk(rng, n)
@@ -80,7 +85,7 @@ n = 80
 theta = 2pi .* rand(rng, n)
 observed = EuclideanSpace(permutedims(hcat(cos.(theta), sin.(theta))) .+
                           0.04 .* randn(rng, 2, n))
-null_example = sample_disk(rng, n)
+null_example = sample_disk(rng, n);
 ```
 
 ```{julia}
@@ -109,11 +114,13 @@ println("Observed score: ", round(observed_score, digits = 3))
 println("Monte Carlo p-value: ", p_value)
 ```
 
+The seeded circle scores 0.606. None of the 99 disk samples scores that high. Counting the observed sample itself gives one out of 100, or $0.01$. Under the uniform-disk model, a score this large would be unusual.
+
 If $B$ null simulations give scores $T_1,\ldots,T_B$, our Monte Carlo calculation is
 
 $$\widehat p=\frac{1+\#\{j:T_j\geq T_{\rm observed}\}}{B+1}.$$
 
-For example, if 3 of 99 simulated scores equal or exceed the observed score, we report $4/100=0.04$. With a prespecified level $\alpha=0.05$, this rule rejects the particular disk model. It does not say there is a 96% probability that a circle generated the data.
+For comparison, imagine a different run in which 3 of 99 simulated scores equal or exceed the observed score. We would report $4/100=0.04$. With a prespecified level $\alpha=0.05$, this rule rejects the particular disk model. It does not say there is a 96% probability that a circle generated the data.
 
 The extra $1$ in both numerator and denominator prevents a reported p-value of zero. With 99 null simulations the smallest possible value is $0.01$. A larger simulation budget gives finer resolution, but it cannot repair an inappropriate null model.
 
@@ -141,8 +148,8 @@ println("Exploratory 90% resampling radius: ",
 
 ```{julia}
 #| label: fig-null-and-bootstrap
-#| fig-cap: "Left: longest finite H₁ lifetimes from the disk null, with the observed circle score marked by the red line. Right: bottleneck distances from empirical bootstrap replicas to the observed diagram; the red line is their 90th percentile. The left compares against a stated null, while the right describes empirical resampling variability and is not automatically a calibrated confidence bound."
-#| fig-alt: "Left: longest finite H₁ lifetimes from the disk null, with the observed circle score marked by the red line. Right: bottleneck distances from empirical bootstrap replicas to the observed diagram; the red line is their 90th percentile. The left compares against a stated null, while the right describes empirical resampling variability and is not automatically a calibrated confidence bound."
+#| fig-cap: "Left: longest finite H₁ lifetime divided by cloud diameter for each simulated disk, with the observed circle score marked by the red line. Right: bottleneck distances from empirical bootstrap replicas to the observed diagram; the red line is their 90th percentile. The left compares against a stated null, while the right describes empirical resampling variability and is not automatically a calibrated confidence bound."
+#| fig-alt: "Left: longest finite H₁ lifetime divided by cloud diameter for each simulated disk, with the observed circle score marked by the red line. Right: bottleneck distances from empirical bootstrap replicas to the observed diagram; the red line is their 90th percentile. The left compares against a stated null, while the right describes empirical resampling variability and is not automatically a calibrated confidence bound."
 fig = Figure(size = (900, 350))
 ax1 = Axis(fig[1, 1], title = "Disk null distribution",
            xlabel = "Longest loop / diameter", ylabel = "Replicas")
@@ -154,6 +161,8 @@ hist!(ax2, bootstrap_distances, bins = 15)
 vlines!(ax2, [resampling_radius], color = :firebrick, linewidth = 2)
 fig
 ```
+
+The two red lines have different units. The left line marks a dimensionless ratio for the observed cloud. The right line, about 0.278 in this run, measures a distance between diagrams in the same length units as the cloud. Comparing the heights of the two histograms would answer neither question.
 
 Repeated observations do not add geometric locations to a Rips complex. After drawing with replacement, we keep each selected location once; a replica therefore usually has fewer distinct points than the original sample. This preserves the geometric support of the resample while avoiding duplicate-point warnings. It would not be appropriate for an estimator that uses multiplicities as weights.
 

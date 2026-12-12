@@ -344,6 +344,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Shape analysis and comparison</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reader-labs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Four investigations in Julia</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -483,6 +489,7 @@ window.Quarto = {
 
 
 <p>How much can a persistence diagram change when its input function changes? Cohen-Steiner, Edelsbrunner and Harer’s <a href="https://doi.org/10.1007/s00454-006-1276-5"><em>Stability of Persistence Diagrams</em></a> gives a precise bound. Here we check that bound numerically with the local <code>TDARipserer</code> and <code>TDAPersistenceDiagrams</code> packages.</p>
+<p>Add <span class="math inline">\(0.1\)</span> to every grid value. At what level will a vertex that entered at <span class="math inline">\(0.7\)</span> now appear? What about the component that survives forever? Its birth alone forces a matching cost of at least <span class="math inline">\(0.1\)</span>. Compare that prediction with the <a href="#numerical-results-and-an-independent-sanity-case">numerical results</a> before tackling the 80 comparisons.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -656,7 +663,7 @@ Figure&nbsp;22.3: Computed diagram distances against the measured perturbation n
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">julia</span> <span class="at">--startup-file</span><span class="op">=</span>no TDA_with_julia/reproductions/experiments/stability2007/setup.jl</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">julia</span> <span class="at">--startup-file</span><span class="op">=</span>no <span class="at">--project</span><span class="op">=</span>TDA_with_julia/reproductions/experiments/stability2007 TDA_with_julia/reproductions/experiments/stability2007/run.jl</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">julia</span> <span class="at">--startup-file</span><span class="op">=</span>no TDA_with_julia/reproductions/experiments/stability2007/provenance.jl</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Setup modifies only this experiment’s environment. It develops the two component packages from the sibling directories in this workspace; the analysis uses no network. Julia 1.12.5 was used for the saved outputs. <a href="experiments/stability2007/environment.lock.toml">environment.lock.toml</a> records the resolved dependency versions with relative local paths. To restore it, copy it to <code>Manifest.toml</code> in the experiment directory and instantiate that environment instead of resolving a new one. The local package source hashes are recorded in <a href="experiments/stability2007/results/provenance.toml">provenance.toml</a>.</p>
+<p>Setup modifies only this experiment’s environment. It loads the two component packages from the book’s verified snapshot. The numerical analysis runs offline. Julia 1.12.5 was used for the saved outputs. <a href="experiments/stability2007/environment.lock.toml">environment.lock.toml</a> records the resolved dependency versions with relative local paths. To restore it, copy it to <code>Manifest.toml</code> in the experiment directory and instantiate that environment instead of resolving a new one. The local package source hashes are recorded in <a href="experiments/stability2007/results/provenance.toml">provenance.toml</a>.</p>
 <p>The book embeds precomputed figures and displays static Julia examples. Rendering this chapter does not regenerate the experiment. The complete <a href="experiments/stability2007/run.jl">run.jl</a> regenerates the CSV files, figures and assertions.</p>
 </section>
 <section id="what-this-establishes" class="level2" data-number="22.6">

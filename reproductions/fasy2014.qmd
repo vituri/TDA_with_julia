@@ -11,6 +11,8 @@ Which points in a persistence diagram are large enough to survive sampling uncer
 This is a **qualitative reproduction on a new realization of the published sampling model**. We recover the contrast between the conservative density bound and the density bootstrap, and the subsampling decision at our declared primary parameter. The original random seed, subsample size and density grid are not supplied in Example 13. We do not reproduce its pixels, establish empirical 95% coverage, or reproduce the additional concentration-of-measure curve.
 :::
 
+Take the same loop of lifetime 0.804189 twice. In the [subsampling table](#subsampling-calibrates-support-uncertainty), compare rows $b=100$ and $b=144$. The minimum lifetime for exclusion changes from 0.884788 to 0.637772. Which decision flips? Keep three quantities separate as you read. A ball radius builds the filtration, a confidence radius $c$ describes uncertainty, and $2c$ is the lifetime a bar must exceed.
+
 ## What does a confidence radius mean?
 
 Start with the [uncertainty chapter](../uncertainty.qmd#sec-statistical-vocabulary) and [bottleneck distance](../persistence.qmd). For an estimated diagram $\widehat D$, a radius $c$ defines the set of diagrams $D$ with $d_B(\widehat D,D)\leq c$. A statistical argument must show how often this set contains a specified population diagram when the experiment is repeated. The radius is not itself a p-value.
@@ -71,9 +73,7 @@ c_b = 2sort(statistics)[950]
 
 Keep the three sample counts separate: $n=500$ is the observed sample size, $b$ is the number selected in one subset, and 1,000 is the number of repeated calibration draws. Increasing the number of draws estimates the chosen calibration more precisely; it does not increase the number of observed points.
 
-An *asymptotic* condition describes a sequence of experiments as $n$ tends to infinity. The notation $b=o(n/\log n)$ below means $b\log n/n\to0$; $\lfloor x\rfloor$ means the largest integer at most $x$. These conditions constrain how the subset size grows, rather than certifying one finite choice.
-
-The asymptotic requirement is $b\to\infty$ and $b=o(n/\log n)$. The notation $b=o(n/\log n)$ means $b\log n/n\to0$ as $n\to\infty$. The sequence $\lfloor n^{0.8}\rfloor$ has that property; it does not guarantee that 500 observations are already in an accurate asymptotic regime. We therefore expose the finite-sample sensitivity instead of choosing an unreported $b$ and treating it as original.
+The requirement is *asymptotic*. As $n$ grows, $b$ must tend to infinity while $b\log n/n$ tends to zero, written $b=o(n/\log n)$. The choice $b=\lfloor n^{0.8}\rfloor$ (round down to an integer) satisfies both limits. At $n=500$, we can check how much this particular choice matters.
 
 | $b$ | Confidence radius $c_b$ | Exclusion threshold $2c_b$ | Significant $H_1$ intervals |
 |--:|--:|--:|--:|

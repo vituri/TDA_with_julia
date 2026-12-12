@@ -7,7 +7,7 @@ It is a **partial reconstruction**, with explicit feature-mapping, imputation,
 quality-filter and local-clustering substitutions. It does not recover or
 assign the published c-MYB-positive patient group.
 
-From the JuliaTDA workspace root:
+Run `julia scripts/setup.jl --no-kernel` from the book directory once to unpack the shared source snapshots. Then run these commands from the JuliaTDA workspace root.
 
 ```bash
 # Optional acquisition. Uses Python standard library, R and readxl.

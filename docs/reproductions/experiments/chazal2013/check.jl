@@ -22,6 +22,7 @@ const OUT = joinpath(@__DIR__, "results")
         @test Set(labels[:, 2]) ⊆ Set(0:2)
         @test count(labels[:, 2] .!= labels[:, 3]) == Int(summary[i, 13])
         @test count(labels[:, 2] .!= labels[:, 4]) == Int(summary[i, 14])
+        @test labels[:, 2] == labels[:, 3]
         if radius == 25
             @test labels[:, 2] == labels[:, 3] == labels[:, 4]
         end
@@ -52,6 +53,6 @@ end
     @test pairs[2] == [11.0, 6.0]
     @test pairs[3] == [10.0, 6.0]
     library_labels, library_pairs = tomato(X, g, density, Inf)
-    println("Three-peak diagnostic: library components=", length(unique(library_labels)),
-            "; exact components=1. This is an audit, not a hidden library patch.")
+    @test length(unique(library_labels)) == 1
+    @test library_pairs == pairs
 end

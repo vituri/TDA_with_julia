@@ -363,6 +363,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Shape analysis and comparison</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="./reader-labs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Four investigations in Julia</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -515,7 +521,7 @@ Than are dreamt of in your philosophy.”<br>
 <p>A <em>clustering method</em> assigns a label to each point, often after we choose a metric and parameters. Methods that allow unassigned points commonly reserve label <code>0</code> for noise. That is useful bookkeeping, but the noise points need not form one coherent cluster.</p>
 </div>
 <p>Let’s load some packages and datasets to work with:</p>
-<div id="bc0d1cd1" class="cell" data-execution_count="2">
+<div id="937d8235" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">DelimitedFiles</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CairoMakie</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Clustering</span></span>
@@ -525,12 +531,12 @@ Than are dreamt of in your philosophy.”<br>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">StatsBase</span>: counts</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="bu">Random</span>.<span class="fu">seed!</span>(<span class="fl">2026</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="2">
+<div class="cell-output cell-output-display" data-execution_count="3">
 <pre><code>TaskLocalRNG()</code></pre>
 </div>
 </div>
 <p>We will use several datasets from the FCPS suite <span class="citation" data-cites="data5010013">(<a href="references.html#ref-data5010013" role="doc-biblioref">Ultsch and Lötsch 2020</a>)</span>:</p>
-<div id="905c6d37" class="cell" data-execution_count="3">
+<div id="f9d11848" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">load_fcps</span>(name)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    data <span class="op">=</span> <span class="fu">readdlm</span>(<span class="st">"clustering datasets/</span><span class="sc">$</span>name<span class="st">.csv"</span>, <span class="ch">','</span>, <span class="dt">Any</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    points <span class="op">=</span> <span class="fu">permutedims</span>(<span class="fu">Float64</span>.(data[<span class="fl">2</span><span class="op">:</span><span class="kw">end</span>, <span class="fl">2</span><span class="op">:</span><span class="kw">end</span>]))</span>
@@ -543,12 +549,12 @@ Than are dreamt of in your philosophy.”<br>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>target_pts, target_labels <span class="op">=</span> <span class="fu">load_fcps</span>(<span class="st">"Target"</span>)</span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>chainlink_pts, chainlink_labels <span class="op">=</span> <span class="fu">load_fcps</span>(<span class="st">"Chainlink"</span>)</span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>lsun_pts, lsun_labels <span class="op">=</span> <span class="fu">load_fcps</span>(<span class="st">"Lsun"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="3">
+<div class="cell-output cell-output-display" data-execution_count="4">
 <pre><code>([3.277701 0.387577 … 2.404517 3.248655; 0.814082 0.17678 … 2.641618 2.297291], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1  …  3, 3, 3, 3, 3, 3, 3, 3, 3, 3])</code></pre>
 </div>
 </div>
 <p>Let’s visualize them:</p>
-<div id="cell-fig-clustering-benchmarks" class="cell" data-execution_count="4">
+<div id="cell-fig-clustering-benchmarks" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> <span class="fu">Figure</span>(size <span class="op">=</span> (<span class="fl">800</span>, <span class="fl">800</span>))</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>ax1 <span class="op">=</span> <span class="fu">Axis3</span>(fig[<span class="fl">1</span>, <span class="fl">1</span>], title <span class="op">=</span> <span class="st">"Hepta"</span>)</span>
@@ -568,19 +574,11 @@ Than are dreamt of in your philosophy.”<br>
 <span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    color <span class="op">=</span> lsun_labels, markersize <span class="op">=</span> <span class="fl">4</span>)</span>
 <span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Found `resolution` in the theme when creating a `Scene`. The `resolution` keyword for `Scene`s and `Figure`s has been deprecated. Use `Figure(; size = ...` or `Scene(; size = ...)` instead, which better reflects that this is a unitless size and not a pixel resolution. The key could also come from `set_theme!` calls or related theming functions.
-
-<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ Makie ~/.julia/packages/Makie/UjJJY/src/scenes.jl:238</span>
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="4">
+<div class="cell-output cell-output-display" data-execution_count="5">
 <div id="fig-clustering-benchmarks" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four FCPS benchmark geometries with supplied class labels used as colors. Hepta and Chainlink use three coordinates; Target and Lsun use two. The shapes motivate different notions of a cluster, from compact groups to connected curved structures.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-clustering-benchmarks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="clustering_files/figure-html/fig-clustering-benchmarks-output-2.svg" class="img-fluid figure-img" alt="Four FCPS benchmark geometries with supplied class labels used as colors. Hepta and Chainlink use three coordinates; Target and Lsun use two. The shapes motivate different notions of a cluster, from compact groups to connected curved structures.">
+<img src="clustering_files/figure-html/fig-clustering-benchmarks-output-1.svg" class="img-fluid figure-img" alt="Four FCPS benchmark geometries with supplied class labels used as colors. Hepta and Chainlink use three coordinates; Target and Lsun use two. The shapes motivate different notions of a cluster, from compact groups to connected curved structures.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-clustering-benchmarks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;6.1: Four FCPS benchmark geometries with supplied class labels used as colors. Hepta and Chainlink use three coordinates; Target and Lsun use two. The shapes motivate different notions of a cluster, from compact groups to connected curved structures.
@@ -593,8 +591,9 @@ Figure&nbsp;6.1: Four FCPS benchmark geometries with supplied class labels used 
 </section>
 <section id="before-choosing-an-algorithm-choose-a-distance" class="level2" data-number="6.2">
 <h2 data-number="6.2" class="anchored" data-anchor-id="before-choosing-an-algorithm-choose-a-distance"><span class="header-section-number">6.2</span> Before choosing an algorithm, choose a distance</h2>
+<p>In this chapter and the Iris example we use Julia’s default <code>std</code> with divisor <span class="math inline">\(n-1\)</span>. The <a href="./pointclouds.html#sec-preprocessing">preprocessing example</a> used <code>corrected = false</code> with divisor <span class="math inline">\(n\)</span>. Record the convention when sharing a radius in standardized units.</p>
 <p>Our matrices have one point per column, and all examples use Euclidean distance. We retain the benchmark coordinates so that radius values can be compared with the later ToMATo chapter. For measurements in different units, an unscaled distance can be dominated by whichever coordinate has the largest numerical spread. Standardizing each feature to mean zero and standard deviation one is one possible remedy:</p>
-<div id="e966eff7" class="cell" data-execution_count="5">
+<div id="e8b5a2e2" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">standardize_features</span>(M)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    scales <span class="op">=</span> <span class="fu">std</span>(M, dims <span class="op">=</span> <span class="fl">2</span>)</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="co"># A constant feature contributes no distance; avoid division by zero.</span></span>
@@ -604,7 +603,7 @@ Figure&nbsp;6.1: Four FCPS benchmark geometries with supplied class labels used 
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Optional alternative geometry; the examples below retain hepta_pts.</span></span>
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>hepta_standardized <span class="op">=</span> <span class="fu">standardize_features</span>(hepta_pts)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="5">
+<div class="cell-output cell-output-display" data-execution_count="6">
 <pre><code>3×212 Matrix{Float64}:
  -0.047758    -0.00980065  -0.0462365  …  -0.255978  -0.190987   -0.316565
  -0.00386068   0.00839729  -0.0258983     -0.220726   0.0222075   0.239062
@@ -623,7 +622,7 @@ Figure&nbsp;6.1: Four FCPS benchmark geometries with supplied class labels used 
 <li>Repeat steps 2-3 until convergence</li>
 </ol>
 <p>For one step on a line, take observations <span class="math inline">\(0,1,4,5\)</span> and initial centers 0 and 4. Nearest-center assignment gives <span class="math inline">\(\{0,1\}\)</span> and <span class="math inline">\(\{4,5\}\)</span>; their updated means are 0.5 and 4.5. The squared-distance objective falls from <span class="math inline">\(0+1+0+1=2\)</span> to <span class="math inline">\(4(0.5)^2=1\)</span>. It stops improving here. In a more complicated dataset, convergence means that this iteration has stopped improving, not that it has found the best possible partition among all choices.</p>
-<div id="cell-fig-kmeans-hepta" class="cell" data-execution_count="6">
+<div id="cell-fig-kmeans-hepta" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># K-means on Hepta (k=7, since we know there are 7 clusters)</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>result_hepta <span class="op">=</span> <span class="fu">kmeans</span>(hepta_pts, <span class="fl">7</span>)</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>km_labels_hepta <span class="op">=</span> <span class="fu">assignments</span>(result_hepta)</span>
@@ -636,19 +635,11 @@ Figure&nbsp;6.1: Four FCPS benchmark geometries with supplied class labels used 
 <span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="fu">scatter!</span>(ax2, hepta_pts[<span class="fl">1</span>,<span class="op">:</span>], hepta_pts[<span class="fl">2</span>,<span class="op">:</span>], hepta_pts[<span class="fl">3</span>,<span class="op">:</span>], </span>
 <span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    color <span class="op">=</span> km_labels_hepta, markersize <span class="op">=</span> <span class="fl">5</span>)</span>
 <span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Found `resolution` in the theme when creating a `Scene`. The `resolution` keyword for `Scene`s and `Figure`s has been deprecated. Use `Figure(; size = ...` or `Scene(; size = ...)` instead, which better reflects that this is a unitless size and not a pixel resolution. The key could also come from `set_theme!` calls or related theming functions.
-
-<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ Makie ~/.julia/packages/Makie/UjJJY/src/scenes.jl:238</span>
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="6">
+<div class="cell-output cell-output-display" data-execution_count="7">
 <div id="fig-kmeans-hepta" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Hepta benchmark labels beside a k-means fit with seven centers. Compare which observations stay together, not the numerical color labels: cluster IDs may be permuted without changing a partition.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-kmeans-hepta-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="clustering_files/figure-html/fig-kmeans-hepta-output-2.svg" class="img-fluid figure-img" alt="Hepta benchmark labels beside a k-means fit with seven centers. Compare which observations stay together, not the numerical color labels: cluster IDs may be permuted without changing a partition.">
+<img src="clustering_files/figure-html/fig-kmeans-hepta-output-1.svg" class="img-fluid figure-img" alt="Hepta benchmark labels beside a k-means fit with seven centers. Compare which observations stay together, not the numerical color labels: cluster IDs may be permuted without changing a partition.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kmeans-hepta-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;6.2: Hepta benchmark labels beside a k-means fit with seven centers. Compare which observations stay together, not the numerical color labels: cluster IDs may be permuted without changing a partition.
@@ -658,7 +649,7 @@ Figure&nbsp;6.2: Hepta benchmark labels beside a k-means fit with seven centers.
 </div>
 </div>
 <p>K-means seeks a small sum of <strong>squared Euclidean distances</strong> to the assigned centroids. Compact, separated groups suit this objective, so Hepta is a friendly first example. Each centroid’s <em>Voronoi cell</em> is the region closer to it than to any other centroid. These regions are convex: they contain the line segment between any two of their points. What happens with less friendly shapes?</p>
-<div id="cell-fig-kmeans-target" class="cell" data-execution_count="7">
+<div id="cell-fig-kmeans-target" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A deliberate two-group model: this is not the benchmark's six labels.</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>result_target <span class="op">=</span> <span class="fu">kmeans</span>(target_pts, <span class="fl">2</span>)</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>km_labels_target <span class="op">=</span> <span class="fu">assignments</span>(result_target)</span>
@@ -671,19 +662,11 @@ Figure&nbsp;6.2: Hepta benchmark labels beside a k-means fit with seven centers.
 <span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="fu">scatter!</span>(ax2, target_pts[<span class="fl">1</span>,<span class="op">:</span>], target_pts[<span class="fl">2</span>,<span class="op">:</span>], </span>
 <span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    color <span class="op">=</span> km_labels_target, markersize <span class="op">=</span> <span class="fl">4</span>)</span>
 <span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Found `resolution` in the theme when creating a `Scene`. The `resolution` keyword for `Scene`s and `Figure`s has been deprecated. Use `Figure(; size = ...` or `Scene(; size = ...)` instead, which better reflects that this is a unitless size and not a pixel resolution. The key could also come from `set_theme!` calls or related theming functions.
-
-<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ Makie ~/.julia/packages/Makie/UjJJY/src/scenes.jl:238</span>
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="7">
+<div class="cell-output cell-output-display" data-execution_count="8">
 <div id="fig-kmeans-target" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Target benchmark labels beside a deliberately chosen two-center k-means fit. The fitted partition follows proximity to two centers and cannot represent the benchmark's six classes. This illustrates how the objective and chosen number of clusters shape the answer.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-kmeans-target-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="clustering_files/figure-html/fig-kmeans-target-output-2.svg" class="img-fluid figure-img" alt="Target benchmark labels beside a deliberately chosen two-center k-means fit. The fitted partition follows proximity to two centers and cannot represent the benchmark's six classes. This illustrates how the objective and chosen number of clusters shape the answer.">
+<img src="clustering_files/figure-html/fig-kmeans-target-output-1.svg" class="img-fluid figure-img" alt="Target benchmark labels beside a deliberately chosen two-center k-means fit. The fitted partition follows proximity to two centers and cannot represent the benchmark's six classes. This illustrates how the objective and chosen number of clusters shape the answer.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kmeans-target-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;6.3: Target benchmark labels beside a deliberately chosen two-center k-means fit. The fitted partition follows proximity to two centers and cannot represent the benchmark’s six classes. This illustrates how the objective and chosen number of clusters shape the answer.
@@ -712,7 +695,7 @@ Figure&nbsp;6.3: Target benchmark labels beside a deliberately chosen two-center
 </ul>
 <p>A <em>core point</em> has enough observations in its radius neighborhood. Core points linked by a chain of neighboring core points form a dense region. A <em>border point</em> lies near a core point without itself meeting the count; a point reached by neither rule is noise. Border points do not extend a core-point chain.</p>
 <p>For observations at <span class="math inline">\(0,0.1,0.2,1.0\)</span>, radius <span class="math inline">\(0.11\)</span> and <code>min_neighbors = 3</code>, the point 0.1 is core because its neighborhood includes all first three observations. The points 0 and 0.2 are border, and 1.0 is noise. With <code>min_cluster_size = 3</code>, the first three observations form one accepted cluster. This separates the density rule from the final size rule before applying either to Target.</p>
-<div id="cell-fig-dbscan-target" class="cell" data-execution_count="8">
+<div id="cell-fig-dbscan-target" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># DBSCAN on Target</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>D_target <span class="op">=</span> <span class="fu">pairwise</span>(<span class="fu">Euclidean</span>(), target_pts, dims <span class="op">=</span> <span class="fl">2</span>)</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>result_db <span class="op">=</span> <span class="fu">dbscan</span>(D_target, <span class="fl">0.5</span>; metric <span class="op">=</span> <span class="cn">nothing</span>,</span>
@@ -733,19 +716,11 @@ Figure&nbsp;6.3: Target benchmark labels beside a deliberately chosen two-center
 <span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a><span class="fu">scatter!</span>(ax2, target_pts[<span class="fl">1</span>,<span class="op">:</span>], target_pts[<span class="fl">2</span>,<span class="op">:</span>], </span>
 <span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>    color <span class="op">=</span> db_labels, markersize <span class="op">=</span> <span class="fl">4</span>)</span>
 <span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Found `resolution` in the theme when creating a `Scene`. The `resolution` keyword for `Scene`s and `Figure`s has been deprecated. Use `Figure(; size = ...` or `Scene(; size = ...)` instead, which better reflects that this is a unitless size and not a pixel resolution. The key could also come from `set_theme!` calls or related theming functions.
-
-<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ Makie ~/.julia/packages/Makie/UjJJY/src/scenes.jl:238</span>
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="8">
+<div class="cell-output cell-output-display" data-execution_count="9">
 <div id="fig-dbscan-target" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Target labels beside DBSCAN at radius 0.5 with the stated density and size thresholds. Colors on the right represent fitted IDs; label 0 is the noise category. Connected dense regions can follow a ring, but small groups may fail the density requirement.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-dbscan-target-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="clustering_files/figure-html/fig-dbscan-target-output-2.svg" class="img-fluid figure-img" alt="Target labels beside DBSCAN at radius 0.5 with the stated density and size thresholds. Colors on the right represent fitted IDs; label 0 is the noise category. Connected dense regions can follow a ring, but small groups may fail the density requirement.">
+<img src="clustering_files/figure-html/fig-dbscan-target-output-1.svg" class="img-fluid figure-img" alt="Target labels beside DBSCAN at radius 0.5 with the stated density and size thresholds. Colors on the right represent fitted IDs; label 0 is the noise category. Connected dense regions can follow a ring, but small groups may fail the density requirement.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dbscan-target-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;6.4: Target labels beside DBSCAN at radius 0.5 with the stated density and size thresholds. Colors on the right represent fitted IDs; label 0 is the noise category. Connected dense regions can follow a ring, but small groups may fail the density requirement.
@@ -773,7 +748,21 @@ Figure&nbsp;6.4: Target labels beside DBSCAN at radius 0.5 with the stated densi
 </ol>
 <p>The “distance between clusters” can be defined in several ways (single linkage, complete linkage, average linkage, Ward’s method, etc.).</p>
 <p>For clusters <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, <em>single linkage</em> uses <span class="math inline">\(\min_{a\in A,b\in B}d(a,b)\)</span>, <em>complete linkage</em> uses the maximum, and <em>average linkage</em> uses the mean over those pairs. For <span class="math inline">\(A=\{0,1\}\)</span> and <span class="math inline">\(B=\{3,5\}\)</span> on the line, the pair distances are <span class="math inline">\(3,5,2,4\)</span>: the three linkage values are 2, 5, and 3.5. A dendrogram’s merge height is measured in the selected linkage, so its vertical axis needs that label.</p>
-<div id="cell-fig-ward-lsun" class="cell" data-execution_count="9">
+<p>Return to <span class="math inline">\(0,1,4,5\)</span>. With single linkage, which two pairs merge at distance 1? Across those pairs the shortest jump is from 1 to 4, so the final merge is at 3. Draw the tree before looking below.</p>
+<div class="teaching-diagram">
+<div id="fig-linkage-bars" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Zero and one merge at one, four and five merge at one, and both groups merge at three. The finite bars end at one, one and three.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-linkage-bars-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/teaching/single-linkage.svg" class="img-fluid figure-img" alt="Zero and one merge at one, four and five merge at one, and both groups merge at three. The finite bars end at one, one and three.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-linkage-bars-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.5: Read the tree upward and the bars from left to right. Each merger ends one finite component bar. One further component survives throughout. Can you reconstruct which observations merged using the bars alone?
+</figcaption>
+</figure>
+</div>
+</div>
+<p>The bar lengths remember when groups joined. The tree also remembers who joined whom. We will <a href="./persistence.html#sec-single-linkage">derive that connection</a> for single linkage. The next example uses a different rule, Ward’s method, which minimizes the increase in within-group squared error at each merge.</p>
+<div id="cell-fig-ward-lsun" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Hierarchical clustering on Lsun</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>D_lsun <span class="op">=</span> <span class="fu">pairwise</span>(<span class="fu">Euclidean</span>(), lsun_pts, dims <span class="op">=</span> <span class="fl">2</span>)</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>hc <span class="op">=</span> <span class="fu">hclust</span>(D_lsun, linkage <span class="op">=</span> <span class="op">:</span>ward)</span>
@@ -789,22 +778,14 @@ Figure&nbsp;6.4: Target labels beside DBSCAN at radius 0.5 with the stated densi
 <span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="fu">scatter!</span>(ax2, lsun_pts[<span class="fl">1</span>,<span class="op">:</span>], lsun_pts[<span class="fl">2</span>,<span class="op">:</span>], </span>
 <span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    color <span class="op">=</span> hc_labels, markersize <span class="op">=</span> <span class="fl">4</span>)</span>
 <span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Found `resolution` in the theme when creating a `Scene`. The `resolution` keyword for `Scene`s and `Figure`s has been deprecated. Use `Figure(; size = ...` or `Scene(; size = ...)` instead, which better reflects that this is a unitless size and not a pixel resolution. The key could also come from `set_theme!` calls or related theming functions.
-
-<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ Makie ~/.julia/packages/Makie/UjJJY/src/scenes.jl:238</span>
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="9">
+<div class="cell-output cell-output-display" data-execution_count="10">
 <div id="fig-ward-lsun" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Lsun benchmark labels beside a three-group cut of Ward hierarchical clustering. Both panels use the original coordinates. Compare membership and boundaries: the cut fixes the number of groups, while the linkage rule determines which groups merge.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ward-lsun-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="clustering_files/figure-html/fig-ward-lsun-output-2.svg" class="img-fluid figure-img" alt="Lsun benchmark labels beside a three-group cut of Ward hierarchical clustering. Both panels use the original coordinates. Compare membership and boundaries: the cut fixes the number of groups, while the linkage rule determines which groups merge.">
+<img src="clustering_files/figure-html/fig-ward-lsun-output-1.svg" class="img-fluid figure-img" alt="Lsun benchmark labels beside a three-group cut of Ward hierarchical clustering. Both panels use the original coordinates. Compare membership and boundaries: the cut fixes the number of groups, while the linkage rule determines which groups merge.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ward-lsun-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6.5: Lsun benchmark labels beside a three-group cut of Ward hierarchical clustering. Both panels use the original coordinates. Compare membership and boundaries: the cut fixes the number of groups, while the linkage rule determines which groups merge.
+Figure&nbsp;6.6: Lsun benchmark labels beside a three-group cut of Ward hierarchical clustering. Both panels use the original coordinates. Compare membership and boundaries: the cut fixes the number of groups, while the linkage rule determines which groups merge.
 </figcaption>
 </figure>
 </div>
@@ -812,11 +793,11 @@ Figure&nbsp;6.5: Lsun benchmark labels beside a three-group cut of Ward hierarch
 </div>
 <p>Ward’s method merges groups to control the increase in within-group squared Euclidean variation. Its geometric interpretation depends on Euclidean input; replacing the distance matrix by an arbitrary dissimilarity does not preserve that interpretation. Other linkages answer different questions.</p>
 <p>The dendrogram encodes a nested sequence of partitions. <strong>Single linkage</strong> has a precise connection to <span class="math inline">\(H_0\)</span> persistence of the Rips filtration: at radius <span class="math inline">\(r\)</span>, its clusters are the components of the graph joining points at distance at most <span class="math inline">\(r\)</span>. Ward, complete, and average linkage do not have this correspondence. An <span class="math inline">\(H_0\)</span> barcode records merge scales, but loses the information about which labeled points merged that the dendrogram retains.</p>
-<div id="4868224e" class="cell" data-execution_count="10">
+<div id="4623e864" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>hc_single <span class="op">=</span> <span class="fu">hclust</span>(D_lsun, linkage <span class="op">=</span> <span class="op">:</span>single)</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>(ward_sizes <span class="op">=</span> <span class="fu">counts</span>(hc_labels),</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a> single_sizes <span class="op">=</span> <span class="fu">counts</span>(<span class="fu">cutree</span>(hc_single, k <span class="op">=</span> <span class="fl">3</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="10">
+<div class="cell-output cell-output-display" data-execution_count="11">
 <pre><code>(ward_sizes = [177, 157, 66], single_sizes = [200, 100, 100])</code></pre>
 </div>
 </div>

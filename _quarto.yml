@@ -5,6 +5,12 @@ project:
     - "assets/teaching-widgets.js"
     - "environment/**"
     - "scripts/setup.jl"
+    - "scripts/book_sources.jl"
+    - "scripts/experiment_setup.jl"
+    - "scripts/experiment_sources.jl"
+    - "scripts/check_threads.jl"
+    - "datasets/README.md"
+    - "datasets/iris.csv"
     - "reproductions/experiments/mapper2007/**"
     - "!reproductions/experiments/mapper2007/Manifest.toml"
     - "reproductions/experiments/lum2013/README.md"
@@ -51,7 +57,7 @@ book:
   author: "G. Vituri"
   cover-image: images/cover-topology.png
   cover-image-alt: "Cover of Topological Data Analysis with Julia by G. Vituri: a colored point cloud becomes a triangulated loop above persistence bars on a dark blue background."
-  date: "2026-10-03"
+  date: "2026-12-12"
   # sharing: [twitter, linkedin]
 
   chapters:
@@ -83,6 +89,7 @@ book:
       - digits.qmd
       - timeseries.qmd
       - shapes.qmd
+      - reader-labs.qmd
     - part: reproducing-papers.qmd
       chapters:
       - reproduction-mapper2007.qmd

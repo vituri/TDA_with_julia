@@ -280,6 +280,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Shape analysis and comparison</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="./reader-labs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Four investigations in Julia</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -516,34 +522,44 @@ ul.task-list li input[type="checkbox"] {
 <td><a href="./computing_ph.html#choosing-a-filtration-and-controlling-cost">Choosing a filtration</a></td>
 </tr>
 <tr class="even">
+<td>Barcode</td>
+<td>One interval for each class in an interval decomposition</td>
+<td><a href="./persistence.html#sec-barcodes-diagrams">Reading bars</a></td>
+</tr>
+<tr class="odd">
 <td>Betti number</td>
 <td>Dimension of homology over the chosen field</td>
 <td><a href="./homology.html#sec-homology-quotient">Homology quotient</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Bottleneck distance</td>
 <td>Smallest possible largest cost in a diagram matching</td>
 <td><a href="./persistence.html#bottleneck-distance">Bottleneck distance</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Chain; coefficients</td>
 <td>A formal sum of simplices; its chosen arithmetic system</td>
 <td><a href="./homology.html#sec-homology-coefficients">Chains and coefficients</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Čech complex</td>
 <td>Nerve of ambient balls, here at half the diameter parameter</td>
 <td><a href="./simplicial.html#čech-as-a-nerve">Čech as a nerve</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Cochain; cocycle</td>
 <td>Values on simplices; values satisfying a zero coboundary condition</td>
 <td><a href="./reproductions/circular-coordinates2011.html#sec-cohomology-bridge">Cohomology bridge</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Cubical filtration</td>
 <td>Grid cells entering according to specified values</td>
 <td><a href="./computing_ph.html#sec-cubical-filtrations">The small grid example</a></td>
+</tr>
+<tr class="odd">
+<td><code>cutoff</code></td>
+<td>Report only intervals with lifetime strictly above this value</td>
+<td><a href="./computing_ph.html#choosing-a-filtration-and-controlling-cost">Filtering short intervals</a></td>
 </tr>
 <tr class="even">
 <td>Cycle; boundary</td>
@@ -571,9 +587,19 @@ ul.task-list li input[type="checkbox"] {
 <td><a href="./homology.html#cycles-and-boundaries">Linear algebra for boundaries</a></td>
 </tr>
 <tr class="odd">
+<td>Lifetime</td>
+<td>Death minus birth for a finite sublevel bar</td>
+<td><a href="./intro.html#a-first-computation">The circle</a></td>
+</tr>
+<tr class="even">
 <td>Lower star</td>
 <td>A simplex enters when its last vertex enters</td>
 <td><a href="./persistence.html#other-filtrations">Other filtrations</a></td>
+</tr>
+<tr class="odd">
+<td>Persistence diagram</td>
+<td>Birth–death pairs, with multiplicity, for a given dimension</td>
+<td><a href="./persistence.html#sec-barcodes-diagrams">From intervals to points</a></td>
 </tr>
 <tr class="even">
 <td>Persistence module</td>
@@ -591,6 +617,11 @@ ul.task-list li input[type="checkbox"] {
 <td><a href="./simplicial.html#sec-rips-definition">Rips definition</a></td>
 </tr>
 <tr class="odd">
+<td><code>threshold</code></td>
+<td>Last filtration value computed here. A surviving bar may have a later death</td>
+<td><a href="./reader-labs.html#lab-rectangle">Stopping early</a></td>
+</tr>
+<tr class="even">
 <td>Wasserstein distance</td>
 <td>A diagram matching distance accumulating costs with an exponent</td>
 <td><a href="./computing_ph.html#diagram-distances">Diagram distances</a></td>
@@ -655,24 +686,34 @@ ul.task-list li input[type="checkbox"] {
 <td><a href="./computing_ph.html#sec-vectorization">Two-bar calculation</a></td>
 </tr>
 <tr class="even">
+<td>Mapper</td>
+<td>Graph of overlapping local clusters formed using a filter and a cover</td>
+<td><a href="./mapper.html#sec-mapper-by-hand">Follow four observations</a></td>
+</tr>
+<tr class="odd">
 <td>Null model; p-value</td>
 <td>A reference generating model; its tail probability for a chosen statistic</td>
 <td><a href="./uncertainty.html#sec-statistical-vocabulary">Uncertainty</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Reeb graph</td>
 <td>Level-set components collapsed to points, with connections retained</td>
 <td><a href="./mapper.html#reeb-graph">Mapper’s motivation</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Saddle</td>
 <td>The level where density-superlevel components join</td>
 <td><a href="./tomato.html#sec-peak-lifetime">Peak lifetimes</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Stability</td>
 <td>A bound relating a specified input change to a diagram change</td>
 <td><a href="./persistence.html#sec-stability">Two stability statements</a></td>
+</tr>
+<tr class="odd">
+<td>ToMATo</td>
+<td>Clustering by following density peaks and merging those of low prominence</td>
+<td><a href="./tomato.html#sec-peak-lifetime">Five vertices</a></td>
 </tr>
 <tr class="even">
 <td>Training; validation; test</td>

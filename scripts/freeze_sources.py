@@ -10,7 +10,8 @@ import tarfile
 import tomllib
 
 BOOK = Path(__file__).resolve().parents[1]
-NAMES = ("MetricSpaces", "TDAPersistenceDiagrams", "TDARipserer",
+NAMES = ("JuliaTDA", "MetricSpaces", "MultiparameterPersistence", "PersistenceInference",
+         "TDAPersistenceDiagrams", "TDARipserer",
          "TDAmapper", "TDAplots", "ToMATo")
 
 
@@ -58,7 +59,9 @@ def main():
             records.append(dict(
                 name=name, uuid=project["uuid"], version=project["version"],
                 url=url, revision=git(root, "rev-parse", "HEAD"),
-                includes_local_changes=bool(git(root, "status", "--porcelain")),
+                includes_local_changes=bool(git(root, "status", "--porcelain", "--",
+                                                "Project.toml", "Artifacts.toml", "LICENSE*",
+                                                "src", "ext", "deps")),
                 source_sha256=digest(root, paths)))
             for path in paths:
                 data = path.read_bytes()

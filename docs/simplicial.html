@@ -328,6 +328,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Shape analysis and comparison</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="./reader-labs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Four investigations in Julia</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -484,13 +490,7 @@ window.Quarto = {
 <h2 data-number="3.1" class="anchored" data-anchor-id="the-infinite-through-a-window"><span class="header-section-number">3.1</span> The infinite through a window</h2>
 <p>A circle, a torus, and the real line contain infinitely many points. A computer has a finite amount of memory, and so do I. We need a finite description that still remembers something about the shape.</p>
 <p>As <a href="topology.html#sec-square-topology" class="quarto-xref"><span>Section 2.6</span></a> showed, a finite metric point cloud has a discrete topology. Just storing a list of points gives us no loops. This does not make every finite topological space uninteresting—non-discrete finite topologies exist—but it explains why a list of measurements needs another construction.</p>
-<p>Mathematics often handles the infinite with finite descriptions. Induction uses a starting case and a rule for the next case. A finite-dimensional vector space uses a finite basis to describe infinitely many vectors. Simplicial complexes offer a similar bargain: finitely many building blocks can describe a space with infinitely many points.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="images/Dominoeffect.png" class="img-fluid figure-img" alt="A domino pushes the next piece, illustrating the repeated step in induction."></p>
-<figcaption>A domino pushes the next piece, illustrating the repeated step in induction. A starting case and a rule can describe an unbounded process; a finite complex will instead describe a space using finitely many types of pieces. Infinite dominoes would require infinite patience. Source: Wikimedia Commons.</figcaption>
-</figure>
-</div>
+<p>Two basis vectors describe every point in the real plane. Can a finite list also describe a space with a hole? Start with a list of connections.</p>
 </section>
 <section id="graphs" class="level2" data-number="3.2">
 <h2 data-number="3.2" class="anchored" data-anchor-id="graphs"><span class="header-section-number">3.2</span> Graphs</h2>
@@ -574,7 +574,7 @@ Figure&nbsp;3.2: From vertices to a filling. Blue segments are included edges; t
 |K|=\left\{\sum_{i=1}^n t_i e_i\ \middle|\ t_i\geq0,\ \sum_i t_i=1,
 \ \{i:t_i&gt;0\}\in K\right\}.
 \]</span></p>
-<p>A simplex has only finitely many vertices, but its geometric realization has infinitely many points. There is our window onto the infinite.</p>
+<p>A vertex realizes to one point. As soon as we include an edge, our finite list describes infinitely many points. There is our window onto the infinite.</p>
 <p>We can often draw the same realization in a smaller ambient space. However, the coordinates of the original data need not realize the abstract complex faithfully. Four coplanar square corners cannot be the vertices of a nondegenerate tetrahedron! When the Rips construction below includes a <span class="math inline">\(3\)</span>-simplex, it means an abstract tetrahedron; it does not suddenly lift one of our measured points off the table.</p>
 <p>We use the combinatorial view for computation and the geometric view for intuition. Results about the topology of a complex refer to its realization <span class="citation" data-cites="hatcher2002">(<a href="references.html#ref-hatcher2002" role="doc-biblioref">Hatcher 2002</a>)</span>.</p>
 </section>
@@ -649,9 +649,22 @@ Figure&nbsp;3.3: Two covers with the same three-edge graph. On the left, separat
 \bigcap_{x\in\sigma}\overline B(x,\epsilon/2)\neq\emptyset.
 \]</span></p>
 <p>The ambient space matters: an intersection in <span class="math inline">\(\mathbb R^2\)</span> is different from an intersection restricted to the finite set <span class="math inline">\(X\)</span>.</p>
-<p>In Euclidean space, these balls and their nonempty intersections are <em>convex</em>: they contain the straight segment between any two of their points. Sliding along such segments to one chosen point makes a nonempty convex set contractible, in the sense of <a href="topology.html#sec-homotopy" class="quarto-xref"><span>Section 2.4</span></a>. The nerve theorem for a finite family of convex sets implies that the Čech realization has the homotopy type of their union <span class="citation" data-cites="edelsbrunner2010">(<a href="references.html#ref-edelsbrunner2010" role="doc-biblioref">Edelsbrunner and Harer 2010</a>)</span>. This is weaker than being homeomorphic, but it is enough to preserve homology.</p>
+<p>In Euclidean space, these balls and their nonempty intersections are <em>convex</em>: they contain the straight segment between any two of their points. Sliding along such segments to one chosen point makes a nonempty convex set contractible, in the sense of <a href="topology.html#sec-homotopy" class="quarto-xref"><span>Section 2.4</span></a>. For this finite family of closed Euclidean balls, the nerve theorem gives a homotopy equivalence between the Čech realization and the union of the balls <span class="citation" data-cites="edelsbrunner2010">(<a href="references.html#ref-edelsbrunner2010" role="doc-biblioref">Edelsbrunner and Harer 2010</a>)</span>. This is weaker than being homeomorphic, but it is enough to preserve homology.</p>
 <p>The corresponding general theorem uses a <em>good cover</em>: nonempty finite intersections must be contractible, together with appropriate cover hypotheses, such as a finite open cover. Balls in an arbitrary metric space do not automatically satisfy this condition. The Čech definition still makes sense there; the Euclidean conclusion does not follow merely because we named the sets balls.</p>
 <p>Rips needs only pairwise distances; Čech requires testing common intersections. This helps explain why Rips is convenient for general data, while Čech and its Euclidean relatives offer a closer connection to unions of balls. We revisit the computational choices in <a href="./computing_ph.html">Computing persistent homology</a>.</p>
+<p>When do the three disks first share a point? Look at the gap in the left panel before reading the answer.</p>
+<div class="teaching-diagram">
+<div id="fig-cech-disks" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three closed disks of radius one half leave a central gap that closes at radius one over the square root of three.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cech-disks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/teaching/cech-disks.svg" class="img-fluid figure-img" alt="Three closed disks of radius one half leave a central gap that closes at radius one over the square root of three.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cech-disks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.4: Three unit-spaced centers. On the left every pair of disks touches. On the right the orange dot belongs to all three disks.
+</figcaption>
+</figure>
+</div>
+</div>
 <p>For an equilateral triangle of side <span class="math inline">\(1\)</span> in the plane, Rips adds the filled triangle at diameter scale <span class="math inline">\(1\)</span>. Čech at that same scale uses balls of radius <span class="math inline">\(1/2\)</span>: each pair meets, but all three do not. Their first common point is the triangle’s center, at radius <span class="math inline">\(1/\sqrt3\)</span>, so the Čech triangle enters at diameter scale <span class="math inline">\(2/\sqrt3\approx1.155\)</span>. This gives Čech a short unfilled loop where Rips has none. The constructions use the same observations and comparable units, yet answer different geometric questions.</p>
 </section>
 </section>

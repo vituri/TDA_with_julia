@@ -1,57 +1,5 @@
-using Pkg, SHA, Tar, TOML
-
-const BOOK_ROOT = dirname(@__DIR__)
-const PACKAGE_NAMES = [
-    "MetricSpaces", "TDAPersistenceDiagrams", "TDARipserer",
-    "TDAmapper", "TDAplots", "ToMATo",
-]
-
-function source_digest(root)
-    files = String[]
-    for (directory, _, names) in walkdir(root), name in names
-        push!(files, relpath(joinpath(directory, name), root))
-    end
-    sort!(files; by = path -> replace(path, '\\' => '/'))
-    digest = SHA.SHA2_256_CTX()
-    for relative in files
-        SHA.update!(digest, codeunits(replace(relative, '\\' => '/')))
-        SHA.update!(digest, UInt8[0])
-        SHA.update!(digest, sha256(read(joinpath(root, relative))))
-    end
-    bytes2hex(SHA.digest!(digest))
-end
-
-function check_sources(root, lock)
-    for name in PACKAGE_NAMES
-        package = joinpath(root, name * ".jl")
-        isdir(package) || error("Missing frozen package: $package")
-        expected = lock["packages"][name]["source_sha256"]
-        source_digest(package) == expected ||
-            error("Snapshot $package has changed. Move it aside before rerunning setup; your edits will not be overwritten.")
-    end
-end
-
-function unpack_sources()
-    directory = joinpath(BOOK_ROOT, "environment")
-    lock = TOML.parsefile(joinpath(directory, "source-lock.toml"))
-    archive = joinpath(directory, lock["archive"])
-    bytes2hex(sha256(read(archive))) == lock["archive_sha256"] ||
-        error("The package source archive does not match source-lock.toml.")
-    destination = joinpath(BOOK_ROOT, ".book-packages")
-    if isdir(destination)
-        check_sources(destination, lock)
-        return destination
-    end
-    staging = mktempdir(BOOK_ROOT; prefix = ".book-packages-staging-")
-    try
-        Tar.extract(archive, staging)
-        check_sources(staging, lock)
-        mv(staging, destination)
-    finally
-        isdir(staging) && rm(staging; recursive = true)
-    end
-    destination
-end
+using Pkg
+include("book_sources.jl")
 
 VERSION >= v"1.12" || error("This book environment requires Julia 1.12 or later; it was checked with 1.12.5.")
 all(arg -> arg in ("--local", "--no-kernel"), ARGS) ||
@@ -60,14 +8,31 @@ package_root = "--local" in ARGS ?
     get(ENV, "TDA_PACKAGE_ROOT", dirname(BOOK_ROOT)) : unpack_sources()
 cd(BOOK_ROOT) do
     Pkg.activate(".")
-    # Relative paths make the checked-in environment portable.
-    Pkg.develop([PackageSpec(path = relpath(joinpath(package_root, name * ".jl"), BOOK_ROOT))
-                 for name in PACKAGE_NAMES])
+    # A normal installation already has the right paths. Avoid re-resolving the
+    # pinned environment or updating unrelated registries just to open the book.
+    manifest = isfile("Manifest.toml") ? TOML.parsefile("Manifest.toml")["deps"] : Dict()
+    paths = Dict(name => relpath(joinpath(package_root, name * ".jl"), BOOK_ROOT)
+                 for name in PACKAGE_NAMES)
+    pinned = all(PACKAGE_NAMES) do name
+        entries = get(manifest, name, [])
+        length(entries) == 1 && normpath(get(only(entries), "path", "")) == paths[name] &&
+            get(only(entries), "version", "") == TOML.parsefile(joinpath(paths[name], "Project.toml"))["version"]
+    end
+    if "--local" in ARGS || !pinned
+        Pkg.develop([PackageSpec(path = paths[name]) for name in PACKAGE_NAMES])
+    end
     Pkg.instantiate()
 end
 if !("--no-kernel" in ARGS)
+    # Compile before launching Jupyter. Precompiler diagnostics belong in the
+    # setup log, never in the first cell of a student's notebook.
+    Pkg.precompile()
     @eval using IJulia
-    IJulia.installkernel("TDA book", "--project=" * BOOK_ROOT, "--startup-file=no";
+    IJulia.installkernel("TDA book", "--project=" * BOOK_ROOT, "--startup-file=no",
+                         "--compiled-modules=existing";
                          specname = "tda-book")
 end
-println("Book environment ready. Run quarto render --cache-refresh from ", BOOK_ROOT)
+println("Book environment ready. Start Julia with julia --project=. from ", BOOK_ROOT)
+if !("--no-kernel" in ARGS)
+    println("To rebuild the site, run quarto render --cache-refresh.")
+end

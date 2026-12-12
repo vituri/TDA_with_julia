@@ -12,6 +12,8 @@ A machine-learning **kernel** compares two whole inputs by a scalar similarity $
 
 A *support vector machine* (SVM) fits separating decision functions in that feature space, balancing a wide separation margin against classification errors. Its cost parameter $C$ controls the penalty for training errors. Kernel scale and $C$ are settings to select on training data; neither is a homology dimension. *Nearest-neighbor retrieval* instead returns the most similar other object, and is correct here when that object has the query's identity label. These are different evaluation tasks.
 
+Put 90 of the 300 shapes aside. Divide the remaining 210 into ten folds. For each proposed pair of settings, fit on 189 shapes and predict the other 21, rotating the held-out fold until each of the 210 has a prediction. Only then choose the settings and refit on all 210. What would be wrong with choosing a kernel scale after looking at the 90? Keep track of which labels are available when you [inspect the scores](#actual-results).
+
 ## Reconstructing the SHREC14 benchmark {#sec-reproduction-reininghaus2015}
 
 Using preserved SHREC14 diagrams, our local kernel and SVM pipeline reaches

@@ -7,6 +7,8 @@ execute:
 
 How much can a persistence diagram change when its input function changes? Cohen-Steiner, Edelsbrunner and Harer's [*Stability of Persistence Diagrams*](https://doi.org/10.1007/s00454-006-1276-5) gives a precise bound. Here we check that bound numerically with the local `TDARipserer` and `TDAPersistenceDiagrams` packages.
 
+Add $0.1$ to every grid value. At what level will a vertex that entered at $0.7$ now appear? What about the component that survives forever? Its birth alone forces a matching cost of at least $0.1$. Compare that prediction with the [numerical results](#numerical-results-and-an-independent-sanity-case) before tackling the 80 comparisons.
+
 ::: {.callout-note}
 This is a **computational verification of a theorem on a new synthetic example**. The paper's central result is a proof; it does not supply an empirical benchmark for this experiment. We neither reproduce an original figure nor replace the proof with numerical evidence.
 :::
@@ -111,7 +113,7 @@ julia --startup-file=no --project=TDA_with_julia/reproductions/experiments/stabi
 julia --startup-file=no TDA_with_julia/reproductions/experiments/stability2007/provenance.jl
 ```
 
-Setup modifies only this experiment's environment. It develops the two component packages from the sibling directories in this workspace; the analysis uses no network. Julia 1.12.5 was used for the saved outputs. [environment.lock.toml](experiments/stability2007/environment.lock.toml) records the resolved dependency versions with relative local paths. To restore it, copy it to `Manifest.toml` in the experiment directory and instantiate that environment instead of resolving a new one. The local package source hashes are recorded in [provenance.toml](experiments/stability2007/results/provenance.toml).
+Setup modifies only this experiment's environment. It loads the two component packages from the book's verified snapshot. The numerical analysis runs offline. Julia 1.12.5 was used for the saved outputs. [environment.lock.toml](experiments/stability2007/environment.lock.toml) records the resolved dependency versions with relative local paths. To restore it, copy it to `Manifest.toml` in the experiment directory and instantiate that environment instead of resolving a new one. The local package source hashes are recorded in [provenance.toml](experiments/stability2007/results/provenance.toml).
 
 The book embeds precomputed figures and displays static Julia examples. Rendering this chapter does not regenerate the experiment. The complete [run.jl](experiments/stability2007/run.jl) regenerates the CSV files, figures and assertions.
 

@@ -1,3 +1,4 @@
+include(joinpath(@__DIR__, "../../../scripts/experiment_sources.jl"))
 # Published targets: full 2011 author manuscript, Sections 3.3 and 3.7.
 # No original realization/seed is supplied; generate fresh samples from its laws.
 using TDARipserer, TDAPersistenceDiagrams, MetricSpaces, TDAplots, CairoMakie
@@ -382,8 +383,8 @@ for module_ in (TDARipserer,TDAPersistenceDiagrams,MetricSpaces,TDAplots)
         [joinpath(dir,file) for (dir,_,files) in walkdir(joinpath(root,"src")) for file in files]))
     treehash=bytes2hex(sha256(join([relpath(file,root)*"="*bytes2hex(sha256(read(file))) for file in sourcefiles],"\n")))
     packages[string(module_)]=Dict("entrypoint"=>entry,"source_tree_sha256"=>treehash,
-        "git_head"=>strip(read(`git -C $root rev-parse HEAD`,String)),
-        "git_worktree_clean"=>isempty(strip(read(`git -C $root status --porcelain`,String))))
+        "git_head"=>source_revision(root).head,
+        "git_worktree_clean"=>!source_revision(root).dirty)
 end
 project=Base.active_project();manifest=joinpath(dirname(project),"Manifest.toml")
 provenance=Dict("julia_version"=>string(VERSION),"active_project"=>project,

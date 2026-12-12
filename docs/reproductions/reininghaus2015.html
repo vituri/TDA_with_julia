@@ -344,6 +344,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Shape analysis and comparison</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reader-labs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Four investigations in Julia</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -491,6 +497,7 @@ window.Quarto = {
 <p>Read <a href="../computing_ph.html#sec-vectorization">diagram summaries</a> and the <a href="../digits.html">digits evaluation protocol</a> first. A <em>mesh</em> describes a surface by vertices and faces. The <em>heat kernel signature</em> (HKS) assigns each mesh vertex a scalar describing the return of an idealized heat diffusion after a selected time. Thresholding those vertex values gives a filtration. The source preserves diagrams at ten HKS times, labeled <span class="math inline">\(t_i\)</span>; those mesh times are distinct from the diagram-kernel parameter <span class="math inline">\(\sigma\)</span> introduced below.</p>
 <p>A machine-learning <strong>kernel</strong> compares two whole inputs by a scalar similarity <span class="math inline">\(k(F,G)\)</span>. It acts like a dot product <span class="math inline">\(\langle\Phi(F),\Phi(G)\rangle\)</span> in a feature space, without requiring us to store <span class="math inline">\(\Phi(F)\)</span> explicitly. This differs from the density-estimation kernel, which weighted individual neighbor distances. For diagrams <span class="math inline">\(D_1,\ldots,D_n\)</span>, the <strong>Gram matrix</strong> is <span class="math inline">\(K_{ij}=k(D_i,D_j)\)</span>. A valid real kernel gives a symmetric positive semidefinite matrix: <span class="math inline">\(v^\mathsf T Kv\geq0\)</span> for every real vector <span class="math inline">\(v\)</span>.</p>
 <p>A <em>support vector machine</em> (SVM) fits separating decision functions in that feature space, balancing a wide separation margin against classification errors. Its cost parameter <span class="math inline">\(C\)</span> controls the penalty for training errors. Kernel scale and <span class="math inline">\(C\)</span> are settings to select on training data; neither is a homology dimension. <em>Nearest-neighbor retrieval</em> instead returns the most similar other object, and is correct here when that object has the query’s identity label. These are different evaluation tasks.</p>
+<p>Put 90 of the 300 shapes aside. Divide the remaining 210 into ten folds. For each proposed pair of settings, fit on 189 shapes and predict the other 21, rotating the held-out fold until each of the 210 has a prediction. Only then choose the settings and refit on all 210. What would be wrong with choosing a kernel scale after looking at the 90? Keep track of which labels are available when you <a href="#actual-results">inspect the scores</a>.</p>
 </section>
 <section id="sec-reproduction-reininghaus2015" class="level2" data-number="26.2">
 <h2 data-number="26.2" class="anchored" data-anchor-id="sec-reproduction-reininghaus2015"><span class="header-section-number">26.2</span> Reconstructing the SHREC14 benchmark</h2>

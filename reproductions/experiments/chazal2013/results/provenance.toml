@@ -4,14 +4,15 @@ coordinate_min = [1.497, 1.145]
 dataset_sha256 = "cdb64bbd14837a43bf3229c1a7500f7a662ac45ad0c40f2821473580965c82a3"
 density_range = [1.16451e-5, 0.00151124]
 distinct_density_values = 62293
-environment_manifest_sha256 = "6e6c3c58e08efcf368dc26c96facbe5837c8cb4525c0adf2ad59334c0a0c2b2f"
+environment_manifest_sha256 = "f10b1596d7b3ae37c2856cf3d96203e01c266d70b5eeda52faa671e874432fc6"
 julia_version = "1.12.5"
 source_access_date = "2026-10-03"
 threads = 2
 validation = "Data/graph/selected cluster checks passed. Audit disagreements are recorded, not hidden."
 
 [source_hashes]
-"MetricSpaces.jl/src/extra/filters.jl" = "ff4490b6d7afcaef04ad6242b730ebe0ea75fa6a992af15bd225f5009ad80bb1"
-"ToMATo.jl/src/density.jl" = "46d74dc11a51aee4c42c6957ba8222d1df68c444b3620a5e82f9eaca24f9bdbe"
-"ToMATo.jl/src/graph.jl" = "1d2ee4bd9c80ab40f4064944c429a9b7e0b8abe371ca167124f829983a920922"
-"ToMATo.jl/src/tomato algorithm.jl" = "b2987e32a18967805a5c9b9e2272ce508474d278ce232bb0a3875eae10587a98"
+"MetricSpaces.jl/src/extra/filters.jl" = "76710ad1ec6759bd14107ba8e87992df581f6fce6f362aaa3aea9e4c03617413"
+"ToMATo.jl/src/density.jl" = "ed7fc3a53d365cdf9e1807fdece8bd6fb6e010f4a21663f15f9c238a6ef0524d"
+"ToMATo.jl/src/graph.jl" = "25920970c1455ac9d06e9321f22893c38b1c070697724390b776e5abc5d7270f"
+"ToMATo.jl/src/prepared.jl" = "b32d279fc45def1a0d7d31eaac17efa4ef0774d515bc91d6e1ee4d02b562edec"
+"ToMATo.jl/src/tomato algorithm.jl" = "3da425f72ce3dddf0760e9b971f31df7a29282e2a8eac323e28e706cefd5402f"

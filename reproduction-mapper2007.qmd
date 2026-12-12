@@ -14,6 +14,8 @@ nodes or their memberships.
 
 For the method, first work through [Mapper by hand](mapper.qmd#sec-mapper-by-hand) and [single linkage](clustering.qmd). A *flare* here means a branch extending from a central graph region toward an endpoint, not a separately defined biological class. Node *degree* counts incident edges; degree at least three marks a possible branch point. These graph descriptions guide comparison, but the patient memberships are needed to decide what the branch contains.
 
+**On a first reading**, go straight to the [six recorded graphs](#compare-the-recorded-results). Keep the number of intervals at four. Does increasing the bandwidth from $h_0$ to $4h_0$ change the number of connected components, the presence of a branch, or both? Then return here to find out which choices came from the paper.
+
 ## What the paper specifies
 
 The target experiment uses a Gaussian density filter, single-linkage clustering,
@@ -65,8 +67,7 @@ Base R is needed only to rebuild the CSV or run the optional source-to-source ch
 
 Run the following commands **from the book's root directory**, with the
 book environment prepared as described in the introduction. The setup script
-uses the frozen book packages when available, or the sibling JuliaTDA checkouts,
-and creates a separate environment for this reproduction.
+uses the verified book sources and creates a separate environment for this reproduction.
 
 ```bash
 JULIA_PKG_PRECOMPILE_AUTO=0 julia --startup-file=no reproductions/experiments/mapper2007/scripts/setup.jl
@@ -359,8 +360,7 @@ summary and sensitivity CSVs.
 Equivalent node, edge, membership, interval, and filter files are available
 for each of the six illustrated models. The run metadata fingerprints the
 package source files actually used, including the frozen book snapshots.
-These fingerprints also capture uncommitted changes when running with sibling
-checkouts; commit IDs alone would not describe those changes.
+The hashes also distinguish local changes that share a Git commit ID.
 
 ## Check your interpretation
 

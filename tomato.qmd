@@ -14,11 +14,13 @@ The ToMATo algorithm combines three ingredients:
 
 Once those ingredients are in place, ToMATo climbs the density landscape, tracks how peaks merge, and uses persistence to decide how much of that landscape to retain [@tomato]. A persistent peak has a large height above its connecting *saddle*: the highest level at which a path first joins it to a higher peak as we lower the density threshold. Whether it represents a useful cluster is a separate question.
 
-One good way to understand ToMATo is to pretend we are inventing it from scratch. We will start with a toy point cloud, turn it into a landscape, and then ask how to follow that landscape toward stable peaks.
+One good way to understand ToMATo is to pretend we are inventing it from scratch. We will start with a landscape small enough to cross in four steps. Then we will build one from a point cloud.
 
 You need [density scores and bandwidth](pointclouds.qmd#sec-density-estimation), graph components, and the [birth–death interpretation](persistence.qmd#sec-barcodes-diagrams). Here $H_0$ follows components of **density superlevels on a fixed graph**. It is not the Rips filtration obtained by increasing an edge-length threshold. Our examples explain this change of parameter before using its persistence threshold.
 
 ## Setup
+
+{{< include _includes/figure-theme.qmd >}}
 
 ```{julia}
 using CairoMakie
@@ -28,6 +30,49 @@ using ToMATo
 using Random
 using Graphs
 ```
+
+## What is a peak's lifetime? {#sec-peak-lifetime}
+
+Unlike the distance filtrations we used earlier, density is read **from high to low**. At level $a$, retain vertices with $f(x)\geq a$ and the graph edges joining retained vertices. This is a *superlevel filtration*.
+
+Imagine a path of five vertices with heights `10, 6, 4, 5, 8`. The first peak appears at height 10, and the second at height 8. At height 4, the middle vertex joins their two components. The lower peak dies at that saddle, so its lifetime is $8-4=4$. The higher peak survives. No mountaineering equipment required.
+
+```{julia}
+peak_X = EuclideanSpace(reshape(collect(0.0:4.0), 1, :))
+peak_graph = SimpleGraph(5)
+for i in 1:4
+    add_edge!(peak_graph, i, i + 1)
+end
+peak_density = [10.0, 6.0, 4.0, 5.0, 8.0]
+_, peak_pairs = tomato(peak_X, peak_graph, peak_density, Inf)
+peak_pairs
+```
+
+The pair for vertex 5 is `[8.0, 4.0]`. The survivor is stored as `[10.0, Inf]`; `Inf` here is a **sentinel for no observed merge**, not a density level above the peak. For finite pairs, birth exceeds death and lifetime is birth minus death. The merging threshold $\tau\geq0$ sets the minimum retained finite lifetime. With $\tau=3$ both peaks remain; with $\tau=5$ they merge. This implementation uses a strict comparison, so a peak whose lifetime is exactly $\tau$ remains.
+
+Read @fig-tomato-peaks from the highest level downward. An edge enters only when both its endpoint vertices have entered. At level 5 the two sides are still separate; admitting the height-4 vertex completes the connecting path. This is why the saddle height, rather than the distance between the peaks, determines the finite lifetime.
+
+::: {.teaching-diagram}
+![The five-vertex superlevel calculation. Left: the vertical orange interval measures the lower peak's height 8 above the saddle 4. Right: filled dots and thick edges show the graph retained at four decreasing density levels; hollow dots mark excluded vertices. The two components join at level 4.](images/teaching/tomato-peaks.svg){#fig-tomato-peaks fig-alt="Path heights 10,6,4,5,8. Superlevels at 9,7,5,4 have respectively one, two, two, and one connected components. The peak born at 8 merges at 4 and has lifetime 4."}
+:::
+
+### Equal heights need a separate check
+
+A genuine graph superlevel filtration inserts a connected plateau at one height. It should not invent several persistent components simply because its vertices tie.
+
+The frozen ToMATo implementation used in this edition follows only **strictly higher** neighbors. Equal-density edges are ignored. On a connected constant-density path, it consequently reports three surviving peaks:
+
+```{julia}
+flat_X = EuclideanSpace(reshape([0.0, 1.0, 2.0], 1, :))
+flat_graph = SimpleGraph(3)
+add_edge!(flat_graph, 1, 2)
+add_edge!(flat_graph, 2, 3)
+flat_labels, flat_pairs = tomato(flat_X, flat_graph, ones(3), 1.0)
+println("Reported clusters on a connected plateau: ", length(unique(flat_labels)))
+println("Peaks with no recorded merge: ", count(p -> !isfinite(p[2]), values(flat_pairs)))
+```
+
+The mathematical superlevel graph has only one component here. This is a limitation of the implementation's tie handling, not evidence for three populations. Check equal scores, particularly with duplicates or quantized densities, before interpreting the output. An implementation that handles plateaus must process their connected same-height vertices together, or use a justified tie policy that preserves the filtration. Our five-vertex peak calculation has distinct heights and does not encounter this issue.
 
 ## A point cloud with three peaks
 
@@ -137,51 +182,6 @@ At this point we can imagine a mountain-climbing algorithm:
 
 That is the core idea behind ToMATo.
 
-## What is a peak's lifetime? {#sec-peak-lifetime}
-
-Unlike the distance filtrations we used earlier, density is read **from high to low**. At level $a$, retain vertices with $f(x)\geq a$ and the graph edges joining retained vertices. This is a *superlevel filtration*.
-
-Imagine a path of five vertices with heights `10, 6, 4, 5, 8`. The first peak appears at height 10, and the second at height 8. At height 4, the middle vertex joins their two components. The lower peak dies at that saddle, so its lifetime is $8-4=4$. The higher peak survives. No mountaineering equipment required.
-
-
-
-```{julia}
-peak_X = EuclideanSpace(reshape(collect(0.0:4.0), 1, :))
-peak_graph = SimpleGraph(5)
-for i in 1:4
-    add_edge!(peak_graph, i, i + 1)
-end
-peak_density = [10.0, 6.0, 4.0, 5.0, 8.0]
-_, peak_pairs = tomato(peak_X, peak_graph, peak_density, Inf)
-peak_pairs
-```
-
-The pair for vertex 5 is `[8.0, 4.0]`. The survivor is stored as `[10.0, Inf]`; `Inf` here is a **sentinel for no observed merge**, not a density level above the peak. For finite pairs, birth exceeds death and lifetime is birth minus death. The merging threshold $\tau\geq0$ sets the minimum retained finite lifetime. With $\tau=3$ both peaks remain; with $\tau=5$ they merge. This implementation uses a strict comparison, so a peak whose lifetime is exactly $\tau$ remains.
-
-Read @fig-tomato-peaks from the highest level downward. An edge enters only when both its endpoint vertices have entered. At level 5 the two sides are still separate; admitting the height-4 vertex completes the connecting path. This is why the saddle height, rather than the distance between the peaks, determines the finite lifetime.
-
-::: {.teaching-diagram}
-![The five-vertex superlevel calculation. Left: the vertical orange interval measures the lower peak's height 8 above the saddle 4. Right: filled dots and thick edges show the graph retained at four decreasing density levels; hollow dots mark excluded vertices. The two components join at level 4.](images/teaching/tomato-peaks.svg){#fig-tomato-peaks fig-alt="Path heights 10,6,4,5,8. Superlevels at 9,7,5,4 have respectively one, two, two, and one connected components. The peak born at 8 merges at 4 and has lifetime 4."}
-:::
-
-### Equal heights need a separate check
-
-A genuine graph superlevel filtration inserts a connected plateau at one height. It should not invent several persistent components simply because its vertices tie.
-
-The frozen ToMATo implementation used in this edition follows only **strictly higher** neighbors. Equal-density edges are ignored. On a connected constant-density path, it consequently reports three surviving peaks:
-
-```{julia}
-flat_X = EuclideanSpace(reshape([0.0, 1.0, 2.0], 1, :))
-flat_graph = SimpleGraph(3)
-add_edge!(flat_graph, 1, 2)
-add_edge!(flat_graph, 2, 3)
-flat_labels, flat_pairs = tomato(flat_X, flat_graph, ones(3), 1.0)
-println("Reported clusters on a connected plateau: ", length(unique(flat_labels)))
-println("Peaks with no recorded merge: ", count(p -> !isfinite(p[2]), values(flat_pairs)))
-```
-
-The mathematical superlevel graph has only one component here. This is a limitation of the implementation's tie handling, not evidence for three populations. Check equal scores, particularly with duplicates or quantized densities, before interpreting the output. An implementation that handles plateaus must process their connected same-height vertices together, or use a justified tie policy that preserves the filtration. Our five-vertex peak calculation has distinct heights and does not encounter this issue.
-
 ## Too many peaks
 
 If we run ToMATo with $\tau = 0$, then every little bump in the density can survive as its own cluster:
@@ -275,7 +275,17 @@ metricspace_plot(X, color = string.(clusters_merged), markersize = 4)
 length(filter(>(0), unique(clusters_merged)))
 ```
 
-The count is now two. Here both thresholds were raised, so compare with `max_cluster_height = 0.01` to isolate the effect of persistence merging. There is no universal value of $\tau$. Inspect the lifetime plot, vary bandwidth and graph radius, and decide what counts as a cluster in your application. Persistence supplies a diagnostic, not a certificate of statistical significance.
+Which threshold removed the third label? Keep the graph, density scores and observations fixed. Try all four combinations and count the rejected points too.
+
+```{julia}
+for cutoff in (0.01, 0.04), height in (0.01, 0.04)
+    labels, _ = tomato(X, g, ds, cutoff; max_cluster_height = height)
+    sizes = sort([count(==(k), labels) for k in unique(labels) if k > 0])
+    println((tau = cutoff, height = height, sizes = sizes, rejected = count(iszero, labels)))
+end
+```
+
+Hold the height at 0.01 and raise $\tau$. The groups of 124 and 775 become one group of 899, while the group of 801 remains. Raising the height alone leaves the sizes unchanged. No point acquires label zero in any of these runs. The smaller cluster has merged. We can now say which choice caused the change.
 
 ## The original algorithm
 

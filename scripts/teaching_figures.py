@@ -392,7 +392,47 @@ def circular():
          "On the unfilled triangle oriented a to b to c to a, alpha=(1,0,0). Adding vertex differences for f=(0,-2/3,-1/3) yields (1/3,1/3,1/3), preserving period 1 and reducing squared sum to 1/3. Modulo one, vertex phases 0,1/3,2/3 are evenly spaced on a circle.")
 
 
+def first_steps():
+    fig, ax = plt.subplots(figsize=(8, 1.65))
+    ax.scatter([0, 1, 2, 3, 6, 6, 7, 7], [0, 0, 0, 0, -.5, .5, -.5, .5],
+               s=105, c=BLUE)
+    ax.set(ylim=(-.74, .74), aspect="equal")
+    ax.axis("off")
+    save(fig, "four-dots", "Which sample contains a loop?",
+         "Four isolated points in a row and four at the corners of a square.")
+
+    fig, axes = panels(height=3.6)
+    h = np.sqrt(3) / 2
+    for ax, r, title in zip(axes, [.5, 1/np.sqrt(3)],
+                            ["Radius ½", "Radius 1/√3"]):
+        for x, y in [(0, 0), (1, 0), (.5, h)]:
+            ax.add_patch(Circle((x, y), r, fc=LIGHT, ec=BLUE, lw=1.8, alpha=.75))
+            ax.scatter(x, y, color=INK, s=38, zorder=4)
+        ax.set(xlim=(-.65, 1.65), ylim=(-.65, 1.5), aspect="equal", title=title)
+        ax.axis("off")
+    axes[1].scatter(.5, h/3, c=ORANGE, zorder=5, s=65)
+    save(fig, "cech-disks", "Two radii for the same triangle",
+         "Pairwise contact leaves a gap. Increasing the radius closes it at the center.")
+
+    fig, (tree, bars) = panels(height=3.2)
+    for offset in (0, 2):
+        tree.plot(np.array([0, 0, 1, 1])+offset, [0, 1, 1, 0], color=BLUE, lw=2.5)
+    tree.plot([.5, .5, 2.5, 2.5], [1, 3, 3, 1], color=ORANGE, lw=2.5)
+    tree.set(xticks=range(4), xticklabels=["0", "1", "4", "5"], xlabel="Observation",
+             yticks=[0, 1, 2, 3], ylabel="Merge distance", ylim=(0, 3.4), title="Single linkage")
+    for i, end in enumerate([1, 1, 3]):
+        c = BLUE if end == 1 else ORANGE
+        bars.plot([0, end], [i, i], color=c, lw=3)
+        bars.scatter([0, end], [i, i], facecolors=[c, "white"], edgecolors=c, s=54, zorder=4)
+    bars.set(xticks=range(4), yticks=[], xlim=(-.1, 3.4), ylim=(-.5, 2.5),
+             xlabel="Edge length", title="Finite H₀ intervals")
+    bars.spines["left"].set_visible(False)
+    save(fig, "single-linkage", "One tree and three finite bars",
+         "Zero and one merge at one, as do four and five. The two pairs merge at three.")
+
+
 if __name__ == "__main__":
+    first_steps()
     simplices()
     homology()
     nerves()

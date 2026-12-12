@@ -59,6 +59,8 @@ Finally, we build a graph from the refined cover:
 
 The generic `mapper` function takes one object for each of those stages:
 
+{{< include _includes/figure-theme.qmd >}}
+
 ```{julia}
 using MetricSpaces
 using MetricSpaces.Datasets
@@ -199,15 +201,19 @@ comparison
 
 Both covers contain all 400 observations. The smaller radius gives 107 edges and **48 graph cycles**; the larger gives 228 edges and **169 graph cycles**. Neither count is the two holes of an ideal figure-eight. Dense overlap introduces many extra graph cycles, and no triangle fillings are stored by `SimpleNerve()`.
 
-To test whether an edge depends on one lone shared observation, keep the cover and refinement fixed but require at least five shared observations:
+An edge in the simple nerve disappears when it loses its **last** shared observation. To find out how many edges have at least five witnesses, keep the cover and refinement fixed and change the edge rule.
 
 ```{julia}
 M_supported = mapper(X,
     EpsilonBall(X = X, L = L, epsilon = 0.4), Trivial(), MinCountNerve(5))
-mapper_diagnostics(M_supported)
+M_relative = mapper(X,
+    EpsilonBall(X = X, L = L, epsilon = 0.4), Trivial(), JaccardNerve(0.1))
+(count_rule = mapper_diagnostics(M_supported),
+ relative_rule = mapper_diagnostics(M_relative),
+ changed_edges = length(symdiff(Set(edges(M_supported.g)), Set(edges(M_relative.g)))))
 ```
 
-This removes weakly supported edges by an absolute count rule. A sparsely sampled genuine bridge can disappear too. A Jaccard threshold would instead compare shared membership relative to the total membership of the two nodes; the two criteria can disagree when node sizes differ.
+Both rules retain 180 of 228 edges. Are they the **same** 180? `symdiff` keeps the edges in exactly one set. There are ten of them, five unique to each graph. Jaccard requires a shared fraction of at least 10% of the union. Could a sparsely sampled bridge survive the second rule and fail the first? Try two sets of size 10 with just three shared members.
 
 ## Choosing parameters
 
@@ -215,8 +221,8 @@ There is no universal recipe, but a few heuristics help:
 
 - **Geometry**: choose units, scaling, and a metric before radius values. A radius of 0.4 means little without that context.
 - **Coverage**: count observations absent from the final memberships; do not infer coverage from landmark count.
-- **Overlap**: if cover elements barely overlap, the graph becomes disconnected.
-- **Resolution**: fine covers reveal more detail but also more noise.
+- **Overlap**. A single shared observation can keep a chain connected. Find the last witness for each fragile edge and check for alternative paths.
+- **Resolution**. Check whether a finer cover separates a group repeatedly or produces isolated nodes supported by just one observation.
 - **Membership**: inspect the observations supporting a branch, loop, or rare node. Recoloring gives a new statistic, whereas changing the filter rebuilds the construction.
 - **Sensitivity**: vary one ingredient at a time, and inspect resampled or subsampled data too. Graph counts help compare outputs, but the memberships explain their meaning.
 

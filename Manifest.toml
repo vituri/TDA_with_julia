@@ -2,7 +2,7 @@
 
 julia_version = "1.12.5"
 manifest_format = "2.0"
-project_hash = "1d234f7643af9d223801b91ba6a81d58467d8d32"
+project_hash = "b53b2423d70285228cc6f3f1e48e6971ec74c9f0"
 
 [[deps.ADTypes]]
 deps = ["PrecompileTools"]
@@ -1459,6 +1459,12 @@ deps = ["StyledStrings"]
 uuid = "ac6e5ff7-fb65-4e79-a425-ec3bc9c03011"
 version = "1.12.0"
 
+[[deps.JuliaTDA]]
+deps = ["MetricSpaces", "MultiparameterPersistence", "PersistenceInference", "Reexport", "TDAPersistenceDiagrams", "TDARipserer", "TDAmapper", "TDAplots", "Tables", "ToMATo"]
+path = ".book-packages/JuliaTDA.jl"
+uuid = "20644ed6-c2e1-466c-9b0c-8a23c0601dc5"
+version = "0.1.0"
+
 [[deps.KernelAbstractions]]
 deps = ["Adapt", "Atomix", "InteractiveUtils", "MacroTools", "PrecompileTools", "Requires", "StaticArrays", "UUIDs"]
 git-tree-sha1 = "920671fc8e3be4daf278442bf0bd5cfb46ebac48"
@@ -1830,14 +1836,18 @@ uuid = "626554b9-1ddb-594c-aa3c-2596fe9399a5"
 version = "0.8.1"
 
 [[deps.MetricSpaces]]
-deps = ["DelimitedFiles", "Distances", "Downloads", "Graphs", "ProgressMeter", "Random", "SparseArrays", "StaticArrays", "Statistics", "StatsBase"]
+deps = ["DelimitedFiles", "Distances", "Downloads", "Graphs", "NearestNeighbors", "ProgressMeter", "Random", "SparseArrays", "StaticArrays", "Statistics"]
 path = ".book-packages/MetricSpaces.jl"
 uuid = "737298cd-3e4b-40c4-a4ce-863151543a8d"
-version = "0.2.0"
-weakdeps = ["MLJModelInterface"]
+version = "0.2.1"
 
     [deps.MetricSpaces.extensions]
+    MetricSpacesCUDAExt = "CUDA"
     MetricSpacesMLJExt = "MLJModelInterface"
+
+    [deps.MetricSpaces.weakdeps]
+    CUDA = "052768ef-5323-5732-b1bb-66c8b64840ba"
+    MLJModelInterface = "e80e1ace-859a-464e-9ed9-23947d8ae3ea"
 
 [[deps.MicrosoftMPI_jll]]
 deps = ["Artifacts", "JLLWrappers", "Libdl", "Pkg"]
@@ -1876,6 +1886,17 @@ deps = ["PrecompileTools"]
 git-tree-sha1 = "283bf85d4a767481dd924dff0eee1735e95f449e"
 uuid = "46d2c3a1-f734-5fdb-9937-b9b9aeba4221"
 version = "0.2.7"
+
+[[deps.MultiparameterPersistence]]
+deps = ["LinearAlgebra", "MiniQhull", "NearestNeighbors", "Tables"]
+path = ".book-packages/MultiparameterPersistence.jl"
+uuid = "7549c581-73e9-4ea7-bfa2-841382f003ce"
+version = "0.1.1"
+weakdeps = ["MLJModelInterface", "TDAPersistenceDiagrams", "TDARipserer"]
+
+    [deps.MultiparameterPersistence.extensions]
+    MultiparameterPersistenceMLJExt = "MLJModelInterface"
+    MultiparameterPersistenceTDARipsererExt = ["TDARipserer", "TDAPersistenceDiagrams"]
 
 [[deps.MultivariateStats]]
 deps = ["Arpack", "LinearAlgebra", "SparseArrays", "Statistics", "StatsBase"]
@@ -2138,6 +2159,12 @@ deps = ["Base64", "Unitful"]
 git-tree-sha1 = "238aa6298007565529f911b734e18addd56985e1"
 uuid = "7b2266bf-644c-5ea3-82d8-af4bbd25a884"
 version = "1.2.1"
+
+[[deps.PersistenceInference]]
+deps = ["LinearAlgebra", "Random", "Statistics", "TDAPersistenceDiagrams", "TDARipserer"]
+path = ".book-packages/PersistenceInference.jl"
+uuid = "118e6604-bb3b-4764-bf76-cf6e7c19a9bd"
+version = "0.1.0"
 
 [[deps.Pickle]]
 deps = ["BFloat16s", "DataStructures", "InternedStrings", "Mmap", "Serialization", "SparseArrays", "StridedViews", "StringEncodings", "ZipFile"]
@@ -2487,12 +2514,6 @@ git-tree-sha1 = "74685afb51732a464fbce79a72708f7c4203ceb7"
 uuid = "431bcebd-1456-4ced-9d72-93c2757fff0b"
 version = "1.3.0"
 
-[[deps.ScientificTypes]]
-deps = ["CategoricalArrays", "ColorTypes", "Dates", "Distributions", "PrettyTables", "Reexport", "ScientificTypesBase", "StatisticalTraits", "Tables"]
-git-tree-sha1 = "696fbda25b0a9dda3e57225d0b457e6fe1565caa"
-uuid = "321657f4-b219-11e9-178b-2701a2544e81"
-version = "3.4.0"
-
 [[deps.ScientificTypesBase]]
 deps = ["InteractiveUtils"]
 git-tree-sha1 = "e785eaa35a0f5518a388f9010e66fda64ea95ede"
@@ -2769,24 +2790,32 @@ uuid = "bea87d4a-7f5b-5778-9afe-8cc45184846c"
 version = "7.8.3+2"
 
 [[deps.TDAPersistenceDiagrams]]
-deps = ["Compat", "Hungarian", "LinearAlgebra", "MLJModelInterface", "Random", "RecipesBase", "ScientificTypes", "Statistics", "Tables"]
+deps = ["Compat", "Hungarian", "LinearAlgebra", "MLJModelInterface", "Random", "RecipesBase", "Statistics", "Tables"]
 path = ".book-packages/TDAPersistenceDiagrams.jl"
 uuid = "bbe17acd-c4ea-4f01-a2b8-42969f873a90"
 version = "0.1.0"
 
+    [deps.TDAPersistenceDiagrams.extensions]
+    TDAPersistenceDiagramsScientificTypesExt = "ScientificTypes"
+
+    [deps.TDAPersistenceDiagrams.weakdeps]
+    ScientificTypes = "321657f4-b219-11e9-178b-2701a2544e81"
+
 [[deps.TDARipserer]]
-deps = ["Compat", "DataStructures", "Distances", "Graphs", "IterTools", "LinearAlgebra", "MLJModelInterface", "MiniQhull", "ProgressMeter", "RecipesBase", "SparseArrays", "StaticArrays", "TDAPersistenceDiagrams", "TupleTools"]
+deps = ["Compat", "DataStructures", "Distances", "Graphs", "IterTools", "LinearAlgebra", "MLJModelInterface", "MiniQhull", "NearestNeighbors", "PrecompileTools", "ProgressMeter", "RecipesBase", "SparseArrays", "StaticArrays", "TDAPersistenceDiagrams", "TupleTools"]
 path = ".book-packages/TDARipserer.jl"
 uuid = "d8d97730-eb17-4b7a-9fb6-200f7d8ece7d"
 version = "0.1.0"
 
     [deps.TDARipserer.extensions]
+    TDARipsererCUDAExt = "CUDA"
     TDARipsererChainRulesCoreExt = "ChainRulesCore"
     TDARipsererDelayEmbeddingsExt = "DelayEmbeddings"
     TDARipsererEnzymeExt = "Enzyme"
     TDARipsererJuMPExt = ["JuMP", "HiGHS"]
 
     [deps.TDARipserer.weakdeps]
+    CUDA = "052768ef-5323-5732-b1bb-66c8b64840ba"
     ChainRulesCore = "d360d2e6-b24c-11e9-a2a3-2a2ae2dbcce4"
     DelayEmbeddings = "5732040d-69e3-5649-938a-b6b4f237613f"
     Enzyme = "7da242da-08ed-463a-9acd-ee780be4f1d9"
@@ -2797,9 +2826,10 @@ version = "0.1.0"
 deps = ["ChainRulesCore", "Clustering", "Distances", "Graphs", "LinearAlgebra", "MetricSpaces", "NearestNeighbors", "ProgressMeter", "Random", "Reexport", "StatsBase", "TestItems"]
 path = ".book-packages/TDAmapper.jl"
 uuid = "90314d98-8742-41ec-badb-bb392eb26b11"
-version = "0.1.0"
+version = "0.1.1"
 
     [deps.TDAmapper.extensions]
+    TDAmapperAdaMapperExt = "TDARipserer"
     TDAmapperFluxExt = ["Flux", "Optimisers"]
     TDAmapperLuxExt = "Lux"
     TDAmapperTablesExt = "Tables"
@@ -2809,6 +2839,7 @@ version = "0.1.0"
     Flux = "587475ba-b771-5e3f-ad9e-33799f191a9c"
     Lux = "b2108857-7c20-44ae-9111-449ecde12c47"
     Optimisers = "3bd65402-5787-11e9-1adc-39752487f4e2"
+    TDARipserer = "d8d97730-eb17-4b7a-9fb6-200f7d8ece7d"
     Tables = "bd369af6-aec1-5ad0-b16a-f7cc5008161c"
     Zygote = "e88e6eb3-aa80-5325-afca-941959d7151f"
 
@@ -2817,6 +2848,10 @@ deps = ["Chain", "ColorSchemes", "Colors", "Graphs", "Makie", "ManifoldLearning"
 path = ".book-packages/TDAplots.jl"
 uuid = "a34ba9c9-258a-4d5b-bbaf-9af986d00e54"
 version = "0.1.0"
+weakdeps = ["MultiparameterPersistence"]
+
+    [deps.TDAplots.extensions]
+    TDAplotsMultiparameterPersistenceExt = "MultiparameterPersistence"
 
 [[deps.TOML]]
 deps = ["Dates"]

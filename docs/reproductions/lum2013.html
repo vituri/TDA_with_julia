@@ -344,6 +344,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Shape analysis and comparison</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reader-labs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Four investigations in Julia</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -490,6 +496,8 @@ window.Quarto = {
 <p>The widely cited <a href="https://doi.org/10.1038/srep01236">paper by Lum et al.&nbsp;(2013)</a> illustrates Mapper with cancer expression data, congressional votes, and basketball statistics. We concentrate on the public <strong>GSE2034 breast cancer cohort</strong>, the independent dataset used in its cancer example. The reported non-relapse network has a Y-shaped structure with a low-ESR1 arm; the authors associate that arm with elevated chemokine expression.</p>
 <p>Our result is a <strong>partial reconstruction with the correct patient data</strong>, not an exact replication of the published graph. We recover low-ESR1 patients and a descriptive chemokine-marker difference, but our reference graph is considerably more fragmented. The experiment also exposes a methodological issue that matters beyond this paper: when clinical outcome is a filter, outcome-pure graph regions are partly imposed by the construction.</p>
 <p>The earlier <a href="../mapper.html">Mapper chapter</a> explains the algorithm. Here we focus on what is needed to make a published application reproducible: the right clinical table, explicit preprocessing, parameter translation, graph membership, and a numerical comparison that does not depend on the drawing.</p>
+<p>If you permute the outcomes, will any node suddenly contain both possible values? Check your prediction against the <a href="#outcome-is-a-filter-not-a-prediction">outcome control</a>.</p>
+<p>For a minimal illustration, give four patients a binary outcome <code>(0,0,1,1)</code> and use outcome-cover intervals that never contain both 0 and 1. Every pullback, and hence every refined node, is outcome-pure before expression distances are considered. Permuting the outcomes changes <em>which</em> patients are separated, but the cover still guarantees purity. This is the mechanism tested by the control, rather than evidence of predictive success.</p>
 </section>
 <section id="what-is-measured-a-short-reading-bridge" class="level2" data-number="19.2">
 <h2 data-number="19.2" class="anchored" data-anchor-id="what-is-measured-a-short-reading-bridge"><span class="header-section-number">19.2</span> What is measured? A short reading bridge</h2>
@@ -805,13 +813,12 @@ Figure&nbsp;19.3: Patient-level diagnostics computed before graph coloring. Clin
 <h2 data-number="19.8" class="anchored" data-anchor-id="outcome-is-a-filter-not-a-prediction"><span class="header-section-number">19.8</span> Outcome is a filter, not a prediction</h2>
 <p>Our 30-interval binary cover cannot put outcomes 0 and 1 into the same cell. Consequently every refined node is outcome-pure, and no edge can cross from a relapse node to a non-relapse node. <strong>Perfect separation of these labels is guaranteed by the cover</strong>, regardless of expression geometry.</p>
 <p>We repeat the construction with one fixed random permutation of the 107 relapse indicators, preserving the total number of events. Nodes remain outcome-pure. This control is not a statistical significance test: it exposes the guaranteed separation. Removing the outcome lens produces mixed nodes and a 271-patient largest component. The numerical control results are retained in <a href="experiments/lum2013/results/outcome_control.csv">outcome_control.csv</a>.</p>
-<p>For a minimal illustration, give four patients a binary outcome <code>(0,0,1,1)</code> and use outcome-cover intervals that never contain both 0 and 1. Every pullback, and hence every refined node, is outcome-pure before expression distances are considered. Permuting the outcomes changes <em>which</em> patients are separated, but the cover still guarantees purity. This is the mechanism tested by the control, rather than evidence of predictive success.</p>
 <p>This distinction leaves Mapper useful for exploring structure <em>within</em> clinical groups. It prevents us from presenting a supervised construction as an independent predictor of relapse. We also do not infer a survival advantage from group means without a censoring-aware, independently validated analysis.</p>
 </section>
 <section id="checks-and-how-to-rerun" class="level2" data-number="19.9">
 <h2 data-number="19.9" class="anchored" data-anchor-id="checks-and-how-to-rerun"><span class="header-section-number">19.9</span> Checks and how to rerun</h2>
 <p>The scripts verify hashes and sample alignment before analysis. For all five exported graphs they check every potential nerve edge against membership intersection and compare every local single-linkage partition with connected components of an independently constructed distance-threshold graph. Cached Pearson distances agree with <code>Statistics.cor</code> to at most <span class="math inline">\(2.22\times10^{-16}\)</span> on the checked pairs. All 54 configurations retain every patient. Repeated numerical executions produced identical SHA-256 hashes for all 26 exported CSV files; this verifies deterministic outputs for the recorded data and settings.</p>
-<p>From the JuliaTDA workspace root:</p>
+<p>Complete <a href="../reproducing-papers.html#sec-experiment-setup">book setup</a> once to unpack the JuliaTDA sources. Run the following from the workspace root.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> TDA_with_julia/reproductions/experiments/lum2013/scripts/download.py</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">julia</span> <span class="at">--project</span><span class="op">=</span>TDA_with_julia/reproductions/experiments/lum2013/environment <span class="dt">\</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-e</span> <span class="st">'using Pkg; Pkg.instantiate()'</span></span>

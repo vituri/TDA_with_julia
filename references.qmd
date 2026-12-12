@@ -1,4 +1,6 @@
 # References {.unnumbered}
 
+For a first paper on Mapper, read Figure 5 of @mapper beside the [six Reaven–Miller graphs](reproduction-mapper2007.qmd#compare-the-recorded-results). For persistence, try predicting the effect of [adding a constant to every grid value](reproductions/stability2007.qmd#numerical-results-and-an-independent-sanity-case) before reading the stability bound in @stability.
+
 ::: {#refs}
 :::

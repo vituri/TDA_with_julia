@@ -1,0 +1,11 @@
+```{julia}
+#| include: false
+# Quarto 1.9's Jupyter setup passes the old Makie resolution keyword.
+# Translate the display default, leaving each Figure's explicit size in charge.
+import CairoMakie
+let theme = CairoMakie.Makie.current_default_theme()
+    if haskey(theme, :resolution)
+        CairoMakie.set_theme!(size = theme.resolution[])
+    end
+end
+```

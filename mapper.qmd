@@ -69,6 +69,8 @@ The static figure also gives a useful check without the controls. At $\delta=1$,
 
 ## An example in Julia
 
+{{< include _includes/figure-theme.qmd >}}
+
 ```{julia}
 using CairoMakie
 using MetricSpaces
@@ -139,7 +141,7 @@ One package detail matters when reading a graph: `DBscan` collects its noise poi
 
 ## A real dataset: Iris measurements
 
-Enough doughnuts; let us look at flowers. The Iris dataset contains 150 observations, four measurements in centimeters, and three species labels [@irisuci; @iris1936]. We use a bundled copy of UCI's `iris.data`, so rendering needs no network connection. Its provenance and the documented differences from the historical data are recorded in `datasets/README.md`.
+Enough doughnuts; let us look at flowers. The Iris dataset contains 150 observations, four measurements in centimeters, and three species labels [@irisuci; @iris1936]. We use a bundled copy of UCI's `iris.data`, so rendering needs no network connection. Its provenance and the documented differences from the historical data are recorded in the [data notes](datasets/README.md).
 
 ```{julia}
 iris_raw = readdlm("datasets/iris.csv", ',', Any, '\n'; skipstart = 1)
@@ -182,6 +184,19 @@ iris_node_table
 ```
 
 The largest node contains 44 observations: 40 versicolor and four virginica. It is a local cluster inside one filter interval, not an exclusive global cluster: an observation can also belong to a neighboring node. A mean color hides variation, so inspect members before assigning a biological interpretation. The Iris drawings use smaller markers based on the square root of membership count to keep nearby node IDs legible.
+
+Now follow **one flower** instead of a whole node. Find every node containing record 10. Can you prove an edge exists without referring to the drawing?
+
+```{julia}
+nodes_for_ten = findall(ids -> 10 in ids, iris_mapper.C)
+a, b = nodes_for_ten
+shared_ids = intersect(iris_mapper.C[a], iris_mapper.C[b])
+@assert 10 in shared_ids && has_edge(iris_mapper.g, a, b)
+(nodes = nodes_for_ten, witnesses = length(shared_ids),
+ memberships = sum(length, iris_mapper.C))
+```
+
+That edge has 29 witnesses. The 220 memberships count visits to nodes by just 150 flowers. Use the [Iris investigation](reader-labs.qmd#lab-iris) to find out what happens to these same IDs when the clustering radius changes.
 
 The same graph can be colored by a statistic **different from its filter**. Here we show the fraction of each node belonging to *Iris-setosa*:
 

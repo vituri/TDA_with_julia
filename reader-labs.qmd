@@ -1,0 +1,219 @@
+# Four investigations in Julia {.unnumbered}
+
+Prepare [the book environment](intro.qmd#setting-up-julia) first. Start each investigation in a fresh session from the book directory with `julia --project=.`. The first three stand alone. The last uses the shape library and two functions from Chapter 17. Write your prediction before running each calculation. You can open the [worked answers](#lab-answers) after you write your own explanation.
+
+## 1. Does stretching the square make the bar longer? {#lab-rectangle}
+
+*After Chapter 7 · Persistent homology*
+
+Pull the right side of the unit square one unit to the right. You now have a rectangle of width 2 and height 1. Draw the six possible edges. List their lengths, keeping ties.
+
+1. At what scale do the four vertices first belong to one component? When does a loop appear? When does it fill?
+2. Sketch the $H_0$ and $H_1$ bars. Compare the loop's lifetime with the one for the unit square.
+3. Imagine that the computation stops at 2.1. Predict the printed death of the loop.
+
+```julia
+using MetricSpaces, TDARipserer, TDAPersistenceDiagrams
+
+function rectangle_bars(width, horizon)
+    coordinates = [0.0 width width 0.0
+                   0.0 0.0   1.0   1.0]
+    cloud = EuclideanSpace(coordinates)
+    diagrams = ripserer(Rips(cloud; threshold = horizon), dim_max = 1)
+    [[(birth(bar), death(bar)) for bar in diagram] for diagram in diagrams]
+end
+
+println(rectangle_bars(1.0, 3.0))
+println(rectangle_bars(2.0, 2.1))
+println(rectangle_bars(2.0, 3.0))
+```
+
+**Write one sentence** explaining how a larger rectangle can have a shorter bar. If you had doubled *both* dimensions instead, what would have happened to every finite endpoint?
+
+## 2. Follow one flower from the CSV to an edge {#lab-iris}
+
+*Start after Chapter 5 · Finish after Chapter 11*
+
+A colleague finds repeated measurement vectors in the [bundled Iris data](datasets/README.md) and proposes deleting duplicate rows. Another adds the sizes of all Mapper nodes and reports more flowers than the table contains. Could both observations be correct?
+
+### Start with the records
+
+Use row numbers after the header as observation IDs. Keep the species column out of the geometry. Before running this code, decide which dimension of `measurements` should have length 150.
+
+```julia
+using DelimitedFiles, Statistics
+
+raw = readdlm("datasets/iris.csv", ',', Any, '\n'; skipstart = 1)
+measurements = permutedims(Float64.(raw[:, 1:4]))
+@assert size(measurements) == (4, 150)
+@assert all(isfinite, measurements)
+
+same_as_ten = findall(j -> measurements[:, j] == measurements[:, 10],
+                      axes(measurements, 2))
+println("Distinct measurement vectors = ", size(unique(measurements; dims = 2), 2))
+println("IDs at the same location as record 10 = ", same_as_ten)
+```
+
+Read the [data notes](datasets/README.md) before deciding what to do with those IDs. What would you need to know to justify deleting a record? Keep all records for the next step.
+
+### Return to the same records in Mapper
+
+Standardize all four measurements for this exploratory analysis. Use standardized petal length as the filter. Two nodes have an edge when an observation belongs to both. How many times should record 10 count towards the number of distinct flowers, even if it belongs to two nodes?
+
+```julia
+using MetricSpaces, TDAmapper, Graphs
+using TDAmapper.ImageCovers, TDAmapper.IntervalCovers, TDAmapper.Refiners
+
+Z = (measurements .- mean(measurements; dims = 2)) ./ std(measurements; dims = 2)
+flowers = EuclideanSpace(Z)
+cover = R1Cover(vec(Z[3, :]), Uniform(length = 8, expansion = 0.35))
+
+function follow_flower(flowers, cover, radius, id)
+    rule = DBscan(radius = radius, min_neighbors = 1, min_cluster_size = 1)
+    graph = classical_mapper(flowers, cover, rule)
+    nodes = findall(group -> id in group, graph.C)
+    @assert length(nodes) == 2  # prediction for record 10 and this cover
+    a, b = nodes
+    shared = intersect(graph.C[a], graph.C[b])
+    @assert id in shared && has_edge(graph.g, a, b)
+    (observations = length(unique(vcat(graph.C...))),
+     memberships = sum(length, graph.C),
+     components = length(connected_components(graph.g)),
+     shared_on_this_edge = length(shared))
+end
+
+println(follow_flower(flowers, cover, 0.65, 10))
+```
+
+Increase only the clustering radius to 0.95. Which counts must stay fixed if each pullback still partitions all its members? Which counts could change?
+
+```julia
+println(follow_flower(flowers, cover, 0.95, 10))
+```
+
+**Write a caption** that distinguishes a record, a measurement vector and a node membership. Include the number of distinct records supporting the edge in the first run.
+
+## 3. Can shuffling a file change a clustering? {#lab-target}
+
+*After Chapter 14 · Clustering with ToMATo*
+
+The same observations arrive in a different order. Their distances are unchanged. Predict whether the graph, the partition and the agreement with the benchmark labels will also stay unchanged.
+
+Load Target and calculate its density scores **once**. Use the same permutation for the points and their scores. The cap limits how many candidates each point keeps from a neighborhood query.
+
+```julia
+using DelimitedFiles, Random, MetricSpaces, ToMATo, Graphs, Clustering
+
+raw = readdlm("clustering datasets/Target.csv", ',', Any)
+points = permutedims(Float64.(raw[2:end, 2:end]))
+truth = Int.(raw[2:end, 1])
+scores = kde(EuclideanSpace(points); bandwidth = 0.35)
+n = size(points, 2)
+
+function fit_order(points, scores, order, cap)
+    cloud = EuclideanSpace(points[:, order])
+    g = proximity_graph(cloud, 0.35; min_k_ball = 5, max_k_ball = cap, k_nn = 5)
+    labels, _ = tomato(cloud, g, scores[order], 0.01; max_cluster_height = 0.01)
+    original_order = labels[invperm(order)]
+    (edges = ne(g), positive = count(>(0), unique(labels)),
+     unassigned = count(==(0), labels), labels = original_order)
+end
+```
+
+Why undo the permutation before comparing partitions? Look for a case in which the graph changes but the partition stays the same. Then look for one in which both change.
+
+```julia
+ari(a, b) = round(first(randindex(a, b)); digits = 4)
+for cap in (12, n)
+    reference = fit_order(points, scores, 1:n, cap)
+    for seed in 0:10
+        order = seed == 0 ? collect(1:n) : randperm(MersenneTwister(seed), n)
+        result = fit_order(points, scores, order, cap)
+        println((cap = cap, order = seed, edges = result.edges,
+                 positive = result.positive, unassigned = result.unassigned,
+                 vs_original = ari(reference.labels, result.labels),
+                 vs_benchmark = ari(truth, result.labels)))
+    end
+end
+```
+
+Order 0 means the original file. The second pass uses `cap = n`, which allows the entire candidate list through. The nearest-neighbor fallback is still active. **Write a recommendation** for someone who plans to publish one colored scatter plot from this analysis. Explain what each of the two ARI columns measures.
+
+## 4. What happens when we stop early? {#lab-horizon}
+
+*After Chapter 17 · Shape analysis and comparison*
+
+Run Chapter 17 through “Building a distance matrix” first. Keep the same 15 clouds. At $T=3$, how often did `window_diagram` have to replace an infinite death? Predict which types of cloud will have unfinished loops at $T=1.2$.
+
+```julia
+short_T = 1.2
+short_raw = [ripserer(Rips(X; threshold = short_T), dim_max = 1)[2] for X in clouds]
+still_alive = [count(bar -> !isfinite(bar), diagram) for diagram in short_raw]
+short_h1 = [window_diagram(diagram, short_T) for diagram in short_raw]
+
+for shape in unique(shapes)
+    println(shape, "  ", still_alive[shapes .== shape])
+end
+
+for (i, j) in [(1, 2), (7, 8)]
+    shorter = finite_wasserstein1(short_h1[i], short_h1[j])
+    println((clouds = (i, j), at_3 = round(dist_matrix[i, j]; digits = 4),
+             at_1_2 = round(shorter; digits = 4)))
+end
+```
+
+**Write a results paragraph** identifying the unit represented by one row of the distance matrix, one comparison changed by the horizon and one conclusion that the shorter run leaves open.
+
+---
+
+## Worked answers {#lab-answers}
+
+::: {.callout-tip collapse="true" title="1. Two kinds of stretching"}
+
+The two vertical edges enter at 1. The horizontal edges enter together at 2, joining the two components and completing the loop. Both diagonals enter at $\sqrt{5}$, so the complete Rips simplex fills the loop. The finite $H_0$ bars end at 1, 1 and 2, with one additional essential bar. All four start at 0.
+
+The rectangle's $H_1$ lifetime is $\sqrt{5}-2\approx0.236$, smaller than $\sqrt{2}-1\approx0.414$ for the square. **The longer side catches up with the diagonal.** The gap between their lengths is what the bar measures here. The short run returns `(2.0, Inf)` because 2.1 falls inside that gap. Doubling both dimensions would double every distance and every finite endpoint.
+:::
+
+::: {.callout-tip collapse="true" title="2. Several ways to count flowers"}
+
+The file has 150 records and 147 distinct measurement vectors. IDs 10, 35 and 38 share one vector. The data notes specifically flag historical discrepancies for records 35 and 38. Equal measurements alone cannot tell us whether two records describe the same flower. Deleting rows would change observation weights and would need a reason grounded in how the records were made.
+
+A possible caption is “The graph covers all 150 records. Its 220 memberships include repeated appearances of the same record in overlapping intervals. Record 10 belongs to two nodes whose edge is supported by 29 distinct records.”
+
+At radius 0.95 the same cover still gives 220 memberships. The number of components falls from 10 to 4, and the two nodes containing record 10 now share 32 records. Local clustering can change which *other* records accompany that flower even when its filter value stays fixed.
+:::
+
+::: {.callout-tip collapse="true" title="3. The cost of keeping the first candidates"}
+
+In the book's frozen environment, selected rows give the following results. All have zero points with label 0, the category reserved for clusters below the peak-height threshold.
+
+| Cap | Order | Edges | Positive labels | ARI vs. original order at this cap | ARI vs. benchmark |
+|---:|---:|---:|---:|---:|---:|
+| 12 | Original | 7,295 | 3 | 1.0000 | 0.7893 |
+| 12 | Seed 1 | 7,301 | 3 | 1.0000 | 0.7893 |
+| 12 | Seed 2 | 7,259 | 18 | 0.7338 | 0.5425 |
+| 770 | Original | 29,341 | 3 | 1.0000 | 0.7893 |
+| 770 | Seed 2 | 29,341 | 3 | 1.0000 | 0.7893 |
+
+The first ARI compares **repeatability** across file orders. The second compares the result with the benchmark partition. Both require matching the same observations across runs. ARI tolerates a change of cluster names, but permuting the observation identities would compare the wrong pairs.
+
+In this implementation dense radius queries return candidates in ID order. Retaining the first few makes file order matter. Seed 1 shows that a changed graph can still produce the same partition. At cap 12, three of the ten shuffles changed the partition (seeds 2, 6 and 7). With the cap effectively removed, all ten shuffles agreed with their reference partition in this test, at the cost of a much denser graph. This control supports investigating the cap. It gives no general guarantee about ties or every implementation of ToMATo. Report the settings, the range over shuffles and which observations change groups alongside the plot.
+:::
+
+::: {.callout-tip collapse="true" title="4. The same shapes in a shorter window"}
+
+At $T=3$ all 15 diagrams have zero unfinished $H_1$ bars. At $T=1.2$, the three circles have counts $(1,1,1)$, the sphere surfaces $(0,0,0)$, the tori $(3,1,2)$, the pairs of circles $(2,2,2)$ and the Gaussian clouds $(0,0,0)$. In total, 15 bars in nine clouds have unobserved deaths.
+
+Each row compares a whole cloud with the others. For the first two tori, the windowed $W_1$ distance changes from 1.2995 to 1.0912. For the first two circles it changes from 0.1155 to 0.0987. A common endpoint of 1.2 in the capped diagrams tells us where observation stopped. The later death times could differ, even for bars that now have identical capped endpoints.
+:::
+
+## A final project with Chainlink {#lab-chainlink}
+
+Use the [clustering chapter](clustering.qmd) to load `clustering datasets/Chainlink.csv`. Set the reference labels aside. Can you recover two interlocking rings from their coordinates alone?
+
+1. Sketch a configuration in which a small neighborhood on one ring reaches across to the other. Predict what this will do to your method.
+2. Compare one method from the TDA chapters with a classical clustering method. Explain how you set their parameters without the labels.
+3. Vary one parameter at a time. Record both a stable range and a setting that breaks your interpretation.
+4. Freeze your choices, open the labels and make a contingency table. Can you locate the observations responsible for a split or merger?
+5. Write five sentences for someone who needs to use the result. Include one count with a denominator, a limitation and your next check. A well explained failure is a useful result.

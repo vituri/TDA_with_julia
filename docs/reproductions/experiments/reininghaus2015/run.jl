@@ -46,7 +46,7 @@ end
 function get_kernel(t,s)
     file=joinpath(CACHE,"hks$(t)-sigma$(s).jls")
     # Cache is tied to exact source data and current kernel implementation.
-    signature=(SOURCE_SHA256,bytes2hex(sha256(read(joinpath(@__DIR__,"../../../..","TDAPersistenceDiagrams.jl","src","additional_kernels.jl")))))
+    signature=(SOURCE_SHA256,bytes2hex(sha256(read(joinpath(pkgdir(TDAPersistenceDiagrams),"src","additional_kernels.jl")))))
     if isfile(file)
         saved=deserialize(file)
         saved.signature==signature && return saved.K,saved.seconds
@@ -144,6 +144,6 @@ if !isempty(cls)
     end
 end
 open(joinpath(RESULTS,"execution.toml"),"w") do io
-    TOML.print(io,Dict("julia_version"=>string(VERSION),"threads"=>Threads.nthreads(),"blas_threads"=>BLAS.get_num_threads(),"seed"=>SEED,"source_sha256"=>SOURCE_SHA256,"sigma_grid"=>SIGMAS,"cost_grid"=>COSTS,"classified_hks"=>targets,"elapsed_seconds"=>time()-started,"kernel_normalization"=>NORMALIZED ? "unit diagonal, zero rows retained" : "none","library_kernel"=>"TDAPersistenceDiagrams.PersistenceScaleSpaceKernel","kernel_source_sha256"=>bytes2hex(sha256(read(joinpath(@__DIR__,"../../../..","TDAPersistenceDiagrams.jl","src","additional_kernels.jl"))))))
+    TOML.print(io,Dict("julia_version"=>string(VERSION),"threads"=>Threads.nthreads(),"blas_threads"=>BLAS.get_num_threads(),"seed"=>SEED,"source_sha256"=>SOURCE_SHA256,"sigma_grid"=>SIGMAS,"cost_grid"=>COSTS,"classified_hks"=>targets,"elapsed_seconds"=>time()-started,"kernel_normalization"=>NORMALIZED ? "unit diagonal, zero rows retained" : "none","library_kernel"=>"TDAPersistenceDiagrams.PersistenceScaleSpaceKernel","kernel_source_sha256"=>bytes2hex(sha256(read(joinpath(pkgdir(TDAPersistenceDiagrams),"src","additional_kernels.jl"))))))
 end
 println("Finished in $(round(time()-started;digits=2))s")

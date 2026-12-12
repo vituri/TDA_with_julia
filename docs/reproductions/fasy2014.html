@@ -344,6 +344,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Shape analysis and comparison</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reader-labs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Four investigations in Julia</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -501,6 +507,7 @@ Note
 <p>This is a <strong>qualitative reproduction on a new realization of the published sampling model</strong>. We recover the contrast between the conservative density bound and the density bootstrap, and the subsampling decision at our declared primary parameter. The original random seed, subsample size and density grid are not supplied in Example 13. We do not reproduce its pixels, establish empirical 95% coverage, or reproduce the additional concentration-of-measure curve.</p>
 </div>
 </div>
+<p>Take the same loop of lifetime 0.804189 twice. In the <a href="#subsampling-calibrates-support-uncertainty">subsampling table</a>, compare rows <span class="math inline">\(b=100\)</span> and <span class="math inline">\(b=144\)</span>. The minimum lifetime for exclusion changes from 0.884788 to 0.637772. Which decision flips? Keep three quantities separate as you read. A ball radius builds the filtration, a confidence radius <span class="math inline">\(c\)</span> describes uncertainty, and <span class="math inline">\(2c\)</span> is the lifetime a bar must exceed.</p>
 <section id="what-does-a-confidence-radius-mean" class="level2" data-number="23.1">
 <h2 data-number="23.1" class="anchored" data-anchor-id="what-does-a-confidence-radius-mean"><span class="header-section-number">23.1</span> What does a confidence radius mean?</h2>
 <p>Start with the <a href="../uncertainty.html#sec-statistical-vocabulary">uncertainty chapter</a> and <a href="../persistence.html">bottleneck distance</a>. For an estimated diagram <span class="math inline">\(\widehat D\)</span>, a radius <span class="math inline">\(c\)</span> defines the set of diagrams <span class="math inline">\(D\)</span> with <span class="math inline">\(d_B(\widehat D,D)\leq c\)</span>. A statistical argument must show how often this set contains a specified population diagram when the experiment is repeated. The radius is not itself a p-value.</p>
@@ -600,8 +607,7 @@ T=H(S_b^*,S_n)=\max_{x\in S_n}\min_{y\in S_b^*}\lVert x-y\rVert_2.
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Repeat 1,000 times, then use the paper's empirical tail quantile.</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>c_b <span class="op">=</span> <span class="fl">2</span><span class="fu">sort</span>(statistics)[<span class="fl">950</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Keep the three sample counts separate: <span class="math inline">\(n=500\)</span> is the observed sample size, <span class="math inline">\(b\)</span> is the number selected in one subset, and 1,000 is the number of repeated calibration draws. Increasing the number of draws estimates the chosen calibration more precisely; it does not increase the number of observed points.</p>
-<p>An <em>asymptotic</em> condition describes a sequence of experiments as <span class="math inline">\(n\)</span> tends to infinity. The notation <span class="math inline">\(b=o(n/\log n)\)</span> below means <span class="math inline">\(b\log n/n\to0\)</span>; <span class="math inline">\(\lfloor x\rfloor\)</span> means the largest integer at most <span class="math inline">\(x\)</span>. These conditions constrain how the subset size grows, rather than certifying one finite choice.</p>
-<p>The asymptotic requirement is <span class="math inline">\(b\to\infty\)</span> and <span class="math inline">\(b=o(n/\log n)\)</span>. The notation <span class="math inline">\(b=o(n/\log n)\)</span> means <span class="math inline">\(b\log n/n\to0\)</span> as <span class="math inline">\(n\to\infty\)</span>. The sequence <span class="math inline">\(\lfloor n^{0.8}\rfloor\)</span> has that property; it does not guarantee that 500 observations are already in an accurate asymptotic regime. We therefore expose the finite-sample sensitivity instead of choosing an unreported <span class="math inline">\(b\)</span> and treating it as original.</p>
+<p>The requirement is <em>asymptotic</em>. As <span class="math inline">\(n\)</span> grows, <span class="math inline">\(b\)</span> must tend to infinity while <span class="math inline">\(b\log n/n\)</span> tends to zero, written <span class="math inline">\(b=o(n/\log n)\)</span>. The choice <span class="math inline">\(b=\lfloor n^{0.8}\rfloor\)</span> (round down to an integer) satisfies both limits. At <span class="math inline">\(n=500\)</span>, we can check how much this particular choice matters.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">

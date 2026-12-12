@@ -64,6 +64,14 @@ $$
 
 The notation looks unchanged, but the target class may now be zero: the larger complex may contain a filling that was absent before. These maps compose consistently: $\phi_{s,u}=\phi_{t,u}\phi_{s,t}$ for $s\leq t\leq u$. The vector spaces **together with these maps** form a *persistence module*.
 
+**At noon we see one loop. At one o'clock we still see one. Did it survive?** Start with the three edges of a triangle. In experiment A leave them alone. In B fill that triangle at one o'clock and at that same instant add the edges of a new triangle on three new vertices. We are free to add the face later in an abstract filtration.
+
+Both experiments have $\beta_1=1$ at both times. Draw the two barcodes before reading on.
+
+::: {.callout-tip collapse="true" title="Which bar crosses one o'clock?"}
+In A the original cycle survives. The map has rank one and one bar crosses the hour. In B the original cycle becomes a boundary, so its class maps to zero. The map has rank zero. One bar ends and another begins at exactly the same time. A count alone conceals the replacement.
+:::
+
 For the square's $H_1$, the three distinct stages are
 
 $$
@@ -98,6 +106,8 @@ counts independent classes that were already present at $s$ and still survive at
 ### See the three complexes
 
 The following computation uses four fixed points, with no randomness. We include the full range of square distances by setting the threshold to $2$.
+
+{{< include _includes/figure-theme.qmd >}}
 
 ```{julia}
 using CairoMakie
@@ -298,7 +308,7 @@ Essential points with infinite death cannot be matched to the finite diagonal at
 
 A zero diagram distance does not imply that the original datasets are identical. Diagram distance is a metric on suitable diagram spaces, but only a **pseudometric on datasets** after applying a summary that can send different datasets to the same diagram.
 
-## Clustering revisited: single linkage and $H_0$
+## Clustering revisited: single linkage and $H_0$ {#sec-single-linkage}
 
 At a Rips scale $t$, two points belong to the same component if a path of edges of length at most $t$ joins them. This is exactly the partition produced by **single-linkage** hierarchical clustering at threshold $t$.
 
@@ -348,6 +358,8 @@ These are bounds for the full specified filtrations. Independently truncating co
 We can now follow classes rather than merely count them at isolated scales. The square's single loop gives the interval $[1,\sqrt2)$; its components give three finite intervals and one essential interval. Barcodes and diagrams record the same interval data, and stability tells us how that data responds to certain input changes.
 
 In the next chapter, we will compute less toy-like examples in Julia. Keep the square nearby as a sanity check: it is small enough that we do not have to trust either the computer or the author blindly.
+
+Try the [rectangle investigation](reader-labs.qmd#lab-rectangle). Does stretching the square lengthen its loop interval?
 
 ## Stop and predict
 

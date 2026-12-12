@@ -17,8 +17,9 @@ julia --startup-file=no \
 ```
 
 Add `--no-plots` for a numerical rerun. Python 3.11+ and the `gzip` executable
-are required. The copied, privately resolved environment points at local package
-directories using relative paths. It imports `TDAmapper` and `TDAplots` directly;
+are required. First run `julia scripts/setup.jl --no-kernel` in the book directory.
+The private environment points to the verified source snapshots.
+It imports `TDAmapper` and `TDAplots` directly;
 it does not require loading the umbrella package. No shared environment was
 modified. `run_metadata.toml` fingerprints the actual local source, including
 uncommitted changes, and the private Manifest. The SHA-256 of every original

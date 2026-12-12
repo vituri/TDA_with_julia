@@ -366,6 +366,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Shape analysis and comparison</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="./reader-labs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Four investigations in Julia</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -647,7 +653,7 @@ Figure&nbsp;11.3: Four observations, six memberships, three nodes. The horizonta
 </section>
 <section id="an-example-in-julia" class="level2" data-number="11.3">
 <h2 data-number="11.3" class="anchored" data-anchor-id="an-example-in-julia"><span class="header-section-number">11.3</span> An example in Julia</h2>
-<div id="6df35f76" class="cell" data-execution_count="2">
+<div id="47bfe9ba" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CairoMakie</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">MetricSpaces</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">MetricSpaces.Datasets</span></span>
@@ -663,48 +669,12 @@ Figure&nbsp;11.3: Four observations, six memberships, three nodes. The horizonta
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Graphs</span></span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="bu">Random</span>.<span class="fu">seed!</span>(<span class="fl">2026</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-cyan-fg ansi-bold">[ </span><span class="ansi-cyan-fg ansi-bold">Info: </span>Precompiling DataFrames [a93c6f00-e57d-5684-b7b6-d8193f3e46c0] (cache misses: mismatched flags (2))
-
-
-
-SYSTEM: caught exception of type :MethodError while trying to print a failed Task notice; giving up
-
-
-
-SYSTEM: caught exception of type :MethodError while trying to print a failed Task notice; giving up
-
-
-
-SYSTEM: caught exception of type :MethodError while trying to print a failed Task notice; giving up
-
-<span class="ansi-cyan-fg ansi-bold">[ </span><span class="ansi-cyan-fg ansi-bold">Info: </span>Precompiling CategoricalArraysSentinelArraysExt [25d60f2f-6134-5c9e-b13a-96ac465bddcb] 
-
-
-
-SYSTEM: caught exception of type :MethodError while trying to print a failed Task notice; giving up
-
-<span class="ansi-cyan-fg ansi-bold">[ </span><span class="ansi-cyan-fg ansi-bold">Info: </span>Precompiling ParsersExt [f526588d-e68b-5dc5-a62e-ff9f36e48b1a] 
-
-
-
-SYSTEM: caught exception of type :MethodError while trying to print a failed Task notice; giving up
-
-<span class="ansi-cyan-fg ansi-bold">[ </span><span class="ansi-cyan-fg ansi-bold">Info: </span>Precompiling DataFramesExt [9e668153-f473-5010-85ff-a85cbe3b95ea] 
-
-
-
-SYSTEM: caught exception of type :MethodError while trying to print a failed Task notice; giving up
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="2">
+<div class="cell-output cell-output-display" data-execution_count="3">
 <pre><code>TaskLocalRNG()</code></pre>
 </div>
 </div>
 <p>We work with a torus. It is a useful example because its Reeb graph under a coordinate projection has a recognizable loop-with-flares structure:</p>
-<div id="cell-fig-mapper-torus-filter" class="cell" data-execution_count="3">
+<div id="cell-fig-mapper-torus-filter" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> <span class="fu">torus</span>(<span class="fl">2000</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>fv <span class="op">=</span> <span class="fu">first</span>.(X)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>Xmat <span class="op">=</span> <span class="fu">as_matrix</span>(X)</span>
@@ -713,19 +683,11 @@ SYSTEM: caught exception of type :MethodError while trying to print a failed Tas
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> <span class="fu">Axis3</span>(fig[<span class="fl">1</span>, <span class="fl">1</span>], title <span class="op">=</span> <span class="st">"Torus colored by the filter value"</span>)</span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">scatter!</span>(ax, Xmat[<span class="fl">1</span>, <span class="op">:</span>], Xmat[<span class="fl">2</span>, <span class="op">:</span>], Xmat[<span class="fl">3</span>, <span class="op">:</span>], color <span class="op">=</span> fv, markersize <span class="op">=</span> <span class="fl">3</span>)</span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Found `resolution` in the theme when creating a `Scene`. The `resolution` keyword for `Scene`s and `Figure`s has been deprecated. Use `Figure(; size = ...` or `Scene(; size = ...)` instead, which better reflects that this is a unitless size and not a pixel resolution. The key could also come from `set_theme!` calls or related theming functions.
-
-<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ Makie ~/.julia/packages/Makie/UjJJY/src/scenes.jl:238</span>
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="3">
+<div class="cell-output cell-output-display" data-execution_count="4">
 <div id="fig-mapper-torus-filter" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The sampled torus colored by its first coordinate, which is the filter used below. Positions are data coordinates; colors show how the cover of the filter range will slice the observations into overlapping local groups.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mapper-torus-filter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="mapper_files/figure-html/fig-mapper-torus-filter-output-2.svg" class="img-fluid figure-img" alt="The sampled torus colored by its first coordinate, which is the filter used below. Positions are data coordinates; colors show how the cover of the filter range will slice the observations into overlapping local groups.">
+<img src="mapper_files/figure-html/fig-mapper-torus-filter-output-1.svg" class="img-fluid figure-img" alt="The sampled torus colored by its first coordinate, which is the filter used below. Positions are data coordinates; colors show how the cover of the filter range will slice the observations into overlapping local groups.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mapper-torus-filter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;11.4: The sampled torus colored by its first coordinate, which is the filter used below. Positions are data coordinates; colors show how the cover of the filter range will slice the observations into overlapping local groups.
@@ -735,9 +697,9 @@ Figure&nbsp;11.4: The sampled torus colored by its first coordinate, which is th
 </div>
 </div>
 <p>The filter function is simply the projection onto the first coordinate:</p>
-<div id="132cf46c" class="cell" data-execution_count="4">
+<div id="ecf66c95" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>fv[<span class="fl">1</span><span class="op">:</span><span class="fl">5</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="4">
+<div class="cell-output cell-output-display" data-execution_count="5">
 <pre><code>5-element Vector{Float64}:
   1.8959005302973952
  -2.9482412484052043
@@ -752,32 +714,24 @@ Figure&nbsp;11.4: The sampled torus colored by its first coordinate, which is th
 <li>a clustering rule for each inverse image.</li>
 </ul>
 <p>Here <code>Uniform(length = 12, expansion = 0.35)</code> creates overlapping intervals in the image of the filter, and <code>DBscan</code> refines each inverse image. If the filter range has width <span class="math inline">\(R\)</span>, the 12 centers have spacing <span class="math inline">\(\Delta=R/11\)</span>, and each interval has width <span class="math inline">\(1.35\Delta\)</span>. Adjacent intervals overlap by <span class="math inline">\(0.35\Delta\)</span>, about 26% of their width. <code>expansion</code> is <strong>not</strong> the overlap percentage.</p>
-<div id="0044cf56" class="cell" data-execution_count="5">
+<div id="f3a269fc" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> <span class="fu">R1Cover</span>(fv, <span class="fu">Uniform</span>(length <span class="op">=</span> <span class="fl">12</span>, expansion <span class="op">=</span> <span class="fl">0.35</span>))</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>clustering <span class="op">=</span> <span class="fu">DBscan</span>(radius <span class="op">=</span> <span class="fl">1.2</span>, min_neighbors <span class="op">=</span> <span class="fl">3</span>)</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>mp <span class="op">=</span> <span class="fu">classical_mapper</span>(X, C, clustering)</span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>mp</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="5">
+<div class="cell-output cell-output-display" data-execution_count="6">
 <pre><code>Mapper graph with 16 vertices and 16 edges</code></pre>
 </div>
 </div>
 <p>And now we plot the Mapper graph, coloring each node by the mean filter value of the points it contains:</p>
-<div id="cell-fig-mapper-torus-graph" class="cell" data-execution_count="6">
+<div id="cell-fig-mapper-torus-graph" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mapper_plot</span>(mp, node_values <span class="op">=</span> <span class="fu">node_colors</span>(mp, fv))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Found `resolution` in the theme when creating a `Scene`. The `resolution` keyword for `Scene`s and `Figure`s has been deprecated. Use `Figure(; size = ...` or `Scene(; size = ...)` instead, which better reflects that this is a unitless size and not a pixel resolution. The key could also come from `set_theme!` calls or related theming functions.
-
-<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ Makie ~/.julia/packages/Makie/UjJJY/src/scenes.jl:238</span>
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="6">
+<div class="cell-output cell-output-display" data-execution_count="7">
 <div id="fig-mapper-torus-graph" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Classical Mapper for the torus filter with twelve expanded intervals and the stated local DBSCAN rule. Node colors are mean filter values. An edge means shared observations; distances in the graph layout are not distances between original torus points.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mapper-torus-graph-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="mapper_files/figure-html/fig-mapper-torus-graph-output-2.svg" class="img-fluid figure-img" alt="Classical Mapper for the torus filter with twelve expanded intervals and the stated local DBSCAN rule. Node colors are mean filter values. An edge means shared observations; distances in the graph layout are not distances between original torus points.">
+<img src="mapper_files/figure-html/fig-mapper-torus-graph-output-1.svg" class="img-fluid figure-img" alt="Classical Mapper for the torus filter with twelve expanded intervals and the stated local DBSCAN rule. Node colors are mean filter values. An edge means shared observations; distances in the graph layout are not distances between original torus points.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mapper-torus-graph-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;11.5: Classical Mapper for the torus filter with twelve expanded intervals and the stated local DBSCAN rule. Node colors are mean filter values. An edge means shared observations; distances in the graph layout are not distances between original torus points.
@@ -791,8 +745,8 @@ Figure&nbsp;11.5: Classical Mapper for the torus filter with twelve expanded int
 </section>
 <section id="a-real-dataset-iris-measurements" class="level2" data-number="11.4">
 <h2 data-number="11.4" class="anchored" data-anchor-id="a-real-dataset-iris-measurements"><span class="header-section-number">11.4</span> A real dataset: Iris measurements</h2>
-<p>Enough doughnuts; let us look at flowers. The Iris dataset contains 150 observations, four measurements in centimeters, and three species labels <span class="citation" data-cites="irisuci iris1936">(<a href="references.html#ref-irisuci" role="doc-biblioref">Fisher 1936a</a>, <a href="references.html#ref-iris1936" role="doc-biblioref">1936b</a>)</span>. We use a bundled copy of UCI’s <code>iris.data</code>, so rendering needs no network connection. Its provenance and the documented differences from the historical data are recorded in <code>datasets/README.md</code>.</p>
-<div id="aa2cab60" class="cell" data-execution_count="7">
+<p>Enough doughnuts; let us look at flowers. The Iris dataset contains 150 observations, four measurements in centimeters, and three species labels <span class="citation" data-cites="irisuci iris1936">(<a href="references.html#ref-irisuci" role="doc-biblioref">Fisher 1936a</a>, <a href="references.html#ref-iris1936" role="doc-biblioref">1936b</a>)</span>. We use a bundled copy of UCI’s <code>iris.data</code>, so rendering needs no network connection. Its provenance and the documented differences from the historical data are recorded in the <a href="datasets/README.md">data notes</a>.</p>
+<div id="bbbe7e01" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>iris_raw <span class="op">=</span> <span class="fu">readdlm</span>(<span class="st">"datasets/iris.csv"</span>, <span class="ch">','</span>, <span class="dt">Any</span>, <span class="ch">'\n'</span>; skipstart <span class="op">=</span> <span class="fl">1</span>)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>iris_measurements <span class="op">=</span> <span class="fu">permutedims</span>(<span class="fu">Float64</span>.(iris_raw[<span class="op">:</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span>]))</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>iris_species <span class="op">=</span> <span class="fu">String</span>.(iris_raw[<span class="op">:</span>, <span class="fl">5</span>])</span>
@@ -800,7 +754,7 @@ Figure&nbsp;11.5: Classical Mapper for the torus filter with twelve expanded int
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>iris_scale <span class="op">=</span> <span class="fu">std</span>(iris_measurements, dims <span class="op">=</span> <span class="fl">2</span>)</span>
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>iris_Z <span class="op">=</span> (iris_measurements <span class="op">.-</span> iris_mean) <span class="op">./</span> iris_scale</span>
 <span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>iris_X <span class="op">=</span> <span class="fu">EuclideanSpace</span>(iris_Z)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="7">
+<div class="cell-output cell-output-display" data-execution_count="8">
 <pre><code>150-element Vector{StaticArraysCore.SVector{4, Float64}}:
  [-0.8976738791967672, 1.0286112808972334, -1.3367940202882518, -1.3085928194379581]
  [-1.1392004834649543, -0.12454037930146059, -1.3367940202882518, -1.3085928194379581]
@@ -832,7 +786,7 @@ Figure&nbsp;11.5: Classical Mapper for the torus filter with twelve expanded int
 </div>
 <p>The feature order is sepal length, sepal width, petal length, and petal width. We use standardized Euclidean distance so that a one-standard-deviation difference has the same weight in each measurement. This also gives correlated petal measurements two contributions; scaling does not remove redundancy. Other weighting choices are possible and can change the graph.</p>
 <p>Our first filter is standardized <strong>petal length</strong>. This is a deliberate question: how does local similarity change along increasing petal length? Species labels are reserved for interpretation; they are not an input to the construction.</p>
-<div id="cell-fig-mapper-iris-filter" class="cell" data-execution_count="8">
+<div id="cell-fig-mapper-iris-filter" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>iris_filter <span class="op">=</span> <span class="fu">vec</span>(iris_Z[<span class="fl">3</span>, <span class="op">:</span>])</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>iris_cover <span class="op">=</span> <span class="fu">R1Cover</span>(iris_filter, <span class="fu">Uniform</span>(length <span class="op">=</span> <span class="fl">8</span>, expansion <span class="op">=</span> <span class="fl">0.35</span>))</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>iris_refiner <span class="op">=</span> <span class="fu">DBscan</span>(radius <span class="op">=</span> <span class="fl">0.65</span>, min_neighbors <span class="op">=</span> <span class="fl">1</span>, min_cluster_size <span class="op">=</span> <span class="fl">1</span>)</span>
@@ -842,19 +796,11 @@ Figure&nbsp;11.5: Classical Mapper for the torus filter with twelve expanded int
 <span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="fu">mapper_plot</span>(iris_mapper,</span>
 <span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    node_values <span class="op">=</span> <span class="fu">node_colors</span>(iris_mapper, iris_filter), show_node_ids <span class="op">=</span> <span class="cn">true</span>,</span>
 <span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    node_size <span class="op">=</span> <span class="fu">iris_node_sizes</span>(iris_mapper), colormap <span class="op">=</span> [<span class="op">:</span>lightblue, <span class="op">:</span>orange])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Found `resolution` in the theme when creating a `Scene`. The `resolution` keyword for `Scene`s and `Figure`s has been deprecated. Use `Figure(; size = ...` or `Scene(; size = ...)` instead, which better reflects that this is a unitless size and not a pixel resolution. The key could also come from `set_theme!` calls or related theming functions.
-
-<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ Makie ~/.julia/packages/Makie/UjJJY/src/scenes.jl:238</span>
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="8">
+<div class="cell-output cell-output-display" data-execution_count="9">
 <div id="fig-mapper-iris-filter" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Iris Mapper using standardized petal length as the filter. Node size increases with membership count; light blue to orange shows increasing mean filter value. Node numbers identify membership lists for inspection, rather than flower classes.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mapper-iris-filter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="mapper_files/figure-html/fig-mapper-iris-filter-output-2.svg" class="img-fluid figure-img" alt="Iris Mapper using standardized petal length as the filter. Node size increases with membership count; light blue to orange shows increasing mean filter value. Node numbers identify membership lists for inspection, rather than flower classes.">
+<img src="mapper_files/figure-html/fig-mapper-iris-filter-output-1.svg" class="img-fluid figure-img" alt="Iris Mapper using standardized petal length as the filter. Node size increases with membership count; light blue to orange shows increasing mean filter value. Node numbers identify membership lists for inspection, rather than flower classes.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mapper-iris-filter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;11.6: Iris Mapper using standardized petal length as the filter. Node size increases with membership count; light blue to orange shows increasing mean filter value. Node numbers identify membership lists for inspection, rather than flower classes.
@@ -864,14 +810,14 @@ Figure&nbsp;11.6: Iris Mapper using standardized petal length as the filter. Nod
 </div>
 </div>
 <p>We can follow the construction all the way back to a node’s members:</p>
-<div id="8eb924e2" class="cell" data-execution_count="9">
+<div id="8d544d89" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>iris_node <span class="op">=</span> <span class="fu">argmax</span>(<span class="fu">length</span>.(iris_mapper.C))</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>iris_members <span class="op">=</span> iris_mapper.C[iris_node]</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>species_order <span class="op">=</span> <span class="fu">sort</span>(<span class="fu">unique</span>(iris_species))</span>
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>iris_node_table <span class="op">=</span> <span class="fu">DataFrame</span>(species <span class="op">=</span> species_order,</span>
 <span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    observations <span class="op">=</span> [<span class="fu">count</span>(<span class="op">==</span>(s), iris_species[iris_members]) for s <span class="kw">in</span> species_order])</span>
 <span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>iris_node_table</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="9">
+<div class="cell-output cell-output-display" data-execution_count="10">
 <div><div style="float: left;"><span>3×2 DataFrame</span></div><div style="clear: both;"></div></div><div class="data-frame" style="overflow-x: scroll;">
 <table class="data-frame caption-top table table-sm table-striped small">
 <thead>
@@ -908,25 +854,30 @@ Figure&nbsp;11.6: Iris Mapper using standardized petal length as the filter. Nod
 </div>
 </div>
 <p>The largest node contains 44 observations: 40 versicolor and four virginica. It is a local cluster inside one filter interval, not an exclusive global cluster: an observation can also belong to a neighboring node. A mean color hides variation, so inspect members before assigning a biological interpretation. The Iris drawings use smaller markers based on the square root of membership count to keep nearby node IDs legible.</p>
+<p>Now follow <strong>one flower</strong> instead of a whole node. Find every node containing record 10. Can you prove an edge exists without referring to the drawing?</p>
+<div id="f1f59157" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>nodes_for_ten <span class="op">=</span> <span class="fu">findall</span>(ids <span class="op">-&gt;</span> <span class="fl">10</span> <span class="kw">in</span> ids, iris_mapper.C)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>a, b <span class="op">=</span> nodes_for_ten</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>shared_ids <span class="op">=</span> <span class="fu">intersect</span>(iris_mapper.C[a], iris_mapper.C[b])</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="pp">@assert</span> <span class="fl">10</span> <span class="kw">in</span> shared_ids <span class="op">&amp;&amp;</span> <span class="fu">has_edge</span>(iris_mapper.g, a, b)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>(nodes <span class="op">=</span> nodes_for_ten, witnesses <span class="op">=</span> <span class="fu">length</span>(shared_ids),</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a> memberships <span class="op">=</span> <span class="fu">sum</span>(length, iris_mapper.C))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="11">
+<pre><code>(nodes = [1, 3], witnesses = 29, memberships = 220)</code></pre>
+</div>
+</div>
+<p>That edge has 29 witnesses. The 220 memberships count visits to nodes by just 150 flowers. Use the <a href="./reader-labs.html#lab-iris">Iris investigation</a> to find out what happens to these same IDs when the clustering radius changes.</p>
 <p>The same graph can be colored by a statistic <strong>different from its filter</strong>. Here we show the fraction of each node belonging to <em>Iris-setosa</em>:</p>
-<div id="cell-fig-mapper-iris-species" class="cell" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>setosa_indicator <span class="op">=</span> <span class="fu">Float64</span>.(iris_species <span class="op">.==</span> <span class="st">"Iris-setosa"</span>)</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mapper_plot</span>(iris_mapper,</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    node_values <span class="op">=</span> <span class="fu">node_colors</span>(iris_mapper, setosa_indicator), show_node_ids <span class="op">=</span> <span class="cn">true</span>,</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    node_size <span class="op">=</span> <span class="fu">iris_node_sizes</span>(iris_mapper), colormap <span class="op">=</span> [<span class="op">:</span>lightblue, <span class="op">:</span>orange])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Found `resolution` in the theme when creating a `Scene`. The `resolution` keyword for `Scene`s and `Figure`s has been deprecated. Use `Figure(; size = ...` or `Scene(; size = ...)` instead, which better reflects that this is a unitless size and not a pixel resolution. The key could also come from `set_theme!` calls or related theming functions.
-
-<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ Makie ~/.julia/packages/Makie/UjJJY/src/scenes.jl:238</span>
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="10">
+<div id="cell-fig-mapper-iris-species" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>setosa_indicator <span class="op">=</span> <span class="fu">Float64</span>.(iris_species <span class="op">.==</span> <span class="st">"Iris-setosa"</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mapper_plot</span>(iris_mapper,</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    node_values <span class="op">=</span> <span class="fu">node_colors</span>(iris_mapper, setosa_indicator), show_node_ids <span class="op">=</span> <span class="cn">true</span>,</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    node_size <span class="op">=</span> <span class="fu">iris_node_sizes</span>(iris_mapper), colormap <span class="op">=</span> [<span class="op">:</span>lightblue, <span class="op">:</span>orange])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="12">
 <div id="fig-mapper-iris-species" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The same Iris graph recolored by the fraction of setosa observations per node: light blue is lower and orange higher. Nodes, edges, and memberships stay fixed. Species annotations were not used to build this graph, and a mean color can hide a mixed node.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mapper-iris-species-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="mapper_files/figure-html/fig-mapper-iris-species-output-2.svg" class="img-fluid figure-img" alt="The same Iris graph recolored by the fraction of setosa observations per node: light blue is lower and orange higher. Nodes, edges, and memberships stay fixed. Species annotations were not used to build this graph, and a mean color can hide a mixed node.">
+<img src="mapper_files/figure-html/fig-mapper-iris-species-output-1.svg" class="img-fluid figure-img" alt="The same Iris graph recolored by the fraction of setosa observations per node: light blue is lower and orange higher. Nodes, edges, and memberships stay fixed. Species annotations were not used to build this graph, and a mean color can hide a mixed node.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mapper-iris-species-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;11.7: The same Iris graph recolored by the fraction of setosa observations per node: light blue is lower and orange higher. Nodes, edges, and memberships stay fixed. Species annotations were not used to build this graph, and a mean color can hide a mixed node.
@@ -941,38 +892,38 @@ Figure&nbsp;11.7: The same Iris graph recolored by the fraction of setosa observ
 <h2 data-number="11.5" class="anchored" data-anchor-id="how-sensitive-is-that-picture"><span class="header-section-number">11.5</span> How sensitive is that picture?</h2>
 <p><em>Coverage</em> counts distinct observations represented by at least one node. An observation’s <em>multiplicity</em> is its number of node memberships. A graph’s <em>cycle rank</em> is its number of independent cycles, <span class="math inline">\(E-V+c\)</span>, where <span class="math inline">\(E\)</span> counts edges, <span class="math inline">\(V\)</span> nodes, and <span class="math inline">\(c\)</span> components; <a href="./simplicial.html#sec-graph-cycles">the spanning-tree argument</a> explains this formula.</p>
 <p>We compare cover resolution, overlap, local radius, and filter choice. In addition to node and edge counts, record coverage, maximum observation multiplicity, graph components, and graph cycle rank <span class="math inline">\(E-V+c\)</span>. Cycle rank belongs to the displayed graph, not necessarily to the data or the full nerve.</p>
-<div id="c72bd8af" class="cell" data-execution_count="11">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">mapper_diagnostics</span>(M)</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    membership_counts <span class="op">=</span> [<span class="fu">count</span>(C <span class="op">-&gt;</span> i <span class="kw">in</span> C, M.C) for i <span class="kw">in</span> <span class="fu">eachindex</span>(M.X)]</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    components <span class="op">=</span> <span class="fu">length</span>(<span class="fu">connected_components</span>(M.g))</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    (nodes <span class="op">=</span> <span class="fu">nv</span>(M.g), edges <span class="op">=</span> <span class="fu">ne</span>(M.g), components <span class="op">=</span> components,</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>     graph_cycles <span class="op">=</span> <span class="fu">ne</span>(M.g) <span class="op">-</span> <span class="fu">nv</span>(M.g) <span class="op">+</span> components,</span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>     covered_points <span class="op">=</span> <span class="fu">count</span>(<span class="fu">&gt;</span>(<span class="fl">0</span>), membership_counts),</span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>     maximum_memberships <span class="op">=</span> <span class="fu">maximum</span>(membership_counts))</span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>iris_cases <span class="op">=</span> [</span>
-<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>    (filter <span class="op">=</span> <span class="st">"petal length"</span>, values <span class="op">=</span> <span class="fu">vec</span>(iris_Z[<span class="fl">3</span>, <span class="op">:</span>]), intervals <span class="op">=</span> <span class="fl">8</span>, expansion <span class="op">=</span> <span class="fl">0.35</span>, radius <span class="op">=</span> <span class="fl">0.65</span>),</span>
-<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    (filter <span class="op">=</span> <span class="st">"petal length"</span>, values <span class="op">=</span> <span class="fu">vec</span>(iris_Z[<span class="fl">3</span>, <span class="op">:</span>]), intervals <span class="op">=</span> <span class="fl">5</span>, expansion <span class="op">=</span> <span class="fl">0.35</span>, radius <span class="op">=</span> <span class="fl">0.65</span>),</span>
-<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>    (filter <span class="op">=</span> <span class="st">"petal length"</span>, values <span class="op">=</span> <span class="fu">vec</span>(iris_Z[<span class="fl">3</span>, <span class="op">:</span>]), intervals <span class="op">=</span> <span class="fl">8</span>, expansion <span class="op">=</span> <span class="fl">0.70</span>, radius <span class="op">=</span> <span class="fl">0.65</span>),</span>
-<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>    (filter <span class="op">=</span> <span class="st">"petal length"</span>, values <span class="op">=</span> <span class="fu">vec</span>(iris_Z[<span class="fl">3</span>, <span class="op">:</span>]), intervals <span class="op">=</span> <span class="fl">8</span>, expansion <span class="op">=</span> <span class="fl">0.35</span>, radius <span class="op">=</span> <span class="fl">0.95</span>),</span>
-<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>    (filter <span class="op">=</span> <span class="st">"sepal width"</span>, values <span class="op">=</span> <span class="fu">vec</span>(iris_Z[<span class="fl">2</span>, <span class="op">:</span>]), intervals <span class="op">=</span> <span class="fl">8</span>, expansion <span class="op">=</span> <span class="fl">0.35</span>, radius <span class="op">=</span> <span class="fl">0.65</span>),</span>
-<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>]</span>
-<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>iris_sensitivity <span class="op">=</span> <span class="fu">DataFrame</span>()</span>
-<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>iris_alternatives <span class="op">=</span> []</span>
-<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> setting <span class="kw">in</span> iris_cases</span>
-<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>    cover <span class="op">=</span> <span class="fu">R1Cover</span>(setting.values,</span>
-<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>        <span class="fu">Uniform</span>(length <span class="op">=</span> setting.intervals, expansion <span class="op">=</span> setting.expansion))</span>
-<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>    M <span class="op">=</span> <span class="fu">classical_mapper</span>(iris_X, cover,</span>
-<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>        <span class="fu">DBscan</span>(radius <span class="op">=</span> setting.radius, min_neighbors <span class="op">=</span> <span class="fl">1</span>, min_cluster_size <span class="op">=</span> <span class="fl">1</span>))</span>
-<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>    <span class="fu">push!</span>(iris_alternatives, M)</span>
-<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a>    <span class="fu">push!</span>(iris_sensitivity, <span class="fu">merge</span>(</span>
-<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>        (filter <span class="op">=</span> setting.filter, intervals <span class="op">=</span> setting.intervals,</span>
-<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>         expansion <span class="op">=</span> setting.expansion, radius <span class="op">=</span> setting.radius),</span>
-<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a>        <span class="fu">mapper_diagnostics</span>(M)))</span>
-<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
-<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a>iris_sensitivity</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="11">
+<div id="9d08ae4b" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">mapper_diagnostics</span>(M)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    membership_counts <span class="op">=</span> [<span class="fu">count</span>(C <span class="op">-&gt;</span> i <span class="kw">in</span> C, M.C) for i <span class="kw">in</span> <span class="fu">eachindex</span>(M.X)]</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    components <span class="op">=</span> <span class="fu">length</span>(<span class="fu">connected_components</span>(M.g))</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    (nodes <span class="op">=</span> <span class="fu">nv</span>(M.g), edges <span class="op">=</span> <span class="fu">ne</span>(M.g), components <span class="op">=</span> components,</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>     graph_cycles <span class="op">=</span> <span class="fu">ne</span>(M.g) <span class="op">-</span> <span class="fu">nv</span>(M.g) <span class="op">+</span> components,</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>     covered_points <span class="op">=</span> <span class="fu">count</span>(<span class="fu">&gt;</span>(<span class="fl">0</span>), membership_counts),</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>     maximum_memberships <span class="op">=</span> <span class="fu">maximum</span>(membership_counts))</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>iris_cases <span class="op">=</span> [</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    (filter <span class="op">=</span> <span class="st">"petal length"</span>, values <span class="op">=</span> <span class="fu">vec</span>(iris_Z[<span class="fl">3</span>, <span class="op">:</span>]), intervals <span class="op">=</span> <span class="fl">8</span>, expansion <span class="op">=</span> <span class="fl">0.35</span>, radius <span class="op">=</span> <span class="fl">0.65</span>),</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>    (filter <span class="op">=</span> <span class="st">"petal length"</span>, values <span class="op">=</span> <span class="fu">vec</span>(iris_Z[<span class="fl">3</span>, <span class="op">:</span>]), intervals <span class="op">=</span> <span class="fl">5</span>, expansion <span class="op">=</span> <span class="fl">0.35</span>, radius <span class="op">=</span> <span class="fl">0.65</span>),</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>    (filter <span class="op">=</span> <span class="st">"petal length"</span>, values <span class="op">=</span> <span class="fu">vec</span>(iris_Z[<span class="fl">3</span>, <span class="op">:</span>]), intervals <span class="op">=</span> <span class="fl">8</span>, expansion <span class="op">=</span> <span class="fl">0.70</span>, radius <span class="op">=</span> <span class="fl">0.65</span>),</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>    (filter <span class="op">=</span> <span class="st">"petal length"</span>, values <span class="op">=</span> <span class="fu">vec</span>(iris_Z[<span class="fl">3</span>, <span class="op">:</span>]), intervals <span class="op">=</span> <span class="fl">8</span>, expansion <span class="op">=</span> <span class="fl">0.35</span>, radius <span class="op">=</span> <span class="fl">0.95</span>),</span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>    (filter <span class="op">=</span> <span class="st">"sepal width"</span>, values <span class="op">=</span> <span class="fu">vec</span>(iris_Z[<span class="fl">2</span>, <span class="op">:</span>]), intervals <span class="op">=</span> <span class="fl">8</span>, expansion <span class="op">=</span> <span class="fl">0.35</span>, radius <span class="op">=</span> <span class="fl">0.65</span>),</span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>iris_sensitivity <span class="op">=</span> <span class="fu">DataFrame</span>()</span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>iris_alternatives <span class="op">=</span> []</span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> setting <span class="kw">in</span> iris_cases</span>
+<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>    cover <span class="op">=</span> <span class="fu">R1Cover</span>(setting.values,</span>
+<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a>        <span class="fu">Uniform</span>(length <span class="op">=</span> setting.intervals, expansion <span class="op">=</span> setting.expansion))</span>
+<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a>    M <span class="op">=</span> <span class="fu">classical_mapper</span>(iris_X, cover,</span>
+<span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a>        <span class="fu">DBscan</span>(radius <span class="op">=</span> setting.radius, min_neighbors <span class="op">=</span> <span class="fl">1</span>, min_cluster_size <span class="op">=</span> <span class="fl">1</span>))</span>
+<span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a>    <span class="fu">push!</span>(iris_alternatives, M)</span>
+<span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a>    <span class="fu">push!</span>(iris_sensitivity, <span class="fu">merge</span>(</span>
+<span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a>        (filter <span class="op">=</span> setting.filter, intervals <span class="op">=</span> setting.intervals,</span>
+<span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a>         expansion <span class="op">=</span> setting.expansion, radius <span class="op">=</span> setting.radius),</span>
+<span id="cb16-28"><a href="#cb16-28" aria-hidden="true" tabindex="-1"></a>        <span class="fu">mapper_diagnostics</span>(M)))</span>
+<span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
+<span id="cb16-30"><a href="#cb16-30" aria-hidden="true" tabindex="-1"></a>iris_sensitivity</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="13">
 <div><div style="float: left;"><span>5×10 DataFrame</span></div><div style="clear: both;"></div></div><div class="data-frame" style="overflow-x: scroll;">
 <table class="data-frame caption-top table table-sm table-striped small">
 <thead>
@@ -1074,24 +1025,16 @@ Figure&nbsp;11.7: The same Iris graph recolored by the fraction of setosa observ
 </div>
 </div>
 </div>
-<div id="cell-fig-mapper-iris-new-filter" class="cell" data-execution_count="12">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The same metric and local clustering, with sepal width as the filter.</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mapper_plot</span>(<span class="fu">last</span>(iris_alternatives),</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    node_values <span class="op">=</span> <span class="fu">node_colors</span>(<span class="fu">last</span>(iris_alternatives), setosa_indicator),</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    node_size <span class="op">=</span> <span class="fu">iris_node_sizes</span>(<span class="fu">last</span>(iris_alternatives)), colormap <span class="op">=</span> [<span class="op">:</span>lightblue, <span class="op">:</span>orange])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Found `resolution` in the theme when creating a `Scene`. The `resolution` keyword for `Scene`s and `Figure`s has been deprecated. Use `Figure(; size = ...` or `Scene(; size = ...)` instead, which better reflects that this is a unitless size and not a pixel resolution. The key could also come from `set_theme!` calls or related theming functions.
-
-<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ Makie ~/.julia/packages/Makie/UjJJY/src/scenes.jl:238</span>
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="12">
+<div id="cell-fig-mapper-iris-new-filter" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The same metric and local clustering, with sepal width as the filter.</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mapper_plot</span>(<span class="fu">last</span>(iris_alternatives),</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    node_values <span class="op">=</span> <span class="fu">node_colors</span>(<span class="fu">last</span>(iris_alternatives), setosa_indicator),</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    node_size <span class="op">=</span> <span class="fu">iris_node_sizes</span>(<span class="fu">last</span>(iris_alternatives)), colormap <span class="op">=</span> [<span class="op">:</span>lightblue, <span class="op">:</span>orange])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="14">
 <div id="fig-mapper-iris-new-filter" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Iris Mapper rebuilt using standardized sepal width, then colored by the setosa fraction. This changes the filter and memberships, unlike the preceding recoloring. Compare the component counts and coverage in the sensitivity table, as graph layouts can move nodes independently.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mapper-iris-new-filter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="mapper_files/figure-html/fig-mapper-iris-new-filter-output-2.svg" class="img-fluid figure-img" alt="Iris Mapper rebuilt using standardized sepal width, then colored by the setosa fraction. This changes the filter and memberships, unlike the preceding recoloring. Compare the component counts and coverage in the sensitivity table, as graph layouts can move nodes independently.">
+<img src="mapper_files/figure-html/fig-mapper-iris-new-filter-output-1.svg" class="img-fluid figure-img" alt="Iris Mapper rebuilt using standardized sepal width, then colored by the setosa fraction. This changes the filter and memberships, unlike the preceding recoloring. Compare the component counts and coverage in the sensitivity table, as graph layouts can move nodes independently.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mapper-iris-new-filter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;11.8: Iris Mapper rebuilt using standardized sepal width, then colored by the setosa fraction. This changes the filter and memberships, unlike the preceding recoloring. Compare the component counts and coverage in the sensitivity table, as graph layouts can move nodes independently.

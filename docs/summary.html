@@ -299,6 +299,12 @@ div.csl-indent {
  <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Shape analysis and comparison</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="./reader-labs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Four investigations in Julia</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -448,7 +454,7 @@ div.csl-indent {
 <p>We began with a cloud of observations and the question of its shape. The square showed how to turn distances into simplices, simplices into boundary matrices, and cycles modulo boundaries into homology classes. A filtration then let us follow these classes as the scale changed.</p>
 <p>The computations added choices that the abstract definitions alone do not make: units, preprocessing, metric, coefficients, filtration, sample size, and cutoff. We compared Rips, alpha, and cubical inputs; learned to read finite and essential intervals; and used shared-grid vectorizations and diagram distances.</p>
 <p>ToMATo follows density peaks through merges. Mapper builds overlapping groups from a filter and a local clustering rule. Ball Mapper builds a cover around landmarks. Their plots tell us about those constructions. Edges in a displayed graph do not automatically certify holes in the underlying space, and a graph layout is not a faithful geometric map.</p>
-<p>The applications tested those distinctions. The Target benchmark exposed a clustering failure. The digit experiment separated training, validation, and test transformations and included a pixel baseline. Delay embeddings required attention to sampling and independence. Shape comparisons required common vectorization coordinates and a decision about geometric scale.</p>
+<p>The applications tested those distinctions. The Target benchmark exposed a clustering failure. In <a href="./digits.html#sec-six-nine">the digit experiment</a>, the combined classifier read more digits correctly overall while the pixel baseline made fewer direct swaps between 6 and 9 on fresh images. Delay embeddings required attention to sampling and independence. Shape comparisons required common vectorization coordinates and a decision about geometric scale.</p>
 <p>Finally, the uncertainty chapter separated a stability theorem, empirical sampling variation, and a test under a stated null model. A long interval is a lifetime; its scientific interpretation remains a question about the data.</p>
 <p>The paper reproductions asked a further question: does an executed analysis recover a published target? They distinguished input provenance, mathematical consistency, and agreement with the reported result. The circular-coordinate and scale-space-kernel chapters also extended the basic pipeline: a cocycle can supply an angle, and a kernel can compare whole diagrams for learning. Neither extension removes the need to inspect assumptions and evaluate the result.</p>
 </section>
@@ -474,7 +480,7 @@ div.csl-indent {
 <li><strong>Check sensitivity and alternatives.</strong> Vary sample size and scientifically plausible parameters. Compare with classical methods and, when inference is intended, a justified null model or confidence procedure.</li>
 <li><strong>Report what the result cannot distinguish.</strong> A diagram is a compressed summary. Different objects can have the same diagram, and different constructions on one dataset can answer different questions.</li>
 </ol>
-<p>The six JuliaTDA packages used here are frozen with the book’s environment. The <a href="environment/README.md">setup notes</a> explain how to reproduce this edition and how to switch to development sources.</p>
+<p>The nine JuliaTDA packages for this edition are frozen with the book’s environment. The <a href="environment/README.md">setup notes</a> explain how to reproduce this edition and how to switch to development sources.</p>
 </section>
 <section id="further-reading" class="level2" data-number="27.4">
 <h2 data-number="27.4" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">27.4</span> Further reading</h2>
@@ -541,7 +547,8 @@ div.csl-indent {
 <h3 data-number="27.4.3" class="anchored" data-anchor-id="topics-beyond-this-book"><span class="header-section-number">27.4.3</span> Topics beyond this book</h3>
 <p>One-parameter persistence is not the end of the story. <strong>Multiparameter persistence</strong> can track, for example, distance and density together; its invariants are more complicated than a single barcode. <strong>Zigzag persistence</strong> permits objects to be added and removed, useful for changing observations over time. The <a href="./reproductions/circular-coordinates2011.html">circular-coordinate reproduction</a> introduced the degree-one cohomology needed to turn a persistent loop into an angle. Higher-degree cohomology and its products lead to further distinctions between spaces.</p>
 <p>For geometric shape analysis, the <strong>persistent homology transform</strong> compares many directional filtrations; this is a broader construction than our small family of image directions. For other computational budgets, <strong>witness and sparse complexes</strong> and approximation guarantees deserve study. <strong>Distance-to-measure filtrations</strong> address robustness using a different geometric construction, rather than expecting ordinary Rips persistence to ignore outliers.</p>
-<p><strong>Sheaves and cosheaves</strong> extend local-to-global reasoning, while <strong>differentiable topology</strong> brings topological summaries into optimization. These are directions for further study, not prerequisites for the examples we have worked through.</p>
+<p><strong>Sheaves and cosheaves</strong> extend local-to-global reasoning. <strong>Differentiable persistent homology</strong> lets us use topological summaries in an optimization objective.</p>
+<p>For a first independent analysis, take on the <a href="./reader-labs.html#lab-chainlink">Chainlink project</a>. Write down what would convince you that you had recovered the two rings before you see a single label.</p>
 <p>Go forth and find some holes in your data! Then ask why they are there.</p>
 
 

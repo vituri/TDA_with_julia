@@ -22,6 +22,8 @@ A *clustering method* assigns a label to each point, often after we choose a met
 
 Let's load some packages and datasets to work with:
 
+{{< include _includes/figure-theme.qmd >}}
+
 ```{julia}
 using DelimitedFiles
 using CairoMakie
@@ -81,6 +83,8 @@ fig
 These are **synthetic benchmark datasets**, with labels supplied by their designers. Hepta has well-separated compact groups, Target combines a ring, a central population, and four tiny groups, Chainlink has interlocking loops, and Lsun has groups of different shapes and sizes. Labels make comparison possible; they do not turn every visually plausible partition into the same scientific question.
 
 ## Before choosing an algorithm, choose a distance
+
+In this chapter and the Iris example we use Julia's default `std` with divisor $n-1$. The [preprocessing example](pointclouds.qmd#sec-preprocessing) used `corrected = false` with divisor $n$. Record the convention when sharing a radius in standardized units.
 
 Our matrices have one point per column, and all examples use Euclidean distance. We retain the benchmark coordinates so that radius values can be compared with the later ToMATo chapter. For measurements in different units, an unscaled distance can be dominated by whichever coordinate has the largest numerical spread. Standardizing each feature to mean zero and standard deviation one is one possible remedy:
 
@@ -217,6 +221,14 @@ Hierarchical clustering builds a tree (called a *dendrogram*) that shows how poi
 The "distance between clusters" can be defined in several ways (single linkage, complete linkage, average linkage, Ward's method, etc.).
 
 For clusters $A$ and $B$, *single linkage* uses $\min_{a\in A,b\in B}d(a,b)$, *complete linkage* uses the maximum, and *average linkage* uses the mean over those pairs. For $A=\{0,1\}$ and $B=\{3,5\}$ on the line, the pair distances are $3,5,2,4$: the three linkage values are 2, 5, and 3.5. A dendrogram's merge height is measured in the selected linkage, so its vertical axis needs that label.
+
+Return to $0,1,4,5$. With single linkage, which two pairs merge at distance 1? Across those pairs the shortest jump is from 1 to 4, so the final merge is at 3. Draw the tree before looking below.
+
+::: {.teaching-diagram}
+![Read the tree upward and the bars from left to right. Each merger ends one finite component bar. One further component survives throughout. Can you reconstruct which observations merged using the bars alone?](images/teaching/single-linkage.svg){#fig-linkage-bars fig-alt="Zero and one merge at one, four and five merge at one, and both groups merge at three. The finite bars end at one, one and three."}
+:::
+
+The bar lengths remember when groups joined. The tree also remembers who joined whom. We will [derive that connection](persistence.qmd#sec-single-linkage) for single linkage. The next example uses a different rule, Ward's method, which minimizes the increase in within-group squared error at each merge.
 
 ```{julia}
 #| label: fig-ward-lsun

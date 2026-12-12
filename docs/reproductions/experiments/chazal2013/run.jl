@@ -175,9 +175,9 @@ function main()
     csvfile(joinpath(OUT, "runtime.csv"), ["radius", "graph_seconds", "diagram_seconds", "selected_clustering_seconds"], runtime_rows)
     draw_cloud(coords, density, labels_by_radius)
     draw_diagrams(pairs_by_radius)
-    repo = normpath(joinpath(ROOT, "../../../../"))
+    repo = dirname(pkgdir(ToMATo))
     files = ["ToMATo.jl/src/tomato algorithm.jl", "ToMATo.jl/src/graph.jl",
-             "ToMATo.jl/src/density.jl", "MetricSpaces.jl/src/extra/filters.jl"]
+             "ToMATo.jl/src/prepared.jl", "ToMATo.jl/src/density.jl", "MetricSpaces.jl/src/extra/filters.jl"]
     provenance = Dict(
         "julia_version" => string(VERSION), "threads" => Threads.nthreads(),
         "source_access_date" => CONFIG["source_access_date"],

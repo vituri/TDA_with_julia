@@ -21,9 +21,8 @@ Use `--no-plots` on the last command to skip chart rendering. Base R is optional
 it is used only to rebuild the CSV and compare the two upstream RData objects.
 The source revisions and SHA256 checksums are recorded in `data/provenance.toml`.
 `environment.lock.toml` records package versions; `scripts/setup.jl` restores it
-when the ignored local `Manifest.toml` is absent. Setup prefers the frozen book
-packages under `.book-packages/`; it falls back to sibling checkouts when those
-snapshots are unavailable.
+when the ignored local `Manifest.toml` is absent. Setup verifies and extracts
+the book packages under `.book-packages/`.
 
 The result is a **partial qualitative reproduction**: some parameter choices
 recover two low-density flares, but the automatic bandwidth gives a chain.

@@ -1,3 +1,4 @@
+include(joinpath(@__DIR__, "../../../../scripts/experiment_sources.jl"))
 include("common.jl")
 using Test
 
@@ -54,7 +55,7 @@ end
 
 # Fingerprint the actual local source, including uncommitted changes.
 book_root = abspath(ROOT, "../../..")
-workspace = isdir(joinpath(book_root, ".book-packages")) ? joinpath(book_root, ".book-packages") : dirname(book_root)
+workspace = joinpath(book_root, ".book-packages")
 manifest = joinpath(ROOT,"Manifest.toml")
 lockfile = joinpath(ROOT,"environment.lock.toml")
 function write_portable_lock(manifest, lockfile)
@@ -77,9 +78,7 @@ for name in ("MetricSpaces", "TDAmapper", "TDAplots", "TDAPersistenceDiagrams")
     files = sort([joinpath(d,f) for (d,_,fs) in walkdir(joinpath(dir,"src")) for f in fs if endswith(f,".jl")])
     append!(files, [joinpath(dir,"Project.toml")])
     fingerprints = [relpath(path,dir)*":"*filehash(path) for path in files]
-    is_checkout = isdir(joinpath(dir,".git"))
-    git_head = is_checkout ? strip(read(`git -C $dir rev-parse HEAD`,String)) : "frozen book source"
-    dirty = is_checkout ? !isempty(read(`git -C $dir status --porcelain`,String)) : false
+    git_head, dirty = source_revision(dir)
     source_state[name] = Dict("git_head"=>git_head,
                               "dirty"=>dirty,
                               "source_sha256"=>bytes2hex(sha256(join(fingerprints,"\n"))))

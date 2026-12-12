@@ -344,6 +344,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Shape analysis and comparison</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reader-labs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Four investigations in Julia</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -494,6 +500,8 @@ window.Quarto = {
 <p>Read <a href="../pointclouds.html#sec-preprocessing">preprocessing</a>, <a href="../mapper.html#sec-mapper-by-hand">Mapper</a>, and the expression-measurement bridge in the <a href="../reproductions/lum2013.html">Lum chapter</a>. A <em>normal reference</em> is a set of samples used to fit the comparison model; a tumor <em>residual</em> is the part not represented by that model. It can reflect biology, measurement differences, or model limitations. Its magnitude is not a calibrated disease probability.</p>
 <p>Some identifiers refer to different levels of the assay. A <em>probe</em> is a measured assay feature. A <em>gene symbol</em> is a readable annotation such as <code>MYB</code>. A <em>UniGene cluster</em> is a historical grouping of transcript sequences; its versioned identifier is not interchangeable with a gene symbol. <em>Imputation</em> fills missing measurements using a stated estimation rule. A <em>join</em> aligns records by an identifier. Losing or merging identifiers in a join changes the feature space before Mapper ever sees it.</p>
 <p>ER-positive denotes the recorded estrogen-receptor category. c-MYB refers to the protein associated with the <code>MYB</code> gene; c-MYB-high is a statement about a chosen expression or protein criterion, not another name for every ER-positive tumor. The historical subgroup and its criterion must be recovered to reproduce that subgroup’s reported outcomes.</p>
+<p>If a table reports 22 Mapper nodes, does that identify 22 tumors? Look for the number of distinct samples represented before drawing a conclusion.</p>
+<p>For a two-coordinate model, let healthy variation span the horizontal axis, with basis vector <span class="math inline">\(U=(1,0)^\mathsf T\)</span>. A measurement <span class="math inline">\(t=(3,4)^\mathsf T\)</span> has <span class="math inline">\(N_c(t)=(3,0)^\mathsf T\)</span> and <span class="math inline">\(D_c(t)=(0,4)^\mathsf T\)</span>. They add to <span class="math inline">\(t\)</span>, and their dot product is zero. The residual norm is 4, so the fourth-power filter would be <span class="math inline">\(4^4=256\)</span>. Changing the healthy subspace changes that residual even though the measurement is fixed. The real calculation applies the same projection to thousands of feature coordinates.</p>
 </section>
 <section id="recover-the-historical-inputs" class="level2" data-number="24.3">
 <h2 data-number="24.3" class="anchored" data-anchor-id="recover-the-historical-inputs"><span class="header-section-number">24.3</span> Recover the historical inputs</h2>
@@ -568,7 +576,6 @@ Important
 N_c(t)=UU^\mathsf{T}t,\qquad D_c(t)=t-UU^\mathsf{T}t.
 \]</span></p>
 <p>This is a linear model through the origin. We do not center gene rows, add a regression intercept, or apply PCA directly to the tumor cohort.</p>
-<p>For a two-coordinate model, let healthy variation span the horizontal axis, with basis vector <span class="math inline">\(U=(1,0)^\mathsf T\)</span>. A measurement <span class="math inline">\(t=(3,4)^\mathsf T\)</span> has <span class="math inline">\(N_c(t)=(3,0)^\mathsf T\)</span> and <span class="math inline">\(D_c(t)=(0,4)^\mathsf T\)</span>. They add to <span class="math inline">\(t\)</span>, and their dot product is zero. The residual norm is 4, so the fourth-power filter would be <span class="math inline">\(4^4=256\)</span>. Changing the healthy subspace changes that residual even though the measurement is fixed. The real calculation applies the same projection to thousands of feature coordinates.</p>
 <p>The FLAT step in our script is short enough to inspect:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">flat</span>(N)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    F <span class="op">=</span> <span class="fu">similar</span>(N)</span>
@@ -731,7 +738,7 @@ Figure&nbsp;24.3: Sensitivity to HSM dimension, local clustering cutoff, and fil
 </section>
 <section id="rerun-and-inspect-the-evidence" class="level2" data-number="24.8">
 <h2 data-number="24.8" class="anchored" data-anchor-id="rerun-and-inspect-the-evidence"><span class="header-section-number">24.8</span> Rerun and inspect the evidence</h2>
-<p>The chapter embeds precomputed figures and uses static Julia fences. It renders without downloads or computation. From the JuliaTDA workspace root:</p>
+<p>The chapter embeds precomputed figures and uses static Julia fences. It renders without downloads or computation. Complete <a href="../reproducing-papers.html#sec-experiment-setup">book setup</a> once to unpack the JuliaTDA sources. Run the following from the workspace root.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Optional: recover the ignored large archives and rebuild checked-in inputs.</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Requires Python 3, R and readxl; the analysis itself uses Julia.</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> TDA_with_julia/reproductions/experiments/nicolau2011/scripts/prepare.py</span>

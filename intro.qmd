@@ -10,17 +10,93 @@ jupyter: tda-book
 
 ## Why Topological Data Analysis?
 
-Topological data analysis is an exotic animal.
+A topologist looks at forty dots arranged in a circle and sees forty separate pieces. How do we get the circle back?
 
-How can one mix a field from abstract mathematics with real-world data? A *point cloud* is a finite collection of observations represented as points. A cloud of finitely many distinct points, with the topology inherited from ordinary Euclidean space, is discrete: every point sits alone, and there is no continuous loop to find. We will define topology and discreteness in the next chapter. The immediate problem is that isolated measurements do not directly contain the shape we think they sample.
+A *point cloud* is a finite collection of observations represented as points. A cloud of finitely many distinct points, with the topology inherited from ordinary Euclidean space, is discrete: every point sits alone, and there is no continuous loop to find. We will define topology and discreteness in the next chapter. The immediate problem is that isolated measurements do not directly contain the shape we think they sample.
 
 To connect the two, we use distances to build a family of geometric objects. Nearby observations become connected; triangles and higher-dimensional pieces fill in as the scale grows. We can then ask which components, loops, and cavities appear, and how long they survive.
 
 Imagine points sampled around a circle. The mean lies near the empty center, and coordinate-wise variances do not describe the hole. A graph connecting nearby points may reveal the loop. At a much larger scale, the hole fills in. Persistent homology records that changing picture. It complements statistical and geometric methods; whether it helps with a particular scientific question must be checked.
 
-### What information do the methods use?
+**Make a prediction.** If you had to mark the circle itself with one dot in a second picture, what would its two coordinates measure? Keep your guess while you inspect [the plots](#fig-intro-circle).
 
-A *filtration* is a nested family of spaces: as its parameter grows, we add pieces and keep the pieces already present. A *persistence diagram* records when components or loops appear and disappear in that family. The quick start below gives a first reading of such a diagram; [Persistent homology](persistence.qmd) develops the formal definitions.
+## Setting up Julia
+
+Download the [book repository](https://github.com/vituri/TDA_with_julia) using **Code → Download ZIP** and extract it. Open a terminal in the folder containing both `Project.toml` and `scripts/setup.jl`. Install [Julia](https://julialang.org/downloads/) first if needed. This edition was tested with **Julia 1.12.5** and requires at least 1.12.
+
+```sh
+julia scripts/setup.jl --no-kernel
+julia --project=.
+```
+
+The first command unpacks the nine JuliaTDA packages bundled with the book and installs their dependencies. Allow time for downloads and compilation. The second command opens Julia. Paste the Julia blocks at the `julia>` prompt in order. For the next chapter, start a fresh session with just the second command. If you have an older copy of the book, check the [upgrade instructions](environment/README.md) first.
+
+::: {.callout-note collapse="true" title="Rebuilding the website"}
+The [environment notes](environment/README.md) cover Quarto, Jupyter and the source snapshots. To register the `tda-book` kernel and regenerate every result in the teaching chapters, run these commands from the same directory. The digits example also downloads MNIST on first use.
+
+```sh
+julia scripts/setup.jl
+quarto render --cache-refresh
+```
+:::
+
+## A first computation
+
+Let us make a circle before we define all the machinery. We use 40 equally spaced points, connect points according to their distance, and ask for components ($H_0$) and loops ($H_1$).
+
+Read the code in three stages: make a $2\times40$ coordinate matrix, wrap it as a point cloud, and pass a distance-based construction (`Rips`) to the persistence algorithm (`ripserer`). A *component* is a piece joined by paths; a loop is a closed route that may or may not have a filling. The formal meaning of the symbols $H_0$ and $H_1$ comes in [homology](homology.qmd). This first run is a preview, so you do not need those definitions to inspect its two plots.
+
+Each **column** will be a point. We request 41 angles including both $0$ and $2\pi$, then drop the last with `[1:end-1]` because it lands on the first point. The dot in `cos.(theta)` applies cosine to each angle. Julia starts indexing this vector of diagrams at 1, while homology starts in dimension 0. Thus `diagrams[1]` holds components and `diagrams[2]` holds loops.
+
+The `using` line is a map of the calculation. `MetricSpaces` holds the cloud. `TDARipserer` computes the intervals and `TDAPersistenceDiagrams` supplies operations on them. `CairoMakie` draws the panels, and `TDAplots` provides specialist plots later in the book. For your own experiments, `using JuliaTDA` gives you the main TDA tools together. Here we name the components so you can find each operation again.
+
+{{< include _includes/figure-theme.qmd >}}
+
+```{julia}
+#| label: intro-quick-start
+using CairoMakie, MetricSpaces, TDARipserer, TDAPersistenceDiagrams, TDAplots
+
+theta = range(0, 2pi, length = 41)[1:end-1]
+M = permutedims(hcat(cos.(theta), sin.(theta)))
+println("Matrix size: ", size(M))
+X = EuclideanSpace(M)
+diagrams = ripserer(Rips(X), dim_max = 1)
+
+finite_loops = [interval for interval in diagrams[2] if isfinite(interval)]
+println("Finite loop intervals: ", length(finite_loops))
+println("Longest loop lifetime: ", round(maximum(persistence, finite_loops), digits = 3))
+```
+
+```{julia}
+#| label: fig-intro-circle
+#| code-fold: true
+#| fig-cap: "Forty points on a unit circle and their persistence diagrams. In H₁, the point far from the diagonal records a loop that survives over a range of connection distances; it is not a point in the original cloud."
+#| fig-alt: "Forty points on a unit circle and their persistence diagrams. In H₁, the point far from the diagonal records a loop that survives over a range of connection distances; it is not a point in the original cloud."
+fig = Figure(size = (850, 350))
+ax = Axis(fig[1, 1], title = "Input cloud", aspect = DataAspect(),
+          xlabel = "x", ylabel = "y")
+scatter!(ax, M[1, :], M[2, :], markersize = 6)
+ax2 = Axis(fig[1, 2], title = "Persistence diagrams", aspect = DataAspect(),
+           xlabel = "Birth (edge length)", ylabel = "Death (edge length)")
+lines!(ax2, [0, 2.1], [0, 2.1], color = :gray)
+for (j, diagram) in enumerate(diagrams)
+    scatter!(ax2, birth.(diagram),
+             [isfinite(bar) ? death(bar) : 2.1 for bar in diagram],
+             label = "H$(j - 1)", markersize = 7)
+end
+hlines!(ax2, [2.1], color = :gray, linestyle = :dash)
+text!(ax2, 0.3, 2.1, text = "∞ (essential H₀)", align = (:left, :top))
+axislegend(ax2, position = :rb)
+fig
+```
+
+Check that `size(M)` is `(2, 40)`. You should find one finite loop with a lifetime of about 1.625. If the matrix has 40 rows, check which direction represents an observation.
+
+In the left panel, each dot is an observation in the plane. In the right panel, each dot represents an interval, with a birth on the horizontal axis and a death on the vertical axis. A loop born at $b$ and filled at $d$ has lifetime $d-b$. Its location in this diagram does not tell us where the loop lies in the cloud. The 39 short $H_0$ intervals have almost identical coordinates here, so their points overlap. The dashed line displays the essential component at a convenient height; it does not give it a finite death. We will unpack every step of this computation in Part III.
+
+## What information do the methods use?
+
+A *filtration* is a nested family of spaces: as its parameter grows, we add pieces and keep the pieces already present. A *persistence diagram* records when components or loops appear and disappear in that family. The first calculation gives a first reading of such a diagram; [Persistent homology](persistence.qmd) develops the formal definitions.
 
 For a filtration built from pairwise distances, translating, rotating, or reflecting a Euclidean cloud preserves all distances and its persistence diagrams. Changing units, rescaling one coordinate, or replacing the metric (the rule for measuring distance) can change them. For an image filtration, the chosen pixel values and spatial adjacency play that role.
 
@@ -53,6 +129,8 @@ The chapter order supplies the prerequisites for a complete first reading. For a
 | Cluster density peaks | [Density estimation](pointclouds.qmd#sec-density-estimation) and the [ToMATo path example](tomato.qmd#sec-peak-lifetime) | [Clustering with ToMATo](clustering_tomato.qmd) |
 | Build predictive features | [Diagram vectorization](computing_ph.qmd#sec-vectorization) and [evaluation vocabulary](uncertainty.qmd#sec-statistical-vocabulary) | [Digits](digits.qmd) or [shapes](shapes.qmd) |
 
+For more practice with persistence, go from [computation](computing_ph.qmd) and [uncertainty](uncertainty.qmd) to [shapes](shapes.qmd), [time series](timeseries.qmd) and finally [digits](digits.qmd). The [investigations](reader-labs.qmd) give you decisions to make along the way.
+
 The paper reproductions are a second pass through the methods. Each gives its prerequisites and explains any additional mathematics before using it. You can read their questions, figures, and interpretations without first running their full experiments.
 
 ### Notation we will use {#sec-notation}
@@ -73,71 +151,6 @@ We assume basic sets, functions, vectors, matrix multiplication, means, and Juli
 In $\|f-g\|_\infty$, the maximum is taken over inputs: the largest absolute difference between corresponding function values (a supremum if a maximum is not attained). For functions on three points with values $(1,4,2)$ and $(1.2,3.7,2)$, it is $0.3$.
 
 Some symbols have different jobs in different chapters. $d(x,y)$ is a distance, while $d$ in a pair $(b,d)$ is a death value. $|K|$ will mean the *geometric realization* of a complex, rather than its number of simplices; that notation is defined in the complexes chapter. New algebraic operations are explained in the homology chapter.
-
-## Setting up Julia
-
-This edition was checked with **Julia 1.12.5**. Its project requires Julia 1.12 or later; later versions may need their own validation. From the book directory, run:
-
-```sh
-julia scripts/setup.jl
-julia --project=.
-```
-
-The setup script installs the pinned environment and extracts the six JuliaTDA packages included with the book. You do not need the author's sibling repositories. The [environment notes](environment/README.md) explain the source snapshot, downloads, and development setup.
-
-To rebuild the HTML book, also install Quarto and Python with Jupyter, then run:
-
-```sh
-quarto render --cache-refresh
-```
-
-Setup registers the `tda-book` Julia kernel used by Quarto. The first installation compiles dependencies; the digit chapter downloads MNIST on its first run. Its defaults use a small training subset so that the complete experiment is practical on a CPU. Timings include a separate discussion of compilation and data preparation.
-
-This book teaches TDA rather than Julia itself. For language fundamentals, see [Think Julia](https://benlauwens.github.io/ThinkJulia.jl/latest/book.html) or [Julia for Optimization and Learning](https://juliateachingctu.github.io/Julia-for-Optimization-and-Learning/dev/).
-
-## A first computation
-
-Let us make a circle before we define all the machinery. We use 40 equally spaced points, connect points according to their distance, and ask for components ($H_0$) and loops ($H_1$).
-
-Read the code in three stages: make a $2\times40$ coordinate matrix, wrap it as a point cloud, and pass a distance-based construction (`Rips`) to the persistence algorithm (`ripserer`). A *component* is a piece joined by paths; a loop is a closed route that may or may not have a filling. The formal meaning of the symbols $H_0$ and $H_1$ comes in [homology](homology.qmd). This first run is a preview, so you do not need those definitions to inspect its two plots.
-
-```{julia}
-#| label: intro-quick-start
-using CairoMakie, MetricSpaces, TDARipserer, TDAPersistenceDiagrams, TDAplots
-
-theta = range(0, 2pi, length = 41)[1:end-1]
-M = permutedims(hcat(cos.(theta), sin.(theta)))
-X = EuclideanSpace(M)
-diagrams = ripserer(Rips(X), dim_max = 1)
-
-finite_loops = [interval for interval in diagrams[2] if isfinite(interval)]
-println("Finite loop intervals: ", length(finite_loops))
-println("Longest loop lifetime: ", round(maximum(persistence, finite_loops), digits = 3))
-```
-
-```{julia}
-#| label: fig-intro-circle
-#| fig-cap: "Forty points on a unit circle and their persistence diagrams. In H₁, the point far from the diagonal records a loop that survives over a range of connection distances; it is not a point in the original cloud."
-#| fig-alt: "Forty points on a unit circle and their persistence diagrams. In H₁, the point far from the diagonal records a loop that survives over a range of connection distances; it is not a point in the original cloud."
-fig = Figure(size = (850, 350))
-ax = Axis(fig[1, 1], title = "Input cloud", aspect = DataAspect(),
-          xlabel = "x", ylabel = "y")
-scatter!(ax, M[1, :], M[2, :], markersize = 6)
-ax2 = Axis(fig[1, 2], title = "Persistence diagrams", aspect = DataAspect(),
-           xlabel = "Birth (edge length)", ylabel = "Death (edge length)")
-lines!(ax2, [0, 2.1], [0, 2.1], color = :gray)
-for (j, diagram) in enumerate(diagrams)
-    scatter!(ax2, birth.(diagram),
-             [isfinite(bar) ? death(bar) : 2.1 for bar in diagram],
-             label = "H$(j - 1)", markersize = 7)
-end
-hlines!(ax2, [2.1], color = :gray, linestyle = :dash)
-text!(ax2, 0.3, 2.1, text = "∞ (essential H₀)", align = (:left, :top))
-axislegend(ax2, position = :rb)
-fig
-```
-
-In the left panel, each dot is an observation in the plane. In the right panel, each dot represents an interval, with a birth on the horizontal axis and a death on the vertical axis. A loop born at $b$ and filled at $d$ has lifetime $d-b$. Its location in this diagram does not tell us where the loop lies in the cloud. The 39 short $H_0$ intervals have almost identical coordinates here, so their points overlap. The dashed line displays the essential component at a convenient height; it does not give it a finite death. We will unpack every step of this computation in Part III.
 
 ## Conventions
 

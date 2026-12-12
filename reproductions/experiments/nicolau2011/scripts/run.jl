@@ -1,3 +1,4 @@
+include(joinpath(@__DIR__, "../../../../scripts/experiment_sources.jl"))
 include("common.jl")
 using Test
 LinearAlgebra.BLAS.set_num_threads(1)
@@ -51,13 +52,13 @@ csv(joinpath(ROOT,"results","cohort.csv"),[(;group="all_NKI",patients=295,ER_pos
 csv(joinpath(ROOT,"results","tumor_normal_magnitude.csv"),[(;group="BCN_leave_one_out",samples=13,median_residual_norm=median(vec(sqrt.(sum(abs2,baseline.L1;dims=1)))),median_filter=median(base_model.f[1:13])),
     (;group="NKI_tumors",samples=295,median_residual_norm=median(vec(sqrt.(sum(abs2,baseline.Dc;dims=1)))),median_filter=median(base_model.f[14:end]))])
 state=Dict{String,Any}()
-workspace=abspath(ROOT,"../../../..")
+workspace = normpath(joinpath(ROOT, "../../../.book-packages"))
 for name in ("MetricSpaces","TDAmapper","TDAplots","TDAPersistenceDiagrams")
     dir=joinpath(workspace,name*".jl")
     files=sort([joinpath(d,f) for (d,_,fs) in walkdir(joinpath(dir,"src")) for f in fs if endswith(f,".jl")])
     push!(files,joinpath(dir,"Project.toml"))
     state[name]=Dict("source_sha256"=>bytes2hex(sha256(join([relpath(p,dir)*":"*hashfile(p) for p in files],"\n"))),
-                     "git_head"=>strip(read(`git -C $dir rev-parse HEAD`,String)),"dirty"=>!isempty(read(`git -C $dir status --porcelain`,String)))
+                     "git_head"=>source_revision(dir).head,"dirty"=>source_revision(dir).dirty)
 end
 metadata=Dict{String,Any}("status"=>"partial historical-data reconstruction; symbol alignment replaces unavailable NKI UniGene219 mapping",
     "julia_version"=>string(VERSION),"seed"=>2011,"blas_threads"=>1,"tumors"=>295,"normals"=>13,"matched_genes"=>length(data.genes),

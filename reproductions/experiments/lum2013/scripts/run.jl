@@ -1,3 +1,4 @@
+include(joinpath(@__DIR__, "../../../../scripts/experiment_sources.jl"))
 include("common.jl")
 using Test
 if !("--no-plots" in ARGS)
@@ -49,14 +50,14 @@ function main()
         "source_intensity_range"=>collect(extrema(data.raw)),"esr1_probes"=>data.probes[data.esr_probes],"marker_probes"=>markerprobes,
         "environment_manifest_sha256"=>filehash(joinpath(ROOT,"environment","Manifest.toml")),"audits"=>audits,
         "baseline"=>Dict("top_variable_probes"=>1553,"log2"=>true,"gene_centering"=>false,"rank_equalization"=>true,"resolution"=>70,"binary_relapse_resolution"=>30,"gain"=>3.0,"assumed_overlap"=>2/3,"histogram_bins"=>10))
-    workspace=abspath(ROOT,"../../../..")
+    workspace = normpath(joinpath(ROOT, "../../../.book-packages"))
     source_state=Dict{String,Any}()
     for name in ("MetricSpaces","TDAmapper","TDAplots")
         dir=joinpath(workspace,name*".jl")
         files=sort([joinpath(d,f) for (d,_,fs) in walkdir(joinpath(dir,"src")) for f in fs if endswith(f,".jl")])
         append!(files,[joinpath(dir,"Project.toml")])
         fingerprints=[relpath(path,dir)*":"*filehash(path) for path in files]
-        source_state[name]=Dict("source_sha256"=>bytes2hex(sha256(join(fingerprints,"\n"))),"git_head"=>strip(read(`git -C $dir rev-parse HEAD`,String)),"dirty"=>!isempty(read(`git -C $dir status --porcelain`,String)))
+        source_state[name]=Dict("source_sha256"=>bytes2hex(sha256(join(fingerprints,"\n"))),"git_head"=>source_revision(dir).head,"dirty"=>source_revision(dir).dirty)
     end
     metadata["sources"]=source_state
     open(joinpath(ROOT,"results","run_metadata.toml"),"w") do io; TOML.print(io,metadata); end

@@ -15,6 +15,8 @@ If you came here from the quick start, first read the [square's barcode](persist
 
 ## A noisy circle
 
+{{< include _includes/figure-theme.qmd >}}
+
 ```{julia}
 using CairoMakie
 using MetricSpaces
@@ -154,6 +156,30 @@ Diagrams have varying numbers of points. Fixed-size summaries let ordinary stati
 
 A **persistence image** changes coordinates to $(b,d-b)$, applies a weight that vanishes at the diagonal, smooths the points with Gaussian bumps, and turns the resulting surface into a finite grid of values [@persistenceimages2017]. A Gaussian bump is a smooth bell-shaped contribution centered at a diagram point; `sigma` controls its width in filtration units; `size` controls resolution. The grid is fitted on a *collection*, not separately on each sample. A constant birth coordinate can yield a single-column image in this package.
 
+A **Betti curve** counts the intervals alive at scale $t$. A **landscape** replaces an interval $[b,d)$ by the tent $\max(0,\min(t-b,d-t))$; its first layer is the highest tent at each $t$, its second layer the second-highest, and so on [@landscapes2015]. Unlike a Betti curve, its height encodes how far a feature is from dying or being born.
+
+### Two bars, three representations
+
+Take the two finite intervals $[1,5)$ and $[2,4)$. Their birth–persistence coordinates are $(1,4)$ and $(2,2)$, the two locations to smooth when making a persistence image. At $t=3$, how many intervals are alive? How far is each from its nearer endpoint? Work out that row before inspecting the table.
+
+| Scale $t$ | Betti count | First landscape | Second landscape |
+|---:|---:|---:|---:|
+| 1 | 1 | 0 | 0 |
+| 2 | 2 | 1 | 0 |
+| 3 | 2 | 2 | 1 |
+| 4 | 1 | 1 | 0 |
+| 5 | 0 | 0 | 0 |
+
+At $t=3$, the tents have heights $\min(3-1,5-3)=2$ and $\min(3-2,4-3)=1$. Sorting those heights gives the two landscape layers. At $t=2$, the second bar is alive but its tent height is zero: a Betti count and a landscape encode different information. A persistence image instead makes a small array of smoothed, weighted contributions. Flattening that array in the same order for every sample gives a feature vector; array entries are now feature coordinates, not observations.
+
+Follow these same two bars through @fig-two-bars. In the landscape panel, the first layer happens to come entirely from $[1,5)$ because its tent contains the other one; in general, the interval supplying a layer can change with $t$. Notice that the persistence image's vertical axis is **lifetime**, whereas the diagram's vertical axis is **death**.
+
+::: {.teaching-diagram}
+![The same intervals in six views. Blue identifies the longer interval and orange the shorter one before aggregation. The dotted line at t=3 gives Betti count 2 and landscape heights 2 and 1. The image uses lifetime weights, Gaussian width σ=0.4, and exact pixel integrals on a fixed 12×12 grid over [0,6]²; its color is integrated weight, not a count of intervals. These explicit illustrative settings differ from the noisy-circle example above.](images/teaching/two-bars.svg){#fig-two-bars fig-alt="Barcode and diagram for [1,5) and [2,4), a Betti step curve, two nested landscape tents, birth-persistence points (1,4) and (2,2), and their weighted Gaussian persistence image."}
+:::
+
+### A grid for two noisy circles
+
 Here two noisy samples share one fitted transformation:
 
 ```{julia}
@@ -175,28 +201,6 @@ fig
 ```
 
 The package ignores infinite bars in persistence images. If every training diagram is empty or essential-only, there is no finite domain to fit: choose a justified explicit domain with `PersistenceImage((pmin, pmax), (bmin, bmax); ...)`. The fitted object then returns the same-shaped zero image for an empty diagram. The shape and digit chapters demonstrate these edge cases.
-
-A **Betti curve** counts the intervals alive at scale $t$. A **landscape** replaces an interval $[b,d)$ by the tent $\max(0,\min(t-b,d-t))$; its first layer is the highest tent at each $t$, its second layer the second-highest, and so on [@landscapes2015]. Unlike a Betti curve, its height encodes how far a feature is from dying or being born.
-
-### Two bars, three representations
-
-Take the two finite intervals $[1,5)$ and $[2,4)$. Their birth–persistence coordinates are $(1,4)$ and $(2,2)$, the two locations to smooth when making a persistence image. Before any smoothing, the other two summaries can be calculated by hand:
-
-| Scale $t$ | Betti count | First landscape | Second landscape |
-|---:|---:|---:|---:|
-| 1 | 1 | 0 | 0 |
-| 2 | 2 | 1 | 0 |
-| 3 | 2 | 2 | 1 |
-| 4 | 1 | 1 | 0 |
-| 5 | 0 | 0 | 0 |
-
-At $t=3$, the tents have heights $\min(3-1,5-3)=2$ and $\min(3-2,4-3)=1$. Sorting those heights gives the two landscape layers. At $t=2$, the second bar is alive but its tent height is zero: a Betti count and a landscape encode different information. A persistence image instead makes a small array of smoothed, weighted contributions. Flattening that array in the same order for every sample gives a feature vector; array entries are now feature coordinates, not observations.
-
-Follow these same two bars through @fig-two-bars. In the landscape panel, the first layer happens to come entirely from $[1,5)$ because its tent contains the other one; in general, the interval supplying a layer can change with $t$. Notice that the persistence image's vertical axis is **lifetime**, whereas the diagram's vertical axis is **death**.
-
-::: {.teaching-diagram}
-![The same intervals in six views. Blue identifies the longer interval and orange the shorter one before aggregation. The dotted line at t=3 gives Betti count 2 and landscape heights 2 and 1. The image uses lifetime weights, Gaussian width σ=0.4, and exact pixel integrals on a fixed 12×12 grid over [0,6]²; its color is integrated weight, not a count of intervals. These explicit illustrative settings differ from the noisy-circle example above.](images/teaching/two-bars.svg){#fig-two-bars fig-alt="Barcode and diagram for [1,5) and [2,4), a Betti step curve, two nested landscape tents, birth-persistence points (1,4) and (2,2), and their weighted Gaussian persistence image."}
-:::
 
 ### Fit once, transform many diagrams
 
@@ -255,7 +259,7 @@ Why divide lifetime by two? In @fig-diagonal-matching, moving $(1,5)$ to $(3,3)$
 
 Many small discrepancies can increase Wasserstein distance while leaving bottleneck distance small. Infinite intervals need a declared policy; an unmatched essential interval cannot be sent to the diagonal at finite cost. The shape chapter explains an explicit common-window policy and the exact distance to an empty diagram.
 
-## A torus: interpreting an incomplete recovery
+## Optional challenge on a torus
 
 A torus surface has Betti numbers $(1,2,1)$. Does a small noisy sample automatically give that barcode? Let us inspect rather than promise it.
 

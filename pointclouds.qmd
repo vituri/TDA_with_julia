@@ -38,6 +38,8 @@ contains three observations $(0,0),(1,0),(1,1)$ with two coordinates each. Trans
 
 Synthetic datasets are useful because we know their geometry in advance. The `MetricSpaces.Datasets` module provides convenient generators for standard shapes:
 
+{{< include _includes/figure-theme.qmd >}}
+
 ```{julia}
 using CairoMakie
 using MetricSpaces
@@ -84,6 +86,32 @@ scatter!(ax, torus_mat[1, :], torus_mat[2, :], torus_mat[3, :], markersize = 3)
 fig
 ```
 
+## From a row to a point
+
+Open [Iris](datasets/iris.csv). One row describes one flower. Can you identify the four numerical measurements and the column that would give away the species?
+
+```{julia}
+using DelimitedFiles
+table = readdlm("datasets/iris.csv", ',', Any)
+println(table[1, :])
+println(table[2, :])
+measurements = table[2:end, 1:4]
+species = table[2:end, 5]
+
+# Simulate a blank field without changing the file.
+trial = copy(measurements)
+trial[2, 3] = ""
+invalid(x) = !(x isa Real && isfinite(x))
+println(findall(invalid, trial))
+@assert !any(invalid, measurements)
+iris_points = permutedims(Float64.(measurements))
+(size(iris_points), size(unique(iris_points; dims = 2), 2))
+```
+
+The blank is in measurement 3 of record 2. A blank petal length and a measured length of zero would put the flower in very different situations. Check the original record before deciding whether to recover, omit or estimate the missing value.
+
+The actual file passes the numerical check. But 150 records give just 147 distinct measurement vectors. How would you decide whether to delete a repeated row? [Follow record 10](reader-labs.qmd#lab-iris) from the collection notes to an edge in Mapper.
+
 ## Loading benchmark datasets
 
 The `clustering datasets/` folder contains synthetic FCPS benchmark datasets designed to challenge clustering algorithms [@data5010013]. They have known labels, which let us examine errors instead of merely admiring a scatter plot. The [Mapper chapter](mapper.qmd) uses real iris measurements.
@@ -92,8 +120,6 @@ The `clustering datasets/` folder contains synthetic FCPS benchmark datasets des
 #| label: fig-hepta-cloud
 #| fig-cap: "The three-dimensional Hepta benchmark, colored by its supplied group labels. Colors are annotations for later comparisons, not distances or results of a clustering algorithm."
 #| fig-alt: "The three-dimensional Hepta benchmark, colored by its supplied group labels. Colors are annotations for later comparisons, not distances or results of a clustering algorithm."
-using DelimitedFiles
-
 hepta_raw = readdlm("clustering datasets/Hepta.csv", ',', Any)
 hepta = EuclideanSpace(permutedims(Float64.(hepta_raw[2:end, 2:end])))
 hepta_labels = Int.(hepta_raw[2:end, 1])
@@ -261,10 +287,10 @@ scatter!(ax2, Xmat[1, :], Xmat[2, :], color = ds, markersize = 4)
 fig
 ```
 
-The density of a point $x$ is estimated by averaging a kernel over distances to all observations (including itself when evaluated on the sample):
+For observations $x_1,\ldots,x_n$, each record contributes once to the score at $x$, even when two locations coincide.
 
 $$
-\mathrm{dens}(x) = \frac{1}{|X|} \sum_{y \in X} K\!\left(\frac{d(x, y)}{h}\right),
+\mathrm{dens}(x) = \frac{1}{n} \sum_{j=1}^n K\!\left(\frac{d(x, x_j)}{h}\right).
 $$
 
 For the default Gaussian kernel, $K(t)=\exp(-t^2/2)$. This metric-space score omits the Euclidean $h^{-p}$ normalization constant; it measures relative local concentration, rather than a normalized probability density across different bandwidths. Changing $h$ therefore changes both smoothness and the numerical scale relevant to a ToMATo threshold. Larger $h$ produces smoother densities; smaller $h$ reveals finer local structure. Density estimation is one of the basic ingredients behind the ToMATo clustering algorithm that we will study later.

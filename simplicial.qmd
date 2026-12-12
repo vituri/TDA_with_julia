@@ -9,9 +9,7 @@ A circle, a torus, and the real line contain infinitely many points. A computer 
 
 As @sec-square-topology showed, a finite metric point cloud has a discrete topology. Just storing a list of points gives us no loops. This does not make every finite topological space uninteresting—non-discrete finite topologies exist—but it explains why a list of measurements needs another construction.
 
-Mathematics often handles the infinite with finite descriptions. Induction uses a starting case and a rule for the next case. A finite-dimensional vector space uses a finite basis to describe infinitely many vectors. Simplicial complexes offer a similar bargain: finitely many building blocks can describe a space with infinitely many points.
-
-![A domino pushes the next piece, illustrating the repeated step in induction. A starting case and a rule can describe an unbounded process; a finite complex will instead describe a space using finitely many types of pieces. Infinite dominoes would require infinite patience. Source: Wikimedia Commons.](images/Dominoeffect.png){fig-alt="A domino pushes the next piece, illustrating the repeated step in induction."}
+Two basis vectors describe every point in the real plane. Can a finite list also describe a space with a hole? Start with a list of connections.
 
 ## Graphs
 
@@ -84,7 +82,7 @@ $$
 \ \{i:t_i>0\}\in K\right\}.
 $$
 
-A simplex has only finitely many vertices, but its geometric realization has infinitely many points. There is our window onto the infinite.
+A vertex realizes to one point. As soon as we include an edge, our finite list describes infinitely many points. There is our window onto the infinite.
 
 We can often draw the same realization in a smaller ambient space. However, the coordinates of the original data need not realize the abstract complex faithfully. Four coplanar square corners cannot be the vertices of a nondegenerate tetrahedron! When the Rips construction below includes a $3$-simplex, it means an abstract tetrahedron; it does not suddenly lift one of our measured points off the table.
 
@@ -139,11 +137,17 @@ $$
 
 The ambient space matters: an intersection in $\mathbb R^2$ is different from an intersection restricted to the finite set $X$.
 
-In Euclidean space, these balls and their nonempty intersections are *convex*: they contain the straight segment between any two of their points. Sliding along such segments to one chosen point makes a nonempty convex set contractible, in the sense of @sec-homotopy. The nerve theorem for a finite family of convex sets implies that the Čech realization has the homotopy type of their union [@edelsbrunner2010]. This is weaker than being homeomorphic, but it is enough to preserve homology.
+In Euclidean space, these balls and their nonempty intersections are *convex*: they contain the straight segment between any two of their points. Sliding along such segments to one chosen point makes a nonempty convex set contractible, in the sense of @sec-homotopy. For this finite family of closed Euclidean balls, the nerve theorem gives a homotopy equivalence between the Čech realization and the union of the balls [@edelsbrunner2010]. This is weaker than being homeomorphic, but it is enough to preserve homology.
 
 The corresponding general theorem uses a *good cover*: nonempty finite intersections must be contractible, together with appropriate cover hypotheses, such as a finite open cover. Balls in an arbitrary metric space do not automatically satisfy this condition. The Čech definition still makes sense there; the Euclidean conclusion does not follow merely because we named the sets balls.
 
 Rips needs only pairwise distances; Čech requires testing common intersections. This helps explain why Rips is convenient for general data, while Čech and its Euclidean relatives offer a closer connection to unions of balls. We revisit the computational choices in [Computing persistent homology](computing_ph.qmd).
+
+When do the three disks first share a point? Look at the gap in the left panel before reading the answer.
+
+::: {.teaching-diagram}
+![Three unit-spaced centers. On the left every pair of disks touches. On the right the orange dot belongs to all three disks.](images/teaching/cech-disks.svg){#fig-cech-disks fig-alt="Three closed disks of radius one half leave a central gap that closes at radius one over the square root of three."}
+:::
 
 For an equilateral triangle of side $1$ in the plane, Rips adds the filled triangle at diameter scale $1$. Čech at that same scale uses balls of radius $1/2$: each pair meets, but all three do not. Their first common point is the triangle's center, at radius $1/\sqrt3$, so the Čech triangle enters at diameter scale $2/\sqrt3\approx1.155$. This gives Čech a short unfilled loop where Rips has none. The constructions use the same observations and comparable units, yet answer different geometric questions.
 

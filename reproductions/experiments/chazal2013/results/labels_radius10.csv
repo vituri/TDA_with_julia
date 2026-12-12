@@ -27138,7 +27138,7 @@ source_row,library_label,reference_same_ties,reference_total_order
 27137,1,1,1
 27138,1,1,1
 27139,1,1,1
-27140,0,1,1
+27140,1,1,1
 27141,2,2,2
 27142,2,2,2
 27143,2,2,2
@@ -50389,7 +50389,7 @@ source_row,library_label,reference_same_ties,reference_total_order
 50388,0,0,0
 50389,2,2,2
 50390,2,2,2
-50391,0,2,2
+50391,2,2,2
 50392,2,2,2
 50393,2,2,2
 50394,0,0,0
@@ -50448,7 +50448,7 @@ source_row,library_label,reference_same_ties,reference_total_order
 50447,2,2,2
 50448,2,2,2
 50449,2,2,2
-50450,0,2,2
+50450,2,2,2
 50451,2,2,2
 50452,2,2,2
 50453,0,0,0
@@ -59880,8 +59880,8 @@ source_row,library_label,reference_same_ties,reference_total_order
 59879,2,2,2
 59880,2,2,2
 59881,2,2,2
-59882,0,2,2
-59883,0,2,2
+59882,2,2,2
+59883,2,2,2
 59884,2,2,2
 59885,2,2,2
 59886,2,2,2
@@ -60375,7 +60375,7 @@ source_row,library_label,reference_same_ties,reference_total_order
 60374,1,1,1
 60375,0,0,0
 60376,2,2,2
-60377,0,2,2
+60377,2,2,2
 60378,2,2,2
 60379,2,2,2
 60380,0,0,0
@@ -60428,7 +60428,7 @@ source_row,library_label,reference_same_ties,reference_total_order
 60427,0,0,0
 60428,0,0,0
 60429,2,2,2
-60430,0,2,2
+60430,2,2,2
 60431,2,2,2
 60432,2,2,2
 60433,0,0,0
@@ -60878,7 +60878,7 @@ source_row,library_label,reference_same_ties,reference_total_order
 60877,2,2,2
 60878,2,2,2
 60879,2,2,2
-60880,0,2,2
+60880,2,2,2
 60881,1,1,1
 60882,1,1,1
 60883,1,1,1

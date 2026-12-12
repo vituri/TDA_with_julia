@@ -34,6 +34,8 @@ The offset bands in @fig-ball-witness show the two balls separately so their com
 
 ## Example in Julia
 
+{{< include _includes/figure-theme.qmd >}}
+
 ```{julia}
 using CairoMakie
 using MetricSpaces
@@ -109,14 +111,15 @@ This checks the **observed sample**, not every point of an unknown underlying ci
 
 ### A coarser comparison
 
-Use eight well-spread landmarks and radius 0.45 on the same sample:
+Keep the sample and choose just eight well-spread landmarks. Will the old radius of 0.35 still cover every observation? Make a prediction before increasing it to 0.45.
 
 ```{julia}
 Random.seed!(2026)
 L_sparse = farthest_points_sample_ids(X, 8)
 bm_sparse = ball_mapper(X, L_sparse, 0.45)
 rho_sparse = maximum(minimum(dist_euclidean(x, X[l]) for l in L_sparse) for x in X)
-(covering_radius = rho_sparse, diagnostics = ball_diagnostics(bm_sparse))
+(covering_radius = rho_sparse, covered_at_035 = rho_sparse <= 0.35,
+ diagnostics = ball_diagnostics(bm_sparse))
 ```
 
 ```{julia}
@@ -126,7 +129,7 @@ rho_sparse = maximum(minimum(dist_euclidean(x, X[l]) for l in L_sparse) for x in
 mapper_plot(bm_sparse, node_values = node_colors(bm_sparse, first.(X)))
 ```
 
-This seeded comparison has eight nodes and eight edges in one component, hence one graph cycle, and covers all 1,000 observations. Its measured covering radius is about 0.390, below the chosen 0.45. Fewer landmarks make a simpler graph here, but an inadequate radius could also leave observations uncovered. Comparing the counts and coverage gives us more information than either drawing alone.
+The covering radius is about 0.390. At 0.35 we would lose observations even though the dense cover worked at that radius. At 0.45 the graph has eight nodes and eight edges in one component, hence one graph cycle, and covers all 1,000 observations. Its measured covering radius is about 0.390, below the chosen 0.45. Fewer landmarks make a simpler graph here, but an inadequate radius could also leave observations uncovered. Comparing the counts and coverage gives us more information than either drawing alone.
 
 Node marker size is scaled by the number of member observations, and color here is their mean first coordinate. The default graph layout is a drawing aid: node positions and drawn edge lengths are not original metric coordinates. Nodes can share observations, so their sizes are not disjoint population counts.
 

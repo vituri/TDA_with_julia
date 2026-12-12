@@ -363,6 +363,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Shape analysis and comparison</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="./reader-labs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Four investigations in Julia</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -475,18 +481,19 @@ window.Quarto = {
   <li><a href="#circles-and-spheres" id="toc-circles-and-spheres" class="nav-link" data-scroll-target="#circles-and-spheres"><span class="header-section-number">5.2.1</span> Circles and spheres</a></li>
   <li><a href="#torus" id="toc-torus" class="nav-link" data-scroll-target="#torus"><span class="header-section-number">5.2.2</span> Torus</a></li>
   </ul></li>
-  <li><a href="#loading-benchmark-datasets" id="toc-loading-benchmark-datasets" class="nav-link" data-scroll-target="#loading-benchmark-datasets"><span class="header-section-number">5.3</span> Loading benchmark datasets</a></li>
-  <li><a href="#distance-metrics" id="toc-distance-metrics" class="nav-link" data-scroll-target="#distance-metrics"><span class="header-section-number">5.4</span> Distance metrics</a></li>
-  <li><a href="#sec-preprocessing" id="toc-sec-preprocessing" class="nav-link" data-scroll-target="#sec-preprocessing"><span class="header-section-number">5.5</span> Preprocessing is part of the geometry</a></li>
-  <li><a href="#sampling-outliers-and-computational-cost" id="toc-sampling-outliers-and-computational-cost" class="nav-link" data-scroll-target="#sampling-outliers-and-computational-cost"><span class="header-section-number">5.6</span> Sampling, outliers, and computational cost</a></li>
-  <li><a href="#sec-density-estimation" id="toc-sec-density-estimation" class="nav-link" data-scroll-target="#sec-density-estimation"><span class="header-section-number">5.7</span> Density estimation</a></li>
-  <li><a href="#nearest-neighbors-and-local-neighborhoods" id="toc-nearest-neighbors-and-local-neighborhoods" class="nav-link" data-scroll-target="#nearest-neighbors-and-local-neighborhoods"><span class="header-section-number">5.8</span> Nearest neighbors and local neighborhoods</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">5.9</span> Summary</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">5.10</span> Exercises</a>
+  <li><a href="#from-a-row-to-a-point" id="toc-from-a-row-to-a-point" class="nav-link" data-scroll-target="#from-a-row-to-a-point"><span class="header-section-number">5.3</span> From a row to a point</a></li>
+  <li><a href="#loading-benchmark-datasets" id="toc-loading-benchmark-datasets" class="nav-link" data-scroll-target="#loading-benchmark-datasets"><span class="header-section-number">5.4</span> Loading benchmark datasets</a></li>
+  <li><a href="#distance-metrics" id="toc-distance-metrics" class="nav-link" data-scroll-target="#distance-metrics"><span class="header-section-number">5.5</span> Distance metrics</a></li>
+  <li><a href="#sec-preprocessing" id="toc-sec-preprocessing" class="nav-link" data-scroll-target="#sec-preprocessing"><span class="header-section-number">5.6</span> Preprocessing is part of the geometry</a></li>
+  <li><a href="#sampling-outliers-and-computational-cost" id="toc-sampling-outliers-and-computational-cost" class="nav-link" data-scroll-target="#sampling-outliers-and-computational-cost"><span class="header-section-number">5.7</span> Sampling, outliers, and computational cost</a></li>
+  <li><a href="#sec-density-estimation" id="toc-sec-density-estimation" class="nav-link" data-scroll-target="#sec-density-estimation"><span class="header-section-number">5.8</span> Density estimation</a></li>
+  <li><a href="#nearest-neighbors-and-local-neighborhoods" id="toc-nearest-neighbors-and-local-neighborhoods" class="nav-link" data-scroll-target="#nearest-neighbors-and-local-neighborhoods"><span class="header-section-number">5.9</span> Nearest neighbors and local neighborhoods</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">5.10</span> Summary</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">5.11</span> Exercises</a>
   <ul class="collapse">
-  <li><a href="#changing-units" id="toc-changing-units" class="nav-link" data-scroll-target="#changing-units"><span class="header-section-number">5.10.1</span> 1. Changing units</a></li>
-  <li><a href="#a-cosine-counterexample" id="toc-a-cosine-counterexample" class="nav-link" data-scroll-target="#a-cosine-counterexample"><span class="header-section-number">5.10.2</span> 2. A cosine counterexample</a></li>
-  <li><a href="#an-outlier-as-a-landmark" id="toc-an-outlier-as-a-landmark" class="nav-link" data-scroll-target="#an-outlier-as-a-landmark"><span class="header-section-number">5.10.3</span> 3. An outlier as a landmark</a></li>
+  <li><a href="#changing-units" id="toc-changing-units" class="nav-link" data-scroll-target="#changing-units"><span class="header-section-number">5.11.1</span> 1. Changing units</a></li>
+  <li><a href="#a-cosine-counterexample" id="toc-a-cosine-counterexample" class="nav-link" data-scroll-target="#a-cosine-counterexample"><span class="header-section-number">5.11.2</span> 2. A cosine counterexample</a></li>
+  <li><a href="#an-outlier-as-a-landmark" id="toc-an-outlier-as-a-landmark" class="nav-link" data-scroll-target="#an-outlier-as-a-landmark"><span class="header-section-number">5.11.3</span> 3. An outlier as a landmark</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -542,20 +549,20 @@ And Eternity in an hour.”<br>
 <section id="generating-point-clouds" class="level2" data-number="5.2">
 <h2 data-number="5.2" class="anchored" data-anchor-id="generating-point-clouds"><span class="header-section-number">5.2</span> Generating point clouds</h2>
 <p>Synthetic datasets are useful because we know their geometry in advance. The <code>MetricSpaces.Datasets</code> module provides convenient generators for standard shapes:</p>
-<div id="377bdbdd" class="cell" data-execution_count="2">
+<div id="f898caeb" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CairoMakie</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">MetricSpaces</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">MetricSpaces.Datasets</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Random</span>, <span class="bu">Statistics</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="bu">Random</span>.<span class="fu">seed!</span>(<span class="fl">2026</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="2">
+<div class="cell-output cell-output-display" data-execution_count="3">
 <pre><code>TaskLocalRNG()</code></pre>
 </div>
 </div>
 <section id="circles-and-spheres" class="level3" data-number="5.2.1">
 <h3 data-number="5.2.1" class="anchored" data-anchor-id="circles-and-spheres"><span class="header-section-number">5.2.1</span> Circles and spheres</h3>
 <p>The argument <code>dim</code> is the <strong>ambient coordinate dimension</strong>: <code>sphere(..., dim = 2)</code> samples a circle in the plane, while <code>dim = 3</code> samples a sphere surface in space. Their <em>intrinsic dimensions</em>, the numbers of coordinates needed locally along the shapes, are one and two, respectively. Neither generator samples a filled disk or a solid ball.</p>
-<div id="cell-fig-sampled-circle-sphere" class="cell" data-execution_count="3">
+<div id="cell-fig-sampled-circle-sphere" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>circle <span class="op">=</span> <span class="fu">sphere</span>(<span class="fl">200</span>, dim <span class="op">=</span> <span class="fl">2</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>sphere3d <span class="op">=</span> <span class="fu">sphere</span>(<span class="fl">500</span>, dim <span class="op">=</span> <span class="fl">3</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -569,19 +576,11 @@ And Eternity in an hour.”<br>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>ax2 <span class="op">=</span> <span class="fu">Axis3</span>(fig[<span class="fl">1</span>, <span class="fl">2</span>], title <span class="op">=</span> <span class="st">"Sphere (500 points)"</span>)</span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="fu">scatter!</span>(ax2, sphere_mat[<span class="fl">1</span>, <span class="op">:</span>], sphere_mat[<span class="fl">2</span>, <span class="op">:</span>], sphere_mat[<span class="fl">3</span>, <span class="op">:</span>], markersize <span class="op">=</span> <span class="fl">3</span>)</span>
 <span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Found `resolution` in the theme when creating a `Scene`. The `resolution` keyword for `Scene`s and `Figure`s has been deprecated. Use `Figure(; size = ...` or `Scene(; size = ...)` instead, which better reflects that this is a unitless size and not a pixel resolution. The key could also come from `set_theme!` calls or related theming functions.
-
-<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ Makie ~/.julia/packages/Makie/UjJJY/src/scenes.jl:238</span>
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="3">
+<div class="cell-output cell-output-display" data-execution_count="4">
 <div id="fig-sampled-circle-sphere" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Samples from a circle in two coordinates and a sphere surface in three. The axes are ambient coordinates: their number does not equal intrinsic dimension. The finite observations acquire loops or surfaces only after a construction such as a simplicial complex.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-sampled-circle-sphere-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="pointclouds_files/figure-html/fig-sampled-circle-sphere-output-2.svg" class="img-fluid figure-img" alt="Samples from a circle in two coordinates and a sphere surface in three. The axes are ambient coordinates: their number does not equal intrinsic dimension. The finite observations acquire loops or surfaces only after a construction such as a simplicial complex.">
+<img src="pointclouds_files/figure-html/fig-sampled-circle-sphere-output-1.svg" class="img-fluid figure-img" alt="Samples from a circle in two coordinates and a sphere surface in three. The axes are ambient coordinates: their number does not equal intrinsic dimension. The finite observations acquire loops or surfaces only after a construction such as a simplicial complex.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sampled-circle-sphere-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5.1: Samples from a circle in two coordinates and a sphere surface in three. The axes are ambient coordinates: their number does not equal intrinsic dimension. The finite observations acquire loops or surfaces only after a construction such as a simplicial complex.
@@ -593,7 +592,7 @@ Figure&nbsp;5.1: Samples from a circle in two coordinates and a sphere surface i
 </section>
 <section id="torus" class="level3" data-number="5.2.2">
 <h3 data-number="5.2.2" class="anchored" data-anchor-id="torus"><span class="header-section-number">5.2.2</span> Torus</h3>
-<div id="cell-fig-sampled-torus" class="cell" data-execution_count="4">
+<div id="cell-fig-sampled-torus" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>torus_cloud <span class="op">=</span> <span class="fu">torus</span>(<span class="fl">1000</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>torus_mat <span class="op">=</span> <span class="fu">as_matrix</span>(torus_cloud)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -601,19 +600,11 @@ Figure&nbsp;5.1: Samples from a circle in two coordinates and a sphere surface i
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> <span class="fu">Axis3</span>(fig[<span class="fl">1</span>, <span class="fl">1</span>], title <span class="op">=</span> <span class="st">"Torus (1000 points)"</span>)</span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">scatter!</span>(ax, torus_mat[<span class="fl">1</span>, <span class="op">:</span>], torus_mat[<span class="fl">2</span>, <span class="op">:</span>], torus_mat[<span class="fl">3</span>, <span class="op">:</span>], markersize <span class="op">=</span> <span class="fl">3</span>)</span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Found `resolution` in the theme when creating a `Scene`. The `resolution` keyword for `Scene`s and `Figure`s has been deprecated. Use `Figure(; size = ...` or `Scene(; size = ...)` instead, which better reflects that this is a unitless size and not a pixel resolution. The key could also come from `set_theme!` calls or related theming functions.
-
-<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ Makie ~/.julia/packages/Makie/UjJJY/src/scenes.jl:238</span>
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="4">
+<div class="cell-output cell-output-display" data-execution_count="5">
 <div id="fig-sampled-torus" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A thousand sampled observations on a torus surface, shown in three ambient coordinates. The view suggests two directions around the surface, but its apparent openings are not a calculation of homology.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-sampled-torus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="pointclouds_files/figure-html/fig-sampled-torus-output-2.svg" class="img-fluid figure-img" alt="A thousand sampled observations on a torus surface, shown in three ambient coordinates. The view suggests two directions around the surface, but its apparent openings are not a calculation of homology.">
+<img src="pointclouds_files/figure-html/fig-sampled-torus-output-1.svg" class="img-fluid figure-img" alt="A thousand sampled observations on a torus surface, shown in three ambient coordinates. The view suggests two directions around the surface, but its apparent openings are not a calculation of homology.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sampled-torus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5.2: A thousand sampled observations on a torus surface, shown in three ambient coordinates. The view suggests two directions around the surface, but its apparent openings are not a calculation of homology.
@@ -624,34 +615,55 @@ Figure&nbsp;5.2: A thousand sampled observations on a torus surface, shown in th
 </div>
 </section>
 </section>
-<section id="loading-benchmark-datasets" class="level2" data-number="5.3">
-<h2 data-number="5.3" class="anchored" data-anchor-id="loading-benchmark-datasets"><span class="header-section-number">5.3</span> Loading benchmark datasets</h2>
-<p>The <code>clustering datasets/</code> folder contains synthetic FCPS benchmark datasets designed to challenge clustering algorithms <span class="citation" data-cites="data5010013">(<a href="references.html#ref-data5010013" role="doc-biblioref">Ultsch and Lötsch 2020</a>)</span>. They have known labels, which let us examine errors instead of merely admiring a scatter plot. The <a href="./mapper.html">Mapper chapter</a> uses real iris measurements.</p>
-<div id="cell-fig-hepta-cloud" class="cell" data-execution_count="5">
+<section id="from-a-row-to-a-point" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="from-a-row-to-a-point"><span class="header-section-number">5.3</span> From a row to a point</h2>
+<p>Open <a href="datasets/iris.csv">Iris</a>. One row describes one flower. Can you identify the four numerical measurements and the column that would give away the species?</p>
+<div id="666004de" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">DelimitedFiles</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>hepta_raw <span class="op">=</span> <span class="fu">readdlm</span>(<span class="st">"clustering datasets/Hepta.csv"</span>, <span class="ch">','</span>, <span class="dt">Any</span>)</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>hepta <span class="op">=</span> <span class="fu">EuclideanSpace</span>(<span class="fu">permutedims</span>(<span class="fu">Float64</span>.(hepta_raw[<span class="fl">2</span><span class="op">:</span><span class="kw">end</span>, <span class="fl">2</span><span class="op">:</span><span class="kw">end</span>])))</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>hepta_labels <span class="op">=</span> <span class="fu">Int</span>.(hepta_raw[<span class="fl">2</span><span class="op">:</span><span class="kw">end</span>, <span class="fl">1</span>])</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>hepta_mat <span class="op">=</span> <span class="fu">as_matrix</span>(hepta)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>table <span class="op">=</span> <span class="fu">readdlm</span>(<span class="st">"datasets/iris.csv"</span>, <span class="ch">','</span>, <span class="dt">Any</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(table[<span class="fl">1</span>, <span class="op">:</span>])</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(table[<span class="fl">2</span>, <span class="op">:</span>])</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>measurements <span class="op">=</span> table[<span class="fl">2</span><span class="op">:</span><span class="kw">end</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span>]</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>species <span class="op">=</span> table[<span class="fl">2</span><span class="op">:</span><span class="kw">end</span>, <span class="fl">5</span>]</span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> <span class="fu">Figure</span>()</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> <span class="fu">Axis3</span>(fig[<span class="fl">1</span>, <span class="fl">1</span>], title <span class="op">=</span> <span class="st">"Hepta dataset"</span>)</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="fu">scatter!</span>(ax, hepta_mat[<span class="fl">1</span>, <span class="op">:</span>], hepta_mat[<span class="fl">2</span>, <span class="op">:</span>], hepta_mat[<span class="fl">3</span>, <span class="op">:</span>], color <span class="op">=</span> hepta_labels, markersize <span class="op">=</span> <span class="fl">8</span>)</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Found `resolution` in the theme when creating a `Scene`. The `resolution` keyword for `Scene`s and `Figure`s has been deprecated. Use `Figure(; size = ...` or `Scene(; size = ...)` instead, which better reflects that this is a unitless size and not a pixel resolution. The key could also come from `set_theme!` calls or related theming functions.
-
-<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ Makie ~/.julia/packages/Makie/UjJJY/src/scenes.jl:238</span>
-</pre>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulate a blank field without changing the file.</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>trial <span class="op">=</span> <span class="fu">copy</span>(measurements)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>trial[<span class="fl">2</span>, <span class="fl">3</span>] <span class="op">=</span> <span class="st">""</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="fu">invalid</span>(x) <span class="op">=</span> !(x isa <span class="dt">Real</span> <span class="op">&amp;&amp;</span> <span class="fu">isfinite</span>(x))</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="fu">findall</span>(invalid, trial))</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="pp">@assert</span> !<span class="fu">any</span>(invalid, measurements)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>iris_points <span class="op">=</span> <span class="fu">permutedims</span>(<span class="fu">Float64</span>.(measurements))</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>(<span class="fu">size</span>(iris_points), <span class="fu">size</span>(<span class="fu">unique</span>(iris_points; dims <span class="op">=</span> <span class="fl">2</span>), <span class="fl">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Any["sepal_length", "sepal_width", "petal_length", "petal_width", "species"]
+Any[5.1, 3.5, 1.4, 0.2, "Iris-setosa"]
+CartesianIndex{2}[CartesianIndex(2, 3)]</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="6">
+<pre><code>((4, 150), 147)</code></pre>
 </div>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="5">
+<p>The blank is in measurement 3 of record 2. A blank petal length and a measured length of zero would put the flower in very different situations. Check the original record before deciding whether to recover, omit or estimate the missing value.</p>
+<p>The actual file passes the numerical check. But 150 records give just 147 distinct measurement vectors. How would you decide whether to delete a repeated row? <a href="./reader-labs.html#lab-iris">Follow record 10</a> from the collection notes to an edge in Mapper.</p>
+</section>
+<section id="loading-benchmark-datasets" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="loading-benchmark-datasets"><span class="header-section-number">5.4</span> Loading benchmark datasets</h2>
+<p>The <code>clustering datasets/</code> folder contains synthetic FCPS benchmark datasets designed to challenge clustering algorithms <span class="citation" data-cites="data5010013">(<a href="references.html#ref-data5010013" role="doc-biblioref">Ultsch and Lötsch 2020</a>)</span>. They have known labels, which let us examine errors instead of merely admiring a scatter plot. The <a href="./mapper.html">Mapper chapter</a> uses real iris measurements.</p>
+<div id="cell-fig-hepta-cloud" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>hepta_raw <span class="op">=</span> <span class="fu">readdlm</span>(<span class="st">"clustering datasets/Hepta.csv"</span>, <span class="ch">','</span>, <span class="dt">Any</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>hepta <span class="op">=</span> <span class="fu">EuclideanSpace</span>(<span class="fu">permutedims</span>(<span class="fu">Float64</span>.(hepta_raw[<span class="fl">2</span><span class="op">:</span><span class="kw">end</span>, <span class="fl">2</span><span class="op">:</span><span class="kw">end</span>])))</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>hepta_labels <span class="op">=</span> <span class="fu">Int</span>.(hepta_raw[<span class="fl">2</span><span class="op">:</span><span class="kw">end</span>, <span class="fl">1</span>])</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>hepta_mat <span class="op">=</span> <span class="fu">as_matrix</span>(hepta)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> <span class="fu">Figure</span>()</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> <span class="fu">Axis3</span>(fig[<span class="fl">1</span>, <span class="fl">1</span>], title <span class="op">=</span> <span class="st">"Hepta dataset"</span>)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="fu">scatter!</span>(ax, hepta_mat[<span class="fl">1</span>, <span class="op">:</span>], hepta_mat[<span class="fl">2</span>, <span class="op">:</span>], hepta_mat[<span class="fl">3</span>, <span class="op">:</span>], color <span class="op">=</span> hepta_labels, markersize <span class="op">=</span> <span class="fl">8</span>)</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="7">
 <div id="fig-hepta-cloud" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The three-dimensional Hepta benchmark, colored by its supplied group labels. Colors are annotations for later comparisons, not distances or results of a clustering algorithm.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-hepta-cloud-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="pointclouds_files/figure-html/fig-hepta-cloud-output-2.svg" class="img-fluid figure-img" alt="The three-dimensional Hepta benchmark, colored by its supplied group labels. Colors are annotations for later comparisons, not distances or results of a clustering algorithm.">
+<img src="pointclouds_files/figure-html/fig-hepta-cloud-output-1.svg" class="img-fluid figure-img" alt="The three-dimensional Hepta benchmark, colored by its supplied group labels. Colors are annotations for later comparisons, not distances or results of a clustering algorithm.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hepta-cloud-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5.3: The three-dimensional Hepta benchmark, colored by its supplied group labels. Colors are annotations for later comparisons, not distances or results of a clustering algorithm.
@@ -660,29 +672,21 @@ Figure&nbsp;5.3: The three-dimensional Hepta benchmark, colored by its supplied 
 </div>
 </div>
 </div>
-<div id="cell-fig-target-cloud" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>target_raw <span class="op">=</span> <span class="fu">readdlm</span>(<span class="st">"clustering datasets/Target.csv"</span>, <span class="ch">','</span>, <span class="dt">Any</span>)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>target <span class="op">=</span> <span class="fu">EuclideanSpace</span>(<span class="fu">permutedims</span>(<span class="fu">Float64</span>.(target_raw[<span class="fl">2</span><span class="op">:</span><span class="kw">end</span>, <span class="fl">2</span><span class="op">:</span><span class="kw">end</span>])))</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>target_labels <span class="op">=</span> <span class="fu">Int</span>.(target_raw[<span class="fl">2</span><span class="op">:</span><span class="kw">end</span>, <span class="fl">1</span>])</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>target_mat <span class="op">=</span> <span class="fu">as_matrix</span>(target)</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> <span class="fu">Figure</span>()</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> <span class="fu">Axis</span>(fig[<span class="fl">1</span>, <span class="fl">1</span>], title <span class="op">=</span> <span class="st">"Target dataset"</span>, aspect <span class="op">=</span> <span class="fu">DataAspect</span>())</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="fu">scatter!</span>(ax, target_mat[<span class="fl">1</span>, <span class="op">:</span>], target_mat[<span class="fl">2</span>, <span class="op">:</span>], color <span class="op">=</span> target_labels, markersize <span class="op">=</span> <span class="fl">5</span>)</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Found `resolution` in the theme when creating a `Scene`. The `resolution` keyword for `Scene`s and `Figure`s has been deprecated. Use `Figure(; size = ...` or `Scene(; size = ...)` instead, which better reflects that this is a unitless size and not a pixel resolution. The key could also come from `set_theme!` calls or related theming functions.
-
-<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ Makie ~/.julia/packages/Makie/UjJJY/src/scenes.jl:238</span>
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="6">
+<div id="cell-fig-target-cloud" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>target_raw <span class="op">=</span> <span class="fu">readdlm</span>(<span class="st">"clustering datasets/Target.csv"</span>, <span class="ch">','</span>, <span class="dt">Any</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>target <span class="op">=</span> <span class="fu">EuclideanSpace</span>(<span class="fu">permutedims</span>(<span class="fu">Float64</span>.(target_raw[<span class="fl">2</span><span class="op">:</span><span class="kw">end</span>, <span class="fl">2</span><span class="op">:</span><span class="kw">end</span>])))</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>target_labels <span class="op">=</span> <span class="fu">Int</span>.(target_raw[<span class="fl">2</span><span class="op">:</span><span class="kw">end</span>, <span class="fl">1</span>])</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>target_mat <span class="op">=</span> <span class="fu">as_matrix</span>(target)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> <span class="fu">Figure</span>()</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> <span class="fu">Axis</span>(fig[<span class="fl">1</span>, <span class="fl">1</span>], title <span class="op">=</span> <span class="st">"Target dataset"</span>, aspect <span class="op">=</span> <span class="fu">DataAspect</span>())</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="fu">scatter!</span>(ax, target_mat[<span class="fl">1</span>, <span class="op">:</span>], target_mat[<span class="fl">2</span>, <span class="op">:</span>], color <span class="op">=</span> target_labels, markersize <span class="op">=</span> <span class="fl">5</span>)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="8">
 <div id="fig-target-cloud" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The two-dimensional Target benchmark with its supplied labels. Inspect the small outlying groups as well as the large ring and center; a method that finds only two groups does not recover all benchmark classes.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-target-cloud-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="pointclouds_files/figure-html/fig-target-cloud-output-2.svg" class="img-fluid figure-img" alt="The two-dimensional Target benchmark with its supplied labels. Inspect the small outlying groups as well as the large ring and center; a method that finds only two groups does not recover all benchmark classes.">
+<img src="pointclouds_files/figure-html/fig-target-cloud-output-1.svg" class="img-fluid figure-img" alt="The two-dimensional Target benchmark with its supplied labels. Inspect the small outlying groups as well as the large ring and center; a method that finds only two groups does not recover all benchmark classes.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-target-cloud-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5.4: The two-dimensional Target benchmark with its supplied labels. Inspect the small outlying groups as well as the large ring and center; a method that finds only two groups does not recover all benchmark classes.
@@ -692,8 +696,8 @@ Figure&nbsp;5.4: The two-dimensional Target benchmark with its supplied labels. 
 </div>
 </div>
 </section>
-<section id="distance-metrics" class="level2" data-number="5.4">
-<h2 data-number="5.4" class="anchored" data-anchor-id="distance-metrics"><span class="header-section-number">5.4</span> Distance metrics</h2>
+<section id="distance-metrics" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="distance-metrics"><span class="header-section-number">5.5</span> Distance metrics</h2>
 <p>The choice of distance function profoundly affects any analysis. The same finite set of points can look very different depending on which notion of distance we put on it.</p>
 <div id="def-metric" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5.2</strong></span> A reminder of <a href="./topology.html#sec-metric-spaces">metric spaces</a>: a <em>metric</em> on a set <span class="math inline">\(X\)</span> is a function <span class="math inline">\(d : X \times X \to \mathbb{R}\)</span> satisfying:</p>
@@ -704,14 +708,14 @@ Figure&nbsp;5.4: The two-dimensional Target benchmark with its supplied labels. 
 </ol>
 </div>
 <p><code>MetricSpaces.jl</code> exports several common dissimilarities. Euclidean, city-block, and Chebyshev are metrics; the usual cosine dissimilarity is not:</p>
-<div id="221dfa55" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> [<span class="fl">1.0</span>, <span class="fl">2.0</span>, <span class="fl">3.0</span>]</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> [<span class="fl">4.0</span>, <span class="fl">5.0</span>, <span class="fl">6.0</span>]</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Euclidean: "</span>, <span class="fu">dist_euclidean</span>(x, y))</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Cityblock: "</span>, <span class="fu">dist_cityblock</span>(x, y))</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Chebyshev: "</span>, <span class="fu">dist_chebyshev</span>(x, y))</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Cosine:    "</span>, <span class="fu">dist_cosine</span>(x, y))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="23844531" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> [<span class="fl">1.0</span>, <span class="fl">2.0</span>, <span class="fl">3.0</span>]</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> [<span class="fl">4.0</span>, <span class="fl">5.0</span>, <span class="fl">6.0</span>]</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Euclidean: "</span>, <span class="fu">dist_euclidean</span>(x, y))</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Cityblock: "</span>, <span class="fu">dist_cityblock</span>(x, y))</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Chebyshev: "</span>, <span class="fu">dist_chebyshev</span>(x, y))</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Cosine:    "</span>, <span class="fu">dist_cosine</span>(x, y))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Euclidean: 5.196152422706632
 Cityblock: 9.0
@@ -720,20 +724,20 @@ Cosine:    0.025368153802923787</code></pre>
 </div>
 </div>
 <p>Cosine dissimilarity can assign zero to distinct positive multiples of a vector and can violate the triangle inequality. It is useful when direction matters, but do not apply a theorem for metric spaces without checking its assumptions. Angular distance between normalized nonzero vectors is a metric on the unit sphere. On the original unnormalized observations it identifies vectors with the same direction.</p>
-<div id="0ce23951" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>a, b, c <span class="op">=</span> [<span class="fl">1.0</span>, <span class="fl">0.0</span>], [<span class="fl">1.0</span>, <span class="fl">1.0</span>], [<span class="fl">0.0</span>, <span class="fl">1.0</span>]</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Cosine triangle: "</span>, <span class="fu">dist_cosine</span>(a, c), <span class="st">" versus "</span>,</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>        <span class="fu">dist_cosine</span>(a, b) <span class="op">+</span> <span class="fu">dist_cosine</span>(b, c))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="c9f6c52e" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>a, b, c <span class="op">=</span> [<span class="fl">1.0</span>, <span class="fl">0.0</span>], [<span class="fl">1.0</span>, <span class="fl">1.0</span>], [<span class="fl">0.0</span>, <span class="fl">1.0</span>]</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Cosine triangle: "</span>, <span class="fu">dist_cosine</span>(a, c), <span class="st">" versus "</span>,</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>        <span class="fu">dist_cosine</span>(a, b) <span class="op">+</span> <span class="fu">dist_cosine</span>(b, c))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Cosine triangle: 1.0 versus 0.5857864376269051</code></pre>
 </div>
 </div>
 <p>For point clouds, we often compute the full pairwise distance matrix:</p>
-<div id="0eae8316" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> <span class="fu">sphere</span>(<span class="fl">6</span>, dim <span class="op">=</span> <span class="fl">2</span>)</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>D <span class="op">=</span> <span class="fu">pairwise_distance</span>(X, X, dist_euclidean)</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>D</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="9">
+<div id="e8885e82" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> <span class="fu">sphere</span>(<span class="fl">6</span>, dim <span class="op">=</span> <span class="fl">2</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>D <span class="op">=</span> <span class="fu">pairwise_distance</span>(X, X, dist_euclidean)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>D</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="11">
 <pre><code>6×6 Matrix{Float64}:
  0.0       0.601793  1.99344  1.47873    1.0256    1.46725
  0.601793  0.0       1.94975  1.00501    0.461429  0.990301
@@ -746,8 +750,8 @@ Cosine:    0.025368153802923787</code></pre>
 <p>The matrix <span class="math inline">\(D\)</span> stores all pairwise distances <span class="math inline">\(D_{ij} = d(x_i, x_j)\)</span>. Up to isometry, this matrix contains all the geometric information about the point cloud.</p>
 <p>An <em>isometry</em> is a bijection preserving every pairwise distance. For our three-column matrix above, the distance matrix is <span class="math inline">\(\left(\begin{smallmatrix}0&amp;1&amp;\sqrt2\\1&amp;0&amp;1\\\sqrt2&amp;1&amp;0\end{smallmatrix}\right)\)</span>. Row and column <span class="math inline">\(j\)</span> now refer to the same observation, unlike the coordinate matrix where rows and columns have different jobs. A metric distance matrix is square, symmetric, zero on the diagonal, and must also satisfy the triangle inequality.</p>
 </section>
-<section id="sec-preprocessing" class="level2" data-number="5.5">
-<h2 data-number="5.5" class="anchored" data-anchor-id="sec-preprocessing"><span class="header-section-number">5.5</span> Preprocessing is part of the geometry</h2>
+<section id="sec-preprocessing" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="sec-preprocessing"><span class="header-section-number">5.6</span> Preprocessing is part of the geometry</h2>
 <p>A height in metres and a weight in kilograms have different units. Adding their squared differences without a scale convention makes kilograms dominate; expressing height in centimetres changes the answer. The computer is not being capricious. We asked it a different geometric question.</p>
 <p>Standardization gives each coordinate a chosen reference scale:</p>
 <p><span class="math display">\[
@@ -755,25 +759,25 @@ z_{ij}=\frac{x_{ij}-\mu_i}{s_i}.
 \]</span></p>
 <p>Here we fit the means and standard deviations on a reference sample. For prediction, this must be the <strong>training sample</strong>, and the same parameters must transform validation and test observations. Independently standardizing each group would make their distances incomparable.</p>
 <p>Here <span class="math inline">\(x_{ij}\)</span> is coordinate <span class="math inline">\(i\)</span> of observation <span class="math inline">\(j\)</span>, <span class="math inline">\(\mu_i\)</span> is its reference mean, and <span class="math inline">\(s_i\)</span> its reference standard deviation. <em>Training</em> data fit a transformation or model; <em>validation</em> data help choose settings; a <em>test</em> set is held aside for the final evaluation. Information from the test set must not determine a fitted mean, feature grid, or chosen parameter. The <a href="./digits.html">digits chapter</a> follows one example through all three stages.</p>
-<div id="83b5a6f7" class="cell" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">fit_standardization</span>(M)</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    mu <span class="op">=</span> <span class="fu">mean</span>(M, dims <span class="op">=</span> <span class="fl">2</span>)</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    scale <span class="op">=</span> <span class="fu">std</span>(M, dims <span class="op">=</span> <span class="fl">2</span>, corrected <span class="op">=</span> <span class="cn">false</span>)</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    scale <span class="op">=</span> <span class="fu">ifelse</span>.(scale <span class="op">.==</span> <span class="fl">0</span>, <span class="fl">1.0</span>, scale)  <span class="co"># constant features</span></span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    (; mu, scale)</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="fu">standardize</span>(M, parameters) <span class="op">=</span> (M <span class="op">.-</span> parameters.mu) <span class="op">./</span> parameters.scale</span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Five illustrative observations: height (metres), weight (kilograms).</span></span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>measurements <span class="op">=</span> [<span class="fl">1.60</span> <span class="fl">1.70</span> <span class="fl">1.80</span> <span class="fl">1.65</span> <span class="fl">1.75</span>;</span>
-<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>                <span class="fl">60.0</span> <span class="fl">80.0</span> <span class="fl">75.0</span> <span class="fl">65.0</span> <span class="fl">85.0</span>]</span>
-<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>parameters <span class="op">=</span> <span class="fu">fit_standardization</span>(measurements)</span>
-<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>Z <span class="op">=</span> <span class="fu">standardize</span>(measurements, parameters)</span>
-<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Raw distance, first pair: "</span>,</span>
-<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>(<span class="fu">dist_euclidean</span>(measurements[<span class="op">:</span>, <span class="fl">1</span>], measurements[<span class="op">:</span>, <span class="fl">2</span>]), digits <span class="op">=</span> <span class="fl">3</span>))</span>
-<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Standardized distance: "</span>,</span>
-<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>(<span class="fu">dist_euclidean</span>(Z[<span class="op">:</span>, <span class="fl">1</span>], Z[<span class="op">:</span>, <span class="fl">2</span>]), digits <span class="op">=</span> <span class="fl">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="6ac1e8d9" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">fit_standardization</span>(M)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    mu <span class="op">=</span> <span class="fu">mean</span>(M, dims <span class="op">=</span> <span class="fl">2</span>)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    scale <span class="op">=</span> <span class="fu">std</span>(M, dims <span class="op">=</span> <span class="fl">2</span>, corrected <span class="op">=</span> <span class="cn">false</span>)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    scale <span class="op">=</span> <span class="fu">ifelse</span>.(scale <span class="op">.==</span> <span class="fl">0</span>, <span class="fl">1.0</span>, scale)  <span class="co"># constant features</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    (; mu, scale)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="fu">standardize</span>(M, parameters) <span class="op">=</span> (M <span class="op">.-</span> parameters.mu) <span class="op">./</span> parameters.scale</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Five illustrative observations: height (metres), weight (kilograms).</span></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>measurements <span class="op">=</span> [<span class="fl">1.60</span> <span class="fl">1.70</span> <span class="fl">1.80</span> <span class="fl">1.65</span> <span class="fl">1.75</span>;</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>                <span class="fl">60.0</span> <span class="fl">80.0</span> <span class="fl">75.0</span> <span class="fl">65.0</span> <span class="fl">85.0</span>]</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>parameters <span class="op">=</span> <span class="fu">fit_standardization</span>(measurements)</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>Z <span class="op">=</span> <span class="fu">standardize</span>(measurements, parameters)</span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Raw distance, first pair: "</span>,</span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>(<span class="fu">dist_euclidean</span>(measurements[<span class="op">:</span>, <span class="fl">1</span>], measurements[<span class="op">:</span>, <span class="fl">2</span>]), digits <span class="op">=</span> <span class="fl">3</span>))</span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Standardized distance: "</span>,</span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>        <span class="fu">round</span>(<span class="fu">dist_euclidean</span>(Z[<span class="op">:</span>, <span class="fl">1</span>], Z[<span class="op">:</span>, <span class="fl">2</span>]), digits <span class="op">=</span> <span class="fl">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Raw distance, first pair: 20.0
 Standardized distance: 2.579</code></pre>
@@ -782,36 +786,28 @@ Standardized distance: 2.579</code></pre>
 <p>Standardization is a modeling choice. A clinically meaningful one-unit change may deserve a different weight, and a coordinate that is mostly noise should not acquire importance simply because its variance is small. Record units and justify the distance using the scientific question. For directional shape descriptors, also decide whether rotation should preserve the label: rotating a handwritten 6 into a 9 should not be ignored by a digit classifier.</p>
 <p>Before building a distance matrix, inspect missing values and nonfinite numbers. Decide whether to remove, impute, or model them; fit any imputation rule on training data. Keep track of how many observations change. Likewise, duplicates may be repeated measurements rather than clerical mistakes. Removing them changes density and observation weights even when it leaves the set of geometric locations unchanged.</p>
 </section>
-<section id="sampling-outliers-and-computational-cost" class="level2" data-number="5.6">
-<h2 data-number="5.6" class="anchored" data-anchor-id="sampling-outliers-and-computational-cost"><span class="header-section-number">5.6</span> Sampling, outliers, and computational cost</h2>
+<section id="sampling-outliers-and-computational-cost" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="sampling-outliers-and-computational-cost"><span class="header-section-number">5.7</span> Sampling, outliers, and computational cost</h2>
 <p>A dense cloud may contain more observations than we can afford to process. Random subsampling represents the observed frequencies in expectation; farthest-point sampling emphasizes geometric coverage. A farthest-point scheme starts with a landmark and repeatedly selects the observation farthest from its nearest existing landmark. Neither preserves every small feature automatically.</p>
-<div id="cell-fig-sampling-comparison" class="cell" data-execution_count="11">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>X_dense <span class="op">=</span> <span class="fu">sphere</span>(<span class="fl">400</span>, dim <span class="op">=</span> <span class="fl">2</span>)</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>ids_random <span class="op">=</span> <span class="fu">randperm</span>(<span class="fu">MersenneTwister</span>(<span class="fl">4</span>), <span class="fu">length</span>(X_dense))[<span class="fl">1</span><span class="op">:</span><span class="fl">40</span>]</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>ids_cover <span class="op">=</span> <span class="fu">farthest_points_sample_ids</span>(X_dense, <span class="fl">40</span>)</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>M_dense <span class="op">=</span> <span class="fu">as_matrix</span>(X_dense)</span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> <span class="fu">Figure</span>(size <span class="op">=</span> (<span class="fl">800</span>, <span class="fl">350</span>))</span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (j, ids, title) <span class="kw">in</span> [(<span class="fl">1</span>, ids_random, <span class="st">"Random subsample"</span>),</span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>                       (<span class="fl">2</span>, ids_cover, <span class="st">"Farthest-point subsample"</span>)]</span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    ax <span class="op">=</span> <span class="fu">Axis</span>(fig[<span class="fl">1</span>, j], title <span class="op">=</span> title, aspect <span class="op">=</span> <span class="fu">DataAspect</span>())</span>
-<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scatter!</span>(ax, M_dense[<span class="fl">1</span>, <span class="op">:</span>], M_dense[<span class="fl">2</span>, <span class="op">:</span>], color <span class="op">=</span> <span class="op">:</span>lightgray, markersize <span class="op">=</span> <span class="fl">3</span>)</span>
-<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scatter!</span>(ax, M_dense[<span class="fl">1</span>, ids], M_dense[<span class="fl">2</span>, ids], color <span class="op">=</span> <span class="op">:</span>firebrick, markersize <span class="op">=</span> <span class="fl">6</span>)</span>
-<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
-<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Found `resolution` in the theme when creating a `Scene`. The `resolution` keyword for `Scene`s and `Figure`s has been deprecated. Use `Figure(; size = ...` or `Scene(; size = ...)` instead, which better reflects that this is a unitless size and not a pixel resolution. The key could also come from `set_theme!` calls or related theming functions.
-
-<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ Makie ~/.julia/packages/Makie/UjJJY/src/scenes.jl:238</span>
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="11">
+<div id="cell-fig-sampling-comparison" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>X_dense <span class="op">=</span> <span class="fu">sphere</span>(<span class="fl">400</span>, dim <span class="op">=</span> <span class="fl">2</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>ids_random <span class="op">=</span> <span class="fu">randperm</span>(<span class="fu">MersenneTwister</span>(<span class="fl">4</span>), <span class="fu">length</span>(X_dense))[<span class="fl">1</span><span class="op">:</span><span class="fl">40</span>]</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>ids_cover <span class="op">=</span> <span class="fu">farthest_points_sample_ids</span>(X_dense, <span class="fl">40</span>)</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>M_dense <span class="op">=</span> <span class="fu">as_matrix</span>(X_dense)</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> <span class="fu">Figure</span>(size <span class="op">=</span> (<span class="fl">800</span>, <span class="fl">350</span>))</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (j, ids, title) <span class="kw">in</span> [(<span class="fl">1</span>, ids_random, <span class="st">"Random subsample"</span>),</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>                       (<span class="fl">2</span>, ids_cover, <span class="st">"Farthest-point subsample"</span>)]</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>    ax <span class="op">=</span> <span class="fu">Axis</span>(fig[<span class="fl">1</span>, j], title <span class="op">=</span> title, aspect <span class="op">=</span> <span class="fu">DataAspect</span>())</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scatter!</span>(ax, M_dense[<span class="fl">1</span>, <span class="op">:</span>], M_dense[<span class="fl">2</span>, <span class="op">:</span>], color <span class="op">=</span> <span class="op">:</span>lightgray, markersize <span class="op">=</span> <span class="fl">3</span>)</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scatter!</span>(ax, M_dense[<span class="fl">1</span>, ids], M_dense[<span class="fl">2</span>, ids], color <span class="op">=</span> <span class="op">:</span>firebrick, markersize <span class="op">=</span> <span class="fl">6</span>)</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="13">
 <div id="fig-sampling-comparison" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Forty red observations selected from the same 400-point gray circle. Random sampling preserves sampling weights in expectation; farthest-point sampling spreads representatives over the geometric support. Compare the gaps between selected points, not their displayed count, which is the same in both panels.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-sampling-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="pointclouds_files/figure-html/fig-sampling-comparison-output-2.svg" class="img-fluid figure-img" alt="Forty red observations selected from the same 400-point gray circle. Random sampling preserves sampling weights in expectation; farthest-point sampling spreads representatives over the geometric support. Compare the gaps between selected points, not their displayed count, which is the same in both panels.">
+<img src="pointclouds_files/figure-html/fig-sampling-comparison-output-1.svg" class="img-fluid figure-img" alt="Forty red observations selected from the same 400-point gray circle. Random sampling preserves sampling weights in expectation; farthest-point sampling spreads representatives over the geometric support. Compare the gaps between selected points, not their displayed count, which is the same in both panels.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sampling-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5.5: Forty red observations selected from the same 400-point gray circle. Random sampling preserves sampling weights in expectation; farthest-point sampling spreads representatives over the geometric support. Compare the gaps between selected points, not their displayed count, which is the same in both panels.
@@ -823,43 +819,35 @@ Figure&nbsp;5.5: Forty red observations selected from the same 400-point gray ci
 <p>A rare population can disappear from a small random sample. Farthest-point sampling can devote several landmarks to extreme outliers. Check coverage and repeat the analysis at more than one sample size before interpreting a small feature. The <a href="./uncertainty.html">uncertainty chapter</a> distinguishes such sensitivity checks from statistical confidence statements.</p>
 <p>The full distance matrix requires <span class="math inline">\(n^2\)</span> entries: 10,000 observations give 100 million Float64 values, about 800 MB before overhead. Rips computations may require many simplices in addition to that matrix. Use a smaller demonstration first, select the filtration appropriate for the input, and measure elapsed time rather than assuming that compiled code makes the combinatorics disappear.</p>
 </section>
-<section id="sec-density-estimation" class="level2" data-number="5.7">
-<h2 data-number="5.7" class="anchored" data-anchor-id="sec-density-estimation"><span class="header-section-number">5.7</span> Density estimation</h2>
+<section id="sec-density-estimation" class="level2" data-number="5.8">
+<h2 data-number="5.8" class="anchored" data-anchor-id="sec-density-estimation"><span class="header-section-number">5.8</span> Density estimation</h2>
 <p>Given a point cloud, a natural question is: where are the points concentrated? Density estimation assigns a “height” to each point and turns the cloud into a discrete landscape. <code>MetricSpaces.jl</code> provides a kernel density estimator for exactly that.</p>
 <p>A <em>kernel</em> here is a function assigning a large contribution to nearby observations and a smaller contribution to distant ones. Its <em>bandwidth</em> <span class="math inline">\(h&gt;0\)</span> sets what counts as near: we evaluate the kernel at distance divided by <span class="math inline">\(h\)</span>. A density <em>mode</em> is a local maximum of the resulting landscape. We are estimating local concentration, not yet choosing clusters.</p>
-<div id="cell-fig-density-cloud" class="cell" data-execution_count="12">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Random</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> <span class="fu">MersenneTwister</span>(<span class="fl">42</span>)</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> <span class="fu">EuclideanSpace</span>(</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">hcat</span>(</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>        <span class="fu">randn</span>(rng, <span class="fl">2</span>, <span class="fl">300</span>),</span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>        <span class="fl">0.4</span> <span class="op">.*</span> <span class="fu">randn</span>(rng, <span class="fl">2</span>, <span class="fl">100</span>) <span class="op">.+</span> [<span class="fl">3.0</span>, <span class="fl">0.0</span>],</span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>Xmat <span class="op">=</span> <span class="fu">as_matrix</span>(X)</span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>ds <span class="op">=</span> <span class="fu">kde</span>(X, bandwidth <span class="op">=</span> <span class="fl">0.5</span>)</span>
-<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> <span class="fu">Figure</span>(size <span class="op">=</span> (<span class="fl">800</span>, <span class="fl">400</span>))</span>
-<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>ax1 <span class="op">=</span> <span class="fu">Axis</span>(fig[<span class="fl">1</span>, <span class="fl">1</span>], title <span class="op">=</span> <span class="st">"Point cloud"</span>, aspect <span class="op">=</span> <span class="fu">DataAspect</span>())</span>
-<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a><span class="fu">scatter!</span>(ax1, Xmat[<span class="fl">1</span>, <span class="op">:</span>], Xmat[<span class="fl">2</span>, <span class="op">:</span>], markersize <span class="op">=</span> <span class="fl">4</span>)</span>
-<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>ax2 <span class="op">=</span> <span class="fu">Axis</span>(fig[<span class="fl">1</span>, <span class="fl">2</span>], title <span class="op">=</span> <span class="st">"Colored by density"</span>, aspect <span class="op">=</span> <span class="fu">DataAspect</span>())</span>
-<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a><span class="fu">scatter!</span>(ax2, Xmat[<span class="fl">1</span>, <span class="op">:</span>], Xmat[<span class="fl">2</span>, <span class="op">:</span>], color <span class="op">=</span> ds, markersize <span class="op">=</span> <span class="fl">4</span>)</span>
-<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Found `resolution` in the theme when creating a `Scene`. The `resolution` keyword for `Scene`s and `Figure`s has been deprecated. Use `Figure(; size = ...` or `Scene(; size = ...)` instead, which better reflects that this is a unitless size and not a pixel resolution. The key could also come from `set_theme!` calls or related theming functions.
-
-<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ Makie ~/.julia/packages/Makie/UjJJY/src/scenes.jl:238</span>
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="12">
+<div id="cell-fig-density-cloud" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Random</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> <span class="fu">MersenneTwister</span>(<span class="fl">42</span>)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> <span class="fu">EuclideanSpace</span>(</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">hcat</span>(</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>        <span class="fu">randn</span>(rng, <span class="fl">2</span>, <span class="fl">300</span>),</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>        <span class="fl">0.4</span> <span class="op">.*</span> <span class="fu">randn</span>(rng, <span class="fl">2</span>, <span class="fl">100</span>) <span class="op">.+</span> [<span class="fl">3.0</span>, <span class="fl">0.0</span>],</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>Xmat <span class="op">=</span> <span class="fu">as_matrix</span>(X)</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>ds <span class="op">=</span> <span class="fu">kde</span>(X, bandwidth <span class="op">=</span> <span class="fl">0.5</span>)</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> <span class="fu">Figure</span>(size <span class="op">=</span> (<span class="fl">800</span>, <span class="fl">400</span>))</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>ax1 <span class="op">=</span> <span class="fu">Axis</span>(fig[<span class="fl">1</span>, <span class="fl">1</span>], title <span class="op">=</span> <span class="st">"Point cloud"</span>, aspect <span class="op">=</span> <span class="fu">DataAspect</span>())</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a><span class="fu">scatter!</span>(ax1, Xmat[<span class="fl">1</span>, <span class="op">:</span>], Xmat[<span class="fl">2</span>, <span class="op">:</span>], markersize <span class="op">=</span> <span class="fl">4</span>)</span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a>ax2 <span class="op">=</span> <span class="fu">Axis</span>(fig[<span class="fl">1</span>, <span class="fl">2</span>], title <span class="op">=</span> <span class="st">"Colored by density"</span>, aspect <span class="op">=</span> <span class="fu">DataAspect</span>())</span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a><span class="fu">scatter!</span>(ax2, Xmat[<span class="fl">1</span>, <span class="op">:</span>], Xmat[<span class="fl">2</span>, <span class="op">:</span>], color <span class="op">=</span> ds, markersize <span class="op">=</span> <span class="fl">4</span>)</span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="14">
 <div id="fig-density-cloud" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The same observations before and after coloring by Gaussian kernel density score at bandwidth 0.5. The sequential colors represent the score, not cluster membership. The compact group can be locally denser despite containing fewer points; density and population size are different quantities.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-density-cloud-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="pointclouds_files/figure-html/fig-density-cloud-output-2.svg" class="img-fluid figure-img" alt="The same observations before and after coloring by Gaussian kernel density score at bandwidth 0.5. The sequential colors represent the score, not cluster membership. The compact group can be locally denser despite containing fewer points; density and population size are different quantities.">
+<img src="pointclouds_files/figure-html/fig-density-cloud-output-1.svg" class="img-fluid figure-img" alt="The same observations before and after coloring by Gaussian kernel density score at bandwidth 0.5. The sequential colors represent the score, not cluster membership. The compact group can be locally denser despite containing fewer points; density and population size are different quantities.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-density-cloud-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5.6: The same observations before and after coloring by Gaussian kernel density score at bandwidth 0.5. The sequential colors represent the score, not cluster membership. The compact group can be locally denser despite containing fewer points; density and population size are different quantities.
@@ -868,15 +856,15 @@ Figure&nbsp;5.6: The same observations before and after coloring by Gaussian ker
 </div>
 </div>
 </div>
-<p>The density of a point <span class="math inline">\(x\)</span> is estimated by averaging a kernel over distances to all observations (including itself when evaluated on the sample):</p>
+<p>For observations <span class="math inline">\(x_1,\ldots,x_n\)</span>, each record contributes once to the score at <span class="math inline">\(x\)</span>, even when two locations coincide.</p>
 <p><span class="math display">\[
-\mathrm{dens}(x) = \frac{1}{|X|} \sum_{y \in X} K\!\left(\frac{d(x, y)}{h}\right),
+\mathrm{dens}(x) = \frac{1}{n} \sum_{j=1}^n K\!\left(\frac{d(x, x_j)}{h}\right).
 \]</span></p>
 <p>For the default Gaussian kernel, <span class="math inline">\(K(t)=\exp(-t^2/2)\)</span>. This metric-space score omits the Euclidean <span class="math inline">\(h^{-p}\)</span> normalization constant; it measures relative local concentration, rather than a normalized probability density across different bandwidths. Changing <span class="math inline">\(h\)</span> therefore changes both smoothness and the numerical scale relevant to a ToMATo threshold. Larger <span class="math inline">\(h\)</span> produces smoother densities; smaller <span class="math inline">\(h\)</span> reveals finer local structure. Density estimation is one of the basic ingredients behind the ToMATo clustering algorithm that we will study later.</p>
 <p>For a hand calculation, take three observations at locations <span class="math inline">\(0,0,2\)</span> and <span class="math inline">\(h=1\)</span>. The score at zero is <span class="math inline">\((1+1+e^{-2})/3\approx0.712\)</span>; at two it is <span class="math inline">\((e^{-2}+e^{-2}+1)/3\approx0.424\)</span>. The repeated zero counts twice because it is two observations. Replacing the sample by its two distinct locations would change both scores. This is why removing duplicates is consequential for density even when it leaves the geometric support unchanged.</p>
 </section>
-<section id="nearest-neighbors-and-local-neighborhoods" class="level2" data-number="5.8">
-<h2 data-number="5.8" class="anchored" data-anchor-id="nearest-neighbors-and-local-neighborhoods"><span class="header-section-number">5.8</span> Nearest neighbors and local neighborhoods</h2>
+<section id="nearest-neighbors-and-local-neighborhoods" class="level2" data-number="5.9">
+<h2 data-number="5.9" class="anchored" data-anchor-id="nearest-neighbors-and-local-neighborhoods"><span class="header-section-number">5.9</span> Nearest neighbors and local neighborhoods</h2>
 <p>Another fundamental operation is finding nearby points. Point-cloud algorithms rarely use the entire distance matrix directly; they usually work with local neighborhoods.</p>
 <p>Conceptually, two standard constructions are:</p>
 <ul>
@@ -884,13 +872,13 @@ Figure&nbsp;5.6: The same observations before and after coloring by Gaussian ker
 <li>the directed <span class="math inline">\(k\)</span>-nearest-neighbor relation, where each point selects its <span class="math inline">\(k\)</span> closest other observations. For an undirected graph, specify either the union rule (an edge when either point selects the other) or the mutual rule (both must select each other). These can have different connectivity.</li>
 </ul>
 <p><code>MetricSpaces.jl</code> exposes those local queries directly:</p>
-<div id="c13beb2f" class="cell" data-execution_count="13">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> <span class="fu">sphere</span>(<span class="fl">80</span>, dim <span class="op">=</span> <span class="fl">2</span>)</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>center <span class="op">=</span> X[<span class="fl">1</span>]</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>ids <span class="op">=</span> <span class="fu">ball_ids</span>(X, center, <span class="fl">0.45</span>)</span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Points in the ball: "</span>, ids)</span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Number of points in the ball: "</span>, <span class="fu">length</span>(ids))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="43a475c3" class="cell" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> <span class="fu">sphere</span>(<span class="fl">80</span>, dim <span class="op">=</span> <span class="fl">2</span>)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>center <span class="op">=</span> X[<span class="fl">1</span>]</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>ids <span class="op">=</span> <span class="fu">ball_ids</span>(X, center, <span class="fl">0.45</span>)</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Points in the ball: "</span>, ids)</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Number of points in the ball: "</span>, <span class="fu">length</span>(ids))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Points in the ball: [1, 8, 13, 21, 25, 26, 32, 39, 59, 65, 70, 73, 76]
 Number of points in the ball: 13</code></pre>
@@ -898,8 +886,8 @@ Number of points in the ball: 13</code></pre>
 </div>
 <p>These local neighborhoods are the building blocks behind proximity graphs, Ball Mapper, Vietoris-Rips complexes, and density-based clustering.</p>
 </section>
-<section id="summary" class="level2" data-number="5.9">
-<h2 data-number="5.9" class="anchored" data-anchor-id="summary"><span class="header-section-number">5.9</span> Summary</h2>
+<section id="summary" class="level2" data-number="5.10">
+<h2 data-number="5.10" class="anchored" data-anchor-id="summary"><span class="header-section-number">5.10</span> Summary</h2>
 <p>In this chapter we learned to:</p>
 <ul>
 <li>represent data as point clouds using <code>EuclideanSpace</code>;</li>
@@ -911,10 +899,10 @@ Number of points in the ball: 13</code></pre>
 </ul>
 <p>Distances, preprocessing, and sampling determine which structure the later algorithms can see. Next we examine classical clustering methods before adding persistence-based merging.</p>
 </section>
-<section id="exercises" class="level2" data-number="5.10">
-<h2 data-number="5.10" class="anchored" data-anchor-id="exercises"><span class="header-section-number">5.10</span> Exercises</h2>
-<section id="changing-units" class="level3" data-number="5.10.1">
-<h3 data-number="5.10.1" class="anchored" data-anchor-id="changing-units"><span class="header-section-number">5.10.1</span> 1. Changing units</h3>
+<section id="exercises" class="level2" data-number="5.11">
+<h2 data-number="5.11" class="anchored" data-anchor-id="exercises"><span class="header-section-number">5.11</span> Exercises</h2>
+<section id="changing-units" class="level3" data-number="5.11.1">
+<h3 data-number="5.11.1" class="anchored" data-anchor-id="changing-units"><span class="header-section-number">5.11.1</span> 1. Changing units</h3>
 <p>We convert every height from metres to centimetres but leave weights in kilograms. Which distances remain unchanged: raw Euclidean distance, or Euclidean distance after fitting the same standardization procedure?</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Worked answer">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
@@ -933,8 +921,8 @@ Number of points in the ball: 13</code></pre>
 </div>
 </div>
 </section>
-<section id="a-cosine-counterexample" class="level3" data-number="5.10.2">
-<h3 data-number="5.10.2" class="anchored" data-anchor-id="a-cosine-counterexample"><span class="header-section-number">5.10.2</span> 2. A cosine counterexample</h3>
+<section id="a-cosine-counterexample" class="level3" data-number="5.11.2">
+<h3 data-number="5.11.2" class="anchored" data-anchor-id="a-cosine-counterexample"><span class="header-section-number">5.11.2</span> 2. A cosine counterexample</h3>
 <p>Use the three vectors <span class="math inline">\(a,b,c\)</span> in the code above. Why is their cosine dissimilarity a counterexample to the triangle inequality?</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Worked answer">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
@@ -953,8 +941,8 @@ Number of points in the ball: 13</code></pre>
 </div>
 </div>
 </section>
-<section id="an-outlier-as-a-landmark" class="level3" data-number="5.10.3">
-<h3 data-number="5.10.3" class="anchored" data-anchor-id="an-outlier-as-a-landmark"><span class="header-section-number">5.10.3</span> 3. An outlier as a landmark</h3>
+<section id="an-outlier-as-a-landmark" class="level3" data-number="5.11.3">
+<h3 data-number="5.11.3" class="anchored" data-anchor-id="an-outlier-as-a-landmark"><span class="header-section-number">5.11.3</span> 3. An outlier as a landmark</h3>
 <p>A circle contains 399 observations near its circumference and one observation ten units away. How might random and farthest-point sampling differ?</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Worked answer">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">

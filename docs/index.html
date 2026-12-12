@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="G. Vituri">
-<meta name="dcterms.date" content="2026-10-03">
+<meta name="dcterms.date" content="2026-12-12">
 
 <title>Topological Data Analysis with Julia</title>
 <style>
@@ -281,6 +281,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Shape analysis and comparison</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="./reader-labs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Four investigations in Julia</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -413,7 +419,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">October 3, 2026</p>
+      <p class="date">December 12, 2026</p>
     </div>
   </div>
   
@@ -433,18 +439,16 @@ ul.task-list li input[type="checkbox"] {
 — Laurence Sterne, in “The Life and Opinions of Tristram Shandy, Gentleman”</p>
 </blockquote>
 <p>Welcome!</p>
-<p>This is the first draft of <strong>“Topological data analysis with Julia”</strong>.</p>
-<p>The knowledge of Topological Data Analysis (TDA, for short) is spread across papers, books, and software documentation. My aim here is to bring the mathematical ideas and runnable Julia examples into one conversation. Code lets us test what we think we have understood.</p>
-<p>In this book, we will outline the main methods used to analyse data with topology and work through some non-trivial examples. Besides, it is a healthy way I found to practice Julia and study TDA again.</p>
-<p>You do not need to have studied topology. We start with pictures and small examples, give the definitions that make them precise, and return to those examples to check the calculation. If a formula feels unfamiliar, follow what it does to the square or triangle before trying to remember its notation. The worked answers are part of the exposition: predicting an answer and then correcting it is useful mathematical practice.</p>
-<p>This book will teach the basics of topology and data analysis needed to understand TDA; unfortunately, <strong>we will not teach you Julia</strong> directly. For that, there are many excellent resources. See, for example:</p>
+<p>A paper tells you what a method can do. A textbook explains the mathematics. Then the software asks you to choose a radius. How big should it be?</p>
+<p>I wrote this book to bring those three conversations together. We will start with four points, predict exactly when a loop should appear, and ask Julia to check our answer. Later we will meet a clustering that earns an excellent score while losing four entire groups. Writing these examples gave me a good excuse to practise Julia and study topological data analysis (TDA) all over again.</p>
+<p>You can start without a course in topology. If you can write a function and select a column of a matrix in Julia, you have enough to try the first example. When a formula feels unfamiliar, follow what it does to the square or triangle. Try the <a href="./reader-labs.html">four investigations</a> with a pencil nearby. A prediction you have to correct often teaches you more than one you get right.</p>
+<p>For help with Julia itself, I recommend these books.</p>
 <ul>
 <li><a href="https://benlauwens.github.io/ThinkJulia.jl/latest/book.html">Think Julia</a></li>
 <li><a href="https://juliateachingctu.github.io/Julia-for-Optimization-and-Learning/dev/">Julia for Optimization and Learning</a></li>
 <li><a href="https://datasciencejuliahackers.com/">Data Science in Julia for Hackers</a></li>
 </ul>
-<p>You can, however, learn something from the code examples and modify them to your needs.</p>
-<p>Start with the <a href="./intro.html#sec-reading-guide">reading guide and notation</a>. Read each chapter’s code blocks in order, using a fresh Julia session for a new chapter. The paper reproductions have separate environments and saved outputs; their commands explain when a calculation must be run separately. The <a href="./glossary.html">term finder</a> points back to definitions when you return to the book later.</p>
+<p>Start with the <a href="./intro.html#a-first-computation">first circle</a>. The <a href="./intro.html#sec-reading-guide">reading guide and notation</a> will help you choose a route. Read each chapter’s code blocks in order, using a fresh Julia session for a new chapter. The paper reproductions have separate environments and saved outputs; their commands explain when a calculation must be run separately. The <a href="./glossary.html">term finder</a> points back to definitions when you return to the book later.</p>
 <p>The teaching diagrams reuse the small examples from the text: follow the same vertex labels, observations, or intervals from one panel to the next. Captions explain the colors and what to inspect. On a narrow screen, wide diagrams can be scrolled sideways to keep their labels readable. The HTML chapters on <a href="./persistence.html#sec-barcodes-diagrams">persistence</a> and <a href="./mapper.html#sec-mapper-by-hand">Mapper</a> also include sliders; predict the next change before moving a control. Their static figures and worked calculations remain available when printing or reading without JavaScript.</p>
 
 

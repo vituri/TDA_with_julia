@@ -363,6 +363,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Shape analysis and comparison</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="./reader-labs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Four investigations in Julia</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -469,24 +475,22 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#why-topological-data-analysis" id="toc-why-topological-data-analysis" class="nav-link active" data-scroll-target="#why-topological-data-analysis"><span class="header-section-number">1.1</span> Why Topological Data Analysis?</a>
+  <li><a href="#why-topological-data-analysis" id="toc-why-topological-data-analysis" class="nav-link active" data-scroll-target="#why-topological-data-analysis"><span class="header-section-number">1.1</span> Why Topological Data Analysis?</a></li>
+  <li><a href="#setting-up-julia" id="toc-setting-up-julia" class="nav-link" data-scroll-target="#setting-up-julia"><span class="header-section-number">1.2</span> Setting up Julia</a></li>
+  <li><a href="#a-first-computation" id="toc-a-first-computation" class="nav-link" data-scroll-target="#a-first-computation"><span class="header-section-number">1.3</span> A first computation</a></li>
+  <li><a href="#what-information-do-the-methods-use" id="toc-what-information-do-the-methods-use" class="nav-link" data-scroll-target="#what-information-do-the-methods-use"><span class="header-section-number">1.4</span> What information do the methods use?</a></li>
+  <li><a href="#sec-reading-guide" id="toc-sec-reading-guide" class="nav-link" data-scroll-target="#sec-reading-guide"><span class="header-section-number">1.5</span> How to read this book</a>
   <ul class="collapse">
-  <li><a href="#what-information-do-the-methods-use" id="toc-what-information-do-the-methods-use" class="nav-link" data-scroll-target="#what-information-do-the-methods-use"><span class="header-section-number">1.1.1</span> What information do the methods use?</a></li>
+  <li><a href="#sec-notation" id="toc-sec-notation" class="nav-link" data-scroll-target="#sec-notation"><span class="header-section-number">1.5.1</span> Notation we will use</a></li>
   </ul></li>
-  <li><a href="#sec-reading-guide" id="toc-sec-reading-guide" class="nav-link" data-scroll-target="#sec-reading-guide"><span class="header-section-number">1.2</span> How to read this book</a>
+  <li><a href="#conventions" id="toc-conventions" class="nav-link" data-scroll-target="#conventions"><span class="header-section-number">1.6</span> Conventions</a>
   <ul class="collapse">
-  <li><a href="#sec-notation" id="toc-sec-notation" class="nav-link" data-scroll-target="#sec-notation"><span class="header-section-number">1.2.1</span> Notation we will use</a></li>
+  <li><a href="#running-and-reading-the-code" id="toc-running-and-reading-the-code" class="nav-link" data-scroll-target="#running-and-reading-the-code"><span class="header-section-number">1.6.1</span> Running and reading the code</a></li>
   </ul></li>
-  <li><a href="#setting-up-julia" id="toc-setting-up-julia" class="nav-link" data-scroll-target="#setting-up-julia"><span class="header-section-number">1.3</span> Setting up Julia</a></li>
-  <li><a href="#a-first-computation" id="toc-a-first-computation" class="nav-link" data-scroll-target="#a-first-computation"><span class="header-section-number">1.4</span> A first computation</a></li>
-  <li><a href="#conventions" id="toc-conventions" class="nav-link" data-scroll-target="#conventions"><span class="header-section-number">1.5</span> Conventions</a>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">1.7</span> Exercises</a>
   <ul class="collapse">
-  <li><a href="#running-and-reading-the-code" id="toc-running-and-reading-the-code" class="nav-link" data-scroll-target="#running-and-reading-the-code"><span class="header-section-number">1.5.1</span> Running and reading the code</a></li>
-  </ul></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">1.6</span> Exercises</a>
-  <ul class="collapse">
-  <li><a href="#the-point-at-the-center" id="toc-the-point-at-the-center" class="nav-link" data-scroll-target="#the-point-at-the-center"><span class="header-section-number">1.6.1</span> 1. The point at the center</a></li>
-  <li><a href="#coordinates-in-two-different-plots" id="toc-coordinates-in-two-different-plots" class="nav-link" data-scroll-target="#coordinates-in-two-different-plots"><span class="header-section-number">1.6.2</span> 2. Coordinates in two different plots</a></li>
+  <li><a href="#the-point-at-the-center" id="toc-the-point-at-the-center" class="nav-link" data-scroll-target="#the-point-at-the-center"><span class="header-section-number">1.7.1</span> 1. The point at the center</a></li>
+  <li><a href="#coordinates-in-two-different-plots" id="toc-coordinates-in-two-different-plots" class="nav-link" data-scroll-target="#coordinates-in-two-different-plots"><span class="header-section-number">1.7.2</span> 2. Coordinates in two different plots</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -520,21 +524,107 @@ window.Quarto = {
 </blockquote>
 <section id="why-topological-data-analysis" class="level2" data-number="1.1">
 <h2 data-number="1.1" class="anchored" data-anchor-id="why-topological-data-analysis"><span class="header-section-number">1.1</span> Why Topological Data Analysis?</h2>
-<p>Topological data analysis is an exotic animal.</p>
-<p>How can one mix a field from abstract mathematics with real-world data? A <em>point cloud</em> is a finite collection of observations represented as points. A cloud of finitely many distinct points, with the topology inherited from ordinary Euclidean space, is discrete: every point sits alone, and there is no continuous loop to find. We will define topology and discreteness in the next chapter. The immediate problem is that isolated measurements do not directly contain the shape we think they sample.</p>
+<p>A topologist looks at forty dots arranged in a circle and sees forty separate pieces. How do we get the circle back?</p>
+<p>A <em>point cloud</em> is a finite collection of observations represented as points. A cloud of finitely many distinct points, with the topology inherited from ordinary Euclidean space, is discrete: every point sits alone, and there is no continuous loop to find. We will define topology and discreteness in the next chapter. The immediate problem is that isolated measurements do not directly contain the shape we think they sample.</p>
 <p>To connect the two, we use distances to build a family of geometric objects. Nearby observations become connected; triangles and higher-dimensional pieces fill in as the scale grows. We can then ask which components, loops, and cavities appear, and how long they survive.</p>
 <p>Imagine points sampled around a circle. The mean lies near the empty center, and coordinate-wise variances do not describe the hole. A graph connecting nearby points may reveal the loop. At a much larger scale, the hole fills in. Persistent homology records that changing picture. It complements statistical and geometric methods; whether it helps with a particular scientific question must be checked.</p>
-<section id="what-information-do-the-methods-use" class="level3" data-number="1.1.1">
-<h3 data-number="1.1.1" class="anchored" data-anchor-id="what-information-do-the-methods-use"><span class="header-section-number">1.1.1</span> What information do the methods use?</h3>
-<p>A <em>filtration</em> is a nested family of spaces: as its parameter grows, we add pieces and keep the pieces already present. A <em>persistence diagram</em> records when components or loops appear and disappear in that family. The quick start below gives a first reading of such a diagram; <a href="./persistence.html">Persistent homology</a> develops the formal definitions.</p>
+<p><strong>Make a prediction.</strong> If you had to mark the circle itself with one dot in a second picture, what would its two coordinates measure? Keep your guess while you inspect <a href="#fig-intro-circle">the plots</a>.</p>
+</section>
+<section id="setting-up-julia" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="setting-up-julia"><span class="header-section-number">1.2</span> Setting up Julia</h2>
+<p>Download the <a href="https://github.com/vituri/TDA_with_julia">book repository</a> using <strong>Code → Download ZIP</strong> and extract it. Open a terminal in the folder containing both <code>Project.toml</code> and <code>scripts/setup.jl</code>. Install <a href="https://julialang.org/downloads/">Julia</a> first if needed. This edition was tested with <strong>Julia 1.12.5</strong> and requires at least 1.12.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">julia</span> scripts/setup.jl <span class="at">--no-kernel</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">julia</span> <span class="at">--project</span><span class="op">=</span>.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The first command unpacks the nine JuliaTDA packages bundled with the book and installs their dependencies. Allow time for downloads and compilation. The second command opens Julia. Paste the Julia blocks at the <code>julia&gt;</code> prompt in order. For the next chapter, start a fresh session with just the second command. If you have an older copy of the book, check the <a href="environment/README.md">upgrade instructions</a> first.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Rebuilding the website">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Rebuilding the website
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The <a href="environment/README.md">environment notes</a> cover Quarto, Jupyter and the source snapshots. To register the <code>tda-book</code> kernel and regenerate every result in the teaching chapters, run these commands from the same directory. The digits example also downloads MNIST on first use.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">julia</span> scripts/setup.jl</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render <span class="at">--cache-refresh</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="a-first-computation" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="a-first-computation"><span class="header-section-number">1.3</span> A first computation</h2>
+<p>Let us make a circle before we define all the machinery. We use 40 equally spaced points, connect points according to their distance, and ask for components (<span class="math inline">\(H_0\)</span>) and loops (<span class="math inline">\(H_1\)</span>).</p>
+<p>Read the code in three stages: make a <span class="math inline">\(2\times40\)</span> coordinate matrix, wrap it as a point cloud, and pass a distance-based construction (<code>Rips</code>) to the persistence algorithm (<code>ripserer</code>). A <em>component</em> is a piece joined by paths; a loop is a closed route that may or may not have a filling. The formal meaning of the symbols <span class="math inline">\(H_0\)</span> and <span class="math inline">\(H_1\)</span> comes in <a href="./homology.html">homology</a>. This first run is a preview, so you do not need those definitions to inspect its two plots.</p>
+<p>Each <strong>column</strong> will be a point. We request 41 angles including both <span class="math inline">\(0\)</span> and <span class="math inline">\(2\pi\)</span>, then drop the last with <code>[1:end-1]</code> because it lands on the first point. The dot in <code>cos.(theta)</code> applies cosine to each angle. Julia starts indexing this vector of diagrams at 1, while homology starts in dimension 0. Thus <code>diagrams[1]</code> holds components and <code>diagrams[2]</code> holds loops.</p>
+<p>The <code>using</code> line is a map of the calculation. <code>MetricSpaces</code> holds the cloud. <code>TDARipserer</code> computes the intervals and <code>TDAPersistenceDiagrams</code> supplies operations on them. <code>CairoMakie</code> draws the panels, and <code>TDAplots</code> provides specialist plots later in the book. For your own experiments, <code>using JuliaTDA</code> gives you the main TDA tools together. Here we name the components so you can find each operation again.</p>
+<div id="intro-quick-start" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CairoMakie</span>, <span class="bu">MetricSpaces</span>, <span class="bu">TDARipserer</span>, <span class="bu">TDAPersistenceDiagrams</span>, <span class="bu">TDAplots</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> <span class="fu">range</span>(<span class="fl">0</span>, <span class="fl">2</span>pi, length <span class="op">=</span> <span class="fl">41</span>)[<span class="fl">1</span><span class="op">:</span><span class="kw">end</span><span class="op">-</span><span class="fl">1</span>]</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>M <span class="op">=</span> <span class="fu">permutedims</span>(<span class="fu">hcat</span>(<span class="fu">cos</span>.(theta), <span class="fu">sin</span>.(theta)))</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Matrix size: "</span>, <span class="fu">size</span>(M))</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> <span class="fu">EuclideanSpace</span>(M)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>diagrams <span class="op">=</span> <span class="fu">ripserer</span>(<span class="fu">Rips</span>(X), dim_max <span class="op">=</span> <span class="fl">1</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>finite_loops <span class="op">=</span> [interval for interval <span class="kw">in</span> diagrams[<span class="fl">2</span>] if <span class="fu">isfinite</span>(interval)]</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Finite loop intervals: "</span>, <span class="fu">length</span>(finite_loops))</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Longest loop lifetime: "</span>, <span class="fu">round</span>(<span class="fu">maximum</span>(persistence, finite_loops), digits <span class="op">=</span> <span class="fl">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Matrix size: (2, 40)
+Finite loop intervals: 1
+Longest loop lifetime: 1.625</code></pre>
+</div>
+</div>
+<div id="cell-fig-intro-circle" class="cell" data-execution_count="4">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> <span class="fu">Figure</span>(size <span class="op">=</span> (<span class="fl">850</span>, <span class="fl">350</span>))</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> <span class="fu">Axis</span>(fig[<span class="fl">1</span>, <span class="fl">1</span>], title <span class="op">=</span> <span class="st">"Input cloud"</span>, aspect <span class="op">=</span> <span class="fu">DataAspect</span>(),</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>          xlabel <span class="op">=</span> <span class="st">"x"</span>, ylabel <span class="op">=</span> <span class="st">"y"</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">scatter!</span>(ax, M[<span class="fl">1</span>, <span class="op">:</span>], M[<span class="fl">2</span>, <span class="op">:</span>], markersize <span class="op">=</span> <span class="fl">6</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>ax2 <span class="op">=</span> <span class="fu">Axis</span>(fig[<span class="fl">1</span>, <span class="fl">2</span>], title <span class="op">=</span> <span class="st">"Persistence diagrams"</span>, aspect <span class="op">=</span> <span class="fu">DataAspect</span>(),</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>           xlabel <span class="op">=</span> <span class="st">"Birth (edge length)"</span>, ylabel <span class="op">=</span> <span class="st">"Death (edge length)"</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">lines!</span>(ax2, [<span class="fl">0</span>, <span class="fl">2.1</span>], [<span class="fl">0</span>, <span class="fl">2.1</span>], color <span class="op">=</span> <span class="op">:</span>gray)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (j, diagram) <span class="kw">in</span> <span class="fu">enumerate</span>(diagrams)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scatter!</span>(ax2, <span class="fu">birth</span>.(diagram),</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>             [<span class="fu">isfinite</span>(bar) ? <span class="fu">death</span>(bar) <span class="op">:</span> <span class="fl">2.1</span> for bar <span class="kw">in</span> diagram],</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>             label <span class="op">=</span> <span class="st">"H</span><span class="sc">$</span>(j <span class="op">-</span> <span class="fl">1</span>)<span class="st">"</span>, markersize <span class="op">=</span> <span class="fl">7</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="fu">hlines!</span>(ax2, [<span class="fl">2.1</span>], color <span class="op">=</span> <span class="op">:</span>gray, linestyle <span class="op">=</span> <span class="op">:</span>dash)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="fu">text!</span>(ax2, <span class="fl">0.3</span>, <span class="fl">2.1</span>, text <span class="op">=</span> <span class="st">"∞ (essential H₀)"</span>, align <span class="op">=</span> (<span class="op">:</span>left, <span class="op">:</span>top))</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="fu">axislegend</span>(ax2, position <span class="op">=</span> <span class="op">:</span>rb)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="4">
+<div id="fig-intro-circle" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Forty points on a unit circle and their persistence diagrams. In H₁, the point far from the diagonal records a loop that survives over a range of connection distances; it is not a point in the original cloud.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-intro-circle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="intro_files/figure-html/fig-intro-circle-output-1.svg" class="img-fluid figure-img" alt="Forty points on a unit circle and their persistence diagrams. In H₁, the point far from the diagonal records a loop that survives over a range of connection distances; it is not a point in the original cloud.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-intro-circle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.1: Forty points on a unit circle and their persistence diagrams. In H₁, the point far from the diagonal records a loop that survives over a range of connection distances; it is not a point in the original cloud.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Check that <code>size(M)</code> is <code>(2, 40)</code>. You should find one finite loop with a lifetime of about 1.625. If the matrix has 40 rows, check which direction represents an observation.</p>
+<p>In the left panel, each dot is an observation in the plane. In the right panel, each dot represents an interval, with a birth on the horizontal axis and a death on the vertical axis. A loop born at <span class="math inline">\(b\)</span> and filled at <span class="math inline">\(d\)</span> has lifetime <span class="math inline">\(d-b\)</span>. Its location in this diagram does not tell us where the loop lies in the cloud. The 39 short <span class="math inline">\(H_0\)</span> intervals have almost identical coordinates here, so their points overlap. The dashed line displays the essential component at a convenient height; it does not give it a finite death. We will unpack every step of this computation in Part III.</p>
+</section>
+<section id="what-information-do-the-methods-use" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="what-information-do-the-methods-use"><span class="header-section-number">1.4</span> What information do the methods use?</h2>
+<p>A <em>filtration</em> is a nested family of spaces: as its parameter grows, we add pieces and keep the pieces already present. A <em>persistence diagram</em> records when components or loops appear and disappear in that family. The first calculation gives a first reading of such a diagram; <a href="./persistence.html">Persistent homology</a> develops the formal definitions.</p>
 <p>For a filtration built from pairwise distances, translating, rotating, or reflecting a Euclidean cloud preserves all distances and its persistence diagrams. Changing units, rescaling one coordinate, or replacing the metric (the rule for measuring distance) can change them. For an image filtration, the chosen pixel values and spatial adjacency play that role.</p>
 <p>A filtration studies a range of scales, but we still choose the data representation, metric, filtration, and computational cutoff. A long interval can be useful evidence of structure at those scales. It is not automatically statistically significant, and a short interval can be meaningful at a finer scale. The <a href="./uncertainty.html">uncertainty chapter</a> will make that distinction concrete.</p>
 <p>Stability theorems bound diagram changes under particular input perturbations <span class="citation" data-cites="stability ripsstability">(<a href="references.html#ref-stability" role="doc-biblioref">Cohen-Steiner et al. 2007</a>; <a href="references.html#ref-ripsstability" role="doc-biblioref">Chazal et al. 2014</a>)</span>. Their hypotheses matter. They do not promise immunity to outliers or to changes in how the observations were collected.</p>
 <p>The definitions work in many dimensions. The computational cost may not: the number of simplices can grow very quickly. We will use small examples whose results we can inspect before attempting larger ones.</p>
 </section>
-</section>
-<section id="sec-reading-guide" class="level2" data-number="1.2">
-<h2 data-number="1.2" class="anchored" data-anchor-id="sec-reading-guide"><span class="header-section-number">1.2</span> How to read this book</h2>
+<section id="sec-reading-guide" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="sec-reading-guide"><span class="header-section-number">1.5</span> How to read this book</h2>
 <p>You need basic familiarity with vectors, matrices, functions, and Julia arrays. Some linear algebra helps in the homology chapter; we work through the necessary finite-field matrix calculation rather than assuming that algebraic topology is already an old friend.</p>
 <p>The book follows five main instructional parts, followed by paper reproductions and closing material:</p>
 <ol type="1">
@@ -577,9 +667,10 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
+<p>For more practice with persistence, go from <a href="./computing_ph.html">computation</a> and <a href="./uncertainty.html">uncertainty</a> to <a href="./shapes.html">shapes</a>, <a href="./timeseries.html">time series</a> and finally <a href="./digits.html">digits</a>. The <a href="./reader-labs.html">investigations</a> give you decisions to make along the way.</p>
 <p>The paper reproductions are a second pass through the methods. Each gives its prerequisites and explains any additional mathematics before using it. You can read their questions, figures, and interpretations without first running their full experiments.</p>
-<section id="sec-notation" class="level3" data-number="1.2.1">
-<h3 data-number="1.2.1" class="anchored" data-anchor-id="sec-notation"><span class="header-section-number">1.2.1</span> Notation we will use</h3>
+<section id="sec-notation" class="level3" data-number="1.5.1">
+<h3 data-number="1.5.1" class="anchored" data-anchor-id="sec-notation"><span class="header-section-number">1.5.1</span> Notation we will use</h3>
 <p>We assume basic sets, functions, vectors, matrix multiplication, means, and Julia arrays. Here is a reminder of the notation used to connect them:</p>
 <table class="caption-top table">
 <colgroup>
@@ -641,128 +732,21 @@ window.Quarto = {
 <p>Some symbols have different jobs in different chapters. <span class="math inline">\(d(x,y)\)</span> is a distance, while <span class="math inline">\(d\)</span> in a pair <span class="math inline">\((b,d)\)</span> is a death value. <span class="math inline">\(|K|\)</span> will mean the <em>geometric realization</em> of a complex, rather than its number of simplices; that notation is defined in the complexes chapter. New algebraic operations are explained in the homology chapter.</p>
 </section>
 </section>
-<section id="setting-up-julia" class="level2" data-number="1.3">
-<h2 data-number="1.3" class="anchored" data-anchor-id="setting-up-julia"><span class="header-section-number">1.3</span> Setting up Julia</h2>
-<p>This edition was checked with <strong>Julia 1.12.5</strong>. Its project requires Julia 1.12 or later; later versions may need their own validation. From the book directory, run:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">julia</span> scripts/setup.jl</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">julia</span> <span class="at">--project</span><span class="op">=</span>.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The setup script installs the pinned environment and extracts the six JuliaTDA packages included with the book. You do not need the author’s sibling repositories. The <a href="environment/README.md">environment notes</a> explain the source snapshot, downloads, and development setup.</p>
-<p>To rebuild the HTML book, also install Quarto and Python with Jupyter, then run:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render <span class="at">--cache-refresh</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Setup registers the <code>tda-book</code> Julia kernel used by Quarto. The first installation compiles dependencies; the digit chapter downloads MNIST on its first run. Its defaults use a small training subset so that the complete experiment is practical on a CPU. Timings include a separate discussion of compilation and data preparation.</p>
-<p>This book teaches TDA rather than Julia itself. For language fundamentals, see <a href="https://benlauwens.github.io/ThinkJulia.jl/latest/book.html">Think Julia</a> or <a href="https://juliateachingctu.github.io/Julia-for-Optimization-and-Learning/dev/">Julia for Optimization and Learning</a>.</p>
-</section>
-<section id="a-first-computation" class="level2" data-number="1.4">
-<h2 data-number="1.4" class="anchored" data-anchor-id="a-first-computation"><span class="header-section-number">1.4</span> A first computation</h2>
-<p>Let us make a circle before we define all the machinery. We use 40 equally spaced points, connect points according to their distance, and ask for components (<span class="math inline">\(H_0\)</span>) and loops (<span class="math inline">\(H_1\)</span>).</p>
-<p>Read the code in three stages: make a <span class="math inline">\(2\times40\)</span> coordinate matrix, wrap it as a point cloud, and pass a distance-based construction (<code>Rips</code>) to the persistence algorithm (<code>ripserer</code>). A <em>component</em> is a piece joined by paths; a loop is a closed route that may or may not have a filling. The formal meaning of the symbols <span class="math inline">\(H_0\)</span> and <span class="math inline">\(H_1\)</span> comes in <a href="./homology.html">homology</a>. This first run is a preview, so you do not need those definitions to inspect its two plots.</p>
-<div id="intro-quick-start" class="cell" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CairoMakie</span>, <span class="bu">MetricSpaces</span>, <span class="bu">TDARipserer</span>, <span class="bu">TDAPersistenceDiagrams</span>, <span class="bu">TDAplots</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> <span class="fu">range</span>(<span class="fl">0</span>, <span class="fl">2</span>pi, length <span class="op">=</span> <span class="fl">41</span>)[<span class="fl">1</span><span class="op">:</span><span class="kw">end</span><span class="op">-</span><span class="fl">1</span>]</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>M <span class="op">=</span> <span class="fu">permutedims</span>(<span class="fu">hcat</span>(<span class="fu">cos</span>.(theta), <span class="fu">sin</span>.(theta)))</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> <span class="fu">EuclideanSpace</span>(M)</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>diagrams <span class="op">=</span> <span class="fu">ripserer</span>(<span class="fu">Rips</span>(X), dim_max <span class="op">=</span> <span class="fl">1</span>)</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>finite_loops <span class="op">=</span> [interval for interval <span class="kw">in</span> diagrams[<span class="fl">2</span>] if <span class="fu">isfinite</span>(interval)]</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Finite loop intervals: "</span>, <span class="fu">length</span>(finite_loops))</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">println</span>(<span class="st">"Longest loop lifetime: "</span>, <span class="fu">round</span>(<span class="fu">maximum</span>(persistence, finite_loops), digits <span class="op">=</span> <span class="fl">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-cyan-fg ansi-bold">[ </span><span class="ansi-cyan-fg ansi-bold">Info: </span>Precompiling TDARipserer [d8d97730-eb17-4b7a-9fb6-200f7d8ece7d] (cache misses: wrong dep version loaded (8), wrong source (2), mismatched flags (6))
-
-
-
-SYSTEM: caught exception of type :MethodError while trying to print a failed Task notice; giving up
-
-<span class="ansi-cyan-fg ansi-bold">[ </span><span class="ansi-cyan-fg ansi-bold">Info: </span>Precompiling TDARipsererChainRulesCoreExt [b0637837-41ce-52af-b490-66ee0e07d634] (cache misses: wrong dep version loaded (10), mismatched flags (6))
-
-
-
-SYSTEM: caught exception of type :MethodError while trying to print a failed Task notice; giving up
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Finite loop intervals: 1
-Longest loop lifetime: 1.625</code></pre>
-</div>
-</div>
-<div id="cell-fig-intro-circle" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> <span class="fu">Figure</span>(size <span class="op">=</span> (<span class="fl">850</span>, <span class="fl">350</span>))</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> <span class="fu">Axis</span>(fig[<span class="fl">1</span>, <span class="fl">1</span>], title <span class="op">=</span> <span class="st">"Input cloud"</span>, aspect <span class="op">=</span> <span class="fu">DataAspect</span>(),</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>          xlabel <span class="op">=</span> <span class="st">"x"</span>, ylabel <span class="op">=</span> <span class="st">"y"</span>)</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">scatter!</span>(ax, M[<span class="fl">1</span>, <span class="op">:</span>], M[<span class="fl">2</span>, <span class="op">:</span>], markersize <span class="op">=</span> <span class="fl">6</span>)</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>ax2 <span class="op">=</span> <span class="fu">Axis</span>(fig[<span class="fl">1</span>, <span class="fl">2</span>], title <span class="op">=</span> <span class="st">"Persistence diagrams"</span>, aspect <span class="op">=</span> <span class="fu">DataAspect</span>(),</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>           xlabel <span class="op">=</span> <span class="st">"Birth (edge length)"</span>, ylabel <span class="op">=</span> <span class="st">"Death (edge length)"</span>)</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">lines!</span>(ax2, [<span class="fl">0</span>, <span class="fl">2.1</span>], [<span class="fl">0</span>, <span class="fl">2.1</span>], color <span class="op">=</span> <span class="op">:</span>gray)</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (j, diagram) <span class="kw">in</span> <span class="fu">enumerate</span>(diagrams)</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scatter!</span>(ax2, <span class="fu">birth</span>.(diagram),</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>             [<span class="fu">isfinite</span>(bar) ? <span class="fu">death</span>(bar) <span class="op">:</span> <span class="fl">2.1</span> for bar <span class="kw">in</span> diagram],</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>             label <span class="op">=</span> <span class="st">"H</span><span class="sc">$</span>(j <span class="op">-</span> <span class="fl">1</span>)<span class="st">"</span>, markersize <span class="op">=</span> <span class="fl">7</span>)</span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="fu">hlines!</span>(ax2, [<span class="fl">2.1</span>], color <span class="op">=</span> <span class="op">:</span>gray, linestyle <span class="op">=</span> <span class="op">:</span>dash)</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="fu">text!</span>(ax2, <span class="fl">0.3</span>, <span class="fl">2.1</span>, text <span class="op">=</span> <span class="st">"∞ (essential H₀)"</span>, align <span class="op">=</span> (<span class="op">:</span>left, <span class="op">:</span>top))</span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="fu">axislegend</span>(ax2, position <span class="op">=</span> <span class="op">:</span>rb)</span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>fig</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Found `resolution` in the theme when creating a `Scene`. The `resolution` keyword for `Scene`s and `Figure`s has been deprecated. Use `Figure(; size = ...` or `Scene(; size = ...)` instead, which better reflects that this is a unitless size and not a pixel resolution. The key could also come from `set_theme!` calls or related theming functions.
-
-<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ Makie ~/.julia/packages/Makie/UjJJY/src/scenes.jl:238</span>
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="3">
-<div id="fig-intro-circle" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Forty points on a unit circle and their persistence diagrams. In H₁, the point far from the diagonal records a loop that survives over a range of connection distances; it is not a point in the original cloud.">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-intro-circle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="intro_files/figure-html/fig-intro-circle-output-2.svg" class="img-fluid figure-img" alt="Forty points on a unit circle and their persistence diagrams. In H₁, the point far from the diagonal records a loop that survives over a range of connection distances; it is not a point in the original cloud.">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-intro-circle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1.1: Forty points on a unit circle and their persistence diagrams. In H₁, the point far from the diagonal records a loop that survives over a range of connection distances; it is not a point in the original cloud.
-</figcaption>
-</figure>
-</div>
-</div>
-</div>
-<p>In the left panel, each dot is an observation in the plane. In the right panel, each dot represents an interval, with a birth on the horizontal axis and a death on the vertical axis. A loop born at <span class="math inline">\(b\)</span> and filled at <span class="math inline">\(d\)</span> has lifetime <span class="math inline">\(d-b\)</span>. Its location in this diagram does not tell us where the loop lies in the cloud. The 39 short <span class="math inline">\(H_0\)</span> intervals have almost identical coordinates here, so their points overlap. The dashed line displays the essential component at a convenient height; it does not give it a finite death. We will unpack every step of this computation in Part III.</p>
-</section>
-<section id="conventions" class="level2" data-number="1.5">
-<h2 data-number="1.5" class="anchored" data-anchor-id="conventions"><span class="header-section-number">1.5</span> Conventions</h2>
+<section id="conventions" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="conventions"><span class="header-section-number">1.6</span> Conventions</h2>
 <p>A point cloud is usually a <code>EuclideanSpace</code> from <code>MetricSpaces.jl</code>. In a <span class="math inline">\(p \times n\)</span> input matrix, each <strong>column is one observation</strong>, and each row is one coordinate. Use <code>as_matrix(X)</code> to recover a matrix for plotting.</p>
 <p>Unless a chapter says otherwise, persistence computations use arithmetic modulo two: coefficients are 0 or 1, and <span class="math inline">\(1+1=0\)</span>. This coefficient system is called the field <span class="math inline">\(\mathbb F_2\)</span>; <a href="./homology.html#sec-homology-coefficients">chains and coefficients</a> explain its role. We distinguish geometric coordinates, filtration parameters, and diagram coordinates throughout. Rips uses a maximum <strong>edge length</strong> parameter. Other constructions are defined before we compare their scales.</p>
-<section id="running-and-reading-the-code" class="level3" data-number="1.5.1">
-<h3 data-number="1.5.1" class="anchored" data-anchor-id="running-and-reading-the-code"><span class="header-section-number">1.5.1</span> Running and reading the code</h3>
+<section id="running-and-reading-the-code" class="level3" data-number="1.6.1">
+<h3 data-number="1.6.1" class="anchored" data-anchor-id="running-and-reading-the-code"><span class="header-section-number">1.6.1</span> Running and reading the code</h3>
 <p>Run a chapter’s Julia blocks from top to bottom in one session, starting in the book directory. Later blocks reuse earlier variables; a new chapter should start with a fresh session. Julia’s <code>f.(values)</code> applies <code>f</code> element by element, <code>M[:, j]</code> selects column <code>j</code>, and <code>; threshold = ...</code> passes a named option. In a notebook or the Julia prompt, a block’s last expression displays its result; <code>println</code> displays text explicitly. An <code>@assert</code> checks a prediction and stops the calculation if it fails.</p>
 <p>Before studying plotting commands, identify the input, the quantity calculated, and the expected result in the prose. Folded code supplies drawing details or an optional implementation check. Reproduction chapters display saved results and use separate run commands; copying one of their middle blocks without its setup will not recreate the experiment.</p>
 </section>
 </section>
-<section id="exercises" class="level2" data-number="1.6">
-<h2 data-number="1.6" class="anchored" data-anchor-id="exercises"><span class="header-section-number">1.6</span> Exercises</h2>
-<section id="the-point-at-the-center" class="level3" data-number="1.6.1">
-<h3 data-number="1.6.1" class="anchored" data-anchor-id="the-point-at-the-center"><span class="header-section-number">1.6.1</span> 1. The point at the center</h3>
+<section id="exercises" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="exercises"><span class="header-section-number">1.7</span> Exercises</h2>
+<section id="the-point-at-the-center" class="level3" data-number="1.7.1">
+<h3 data-number="1.7.1" class="anchored" data-anchor-id="the-point-at-the-center"><span class="header-section-number">1.7.1</span> 1. The point at the center</h3>
 <p>Why does the mean of the sampled circle not count as an observation? Does moving the cloud change its Rips diagram?</p>
-<div class="callout callout-style-default callout-note callout-titled" title="Worked answer">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Worked answer
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>The mean is a summary computed from the observations; it need not be among them. Translating the cloud preserves all pairwise distances, so it preserves this distance-based filtration and its persistence diagram.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="coordinates-in-two-different-plots" class="level3" data-number="1.6.2">
-<h3 data-number="1.6.2" class="anchored" data-anchor-id="coordinates-in-two-different-plots"><span class="header-section-number">1.6.2</span> 2. Coordinates in two different plots</h3>
-<p>What does a point near <span class="math inline">\((0.16, 1.78)\)</span> in an <span class="math inline">\(H_1\)</span> persistence diagram represent? Is it a point at those coordinates in the original plane?</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Worked answer">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -774,6 +758,26 @@ Figure&nbsp;1.1: Forty points on a unit circle and their persistence diagrams. I
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The mean is a summary computed from the observations; it need not be among them. Translating the cloud preserves all pairwise distances, so it preserves this distance-based filtration and its persistence diagram.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="coordinates-in-two-different-plots" class="level3" data-number="1.7.2">
+<h3 data-number="1.7.2" class="anchored" data-anchor-id="coordinates-in-two-different-plots"><span class="header-section-number">1.7.2</span> 2. Coordinates in two different plots</h3>
+<p>What does a point near <span class="math inline">\((0.16, 1.78)\)</span> in an <span class="math inline">\(H_1\)</span> persistence diagram represent? Is it a point at those coordinates in the original plane?</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Worked answer">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Worked answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>It represents a loop interval born around scale <span class="math inline">\(0.16\)</span> and dying around scale <span class="math inline">\(1.78\)</span>. Its lifetime is about <span class="math inline">\(1.62\)</span>. These are filtration coordinates, not spatial coordinates of an observation.</p>
 </div>

@@ -363,6 +363,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Shape analysis and comparison</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="./reader-labs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Four investigations in Julia</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -537,7 +543,7 @@ Figure&nbsp;12.1: An observed witness creates a Ball Mapper edge. Both rows use 
 </section>
 <section id="example-in-julia" class="level2" data-number="12.2">
 <h2 data-number="12.2" class="anchored" data-anchor-id="example-in-julia"><span class="header-section-number">12.2</span> Example in Julia</h2>
-<div id="bd184769" class="cell" data-execution_count="2">
+<div id="6953e5b5" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CairoMakie</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">MetricSpaces</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">MetricSpaces.Datasets</span></span>
@@ -547,27 +553,19 @@ Figure&nbsp;12.1: An observed witness creates a Ball Mapper edge. Both rows use 
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">Graphs</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="bu">Random</span>.<span class="fu">seed!</span>(<span class="fl">2026</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="2">
+<div class="cell-output cell-output-display" data-execution_count="3">
 <pre><code>TaskLocalRNG()</code></pre>
 </div>
 </div>
 <p>To exemplify, consider a circle:</p>
-<div id="cell-fig-ballmapper-circle" class="cell" data-execution_count="3">
+<div id="cell-fig-ballmapper-circle" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> <span class="fu">sphere</span>(<span class="fl">1000</span>, dim <span class="op">=</span> <span class="fl">2</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">metricspace_plot</span>(X, markersize <span class="op">=</span> <span class="fl">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Found `resolution` in the theme when creating a `Scene`. The `resolution` keyword for `Scene`s and `Figure`s has been deprecated. Use `Figure(; size = ...` or `Scene(; size = ...)` instead, which better reflects that this is a unitless size and not a pixel resolution. The key could also come from `set_theme!` calls or related theming functions.
-
-<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ Makie ~/.julia/packages/Makie/UjJJY/src/scenes.jl:238</span>
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="3">
+<div class="cell-output cell-output-display" data-execution_count="4">
 <div id="fig-ballmapper-circle" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A thousand observations sampled from a circle in two coordinates. Ball Mapper will summarize memberships around selected landmark observations; it will not directly copy the visible circle into a graph.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ballmapper-circle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="ballmapper_files/figure-html/fig-ballmapper-circle-output-2.svg" class="img-fluid figure-img" alt="A thousand observations sampled from a circle in two coordinates. Ball Mapper will summarize memberships around selected landmark observations; it will not directly copy the visible circle into a graph.">
+<img src="ballmapper_files/figure-html/fig-ballmapper-circle-output-1.svg" class="img-fluid figure-img" alt="A thousand observations sampled from a circle in two coordinates. Ball Mapper will summarize memberships around selected landmark observations; it will not directly copy the visible circle into a graph.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ballmapper-circle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;12.2: A thousand observations sampled from a circle in two coordinates. Ball Mapper will summarize memberships around selected landmark observations; it will not directly copy the visible circle into a graph.
@@ -577,28 +575,20 @@ Figure&nbsp;12.2: A thousand observations sampled from a circle in two coordinat
 </div>
 </div>
 <p>Now choose 100 landmarks with farthest-point sampling and build the Ball Mapper graph:</p>
-<div id="82b6b207" class="cell" data-execution_count="4">
+<div id="0e0591de" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> <span class="fu">farthest_points_sample_ids</span>(X, <span class="fl">100</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>bm <span class="op">=</span> <span class="fu">ball_mapper</span>(X, L, <span class="fl">0.35</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="4">
+<div class="cell-output cell-output-display" data-execution_count="5">
 <pre><code>Mapper graph with 100 vertices and 1076 edges</code></pre>
 </div>
 </div>
-<div id="cell-fig-ballmapper-dense" class="cell" data-execution_count="5">
+<div id="cell-fig-ballmapper-dense" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mapper_plot</span>(bm, node_values <span class="op">=</span> <span class="fu">node_colors</span>(bm, <span class="fu">first</span>.(X)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Found `resolution` in the theme when creating a `Scene`. The `resolution` keyword for `Scene`s and `Figure`s has been deprecated. Use `Figure(; size = ...` or `Scene(; size = ...)` instead, which better reflects that this is a unitless size and not a pixel resolution. The key could also come from `set_theme!` calls or related theming functions.
-
-<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ Makie ~/.julia/packages/Makie/UjJJY/src/scenes.jl:238</span>
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="5">
+<div class="cell-output cell-output-display" data-execution_count="6">
 <div id="fig-ballmapper-dense" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Ball Mapper with 100 landmarks and radius 0.35. Colors summarize the mean first coordinate of each node's observations; edges require a shared observation. Dense overlap produces 977 independent graph cycles, even though the layout looks like one ring.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ballmapper-dense-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="ballmapper_files/figure-html/fig-ballmapper-dense-output-2.svg" class="img-fluid figure-img" alt="Ball Mapper with 100 landmarks and radius 0.35. Colors summarize the mean first coordinate of each node's observations; edges require a shared observation. Dense overlap produces 977 independent graph cycles, even though the layout looks like one ring.">
+<img src="ballmapper_files/figure-html/fig-ballmapper-dense-output-1.svg" class="img-fluid figure-img" alt="Ball Mapper with 100 landmarks and radius 0.35. Colors summarize the mean first coordinate of each node's observations; edges require a shared observation. Dense overlap produces 977 independent graph cycles, even though the layout looks like one ring.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ballmapper-dense-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;12.3: Ball Mapper with 100 landmarks and radius 0.35. Colors summarize the mean first coordinate of each node’s observations; edges require a shared observation. Dense overlap produces 977 independent graph cycles, even though the layout looks like one ring.
@@ -610,7 +600,7 @@ Figure&nbsp;12.3: Ball Mapper with 100 landmarks and radius 0.35. Colors summari
 <section id="count-before-interpreting" class="level3" data-number="12.2.1">
 <h3 data-number="12.2.1" class="anchored" data-anchor-id="count-before-interpreting"><span class="header-section-number">12.2.1</span> Count before interpreting</h3>
 <p>The picture may look ring-shaped, but 100 balls of radius 0.35 overlap many neighbors. A dense ring-shaped <strong>graph</strong> can have many independent cycles. For a graph with <span class="math inline">\(V\)</span> vertices, <span class="math inline">\(E\)</span> edges, and <span class="math inline">\(c\)</span> connected components, <span class="math inline">\(\beta_1=E-V+c\)</span>:</p>
-<div id="67532768" class="cell" data-execution_count="6">
+<div id="7a40eb10" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">ball_diagnostics</span>(M)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    counts <span class="op">=</span> [<span class="fu">count</span>(C <span class="op">-&gt;</span> i <span class="kw">in</span> C, M.C) for i <span class="kw">in</span> <span class="fu">eachindex</span>(M.X)]</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    components <span class="op">=</span> <span class="fu">length</span>(<span class="fu">connected_components</span>(M.g))</span>
@@ -621,7 +611,7 @@ Figure&nbsp;12.3: Ball Mapper with 100 landmarks and radius 0.35. Colors summari
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
 <span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="fu">ball_diagnostics</span>(bm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="6">
+<div class="cell-output cell-output-display" data-execution_count="7">
 <pre><code>(nodes = 100, edges = 1076, components = 1, graph_beta1 = 977, covered_points = 1000, maximum_memberships = 14)</code></pre>
 </div>
 </div>
@@ -634,11 +624,11 @@ Figure&nbsp;12.3: Ball Mapper with 100 landmarks and radius 0.35. Colors summari
 \rho(L)=\max_{x\in X}\min_{l\in L}d(x,x_l).
 \]</span></p>
 <p>The sample is covered exactly when <span class="math inline">\(\epsilon\geq\rho(L)\)</span>, up to floating-point comparisons. We can measure it directly:</p>
-<div id="c2587375" class="cell" data-execution_count="7">
+<div id="0390bea7" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>rho_dense <span class="op">=</span> <span class="fu">maximum</span>(<span class="fu">minimum</span>(<span class="fu">dist_euclidean</span>(x, X[l]) <span class="cf">for</span> l <span class="kw">in</span> L) <span class="cf">for</span> x <span class="kw">in</span> X)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>(covering_radius <span class="op">=</span> rho_dense, chosen_radius <span class="op">=</span> <span class="fl">0.35</span>,</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a> all_points_covered <span class="op">=</span> <span class="fu">ball_diagnostics</span>(bm).covered_points <span class="op">==</span> <span class="fu">length</span>(X))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="7">
+<div class="cell-output cell-output-display" data-execution_count="8">
 <pre><code>(covering_radius = 0.04621368803530014, chosen_radius = 0.35, all_points_covered = true)</code></pre>
 </div>
 </div>
@@ -646,32 +636,25 @@ Figure&nbsp;12.3: Ball Mapper with 100 landmarks and radius 0.35. Colors summari
 </section>
 <section id="a-coarser-comparison" class="level3" data-number="12.2.3">
 <h3 data-number="12.2.3" class="anchored" data-anchor-id="a-coarser-comparison"><span class="header-section-number">12.2.3</span> A coarser comparison</h3>
-<p>Use eight well-spread landmarks and radius 0.45 on the same sample:</p>
-<div id="11e6b982" class="cell" data-execution_count="8">
+<p>Keep the sample and choose just eight well-spread landmarks. Will the old radius of 0.35 still cover every observation? Make a prediction before increasing it to 0.45.</p>
+<div id="43c6e281" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="bu">Random</span>.<span class="fu">seed!</span>(<span class="fl">2026</span>)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>L_sparse <span class="op">=</span> <span class="fu">farthest_points_sample_ids</span>(X, <span class="fl">8</span>)</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>bm_sparse <span class="op">=</span> <span class="fu">ball_mapper</span>(X, L_sparse, <span class="fl">0.45</span>)</span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>rho_sparse <span class="op">=</span> <span class="fu">maximum</span>(<span class="fu">minimum</span>(<span class="fu">dist_euclidean</span>(x, X[l]) <span class="cf">for</span> l <span class="kw">in</span> L_sparse) <span class="cf">for</span> x <span class="kw">in</span> X)</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>(covering_radius <span class="op">=</span> rho_sparse, diagnostics <span class="op">=</span> <span class="fu">ball_diagnostics</span>(bm_sparse))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="8">
-<pre><code>(covering_radius = 0.39004068833489347, diagnostics = (nodes = 8, edges = 8, components = 1, graph_beta1 = 1, covered_points = 1000, maximum_memberships = 2))</code></pre>
-</div>
-</div>
-<div id="cell-fig-ballmapper-coarse" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mapper_plot</span>(bm_sparse, node_values <span class="op">=</span> <span class="fu">node_colors</span>(bm_sparse, <span class="fu">first</span>.(X)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Found `resolution` in the theme when creating a `Scene`. The `resolution` keyword for `Scene`s and `Figure`s has been deprecated. Use `Figure(; size = ...` or `Scene(; size = ...)` instead, which better reflects that this is a unitless size and not a pixel resolution. The key could also come from `set_theme!` calls or related theming functions.
-
-<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ Makie ~/.julia/packages/Makie/UjJJY/src/scenes.jl:238</span>
-</pre>
-</div>
-</div>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>(covering_radius <span class="op">=</span> rho_sparse, covered_at_035 <span class="op">=</span> rho_sparse <span class="op">&lt;=</span> <span class="fl">0.35</span>,</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a> diagnostics <span class="op">=</span> <span class="fu">ball_diagnostics</span>(bm_sparse))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="9">
+<pre><code>(covering_radius = 0.39004068833489347, covered_at_035 = false, diagnostics = (nodes = 8, edges = 8, components = 1, graph_beta1 = 1, covered_points = 1000, maximum_memberships = 2))</code></pre>
+</div>
+</div>
+<div id="cell-fig-ballmapper-coarse" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mapper_plot</span>(bm_sparse, node_values <span class="op">=</span> <span class="fu">node_colors</span>(bm_sparse, <span class="fu">first</span>.(X)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="10">
 <div id="fig-ballmapper-coarse" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The same sample summarized using eight landmarks and radius 0.45. Colors again encode the mean first coordinate. Read the measured covering radius and graph counts alongside this coarser drawing: fewer landmarks alone do not guarantee coverage or recovery of a single loop.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ballmapper-coarse-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="ballmapper_files/figure-html/fig-ballmapper-coarse-output-2.svg" class="img-fluid figure-img" alt="The same sample summarized using eight landmarks and radius 0.45. Colors again encode the mean first coordinate. Read the measured covering radius and graph counts alongside this coarser drawing: fewer landmarks alone do not guarantee coverage or recovery of a single loop.">
+<img src="ballmapper_files/figure-html/fig-ballmapper-coarse-output-1.svg" class="img-fluid figure-img" alt="The same sample summarized using eight landmarks and radius 0.45. Colors again encode the mean first coordinate. Read the measured covering radius and graph counts alongside this coarser drawing: fewer landmarks alone do not guarantee coverage or recovery of a single loop.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ballmapper-coarse-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;12.4: The same sample summarized using eight landmarks and radius 0.45. Colors again encode the mean first coordinate. Read the measured covering radius and graph counts alongside this coarser drawing: fewer landmarks alone do not guarantee coverage or recovery of a single loop.
@@ -680,7 +663,7 @@ Figure&nbsp;12.4: The same sample summarized using eight landmarks and radius 0.
 </div>
 </div>
 </div>
-<p>This seeded comparison has eight nodes and eight edges in one component, hence one graph cycle, and covers all 1,000 observations. Its measured covering radius is about 0.390, below the chosen 0.45. Fewer landmarks make a simpler graph here, but an inadequate radius could also leave observations uncovered. Comparing the counts and coverage gives us more information than either drawing alone.</p>
+<p>The covering radius is about 0.390. At 0.35 we would lose observations even though the dense cover worked at that radius. At 0.45 the graph has eight nodes and eight edges in one component, hence one graph cycle, and covers all 1,000 observations. Its measured covering radius is about 0.390, below the chosen 0.45. Fewer landmarks make a simpler graph here, but an inadequate radius could also leave observations uncovered. Comparing the counts and coverage gives us more information than either drawing alone.</p>
 <p>Node marker size is scaled by the number of member observations, and color here is their mean first coordinate. The default graph layout is a drawing aid: node positions and drawn edge lengths are not original metric coordinates. Nodes can share observations, so their sizes are not disjoint population counts.</p>
 </section>
 </section>

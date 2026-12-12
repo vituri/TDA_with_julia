@@ -7,7 +7,7 @@ mkpath(CACHE)
 coarse=readdlm(joinpath(ROOT,"results","retrieval.csv"),',',Float64;header=true)[1]
 grid=readdlm(joinpath(ROOT,"results","retrieval_grid.csv"),',',Float64;header=true)[1]
 started=time()
-signature=(SOURCE_SHA256,bytes2hex(sha256(read(joinpath(@__DIR__,"../../../..","TDAPersistenceDiagrams.jl","src","additional_kernels.jl")))))
+signature=(SOURCE_SHA256,bytes2hex(sha256(read(joinpath(pkgdir(TDAPersistenceDiagrams),"src","additional_kernels.jl")))))
 open(joinpath(ROOT,"results","retrieval_refined_grid.csv"),"w") do gio
 open(joinpath(ROOT,"results","retrieval_refined.csv"),"w") do bio
 open(joinpath(ROOT,"results","retrieval_refined_predictions.csv"),"w") do pio

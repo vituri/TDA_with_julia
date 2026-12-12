@@ -15,6 +15,8 @@ You need [diagram distances and vectorization](computing_ph.qmd#sec-vectorizatio
 
 ## A reproducible shape library
 
+{{< include _includes/figure-theme.qmd >}}
+
 ```{julia}
 using CairoMakie
 using MetricSpaces
@@ -54,11 +56,13 @@ end
 
 shapes = repeat([:circle, :sphere, :torus, :two_circles, :blob], inner = 3)
 clouds = [sample_shape(s, 100, i) for (i, s) in enumerate(shapes)]
-shape_names = string.(shapes)
+shape_names = ["$s $(mod1(i, 3))" for (i, s) in enumerate(shapes)]
 comparison_scale = 3.0
 
 diagrams = [ripserer(Rips(X; threshold = comparison_scale), dim_max = 1) for X in clouds]
 ```
+
+The `:blob` generator samples a Gaussian cloud with support throughout three-dimensional space. The solid ball in the table below is an analogy for a region without a cavity. It has a definite boundary that the Gaussian lacks.
 
 The samples have matched point counts, but the geometry and sampling densities differ. These differences can affect the diagrams as much as the number of holes does. For an application, record the units, metric, preprocessing, sample sizes, and filtration horizon along with the distances.
 
@@ -129,6 +133,8 @@ fig
 ```
 
 Read the heatmap as a matrix of *between-cloud* distances. Row $i$ and column $j$ refer to two whole clouds, not two observations within a cloud. Its diagonal is zero and its entries are symmetric. For diagrams $D=\{[1,5)\}$ and $E=\{[1.2,4.8)\}$, matching their single points costs 0.2, less than deleting both to the diagonal. If instead $E$ is empty, the distance is 2. Thus neither an empty signature nor a low distance requires the original point clouds to coincide.
+
+Start at the bottom left. The zero diagonal rises to the right. Read the cell for `circle 1` against `circle 2`, about 0.1155. The corresponding cell for `torus 1` against `torus 2` is about 1.2995. Before interpreting the difference, [stop the filtration early](reader-labs.qmd#lab-horizon) and see which comparisons change.
 
 Look for small distances among repeated samples, then check the exceptions. Three samples per class are far too few to establish a reliable classifier, and matching point counts does not guarantee matching coverage of the underlying surfaces.
 

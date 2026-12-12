@@ -344,6 +344,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Shape analysis and comparison</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="../reader-labs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Four investigations in Julia</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -509,6 +515,8 @@ window.Quarto = {
 <h2 data-number="21.1" class="anchored" data-anchor-id="before-the-coefficient-comparison"><span class="header-section-number">21.1</span> Before the coefficient comparison</h2>
 <p>Review <a href="../timeseries.html">delay windows</a> and <a href="../homology.html#sec-homology-coefficients">coefficient fields</a>. A <em>harmonic</em> here is a sinusoid at an integer multiple of a fundamental frequency: <span class="math inline">\(\cos(2t)\)</span> is the second harmonic of <span class="math inline">\(\cos t\)</span>. Its amplitude is its multiplier. These signals have the same component frequencies, but weight their harmonics differently.</p>
 <p>Arithmetic in <span class="math inline">\(\mathbb F_3=\{0,1,2\}\)</span> is modulo three: <span class="math inline">\(1+1=2\)</span> and <span class="math inline">\(2+1=0\)</span>. In particular, <span class="math inline">\(2\)</span> is nonzero and invertible, unlike in <span class="math inline">\(\mathbb F_2\)</span>, where <span class="math inline">\(2=0\)</span>. Geometry can impose a relation involving two copies of a cycle, so this arithmetic difference can change the homology of the <em>same complex</em>. The coefficients are part of the mathematical question, not a numerical-precision setting.</p>
+<p>Suppose the central loop has class <span class="math inline">\(z\)</span> and the boundary has class <span class="math inline">\(2z\)</span>. What becomes of that boundary over <span class="math inline">\(\mathbb F_2\)</span>? Over <span class="math inline">\(\mathbb F_3\)</span>? Make your prediction before comparing the two rows of the results.</p>
+<p>A <em>Möbius strip</em> is made by gluing the ends of a rectangular strip after one half-twist. It has one boundary curve. In its integer first homology, this boundary goes twice around the central loop: <span class="math inline">\([\text{boundary}]=2[\text{center}]\)</span>. Modulo two that boundary class becomes zero; modulo three it remains a nonzero multiple of the center class. This small relation explains how adding a strip can kill a boundary-loop class over one field while preserving it over another. It gives the algebraic mechanism for the paper’s geometric argument, rather than deriving all of the sampled filtration’s endpoints.</p>
 </section>
 <section id="the-published-target" class="level2" data-number="21.2">
 <h2 data-number="21.2" class="anchored" data-anchor-id="the-published-target"><span class="header-section-number">21.2</span> The published target</h2>
@@ -640,7 +648,6 @@ Figure&nbsp;21.1: Our reproduction of the four-panel layout of Figure 3. Rows co
 </figure>
 </div>
 <p>For <span class="math inline">\(g_1\)</span>, changing from <span class="math inline">\(\mathbb F_2\)</span> to <span class="math inline">\(\mathbb F_3\)</span> increases maximum persistence by <strong>0.415972</strong>, approximately <strong>36.8%</strong>. Over <span class="math inline">\(\mathbb F_2\)</span>, the initial loop dies near 1.2 and another loop, born near 1.2, survives until 1.617578. Over <span class="math inline">\(\mathbb F_3\)</span>, one class survives across that transition. For <span class="math inline">\(g_2\)</span>, the change in maximum persistence is much smaller: <strong>0.010238</strong>, approximately <strong>0.7%</strong>.</p>
-<p>A <em>Möbius strip</em> is made by gluing the ends of a rectangular strip after one half-twist. It has one boundary curve. In its integer first homology, this boundary goes twice around the central loop: <span class="math inline">\([\text{boundary}]=2[\text{center}]\)</span>. Modulo two that boundary class becomes zero; modulo three it remains a nonzero multiple of the center class. This small relation explains how adding a strip can kill a boundary-loop class over one field while preserving it over another. It gives the algebraic mechanism for the paper’s geometric argument, rather than deriving all of the sampled filtration’s endpoints.</p>
 <p>The paper explains the pronounced <span class="math inline">\(g_1\)</span> effect through a Möbius strip that appears as more cross-window edges enter the filtration. Its boundary behaves differently over characteristic two and an odd characteristic. This is a concrete reason to record the coefficient field when reporting a periodicity score. A pipeline that always uses the default <code>modulus=2</code> can miss the stronger persistence visible over <span class="math inline">\(\mathbb F_3\)</span>.</p>
 <div id="fig-perea-barcode" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The computed $H_1$ barcode for $g_1$ over $\mathbb F_3$, drawn with `TDAplots.barcode_plot`.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -750,8 +757,7 @@ b_n=2\sin(\pi/n),\qquad d_n=\sqrt3.
 a_{\pm}^2=1\pm\frac{1}{5}
 \left|\frac{\sin(5\tau)}{\sin\tau}\right|.
 \]</span></p>
-<p>A <em>Gram matrix</em> lists the pairwise dot products of a collection of vectors. For the two vectors spanning this ellipse, its eigenvalues give the squared principal axis lengths. An eigenvalue is the scaling factor of a nonzero vector whose direction is preserved by the matrix. These two-dimensional calculations check the embedding geometry separately from persistence.</p>
-<p>Their direct Gram-matrix eigenvalues agree with this formula within <span class="math inline">\(4.44\times10^{-16}\)</span>. Equal axes occur at several resonances, including window fractions 0.4 and 0.8, so even a pure cosine need not yield a unique period estimate from a window sweep alone.</p>
+<p>The computed eigenvalues agree with this formula within <span class="math inline">\(4.44\times10^{-16}\)</span>. Equal axes occur at several resonances, including window fractions 0.4 and 0.8, so even a pure cosine need not yield a unique period estimate from a window sweep alone.</p>
 <div id="fig-perea-sensitivity" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Our extensions: normalized harmonic mixtures across window sizes; raw cosine ellipse geometry; finite-sample convergence; and two control distributions.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-perea-sensitivity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">

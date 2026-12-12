@@ -17,6 +17,8 @@ The pipeline is: digit intensities → foreground vertices → five scalar funct
 
 ## Data, seeds, and a held-out test set
 
+{{< include _includes/figure-theme.qmd >}}
+
 ```{julia}
 import MLDatasets
 using Images: Gray, mosaicview
@@ -30,7 +32,7 @@ using Flux
 
 MNIST provides 60,000 training and 10,000 test images, each $28\times28$ pixels. To keep a CPU render bounded, use 1,000 training images, 200 validation images drawn from the training split, and 300 images from the official test split. The first load downloads the dataset if needed; the code explicitly accepts that dataset download.
 
-The **training set** fits the persistence-image grids, feature scaling, and classifier weights. The **validation set** checks those choices. The **test set** is used at the end, once the choices are fixed. Looking at test mistakes and then changing the model turns that set into development data; a new held-out evaluation would be needed.
+The **training set** fits the persistence-image grids, feature scaling, and classifier weights. The **validation set** checks those choices. The **test set** is used at the end, once the choices are fixed. We will also leave another 1,000 official test images untouched for a final check of the combined classifier. Looking at test mistakes and then changing the model turns that set into development data; a new held-out evaluation would be needed.
 
 ```{julia}
 #| label: fig-digits-training-mosaic
@@ -55,7 +57,7 @@ y_validation = Int.(train_labels[validation_ids])
 mosaicview([Gray.(fig) for fig in training_figs[1:100]]; nrow = 10, rowmajor = true)
 ```
 
-Larger subsets improve the experiment but increase the cost of five filtrations per image and the associated feature transformations. Start here, record the runtime on your machine, and increase the sizes gradually. Training on all 60,000 images is an optional experiment, not a promise of a few seconds.
+A larger training sample gives the classifier more handwriting to learn from. A larger test sample gives us a more precise estimate of its accuracy. Both cost time. Start small and time the five filtrations before increasing the sample.
 
 ## From ink to a filtered grid
 
@@ -120,6 +122,8 @@ Colorbar(f[1, 2], hm)
 f
 ```
 
+Read one column of `distances` as the distances from one ink pixel to every other ink pixel. Taking the mean along `dims = 1` collapses the rows, leaving one value per column. Then `zip(ids, means)` hands the loop one pixel location and its mean at a time.
+
 ### Superlevels, foreground, and background
 
 To grow from high eccentricity toward low eccentricity, turn superlevels into sublevels. Use $g=C-e$, where $C=\sqrt2$ is a common bound for distances in the unit square. Then $g\leq a$ means $e\geq C-a$.
@@ -182,6 +186,15 @@ filtrations = [
     (name = "Reverse horizontal", f = fig -> directional_values(fig; axis = 2, reverse = true), ceiling = 1.0),
 ]
 
+# One sweep, one digit, two diagrams
+vertical = filtrations[2]
+one_pair = digit_diagrams(example_fig, vertical.f, vertical.ceiling)
+(length(one_pair[1]), length(one_pair[2]))
+```
+
+The first count is the number of component bars, the second the number of loop bars. How can two digits with different counts both give the classifier a vector of the same length? Fit a grid for each dimension on **training** diagrams, then flatten each grid into a column.
+
+```{julia}
 function fit_digit_image(diagrams, ceiling; resolution = 8, sigma = 0.08)
     if any(isfinite, Iterators.flatten(diagrams))
         PersistenceImage(diagrams; size = resolution, sigma = sigma)
@@ -196,20 +209,31 @@ function fit_digit_vectorizers(diagrams, ceiling)
      h1 = fit_digit_image(last.(diagrams), ceiling))
 end
 
-function digit_features(diagrams, vectorizers)
-    vectors = [Float32.([
-        vec(vectorizers.h0(pd[1]));
-        vec(vectorizers.h1(pd[2]));
+function digit_vector(pd, fitted)
+    Float32.([
+        vec(fitted.h0(pd[1]));
+        vec(fitted.h1(pd[2]));
         count(bar -> !isfinite(bar), pd[1]);
         count(bar -> !isfinite(bar), pd[2])
-    ]) for pd in diagrams]
-    reduce(hcat, vectors)  # rows are features; columns are images
+    ])
 end
 
+# The outer list chooses a sweep. The inner list visits every training digit.
 training_diagrams = [[digit_diagrams(fig, spec.f, spec.ceiling) for fig in training_figs]
                      for spec in filtrations]
 vectorizers = [fit_digit_vectorizers(pds, spec.ceiling)
                for (pds, spec) in zip(training_diagrams, filtrations)]
+length(digit_vector(one_pair, vectorizers[2]))
+```
+
+Count along with Julia. We have $8\times8$ entries for components, another $8\times8$ for loops and two counts of survivors. That gives **130 features** for this sweep. `reduce(hcat, vectors)` places the vectors side by side. A column now stands for a whole handwritten digit.
+
+```{julia}
+function digit_features(diagrams, fitted)
+    vectors = [digit_vector(pd, fitted) for pd in diagrams]
+    reduce(hcat, vectors)
+end
+
 training_features = [digit_features(pds, fitted) for (pds, fitted) in zip(training_diagrams, vectorizers)]
 
 function transform_digits(figures, specifications, fitted_vectorizers)
@@ -249,13 +273,19 @@ An image can be zero even when the digit has a surviving hole: its separate fina
 
 ## Classifiers and baselines
 
-We compare three predefined models: eccentricity features alone, all five filtrations, and a linear classifier on raw grayscale pixels. Also report the majority-label baseline. All models use the same training and validation images.
+We will ask three questions of the same handwriting.
+
+1. Does direction help? Compare eccentricity alone with all five filtrations using the same kind of neural network.
+2. How much depends on the classifier? Give a linear classifier the five filtrations and compare it with a linear classifier on raw pixels.
+3. Can either representation supply information missing from the other? Stack the two sets of features for a third linear classifier.
+
+The two additional linear comparisons were prompted by a first look at the original three models. Treat them as exploratory. To confirm a choice made here, reserve fresh images. The majority label gives us a reference that ignores the handwriting altogether.
 
 Fit feature scaling on training columns only. Features that never vary receive scale 1, avoiding division by zero. The same mean and scale transform validation and test columns.
 
 ### What the learning code does
 
-A *linear classifier* assigns a score $w_c^\mathsf T x+b_c$ to each label $c$ and predicts the largest score. A dense layer computes all these affine scores at once. For the topological models, a hidden dense layer is followed by `relu`, the coordinatewise function $\max(0,z)$, and another dense layer. That intermediate nonlinearity lets the model express more than a single affine rule.
+A *linear classifier* assigns a score $w_c^\mathsf T x+b_c$ to each label $c$ and predicts the largest score. A dense layer computes all these affine scores at once. For the two neural networks, a hidden dense layer is followed by `relu`, the coordinatewise function $\max(0,z)$, and another dense layer. That intermediate nonlinearity lets the model express more than a single affine rule.
 
 The code converts labels to *one-hot vectors* (one entry 1 at the correct label and the others 0). Its loss, `logitcrossentropy`, encourages a high score for that label relative to the others. Optimization updates weights using small *batches* of training examples; one *epoch* is one pass through the training collection. These are fitting choices, not extra topological operations. Accuracy is the fraction of predicted labels that equal the recorded labels.
 
@@ -282,6 +312,13 @@ V_all = scale_features(combine_filtrations(validation_features), all_scaling)
 raw_features(figures) = Float32.(reduce(hcat, vec.(figures)))
 X_pixels, V_pixels = raw_features(training_figs), raw_features(validation_figs)
 
+X_joint = vcat(X_pixels, X_all)
+(size(X_all), size(X_pixels), size(X_joint))
+```
+
+The completed foreground is the same in every sweep. Counting its components and loops five times would give those values extra weight. We keep the counts once, giving $5\times128+2=642$ rows for topology. The joint model adds $28\times28=784$ grayscale values. Each of the 1,000 columns still refers to the same image in both matrices. In `fit_scaling`, `dims = 2` averages across those columns, one mean per feature.
+
+```{julia}
 function train_classifier(X, labels; nonlinear = true, seed = 1, epochs = 20)
     Random.seed!(seed)
     model = nonlinear ? Chain(Dense(size(X, 1) => 64, relu), Dense(64 => 10)) :
@@ -300,22 +337,31 @@ end
 model_eccentricity = train_classifier(X_eccentricity, y_train; seed = 11)
 model_all = train_classifier(X_all, y_train; seed = 12)
 model_pixels = train_classifier(X_pixels, y_train; nonlinear = false, seed = 13)
+model_linear_tda = train_classifier(X_all, y_train; nonlinear = false, seed = 13)
+model_joint = train_classifier(X_joint, y_train; nonlinear = false, seed = 13)
+
 predict_labels(model, X) = Int.(Flux.onecold(model(X), 0:9))
-accuracy(model, X, y) = mean(predict_labels(model, X) .== y)
 majority_label = argmax([count(==(label), y_train) for label in 0:9]) - 1
 
-validation_results = DataFrame(
-    Model = ["Majority label", "Raw pixels, linear", "Eccentricity, ReLU", "Five filtrations, ReLU"],
-    Training_accuracy = [mean(y_train .== majority_label),
-        accuracy(model_pixels, X_pixels, y_train), accuracy(model_eccentricity, X_eccentricity, y_train),
-        accuracy(model_all, X_all, y_train)],
-    Validation_accuracy = [mean(y_validation .== majority_label),
-        accuracy(model_pixels, V_pixels, y_validation), accuracy(model_eccentricity, V_eccentricity, y_validation),
-        accuracy(model_all, V_all, y_validation)])
-validation_results
+function predictions(ecc, all_five, pixels)
+    DataFrame(
+        Majority = fill(majority_label, size(pixels, 2)),
+        EccReLU = predict_labels(model_eccentricity, ecc),
+        FiveReLU = predict_labels(model_all, all_five),
+        Pixels = predict_labels(model_pixels, pixels),
+        FiveLinear = predict_labels(model_linear_tda, all_five),
+        JointLinear = predict_labels(model_joint, vcat(pixels, all_five)))
+end
+
+accuracies(pred, truth) = [mean(column .== truth) for column in eachcol(pred)]
+train_pred = predictions(X_eccentricity, X_all, X_pixels)
+val_pred = predictions(V_eccentricity, V_all, V_pixels)
+validation_results = DataFrame(Model = names(train_pred),
+    Train = accuracies(train_pred, y_train),
+    Validation = accuracies(val_pred, y_validation))
 ```
 
-The `relu` activation makes the topological classifiers nonlinear. Without an activation, two stacked dense layers compose to an affine map. Persistence features themselves are nonlinear functions of the original image; that is a separate issue from the classifier's architecture.
+The `relu` activation makes `EccReLU` and `FiveReLU` nonlinear. Without an activation, two stacked dense layers compose to an affine map. Persistence features themselves are nonlinear functions of the original image; that is a separate issue from the classifier's architecture.
 
 Read the table before judging the result. Does adding directional information help on validation data? Is the training/validation gap larger? How strong is the raw-pixel baseline? The answer is measured by this run; more features do not guarantee an improvement. The small samples and fixed 20-epoch training schedule make this an illustrative comparison.
 
@@ -337,14 +383,13 @@ T_eccentricity = scale_features(test_features[1], eccentricity_scaling)
 T_all = scale_features(combine_filtrations(test_features), all_scaling)
 T_pixels = raw_features(test_figs)
 
+test_pred = predictions(T_eccentricity, T_all, T_pixels)
 results = copy(validation_results)
-results.Test_accuracy = [mean(y_test .== majority_label),
-    accuracy(model_pixels, T_pixels, y_test), accuracy(model_eccentricity, T_eccentricity, y_test),
-    accuracy(model_all, T_all, y_test)]
+results.Test = accuracies(test_pred, y_test)
 results
 ```
 
-In the seeded run, eccentricity features give about 67% test accuracy, the five-filtration model about 91.7%, and the raw-pixel linear baseline 90%. Directional information helps substantially relative to the eccentricity descriptor in this experiment. The smaller difference from raw pixels needs more evidence before we claim an advantage.
+Of 300 test images, the eccentricity network gets 201 right and the five-filtration network gets 275. Now read just the three linear rows. Raw pixels give 270 correct predictions, the five filtrations give 275, and stacking both gives 286. The combined model also had the highest validation accuracy, 187 out of 200. It has more input weights than either linear model alone, so this comparison leaves room for several explanations.
 
 These fractions estimate performance on this held-out subset, with sampling uncertainty. At 300 images, one extra error changes accuracy by about 0.33 percentage points. Avoid reading a small difference as a definitive ranking; repeat a predefined evaluation on larger independent samples when the distinction matters.
 
@@ -356,7 +401,7 @@ A confusion matrix keeps all ten labels even when a subset contains no example o
 #| label: fig-digits-confusion
 #| fig-cap: "Held-out predictions from the five-filtration model. Rows are true digits and columns predicted digits; each row is normalized to a percentage. Diagonal entries are correct predictions and off-diagonal entries identify confusions, with the same 0–100 color range throughout."
 #| fig-alt: "Held-out predictions from the five-filtration model. Rows are true digits and columns predicted digits; each row is normalized to a percentage. Diagonal entries are correct predictions and off-diagonal entries identify confusions, with the same 0–100 color range throughout."
-y_pred = predict_labels(model_all, T_all)
+y_pred = test_pred.FiveReLU
 confusion = zeros(Int, 10, 10)
 for (actual, predicted) in zip(y_test, y_pred)
     confusion[actual + 1, predicted + 1] += 1
@@ -408,4 +453,99 @@ No. The model's coordinates were defined by the training grid. Reuse it, report 
 Its infinite interval is ignored by the persistence image, but the final $H_1$ count records it. Background vertices never enter this filtration. The endpoint is an observation boundary, not a measured death.
 :::
 
-The representation is the main lesson: invariance can help remove nuisances, but it can also remove the distinction needed for a label. Directional topology, grayscale pixels, and other descriptors can complement one another. A useful next experiment combines topological features with a pixel model, then compares it with both baselines under the same held-out protocol.
+## Can we tell a 6 from a 9? {#sec-six-nine}
+
+Put a finger on row 6, column 9 of the confusion matrix, then on row 9, column 6. Suppose both cells are empty. Would that mean every 6 and every 9 was read correctly? Count the other errors before you answer.
+
+```{julia}
+six = y_test .== 6
+nine = y_test .== 9
+println((sixes = count(six), nines = count(nine)))
+
+function read_pair(pred)
+    to9 = count(six .& (pred .== 9))
+    to6 = count(nine .& (pred .== 6))
+    correct = count((six .| nine) .& (pred .== y_test))
+    other = count(six .| nine) - correct - to9 - to6
+    (SixToNine = to9, NineToSix = to6, Other = other, Correct = correct)
+end
+
+pair_results = DataFrame([read_pair(p) for p in eachcol(test_pred)])
+insertcols!(pair_results, 1, :Model => names(test_pred))
+```
+
+`SixToNine` has a denominator of 32 and `NineToSix` a denominator of 38. The last two columns count, respectively, mistakes involving a third digit and correct predictions among all 70. Each row must add up to 70.
+
+```{julia}
+#| label: fig-digits-swaps
+#| fig-cap: "The first two direct swaps in each direction by the eccentricity network. Read the same handwriting three ways. The labels below each image are predictions from the two networks and the linear pixel model."
+#| fig-alt: "Two sixes and two nines misread as one another by the eccentricity network, with predictions for each image from three classifiers."
+#| code-fold: true
+swaps6 = findall(six .& (test_pred.EccReLU .== 9))
+swaps9 = findall(nine .& (test_pred.EccReLU .== 6))
+examples = vcat(first(swaps6, 2), first(swaps9, 2))
+if !isempty(examples)
+    f = Figure(size = (720, 270))
+    for (j, i) in enumerate(examples)
+        ax = Axis(f[1, j], title = "True $(y_test[i])",
+                  aspect = DataAspect(), yreversed = true)
+        hidedecorations!(ax)
+        heatmap!(ax, permutedims(test_figs[i]); colormap = :grays)
+        Label(f[2, j], "Eccentricity   $(test_pred.EccReLU[i])\n" *
+                       "Five sweeps   $(test_pred.FiveReLU[i])\n" *
+                       "Pixels             $(test_pred.Pixels[i])"; justification = :left)
+    end
+    f
+end
+```
+
+Two models can get the same number right and miss different examples. How many of the 70 did only one of our two strongest original models read correctly?
+
+```{julia}
+five_ok = test_pred.FiveReLU .== y_test
+pixel_ok = test_pred.Pixels .== y_test
+pair = six .| nine
+(both = count(pair .& five_ok .& pixel_ok),
+ five_only = count(pair .& five_ok .& .!pixel_ok),
+ pixels_only = count(pair .& .!five_ok .& pixel_ok),
+ neither = count(pair .& .!five_ok .& .!pixel_ok))
+```
+
+The eccentricity network read eight 6s as 9s and six 9s as 6s. With directional sweeps, all 14 direct swaps disappeared. Seven digits still went to other labels. The linear pixel model also got 63 of 70 right with zero direct swaps.
+
+Look more closely at those two scores of 63. The models agreed on 57 correct answers. Each read six digits correctly that the other missed, and both missed one. There is room to learn from both representations. The joint linear model read **67 out of 70** correctly. It had three errors, all involving other digits.
+
+### One last check on fresh handwriting
+
+We have already looked at these mistakes. Let us keep the fitted models exactly as they are and take the **next 1,000** images from the same random ordering of the official test set. Our question is fixed before opening them. Does the joint linear classifier still get more answers right than either linear classifier alone? Count correct answers overall and on the 6s and 9s, and keep direct swaps separate.
+
+```{julia}
+test_order = randperm(MersenneTwister(2027), length(test_labels))
+fresh_ids = test_order[(n_test + 1):(n_test + 1_000)]
+@assert isempty(intersect(test_ids, fresh_ids))
+fresh_figs = as_figures(test_pixels, fresh_ids)
+fresh_y = Int.(test_labels[fresh_ids])
+fresh_features = transform_digits(fresh_figs, filtrations, vectorizers)
+fresh_all = scale_features(combine_filtrations(fresh_features), all_scaling)
+fresh_pixels = raw_features(fresh_figs)
+fresh_pair = (fresh_y .== 6) .| (fresh_y .== 9)
+println((total = length(fresh_y), six_or_nine = count(fresh_pair)))
+
+function fresh_score(name, model, X)
+    pred = predict_labels(model, X)
+    correct = pred .== fresh_y
+    swaps = ((fresh_y .== 6) .& (pred .== 9)) .| ((fresh_y .== 9) .& (pred .== 6))
+    (Model = name, Correct = count(correct),
+     PairCorrect = count(fresh_pair .& correct), Swaps = count(swaps))
+end
+
+DataFrame([fresh_score("Pixels", model_pixels, fresh_pixels),
+           fresh_score("FiveLinear", model_linear_tda, fresh_all),
+           fresh_score("JointLinear", model_joint, vcat(fresh_pixels, fresh_all))])
+```
+
+The joint classifier got **928 of 1,000** right, compared with 866 for pixels and 857 for the five filtrations alone. Among the 195 sixes and nines, the joint classifier led again with 175 correct. Yet it made one direct swap. Pixels alone made none and still missed 27 of these digits. If you only counted swaps, which model would you choose? If every wrong label cost the same, would you choose it again?
+
+These are new images from the same dataset. A check on another source of handwriting would ask a harder question.
+
+Imagine turning this page upside down. The distances between the dots of ink have stayed exactly the same. Your answer to “6 or 9?” may just have changed. Before choosing an invariant, ask which changes you want your classifier to ignore. Here the direction of the page was part of the answer.

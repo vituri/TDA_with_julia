@@ -37,6 +37,10 @@ Some identifiers refer to different levels of the assay. A *probe* is a measured
 
 ER-positive denotes the recorded estrogen-receptor category. c-MYB refers to the protein associated with the `MYB` gene; c-MYB-high is a statement about a chosen expression or protein criterion, not another name for every ER-positive tumor. The historical subgroup and its criterion must be recovered to reproduce that subgroup's reported outcomes.
 
+If a table reports 22 Mapper nodes, does that identify 22 tumors? Look for the number of distinct samples represented before drawing a conclusion.
+
+For a two-coordinate model, let healthy variation span the horizontal axis, with basis vector $U=(1,0)^\mathsf T$. A measurement $t=(3,4)^\mathsf T$ has $N_c(t)=(3,0)^\mathsf T$ and $D_c(t)=(0,4)^\mathsf T$. They add to $t$, and their dot product is zero. The residual norm is 4, so the fourth-power filter would be $4^4=256$. Changing the healthy subspace changes that residual even though the measurement is fixed. The real calculation applies the same projection to thousands of feature coordinates.
+
 ## Recover the historical inputs
 
 The data used here have two different origins. The tumor cohort is the
@@ -139,8 +143,6 @@ $$
 
 This is a linear model through the origin. We do not center gene rows, add a
 regression intercept, or apply PCA directly to the tumor cohort.
-
-For a two-coordinate model, let healthy variation span the horizontal axis, with basis vector $U=(1,0)^\mathsf T$. A measurement $t=(3,4)^\mathsf T$ has $N_c(t)=(3,0)^\mathsf T$ and $D_c(t)=(0,4)^\mathsf T$. They add to $t$, and their dot product is zero. The residual norm is 4, so the fourth-power filter would be $4^4=256$. Changing the healthy subspace changes that residual even though the measurement is fixed. The real calculation applies the same projection to thousands of feature coordinates.
 
 The FLAT step in our script is short enough to inspect:
 
@@ -312,7 +314,7 @@ A graph node represents an overlapping group of samples, whereas the published n
 ## Rerun and inspect the evidence
 
 The chapter embeds precomputed figures and uses static Julia fences. It renders
-without downloads or computation. From the JuliaTDA workspace root:
+without downloads or computation. Complete [book setup](../reproducing-papers.qmd#sec-experiment-setup) once to unpack the JuliaTDA sources. Run the following from the workspace root.
 
 ```bash
 # Optional: recover the ignored large archives and rebuild checked-in inputs.

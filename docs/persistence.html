@@ -363,6 +363,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Shape analysis and comparison</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="./reader-labs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Four investigations in Julia</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -484,7 +490,7 @@ window.Quarto = {
   <li><a href="#lifetime-is-not-significance" id="toc-lifetime-is-not-significance" class="nav-link" data-scroll-target="#lifetime-is-not-significance"><span class="header-section-number">7.3.2</span> Lifetime is not significance</a></li>
   </ul></li>
   <li><a href="#bottleneck-distance" id="toc-bottleneck-distance" class="nav-link" data-scroll-target="#bottleneck-distance"><span class="header-section-number">7.4</span> Bottleneck distance</a></li>
-  <li><a href="#clustering-revisited-single-linkage-and-h_0" id="toc-clustering-revisited-single-linkage-and-h_0" class="nav-link" data-scroll-target="#clustering-revisited-single-linkage-and-h_0"><span class="header-section-number">7.5</span> Clustering revisited: single linkage and <span class="math inline">\(H_0\)</span></a></li>
+  <li><a href="#sec-single-linkage" id="toc-sec-single-linkage" class="nav-link" data-scroll-target="#sec-single-linkage"><span class="header-section-number">7.5</span> Clustering revisited: single linkage and <span class="math inline">\(H_0\)</span></a></li>
   <li><a href="#sec-stability" id="toc-sec-stability" class="nav-link" data-scroll-target="#sec-stability"><span class="header-section-number">7.6</span> Two stability statements</a>
   <ul class="collapse">
   <li><a href="#perturbing-a-function-on-the-same-space" id="toc-perturbing-a-function-on-the-same-space" class="nav-link" data-scroll-target="#perturbing-a-function-on-the-same-space"><span class="header-section-number">7.6.1</span> Perturbing a function on the same space</a></li>
@@ -559,6 +565,24 @@ window.Quarto = {
 [z]\longmapsto[z].
 \]</span></p>
 <p>The notation looks unchanged, but the target class may now be zero: the larger complex may contain a filling that was absent before. These maps compose consistently: <span class="math inline">\(\phi_{s,u}=\phi_{t,u}\phi_{s,t}\)</span> for <span class="math inline">\(s\leq t\leq u\)</span>. The vector spaces <strong>together with these maps</strong> form a <em>persistence module</em>.</p>
+<p><strong>At noon we see one loop. At one o’clock we still see one. Did it survive?</strong> Start with the three edges of a triangle. In experiment A leave them alone. In B fill that triangle at one o’clock and at that same instant add the edges of a new triangle on three new vertices. We are free to add the face later in an abstract filtration.</p>
+<p>Both experiments have <span class="math inline">\(\beta_1=1\)</span> at both times. Draw the two barcodes before reading on.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Which bar crosses one o'clock?">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Which bar crosses one o’clock?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>In A the original cycle survives. The map has rank one and one bar crosses the hour. In B the original cycle becomes a boundary, so its class maps to zero. The map has rank zero. One bar ends and another begins at exactly the same time. A count alone conceals the replacement.</p>
+</div>
+</div>
+</div>
 <p>For the square’s <span class="math inline">\(H_1\)</span>, the three distinct stages are</p>
 <p><span class="math display">\[
 0\ \longrightarrow\ \mathbb F_2\langle[z]\rangle\ \longrightarrow\ 0,
@@ -581,7 +605,7 @@ window.Quarto = {
 <section id="see-the-three-complexes" class="level3" data-number="7.2.1">
 <h3 data-number="7.2.1" class="anchored" data-anchor-id="see-the-three-complexes"><span class="header-section-number">7.2.1</span> See the three complexes</h3>
 <p>The following computation uses four fixed points, with no randomness. We include the full range of square distances by setting the threshold to <span class="math inline">\(2\)</span>.</p>
-<div id="bddea2e1" class="cell" data-execution_count="2">
+<div id="177e80f1" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CairoMakie</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">TDARipserer</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">TDAPersistenceDiagrams</span></span>
@@ -599,13 +623,13 @@ window.Quarto = {
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="pp">@assert</span> <span class="fu">death</span>(<span class="fu">only</span>(square_diagrams[<span class="fl">2</span>])) <span class="op">≈</span> <span class="fu">sqrt</span>(<span class="fl">2</span>)</span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>[[(<span class="fu">birth</span>(i), <span class="fu">death</span>(i)) for i <span class="kw">in</span> d] for d <span class="kw">in</span> square_diagrams]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="2">
+<div class="cell-output cell-output-display" data-execution_count="3">
 <pre><code>2-element Vector{Vector{Tuple{Float64, Float64}}}:
  [(0.0, 1.0), (0.0, 1.0), (0.0, 1.0), (0.0, Inf)]
  [(1.0, 1.4142135623730951)]</code></pre>
 </div>
 </div>
-<div id="cell-fig-square-filtration" class="cell" data-execution_count="3">
+<div id="cell-fig-square-filtration" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Draw the three square stages</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span></span>
@@ -650,19 +674,11 @@ window.Quarto = {
 <span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>    fig</span>
 <span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Found `resolution` in the theme when creating a `Scene`. The `resolution` keyword for `Scene`s and `Figure`s has been deprecated. Use `Figure(; size = ...` or `Scene(; size = ...)` instead, which better reflects that this is a unitless size and not a pixel resolution. The key could also come from `set_theme!` calls or related theming functions.
-
-<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ Makie ~/.julia/packages/Makie/UjJJY/src/scenes.jl:238</span>
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="3">
+<div class="cell-output cell-output-display" data-execution_count="4">
 <div id="fig-square-filtration" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The square filtration: four points, a loop, and then a full simplex. The final panel draws a tetrahedral realization with new display coordinates; its filtration scale still comes from the original square distances. The tetrahedron includes its solid interior.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-square-filtration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="persistence_files/figure-html/fig-square-filtration-output-2.svg" class="img-fluid figure-img" alt="The square filtration: four points, a loop, and then a full simplex. The final panel draws a tetrahedral realization with new display coordinates; its filtration scale still comes from the original square distances. The tetrahedron includes its solid interior.">
+<img src="persistence_files/figure-html/fig-square-filtration-output-1.svg" class="img-fluid figure-img" alt="The square filtration: four points, a loop, and then a full simplex. The final panel draws a tetrahedral realization with new display coordinates; its filtration scale still comes from the original square distances. The tetrahedron includes its solid interior.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-square-filtration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;7.1: The square filtration: four points, a loop, and then a full simplex. The final panel draws a tetrahedral realization with new display coordinates; its filtration scale still comes from the original square distances. The tetrahedron includes its solid interior.
@@ -689,7 +705,7 @@ H_1:&amp;[1,\sqrt2).
 \end{array}
 \]</span></p>
 <p>The <em>persistence diagram</em> instead places one point <span class="math inline">\((b,d)\)</span> for each interval. It is a <strong>multiset</strong>, so our three copies of <span class="math inline">\((0,1)\)</span> must not collapse into one feature merely because they overlap in a plot. The essential interval has death <span class="math inline">\(\infty\)</span> and is displayed separately from finite deaths.</p>
-<div id="cell-fig-square-barcode-diagram" class="cell" data-execution_count="4">
+<div id="cell-fig-square-barcode-diagram" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Draw and annotate the computed barcode and diagram</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span></span>
@@ -741,19 +757,11 @@ H_1:&amp;[1,\sqrt2).
 <span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>    fig</span>
 <span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Found `resolution` in the theme when creating a `Scene`. The `resolution` keyword for `Scene`s and `Figure`s has been deprecated. Use `Figure(; size = ...` or `Scene(; size = ...)` instead, which better reflects that this is a unitless size and not a pixel resolution. The key could also come from `set_theme!` calls or related theming functions.
-
-<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ Makie ~/.julia/packages/Makie/UjJJY/src/scenes.jl:238</span>
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="4">
+<div class="cell-output cell-output-display" data-execution_count="5">
 <div id="fig-square-barcode-diagram" class="quarto-float quarto-figure quarto-figure-center anchored" alt="One filtration, two summaries. Blue marks H₀ and orange marks H₁. The three finite H₀ bars overlap at the same diagram point, labeled ×3. Infinity is drawn at an arbitrary display position, not a measured death time. Closed birth markers and open death markers illustrate the half-open interval convention.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-square-barcode-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="persistence_files/figure-html/fig-square-barcode-diagram-output-2.svg" class="img-fluid figure-img" alt="One filtration, two summaries. Blue marks H₀ and orange marks H₁. The three finite H₀ bars overlap at the same diagram point, labeled ×3. Infinity is drawn at an arbitrary display position, not a measured death time. Closed birth markers and open death markers illustrate the half-open interval convention.">
+<img src="persistence_files/figure-html/fig-square-barcode-diagram-output-1.svg" class="img-fluid figure-img" alt="One filtration, two summaries. Blue marks H₀ and orange marks H₁. The three finite H₀ bars overlap at the same diagram point, labeled ×3. Infinity is drawn at an arbitrary display position, not a measured death time. Closed birth markers and open death markers illustrate the half-open interval convention.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-square-barcode-diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;7.2: One filtration, two summaries. Blue marks H₀ and orange marks H₁. The three finite H₀ bars overlap at the same diagram point, labeled ×3. Infinity is drawn at an arbitrary display position, not a measured death time. Closed birth markers and open death markers illustrate the half-open interval convention.
@@ -814,8 +822,8 @@ d_B(D,E)=\inf_\gamma\ \sup_p\|p-\gamma(p)\|_\infty,
 <p>Essential points with infinite death cannot be matched to the finite diagonal at finite cost. They must be matched to compatible essential points, with their birth difference determining the cost. If the essential counts differ, the usual extended bottleneck distance is infinite. Specify how essential or truncated intervals are handled before comparing diagrams.</p>
 <p>A zero diagram distance does not imply that the original datasets are identical. Diagram distance is a metric on suitable diagram spaces, but only a <strong>pseudometric on datasets</strong> after applying a summary that can send different datasets to the same diagram.</p>
 </section>
-<section id="clustering-revisited-single-linkage-and-h_0" class="level2" data-number="7.5">
-<h2 data-number="7.5" class="anchored" data-anchor-id="clustering-revisited-single-linkage-and-h_0"><span class="header-section-number">7.5</span> Clustering revisited: single linkage and <span class="math inline">\(H_0\)</span></h2>
+<section id="sec-single-linkage" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="sec-single-linkage"><span class="header-section-number">7.5</span> Clustering revisited: single linkage and <span class="math inline">\(H_0\)</span></h2>
 <p>At a Rips scale <span class="math inline">\(t\)</span>, two points belong to the same component if a path of edges of length at most <span class="math inline">\(t\)</span> joins them. This is exactly the partition produced by <strong>single-linkage</strong> hierarchical clustering at threshold <span class="math inline">\(t\)</span>.</p>
 <p>The correspondence does not hold for arbitrary hierarchical methods. Complete linkage and average linkage use different merge rules; they do not simply take connected components of the threshold graph.</p>
 <p>A labeled dendrogram records which groups of points merge. The <span class="math inline">\(H_0\)</span> barcode records their birth and death scales, with multiplicities, but omits those memberships and much of the merge-tree structure. It is therefore a summary of the single-linkage process, rather than a dendrogram with all information preserved. Ties may be resolved differently in a binary drawing while producing the same partitions at each distinct scale.</p>
@@ -850,6 +858,7 @@ d_B(\operatorname{Dgm}_k\mathrm{VR}(X),
 <h2 data-number="7.7" class="anchored" data-anchor-id="what-we-have-gained"><span class="header-section-number">7.7</span> What we have gained</h2>
 <p>We can now follow classes rather than merely count them at isolated scales. The square’s single loop gives the interval <span class="math inline">\([1,\sqrt2)\)</span>; its components give three finite intervals and one essential interval. Barcodes and diagrams record the same interval data, and stability tells us how that data responds to certain input changes.</p>
 <p>In the next chapter, we will compute less toy-like examples in Julia. Keep the square nearby as a sanity check: it is small enough that we do not have to trust either the computer or the author blindly.</p>
+<p>Try the <a href="./reader-labs.html#lab-rectangle">rectangle investigation</a>. Does stretching the square lengthen its loop interval?</p>
 </section>
 <section id="stop-and-predict" class="level2" data-number="7.8">
 <h2 data-number="7.8" class="anchored" data-anchor-id="stop-and-predict"><span class="header-section-number">7.8</span> Stop and predict</h2>
@@ -857,7 +866,7 @@ d_B(\operatorname{Dgm}_k\mathrm{VR}(X),
 <li>At scales <span class="math inline">\(0.9\)</span>, <span class="math inline">\(1\)</span>, and <span class="math inline">\(\sqrt2\)</span>, what are the square’s <span class="math inline">\(\beta_0\)</span> and <span class="math inline">\(\beta_1\)</span>? Why does the answer at the endpoint matter?</li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled" title="Answer: count half-open bars">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -866,7 +875,7 @@ d_B(\operatorname{Dgm}_k\mathrm{VR}(X),
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>At <span class="math inline">\(0.9\)</span>, <span class="math inline">\((\beta_0,\beta_1)=(4,0)\)</span>. At <span class="math inline">\(1\)</span>, the three finite component bars have ended and the loop bar has begun, giving <span class="math inline">\((1,1)\)</span>. At <span class="math inline">\(\sqrt2\)</span>, the loop bar ends, giving <span class="math inline">\((1,0)\)</span>. The interval <span class="math inline">\([b,d)\)</span> includes its birth and excludes its death.</p>
 </div>
@@ -876,7 +885,7 @@ d_B(\operatorname{Dgm}_k\mathrm{VR}(X),
 <li>You stop the computation at <span class="math inline">\(1.2\)</span> and see <span class="math inline">\([1,\infty)\)</span> in <span class="math inline">\(H_1\)</span>. Can you conclude that the loop never fills? What is its bottleneck distance to the empty diagram using the full calculation?</li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled" title="Answer: a cutoff is not a death theorem">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -885,7 +894,7 @@ d_B(\operatorname{Dgm}_k\mathrm{VR}(X),
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>The limited computation only establishes survival through <span class="math inline">\(1.2\)</span>. The full square filtration kills the class at <span class="math inline">\(\sqrt2\)</span>. Its finite full diagram point can be matched to the diagonal for <span class="math inline">\((\sqrt2-1)/2\approx0.2071\)</span>. A truncated infinite interval cannot simply be used as if its actual death were known.</p>
 </div>
@@ -895,7 +904,7 @@ d_B(\operatorname{Dgm}_k\mathrm{VR}(X),
 <li>Each square corner moves at most <span class="math inline">\(0.01\)</span> in Euclidean distance. What Rips bottleneck bound follows? Does that make its loop statistically significant?</li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled" title="Answer: robustness and significance answer different questions">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -904,7 +913,7 @@ d_B(\operatorname{Dgm}_k\mathrm{VR}(X),
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>The Hausdorff distance is at most <span class="math inline">\(0.01\)</span>, giving <span class="math inline">\(d_B\leq0.02\)</span> under our diameter convention. This bound concerns sensitivity to the specified perturbation. Significance requires a sampling or null model and a relevant scientific interpretation; the stability inequality alone does not provide either.</p>
 </div>

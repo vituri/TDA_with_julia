@@ -347,6 +347,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Shape analysis and comparison</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="./reader-labs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Four investigations in Julia</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -543,7 +549,7 @@ window.Quarto = {
 <section id="creating-a-mapper-directly" class="level2" data-number="13.2">
 <h2 data-number="13.2" class="anchored" data-anchor-id="creating-a-mapper-directly"><span class="header-section-number">13.2</span> Creating a mapper directly</h2>
 <p>The generic <code>mapper</code> function takes one object for each of those stages:</p>
-<div id="a831c8d6" class="cell" data-execution_count="2">
+<div id="85bc776b" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">MetricSpaces</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">MetricSpaces.Datasets</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">TDAmapper</span></span>
@@ -555,11 +561,11 @@ window.Quarto = {
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">DataFrames</span></span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="bu">Random</span>.<span class="fu">seed!</span>(<span class="fl">2026</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="2">
+<div class="cell-output cell-output-display" data-execution_count="3">
 <pre><code>TaskLocalRNG()</code></pre>
 </div>
 </div>
-<div id="132c775e" class="cell" data-execution_count="3">
+<div id="b752b701" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>X_demo <span class="op">=</span> <span class="fu">annulus</span>(<span class="fl">300</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>L_demo <span class="op">=</span> <span class="fu">farthest_points_sample_ids</span>(X_demo, <span class="fl">30</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -571,19 +577,19 @@ window.Quarto = {
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>M_demo</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="3">
+<div class="cell-output cell-output-display" data-execution_count="4">
 <pre><code>Mapper graph with 30 vertices and 27 edges</code></pre>
 </div>
 </div>
 <p>That is the pattern Ball Mapper uses. We can also inspect the three stages directly:</p>
-<div id="0d1e262c" class="cell" data-execution_count="4">
+<div id="123968ce" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>demo_cover <span class="op">=</span> <span class="fu">EpsilonBall</span>(X <span class="op">=</span> X_demo, L <span class="op">=</span> L_demo, epsilon <span class="op">=</span> <span class="fl">0.2</span>)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>raw_memberships <span class="op">=</span> <span class="fu">make_cover</span>(demo_cover)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>refined_memberships <span class="op">=</span> TDAmapper.Refiners.<span class="fu">refine_cover</span>(X_demo, raw_memberships, <span class="fu">Trivial</span>())</span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>demo_graph <span class="op">=</span> <span class="fu">make_graph</span>(X_demo, refined_memberships, <span class="fu">SimpleNerve</span>())</span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>(raw_sets <span class="op">=</span> <span class="fu">length</span>(raw_memberships), refined_sets <span class="op">=</span> <span class="fu">length</span>(refined_memberships),</span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a> graph_nodes <span class="op">=</span> <span class="fu">nv</span>(demo_graph), graph_edges <span class="op">=</span> <span class="fu">ne</span>(demo_graph))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="4">
+<div class="cell-output cell-output-display" data-execution_count="5">
 <pre><code>(raw_sets = 30, refined_sets = 30, graph_nodes = 30, graph_edges = 27)</code></pre>
 </div>
 </div>
@@ -601,7 +607,7 @@ window.Quarto = {
 <p>Node size is scaled by member count and color can summarize any observation statistic. Overlapping nodes can count an observation more than once. The default drawing uses a graph layout; its distances are not distances in the dataset. A mean node color can also hide a mixture of very different observations.</p>
 <section id="a-triangle-that-is-filled-and-one-that-is-not" class="level3" data-number="13.3.1">
 <h3 data-number="13.3.1" class="anchored" data-anchor-id="a-triangle-that-is-filled-and-one-that-is-not"><span class="header-section-number">13.3.1</span> A triangle that is filled, and one that is not</h3>
-<div id="eec1f140" class="cell" data-execution_count="5">
+<div id="7424c2d6" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>X_three <span class="op">=</span> <span class="fu">EuclideanSpace</span>(<span class="fu">reshape</span>([<span class="fl">0.0</span>, <span class="fl">1.0</span>, <span class="fl">2.0</span>], <span class="fl">1</span>, <span class="op">:</span>))</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>pairwise_only <span class="op">=</span> [[<span class="fl">1</span>, <span class="fl">2</span>], [<span class="fl">2</span>, <span class="fl">3</span>], [<span class="fl">1</span>, <span class="fl">3</span>]]</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>common_point <span class="op">=</span> [[<span class="fl">1</span>, <span class="fl">2</span>], [<span class="fl">2</span>, <span class="fl">3</span>], [<span class="fl">2</span>]]</span>
@@ -610,7 +616,7 @@ window.Quarto = {
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a> common_graph_edges <span class="op">=</span> <span class="fu">ne</span>(<span class="fu">make_graph</span>(X_three, common_point, <span class="fu">SimpleNerve</span>())),</span>
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a> pairwise_triangles <span class="op">=</span> <span class="fu">n_triangles</span>(<span class="fu">make_graph</span>(X_three, pairwise_only, <span class="fu">SimplicialNerve</span>(<span class="fl">2</span>))),</span>
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a> common_triangles <span class="op">=</span> <span class="fu">n_triangles</span>(<span class="fu">make_graph</span>(X_three, common_point, <span class="fu">SimplicialNerve</span>(<span class="fl">2</span>))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="5">
+<div class="cell-output cell-output-display" data-execution_count="6">
 <pre><code>(pairwise_graph_edges = 3, common_graph_edges = 3, pairwise_triangles = 0, common_triangles = 1)</code></pre>
 </div>
 </div>
@@ -620,27 +626,19 @@ window.Quarto = {
 </section>
 <section id="example-a-noisy-figure-eight" class="level2" data-number="13.4">
 <h2 data-number="13.4" class="anchored" data-anchor-id="example-a-noisy-figure-eight"><span class="header-section-number">13.4</span> Example: a noisy figure-eight</h2>
-<div id="2c5eb417" class="cell" data-execution_count="6">
+<div id="64c2b3bd" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">CairoMakie</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">TDAplots</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="cell-fig-general-mapper-input" class="cell" data-execution_count="7">
+<div id="cell-fig-general-mapper-input" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="bu">Random</span>.<span class="fu">seed!</span>(<span class="fl">2026</span>)</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> <span class="fu">EuclideanSpace</span>(<span class="fu">add_noise</span>(<span class="fu">figure_eight</span>(<span class="fl">400</span>; r <span class="op">=</span> <span class="fl">1.0</span>), <span class="fl">0.08</span>))</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">metricspace_plot</span>(X, markersize <span class="op">=</span> <span class="fl">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Found `resolution` in the theme when creating a `Scene`. The `resolution` keyword for `Scene`s and `Figure`s has been deprecated. Use `Figure(; size = ...` or `Scene(; size = ...)` instead, which better reflects that this is a unitless size and not a pixel resolution. The key could also come from `set_theme!` calls or related theming functions.
-
-<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ Makie ~/.julia/packages/Makie/UjJJY/src/scenes.jl:238</span>
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="7">
+<div class="cell-output cell-output-display" data-execution_count="8">
 <div id="fig-general-mapper-input" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four hundred noisy observations near a figure-eight curve. These are spatial coordinates before selecting the 60 landmark neighborhoods used in the next two graphs.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-general-mapper-input-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="mapper-general_files/figure-html/fig-general-mapper-input-output-2.svg" class="img-fluid figure-img" alt="Four hundred noisy observations near a figure-eight curve. These are spatial coordinates before selecting the 60 landmark neighborhoods used in the next two graphs.">
+<img src="mapper-general_files/figure-html/fig-general-mapper-input-output-1.svg" class="img-fluid figure-img" alt="Four hundred noisy observations near a figure-eight curve. These are spatial coordinates before selecting the 60 landmark neighborhoods used in the next two graphs.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-general-mapper-input-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;13.1: Four hundred noisy observations near a figure-eight curve. These are spatial coordinates before selecting the 60 landmark neighborhoods used in the next two graphs.
@@ -650,7 +648,7 @@ Figure&nbsp;13.1: Four hundred noisy observations near a figure-eight curve. The
 </div>
 </div>
 <p>We now build two mapper graphs using the same landmarks but different radii:</p>
-<div id="cell-fig-general-mapper-small" class="cell" data-execution_count="8">
+<div id="cell-fig-general-mapper-small" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> <span class="fu">farthest_points_sample_ids</span>(X, <span class="fl">60</span>)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>M_small <span class="op">=</span> <span class="fu">mapper</span>(</span>
@@ -661,19 +659,11 @@ Figure&nbsp;13.1: Four hundred noisy observations near a figure-eight curve. The
 <span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="fu">mapper_plot</span>(M_small, node_values <span class="op">=</span> <span class="fu">node_colors</span>(M_small, <span class="fu">first</span>.(X)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Found `resolution` in the theme when creating a `Scene`. The `resolution` keyword for `Scene`s and `Figure`s has been deprecated. Use `Figure(; size = ...` or `Scene(; size = ...)` instead, which better reflects that this is a unitless size and not a pixel resolution. The key could also come from `set_theme!` calls or related theming functions.
-
-<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ Makie ~/.julia/packages/Makie/UjJJY/src/scenes.jl:238</span>
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="8">
+<div class="cell-output cell-output-display" data-execution_count="9">
 <div id="fig-general-mapper-small" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The refined-cover graph at ball radius 0.25, retaining each landmark neighborhood as one node. Colors summarize the first coordinate. The 60 nodes and 107 edges yield 48 graph cycles; the graph contains no filled faces.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-general-mapper-small-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="mapper-general_files/figure-html/fig-general-mapper-small-output-2.svg" class="img-fluid figure-img" alt="The refined-cover graph at ball radius 0.25, retaining each landmark neighborhood as one node. Colors summarize the first coordinate. The 60 nodes and 107 edges yield 48 graph cycles; the graph contains no filled faces.">
+<img src="mapper-general_files/figure-html/fig-general-mapper-small-output-1.svg" class="img-fluid figure-img" alt="The refined-cover graph at ball radius 0.25, retaining each landmark neighborhood as one node. Colors summarize the first coordinate. The 60 nodes and 107 edges yield 48 graph cycles; the graph contains no filled faces.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-general-mapper-small-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;13.2: The refined-cover graph at ball radius 0.25, retaining each landmark neighborhood as one node. Colors summarize the first coordinate. The 60 nodes and 107 edges yield 48 graph cycles; the graph contains no filled faces.
@@ -682,7 +672,7 @@ Figure&nbsp;13.2: The refined-cover graph at ball radius 0.25, retaining each la
 </div>
 </div>
 </div>
-<div id="cell-fig-general-mapper-large" class="cell" data-execution_count="9">
+<div id="cell-fig-general-mapper-large" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>M_large <span class="op">=</span> <span class="fu">mapper</span>(</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    X,</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">EpsilonBall</span>(X <span class="op">=</span> X, L <span class="op">=</span> L, epsilon <span class="op">=</span> <span class="fl">0.4</span>),</span>
@@ -691,19 +681,11 @@ Figure&nbsp;13.2: The refined-cover graph at ball radius 0.25, retaining each la
 <span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="fu">mapper_plot</span>(M_large, node_values <span class="op">=</span> <span class="fu">node_colors</span>(M_large, <span class="fu">first</span>.(X)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Found `resolution` in the theme when creating a `Scene`. The `resolution` keyword for `Scene`s and `Figure`s has been deprecated. Use `Figure(; size = ...` or `Scene(; size = ...)` instead, which better reflects that this is a unitless size and not a pixel resolution. The key could also come from `set_theme!` calls or related theming functions.
-
-<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ Makie ~/.julia/packages/Makie/UjJJY/src/scenes.jl:238</span>
-</pre>
-</div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="9">
+<div class="cell-output cell-output-display" data-execution_count="10">
 <div id="fig-general-mapper-large" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The same 60 landmarks at radius 0.4. Enlarged memberships add overlap edges, giving 228 edges and 169 graph cycles. The change in layout is not itself a measured geometric deformation, and these graph cycles are not the two holes of an ideal figure-eight.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-general-mapper-large-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="mapper-general_files/figure-html/fig-general-mapper-large-output-2.svg" class="img-fluid figure-img" alt="The same 60 landmarks at radius 0.4. Enlarged memberships add overlap edges, giving 228 edges and 169 graph cycles. The change in layout is not itself a measured geometric deformation, and these graph cycles are not the two holes of an ideal figure-eight.">
+<img src="mapper-general_files/figure-html/fig-general-mapper-large-output-1.svg" class="img-fluid figure-img" alt="The same 60 landmarks at radius 0.4. Enlarged memberships add overlap edges, giving 228 edges and 169 graph cycles. The change in layout is not itself a measured geometric deformation, and these graph cycles are not the two holes of an ideal figure-eight.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-general-mapper-large-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;13.3: The same 60 landmarks at radius 0.4. Enlarged memberships add overlap edges, giving 228 edges and 169 graph cycles. The change in layout is not itself a measured geometric deformation, and these graph cycles are not the two holes of an ideal figure-eight.
@@ -714,7 +696,7 @@ Figure&nbsp;13.3: The same 60 landmarks at radius 0.4. Enlarged memberships add 
 </div>
 <p>Both graphs have the same 60 nodes because we retained the same landmarks and used <code>Trivial()</code>. Increasing radius enlarges the memberships and can add edges. It makes overlap less selective; it does <strong>not</strong> necessarily reduce the graph cycle count or collapse the graph to fewer nodes.</p>
 <p>Inspect the changes numerically:</p>
-<div id="3c17b46a" class="cell" data-execution_count="10">
+<div id="dc15428e" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">mapper_diagnostics</span>(M)</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    membership_counts <span class="op">=</span> [<span class="fu">count</span>(C <span class="op">-&gt;</span> i <span class="kw">in</span> C, M.C) for i <span class="kw">in</span> <span class="fu">eachindex</span>(M.X)]</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    components <span class="op">=</span> <span class="fu">length</span>(<span class="fu">connected_components</span>(M.g))</span>
@@ -729,7 +711,7 @@ Figure&nbsp;13.3: The same 60 landmarks at radius 0.4. Enlarged memberships add 
 <span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">push!</span>(comparison, <span class="fu">merge</span>((radius <span class="op">=</span> radius,), <span class="fu">mapper_diagnostics</span>(M)))</span>
 <span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span>
 <span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>comparison</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="10">
+<div class="cell-output cell-output-display" data-execution_count="11">
 <div><div style="float: left;"><span>2×7 DataFrame</span></div><div style="clear: both;"></div></div><div class="data-frame" style="overflow-x: scroll;">
 <table class="data-frame caption-top table table-sm table-striped small">
 <thead>
@@ -781,16 +763,20 @@ Figure&nbsp;13.3: The same 60 landmarks at radius 0.4. Enlarged memberships add 
 </div>
 </div>
 <p>Both covers contain all 400 observations. The smaller radius gives 107 edges and <strong>48 graph cycles</strong>; the larger gives 228 edges and <strong>169 graph cycles</strong>. Neither count is the two holes of an ideal figure-eight. Dense overlap introduces many extra graph cycles, and no triangle fillings are stored by <code>SimpleNerve()</code>.</p>
-<p>To test whether an edge depends on one lone shared observation, keep the cover and refinement fixed but require at least five shared observations:</p>
-<div id="9c1a2587" class="cell" data-execution_count="11">
+<p>An edge in the simple nerve disappears when it loses its <strong>last</strong> shared observation. To find out how many edges have at least five witnesses, keep the cover and refinement fixed and change the edge rule.</p>
+<div id="ff3207d4" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>M_supported <span class="op">=</span> <span class="fu">mapper</span>(X,</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">EpsilonBall</span>(X <span class="op">=</span> X, L <span class="op">=</span> L, epsilon <span class="op">=</span> <span class="fl">0.4</span>), <span class="fu">Trivial</span>(), <span class="fu">MinCountNerve</span>(<span class="fl">5</span>))</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mapper_diagnostics</span>(M_supported)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="11">
-<pre><code>(nodes = 60, edges = 180, components = 1, graph_cycles = 121, covered_points = 400, maximum_memberships = 7)</code></pre>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>M_relative <span class="op">=</span> <span class="fu">mapper</span>(X,</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">EpsilonBall</span>(X <span class="op">=</span> X, L <span class="op">=</span> L, epsilon <span class="op">=</span> <span class="fl">0.4</span>), <span class="fu">Trivial</span>(), <span class="fu">JaccardNerve</span>(<span class="fl">0.1</span>))</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>(count_rule <span class="op">=</span> <span class="fu">mapper_diagnostics</span>(M_supported),</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a> relative_rule <span class="op">=</span> <span class="fu">mapper_diagnostics</span>(M_relative),</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a> changed_edges <span class="op">=</span> <span class="fu">length</span>(<span class="fu">symdiff</span>(<span class="fu">Set</span>(<span class="fu">edges</span>(M_supported.g)), <span class="fu">Set</span>(<span class="fu">edges</span>(M_relative.g)))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="12">
+<pre><code>(count_rule = (nodes = 60, edges = 180, components = 1, graph_cycles = 121, covered_points = 400, maximum_memberships = 7), relative_rule = (nodes = 60, edges = 180, components = 1, graph_cycles = 121, covered_points = 400, maximum_memberships = 7), changed_edges = 10)</code></pre>
 </div>
 </div>
-<p>This removes weakly supported edges by an absolute count rule. A sparsely sampled genuine bridge can disappear too. A Jaccard threshold would instead compare shared membership relative to the total membership of the two nodes; the two criteria can disagree when node sizes differ.</p>
+<p>Both rules retain 180 of 228 edges. Are they the <strong>same</strong> 180? <code>symdiff</code> keeps the edges in exactly one set. There are ten of them, five unique to each graph. Jaccard requires a shared fraction of at least 10% of the union. Could a sparsely sampled bridge survive the second rule and fail the first? Try two sets of size 10 with just three shared members.</p>
 </section>
 <section id="choosing-parameters" class="level2" data-number="13.5">
 <h2 data-number="13.5" class="anchored" data-anchor-id="choosing-parameters"><span class="header-section-number">13.5</span> Choosing parameters</h2>
@@ -798,8 +784,8 @@ Figure&nbsp;13.3: The same 60 landmarks at radius 0.4. Enlarged memberships add 
 <ul>
 <li><strong>Geometry</strong>: choose units, scaling, and a metric before radius values. A radius of 0.4 means little without that context.</li>
 <li><strong>Coverage</strong>: count observations absent from the final memberships; do not infer coverage from landmark count.</li>
-<li><strong>Overlap</strong>: if cover elements barely overlap, the graph becomes disconnected.</li>
-<li><strong>Resolution</strong>: fine covers reveal more detail but also more noise.</li>
+<li><strong>Overlap</strong>. A single shared observation can keep a chain connected. Find the last witness for each fragile edge and check for alternative paths.</li>
+<li><strong>Resolution</strong>. Check whether a finer cover separates a group repeatedly or produces isolated nodes supported by just one observation.</li>
 <li><strong>Membership</strong>: inspect the observations supporting a branch, loop, or rare node. Recoloring gives a new statistic, whereas changing the filter rebuilds the construction.</li>
 <li><strong>Sensitivity</strong>: vary one ingredient at a time, and inspect resampled or subsampled data too. Graph counts help compare outputs, but the memberships explain their meaning.</li>
 </ul>

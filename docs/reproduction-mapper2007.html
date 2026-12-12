@@ -363,6 +363,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Shape analysis and comparison</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="./reader-labs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Four investigations in Julia</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -514,6 +520,7 @@ window.Quarto = {
 <p>The original Mapper paper, <span class="citation" data-cites="mapper">Singh et al. (<a href="references.html#ref-mapper" role="doc-biblioref">2007</a>)</span>, includes an analysis of 145 subjects from the Reaven–Miller diabetes study. Its Figure 5 shows a region of high density with two flares ending in lower-density nodes. We will try to recover this structure with the tools introduced in the <a href="./mapper.html">Mapper chapter</a>.</p>
 <p><strong>The outcome is a partial qualitative reproduction.</strong> Wider kernels recover a branched graph, but the automatic bandwidth produces a chain. Our graphs are coarser than the published figure, and we have not matched its individual nodes or their memberships.</p>
 <p>For the method, first work through <a href="./mapper.html#sec-mapper-by-hand">Mapper by hand</a> and <a href="./clustering.html">single linkage</a>. A <em>flare</em> here means a branch extending from a central graph region toward an endpoint, not a separately defined biological class. Node <em>degree</em> counts incident edges; degree at least three marks a possible branch point. These graph descriptions guide comparison, but the patient memberships are needed to decide what the branch contains.</p>
+<p><strong>On a first reading</strong>, go straight to the <a href="#compare-the-recorded-results">six recorded graphs</a>. Keep the number of intervals at four. Does increasing the bandwidth from <span class="math inline">\(h_0\)</span> to <span class="math inline">\(4h_0\)</span> change the number of connected components, the presence of a branch, or both? Then return here to find out which choices came from the paper.</p>
 <section id="what-the-paper-specifies" class="level2" data-number="18.1">
 <h2 data-number="18.1" class="anchored" data-anchor-id="what-the-paper-specifies"><span class="header-section-number">18.1</span> What the paper specifies</h2>
 <p>The target experiment uses a Gaussian density filter, single-linkage clustering, and covers with <strong>3 or 4 intervals and 50% overlap</strong>. The text mentions six measurements, including age. The two public distributions we found contain five measurements and the class annotation. The kernel bandwidth, histogram bin count, and preprocessing for this experiment are not specified in the paper.</p>
@@ -606,7 +613,7 @@ window.Quarto = {
 <p>The book includes the <a href="reproductions/experiments/mapper2007/data/diabetes.csv">CSV</a>, <a href="reproductions/experiments/mapper2007/data/provenance.toml">source revisions and checksums</a>, and both upstream RData files. The CSV can be analyzed entirely in Julia. Base R is needed only to rebuild the CSV or run the optional source-to-source check.</p>
 <section id="prepare-the-environment" class="level3" data-number="18.2.1">
 <h3 data-number="18.2.1" class="anchored" data-anchor-id="prepare-the-environment"><span class="header-section-number">18.2.1</span> Prepare the environment</h3>
-<p>Run the following commands <strong>from the book’s root directory</strong>, with the book environment prepared as described in the introduction. The setup script uses the frozen book packages when available, or the sibling JuliaTDA checkouts, and creates a separate environment for this reproduction.</p>
+<p>Run the following commands <strong>from the book’s root directory</strong>, with the book environment prepared as described in the introduction. The setup script uses the verified book sources and creates a separate environment for this reproduction.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">JULIA_PKG_PRECOMPILE_AUTO</span><span class="op">=</span>0 <span class="ex">julia</span> <span class="at">--startup-file</span><span class="op">=</span>no reproductions/experiments/mapper2007/scripts/setup.jl</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">julia</span> <span class="at">--project</span><span class="op">=</span>reproductions/experiments/mapper2007 <span class="at">--startup-file</span><span class="op">=</span>no reproductions/experiments/mapper2007/scripts/download.jl</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The second command verifies the bundled files against their SHA256 hashes and downloads a pinned source only when that file is missing. To reconstruct the CSV or cross-check the two RData objects, use:</p>
@@ -1007,7 +1014,7 @@ Figure&nbsp;18.3: Numbers of branch nodes across bandwidths and bin counts, for 
 </tr>
 </tbody>
 </table>
-<p>Equivalent node, edge, membership, interval, and filter files are available for each of the six illustrated models. The run metadata fingerprints the package source files actually used, including the frozen book snapshots. These fingerprints also capture uncommitted changes when running with sibling checkouts; commit IDs alone would not describe those changes.</p>
+<p>Equivalent node, edge, membership, interval, and filter files are available for each of the six illustrated models. The run metadata fingerprints the package source files actually used, including the frozen book snapshots. The hashes also distinguish local changes that share a Git commit ID.</p>
 </section>
 <section id="check-your-interpretation" class="level2" data-number="18.9">
 <h2 data-number="18.9" class="anchored" data-anchor-id="check-your-interpretation"><span class="header-section-number">18.9</span> Check your interpretation</h2>

@@ -11,7 +11,7 @@ The computations added choices that the abstract definitions alone do not make: 
 
 ToMATo follows density peaks through merges. Mapper builds overlapping groups from a filter and a local clustering rule. Ball Mapper builds a cover around landmarks. Their plots tell us about those constructions. Edges in a displayed graph do not automatically certify holes in the underlying space, and a graph layout is not a faithful geometric map.
 
-The applications tested those distinctions. The Target benchmark exposed a clustering failure. The digit experiment separated training, validation, and test transformations and included a pixel baseline. Delay embeddings required attention to sampling and independence. Shape comparisons required common vectorization coordinates and a decision about geometric scale.
+The applications tested those distinctions. The Target benchmark exposed a clustering failure. In [the digit experiment](digits.qmd#sec-six-nine), the combined classifier read more digits correctly overall while the pixel baseline made fewer direct swaps between 6 and 9 on fresh images. Delay embeddings required attention to sampling and independence. Shape comparisons required common vectorization coordinates and a decision about geometric scale.
 
 Finally, the uncertainty chapter separated a stability theorem, empirical sampling variation, and a test under a stated null model. A long interval is a lifetime; its scientific interpretation remains a question about the data.
 
@@ -38,7 +38,7 @@ An explanation in your own words is a better readiness check than recognizing a 
 5. **Check sensitivity and alternatives.** Vary sample size and scientifically plausible parameters. Compare with classical methods and, when inference is intended, a justified null model or confidence procedure.
 6. **Report what the result cannot distinguish.** A diagram is a compressed summary. Different objects can have the same diagram, and different constructions on one dataset can answer different questions.
 
-The six JuliaTDA packages used here are frozen with the book's environment. The [setup notes](environment/README.md) explain how to reproduce this edition and how to switch to development sources.
+The nine JuliaTDA packages for this edition are frozen with the book's environment. The [setup notes](environment/README.md) explain how to reproduce this edition and how to switch to development sources.
 
 ## Further reading
 
@@ -70,6 +70,8 @@ One-parameter persistence is not the end of the story. **Multiparameter persiste
 
 For geometric shape analysis, the **persistent homology transform** compares many directional filtrations; this is a broader construction than our small family of image directions. For other computational budgets, **witness and sparse complexes** and approximation guarantees deserve study. **Distance-to-measure filtrations** address robustness using a different geometric construction, rather than expecting ordinary Rips persistence to ignore outliers.
 
-**Sheaves and cosheaves** extend local-to-global reasoning, while **differentiable topology** brings topological summaries into optimization. These are directions for further study, not prerequisites for the examples we have worked through.
+**Sheaves and cosheaves** extend local-to-global reasoning. **Differentiable persistent homology** lets us use topological summaries in an optimization objective.
+
+For a first independent analysis, take on the [Chainlink project](reader-labs.qmd#lab-chainlink). Write down what would convince you that you had recovered the two rings before you see a single label.
 
 Go forth and find some holes in your data! Then ask why they are there.

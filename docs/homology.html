@@ -363,6 +363,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Shape analysis and comparison</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="./reader-labs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Four investigations in Julia</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -698,12 +704,13 @@ ac&amp;1&amp;1&amp;0&amp;0\\
 bd&amp;0&amp;0&amp;1&amp;1
 \end{array}.
 \]</span></p>
+<p>Add the first three columns modulo two and you get the fourth. To check independence of the first three, read just their rows <span class="math inline">\(bc\)</span>, <span class="math inline">\(cd\)</span> and <span class="math inline">\(bd\)</span>. Each row selects a different column, giving the <span class="math inline">\(3\times3\)</span> identity matrix. So <span class="math inline">\(D_2\)</span> has rank three.</p>
 <p>The square cycle now satisfies</p>
 <p><span class="math display">\[
 z=\partial_2([a,b,c]+[a,c,d]).
 \]</span></p>
 <p>The shared diagonal occurs twice and cancels. This is a boundary of a <strong>chain of two triangles</strong>, exactly the filling we needed.</p>
-<p>For the complete complex, <span class="math inline">\(\operatorname{rank}D_1=3\)</span> and <span class="math inline">\(\operatorname{rank}D_2=3\)</span>. Rank–nullity gives the general formula</p>
+<p>For the complete complex, <span class="math inline">\(\operatorname{rank}D_1=3\)</span> and <span class="math inline">\(\operatorname{rank}D_2=3\)</span>. Start with six edge coefficients. The condition of having zero boundary imposes three independent constraints, leaving three degrees of freedom for cycles. All three come from triangle boundaries. Taking the kernel accounts for the first subtraction and taking the quotient accounts for the second. The same reasoning gives</p>
 <p><span class="math display">\[
 \beta_k=\dim C_k-\operatorname{rank}D_k-\operatorname{rank}D_{k+1}.
 \]</span></p>
@@ -712,7 +719,7 @@ z=\partial_2([a,b,c]+[a,c,d]).
 <section id="check-the-arithmetic-in-julia" class="level3" data-number="4.6.2">
 <h3 data-number="4.6.2" class="anchored" data-anchor-id="check-the-arithmetic-in-julia"><span class="header-section-number">4.6.2</span> Check the arithmetic in Julia</h3>
 <p>Ordinary real-valued matrix rank is not the correct operation for arbitrary finite-field calculations. Here is a small row-reduction routine that performs every addition modulo two. You can follow the hand calculation without studying this implementation.</p>
-<div id="05b1ac6d" class="cell" data-execution_count="2">
+<div id="333fdf2e" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Check the square boundary matrices over F₂</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">rank_mod2</span>(A)</span>

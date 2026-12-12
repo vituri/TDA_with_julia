@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:ns2="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:xlink="http://www.w3.org/1999/xlink" width="475.2pt" height="114.601558pt" viewBox="0 0 475.2 114.601558" version="1.1" role="img" aria-labelledby="four-dots-title four-dots-desc">
+ <title id="four-dots-title">Which sample contains a loop?</title><desc id="four-dots-desc">Four isolated points in a row and four at the corners of a square.</desc><title>Which sample contains a loop?</title>
+ <metadata>
+  <rdf:RDF>
+   <ns2:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+    <dc:title>Which sample contains a loop?</dc:title>
+    <dc:description>Four isolated points in a row and four at the corners of a square.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <ns2:Agent>
+      <dc:title>Matplotlib v3.6.3, https://matplotlib.org/</dc:title>
+     </ns2:Agent>
+    </dc:creator>
+   </ns2:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 114.601558  L 475.2 114.601558  L 475.2 0  L 0 0  z " style="fill: #ffffff" />
+  </g>
+  <g id="axes_1">
+   <g id="PathCollection_1">
+    <defs>
+     <path id="mfc98c01667" d="M 0 5.123475  C 1.358762 5.123475 2.662055 4.583634 3.622844 3.622844  C 4.583634 2.662055 5.123475 1.358762 5.123475 0  C 5.123475 -1.358762 4.583634 -2.662055 3.622844 -3.622844  C 2.662055 -4.583634 1.358762 -5.123475 0 -5.123475  C -1.358762 -5.123475 -2.662055 -4.583634 -3.622844 -3.622844  C -4.583634 -2.662055 -5.123475 -1.358762 -5.123475 0  C -5.123475 1.358762 -4.583634 2.662055 -3.622844 3.622844  C -2.662055 4.583634 -1.358762 5.123475 0 5.123475  z " style="stroke: #2563a6" />
+    </defs>
+    <g clip-path="url(#p326565142b)">
+     <use xlink:href="#mfc98c01667" x="34.690909" y="57.300779" style="fill: #2563a6; stroke: #2563a6" />
+     <use xlink:href="#mfc98c01667" x="92.664935" y="57.300779" style="fill: #2563a6; stroke: #2563a6" />
+     <use xlink:href="#mfc98c01667" x="150.638961" y="57.300779" style="fill: #2563a6; stroke: #2563a6" />
+     <use xlink:href="#mfc98c01667" x="208.612987" y="57.300779" style="fill: #2563a6; stroke: #2563a6" />
+     <use xlink:href="#mfc98c01667" x="382.535065" y="86.287792" style="fill: #2563a6; stroke: #2563a6" />
+     <use xlink:href="#mfc98c01667" x="382.535065" y="28.313766" style="fill: #2563a6; stroke: #2563a6" />
+     <use xlink:href="#mfc98c01667" x="440.509091" y="86.287792" style="fill: #2563a6; stroke: #2563a6" />
+     <use xlink:href="#mfc98c01667" x="440.509091" y="28.313766" style="fill: #2563a6; stroke: #2563a6" />
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p326565142b">
+   <rect x="14.4" y="14.4" width="446.4" height="85.801558" />
+  </clipPath>
+ </defs>
+</svg>

@@ -53,7 +53,7 @@ div.csl-indent {
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./reproduction-mapper2007.html" rel="next">
-<link href="./shapes.html" rel="prev">
+<link href="./reader-labs.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -299,6 +299,12 @@ div.csl-indent {
  <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Shape analysis and comparison</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container">
+  <a href="./reader-labs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Four investigations in Julia</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -406,6 +412,7 @@ div.csl-indent {
    
   <ul>
   <li><a href="#sec-reading-reproductions" id="toc-sec-reading-reproductions" class="nav-link active" data-scroll-target="#sec-reading-reproductions">How to read this part</a></li>
+  <li><a href="#sec-experiment-setup" id="toc-sec-experiment-setup" class="nav-link" data-scroll-target="#sec-experiment-setup">Before running an experiment</a></li>
   <li><a href="#the-first-experiment" id="toc-the-first-experiment" class="nav-link" data-scroll-target="#the-first-experiment">The first experiment</a></li>
   <li><a href="#further-papers" id="toc-further-papers" class="nav-link" data-scroll-target="#further-papers">Further papers</a></li>
   </ul>
@@ -503,7 +510,53 @@ div.csl-indent {
 </tr>
 </tbody>
 </table>
-<p>The ordinary chapters execute during a book build. These reproductions instead display recorded figures and static code listings. Their private environments isolate dependencies; their run commands regenerate the numerical artifacts. “Book directory” means <code>TDA_with_julia/</code>; “workspace root” means its parent, which also contains the JuliaTDA package repositories. Follow each chapter’s specified starting directory.</p>
+</section>
+<section id="sec-experiment-setup" class="level2">
+<h2 class="anchored" data-anchor-id="sec-experiment-setup">Before running an experiment</h2>
+<p>You can inspect every table and figure here without running an experiment. For a first reading, choose <a href="./reproduction-mapper2007.html#compare-the-recorded-results">Reaven–Miller</a> if you liked Mapper, or <a href="./reproductions/stability2007.html#numerical-results-and-an-independent-sanity-case">the constant shift</a> if you liked persistence. Explain the comparison to a friend before looking at the program.</p>
+<p>For a rerun, start in the <strong>book directory</strong> containing <code>Project.toml</code> and run <code>julia scripts/setup.jl --no-kernel</code> once. Each study has its own environment and uses JuliaTDA sources from <code>.book-packages/</code>. The <strong>workspace root</strong> in the commands is the parent of the book directory. If your download has a different folder name, substitute it for <code>TDA_with_julia</code> in those commands.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Study</th>
+<th>Start in</th>
+<th>First step after book setup</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="./reproduction-mapper2007.html#prepare-the-environment">Reaven–Miller</a></td>
+<td>Book directory</td>
+<td>Run <code>reproductions/experiments/mapper2007/scripts/setup.jl</code> with Julia</td>
+</tr>
+<tr class="even">
+<td><a href="./reproductions/lum2013.html#checks-and-how-to-rerun">Lum</a></td>
+<td>Workspace root</td>
+<td>Verify and prepare the original downloads with Python and gzip</td>
+</tr>
+<tr class="odd">
+<td><a href="./reproductions/chazal2013.html#run-and-verify">Spirals</a></td>
+<td>Workspace root</td>
+<td>Run the study’s <code>setup.jl</code> and check that <code>tar</code> is installed</td>
+</tr>
+<tr class="even">
+<td><a href="./reproductions/perea-harer2015.html#reproducibility-and-remaining-limits">Perea–Harer</a>, <a href="./reproductions/stability2007.html#re-run-the-experiment">stability</a>, <a href="./reproductions/fasy2014.html#re-run-the-experiment">Fasy</a></td>
+<td>Workspace root</td>
+<td>Run the selected study’s <code>setup.jl</code> with Julia</td>
+</tr>
+<tr class="odd">
+<td><a href="./reproductions/nicolau2011.html#rerun-and-inspect-the-evidence">Nicolau</a></td>
+<td>Workspace root</td>
+<td>Instantiate the study environment for the supplied derived inputs</td>
+</tr>
+<tr class="even">
+<td><a href="./reproductions/circular-coordinates2011.html#reproduction-files-and-scientific-checks">Circular coordinates</a>, <a href="./reproductions/reininghaus2015.html#re-running-and-auditing">Reininghaus</a></td>
+<td>Workspace root</td>
+<td>Follow the linked commands for the private environment and data</td>
+</tr>
+</tbody>
+</table>
+<p>The December edition refreshes the JuliaTDA dependencies in all nine environments. We reran the twin spirals and their independent audit with these sources. The other eight studies retain their earlier results and source fingerprints. A book build uses these saved results. To compare versions, rerun a study in a separate copy so you can inspect both sets of output.</p>
 <p>For each conclusion, ask three separate questions: did we use the intended observations, implement the stated mathematical operation, and recover the reported result? Agreement on the first two can coexist with a numerical mismatch on the third.</p>
 </section>
 <section id="the-first-experiment" class="level2">
@@ -937,8 +990,8 @@ Singh, Gurjeet, Facundo Mémoli, and Gunnar Carlsson. 2007. <span>“Topological
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./shapes.html" class="pagination-link" aria-label="Shape analysis and comparison">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Shape analysis and comparison</span></span>
+      <a href="./reader-labs.html" class="pagination-link" aria-label="Four investigations in Julia">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Four investigations in Julia</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

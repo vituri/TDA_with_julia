@@ -203,6 +203,8 @@ bd&0&0&1&1
 \end{array}.
 $$
 
+Add the first three columns modulo two and you get the fourth. To check independence of the first three, read just their rows $bc$, $cd$ and $bd$. Each row selects a different column, giving the $3\times3$ identity matrix. So $D_2$ has rank three.
+
 The square cycle now satisfies
 
 $$
@@ -211,7 +213,7 @@ $$
 
 The shared diagonal occurs twice and cancels. This is a boundary of a **chain of two triangles**, exactly the filling we needed.
 
-For the complete complex, $\operatorname{rank}D_1=3$ and $\operatorname{rank}D_2=3$. Rank–nullity gives the general formula
+For the complete complex, $\operatorname{rank}D_1=3$ and $\operatorname{rank}D_2=3$. Start with six edge coefficients. The condition of having zero boundary imposes three independent constraints, leaving three degrees of freedom for cycles. All three come from triangle boundaries. Taking the kernel accounts for the first subtraction and taking the quotient accounts for the second. The same reasoning gives
 
 $$
 \beta_k=\dim C_k-\operatorname{rank}D_k-\operatorname{rank}D_{k+1}.
